@@ -163,21 +163,21 @@ input[type=range]{padding:0;min-height:36px;border:0;background:transparent;acce
 .zl .en-n,.zl .en-g,.zl .en-s,.zl .en-sheen{opacity:0}
 .zl .en-line{stroke-dasharray:1;stroke-dashoffset:1}
 .zl .en-wm{font-family:"Cinzel","Trajan Pro",Georgia,serif;font-weight:600;font-size:var(--zlf,1.5rem);letter-spacing:.035em;line-height:1;margin:var(--zlm,14px) 0 0;color:#f2ece0;opacity:0;direction:ltr;text-shadow:0 2px 14px rgba(0,0,0,.75);white-space:nowrap}
-.zl.go .en-line{animation:zlLine 1.15s cubic-bezier(.2,.7,.2,1) .15s forwards,zlOut .5s ease 1.75s forwards}
-.zl.go .en-n{animation:zlN .95s cubic-bezier(.2,.7,.2,1) .8s forwards}
-.zl.go .en-g{animation:zlG .95s cubic-bezier(.2,.7,.2,1) .8s forwards}
-.zl.go .en-s{animation:zlIn .7s ease 1.35s forwards}
-.zl.go .en-rot{animation:zlRot 1s cubic-bezier(.5,0,.2,1.25) 1.75s forwards}
-.zl.go .en-sheen{animation:zlSheen 1.3s ease 2.45s forwards}
-.zl.go .en-wm{animation:zlUp .9s cubic-bezier(.2,.7,.2,1) 2.2s forwards}
-.zl.done .en-line{opacity:0;animation:none}
-.zl.done .en-n,.zl.done .en-g,.zl.done .en-s,.zl.done .en-wm{opacity:1;transform:none;animation:none}
-.zl.done .en-rot{transform:rotate(15deg);animation:none}
-.zl.done .en-sheen{opacity:0;animation:none}
-.zl.open .en-n{transition:transform 1.15s cubic-bezier(.7,0,.2,1),opacity .6s ease .55s;transform:translate(-150px,12px) rotate(-7deg);opacity:0}
-.zl.open .en-g{transition:transform 1.15s cubic-bezier(.7,0,.2,1),opacity .6s ease .55s;transform:translate(150px,-12px) rotate(7deg);opacity:0}
-.zl.open .en-s{transition:opacity .35s;opacity:0}
-.zl.open .en-wm{transition:opacity .45s,transform .6s;opacity:0;transform:translateY(-8px)}
+.zl.zl-go .en-line{animation:zlLine 1.15s cubic-bezier(.2,.7,.2,1) .15s forwards,zlOut .5s ease 1.75s forwards}
+.zl.zl-go .en-n{animation:zlN .95s cubic-bezier(.2,.7,.2,1) .8s forwards}
+.zl.zl-go .en-g{animation:zlG .95s cubic-bezier(.2,.7,.2,1) .8s forwards}
+.zl.zl-go .en-s{animation:zlIn .7s ease 1.35s forwards}
+.zl.zl-go .en-rot{animation:zlRot 1s cubic-bezier(.5,0,.2,1.25) 1.75s forwards}
+.zl.zl-go .en-sheen{animation:zlSheen 1.3s ease 2.45s forwards}
+.zl.zl-go .en-wm{animation:zlUp .9s cubic-bezier(.2,.7,.2,1) 2.2s forwards}
+.zl.zl-done .en-line{opacity:0;animation:none}
+.zl.zl-done .en-n,.zl.zl-done .en-g,.zl.zl-done .en-s,.zl.zl-done .en-wm{opacity:1;transform:none;animation:none}
+.zl.zl-done .en-rot{transform:rotate(15deg);animation:none}
+.zl.zl-done .en-sheen{opacity:0;animation:none}
+.zl.zl-open .en-n{transition:transform 1.15s cubic-bezier(.7,0,.2,1),opacity .6s ease .55s;transform:translate(-150px,12px) rotate(-7deg);opacity:0}
+.zl.zl-open .en-g{transition:transform 1.15s cubic-bezier(.7,0,.2,1),opacity .6s ease .55s;transform:translate(150px,-12px) rotate(7deg);opacity:0}
+.zl.zl-open .en-s{transition:opacity .35s;opacity:0}
+.zl.zl-open .en-wm{transition:opacity .45s,transform .6s;opacity:0;transform:translateY(-8px)}
 @keyframes zlLine{to{stroke-dashoffset:0}}
 @keyframes zlN{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
 @keyframes zlG{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
@@ -186,7 +186,7 @@ input[type=range]{padding:0;min-height:36px;border:0;background:transparent;acce
 @keyframes zlIn{to{opacity:1}}
 @keyframes zlOut{to{opacity:0}}
 @keyframes zlUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.zl.go .en-line,.zl.go .en-n,.zl.go .en-g,.zl.go .en-s,.zl.go .en-rot,.zl.go .en-sheen,.zl.go .en-wm{animation:none}}
+@media (prefers-reduced-motion:reduce){.zl.zl-go .en-line,.zl.zl-go .en-n,.zl.zl-go .en-g,.zl.zl-go .en-s,.zl.zl-go .en-rot,.zl.zl-go .en-sheen,.zl.zl-go .en-wm{animation:none}}
 .top .zl{--zlw:52px;flex:none}
 </style>
 </head>
@@ -345,7 +345,7 @@ input[type=range]{padding:0;min-height:36px;border:0;background:transparent;acce
 
 <script>
 (function(){ var z=document.getElementById('zl'), still=false; try{ still=window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
-  if(z){ void z.offsetWidth; z.classList.add(still?'done':'go'); setTimeout(function(){ z.classList.add('done'); z.classList.remove('go'); },3600); } })();
+  if(z){ void z.offsetWidth; z.classList.add(still?'zl-done':'zl-go'); setTimeout(function(){ z.classList.add('zl-done'); z.classList.remove('zl-go'); },3600); } })();
 (function(){
   var $=function(s){return document.querySelector(s)};
   var BASE=new URL(location.protocol==='file:'?'../index.html':'../',location.href).href;   /* on the site: the customers' page sits one folder up, as in Expo's room */
