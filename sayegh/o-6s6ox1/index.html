@@ -1,0 +1,1818 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>סאיג ובניו · חדר הבעלים</title>
+<script>
+/* Inside Claude this one address serves the owners' room and every customer's page. A link that carries a customer's film
+   (#x-…) or gift (#y-…) goes straight on to that page, and never shows the room. The page's own inner address rides in the
+   name; every mark a plain name cannot hold is written as a hyphen and a letter. */
+(function(){
+  function go(){ var m=String(location.hash||'').match(/^#([xy])-([A-Za-z0-9-]+)$/); if(!m) return false;
+    var MAP={a:'-',b:'_',c:'=',d:'&',e:'.'}, inner=m[2].replace(/-([a-e])/g,function(z,c){ return MAP[c]; });
+    try{ document.documentElement.style.visibility='hidden'; }catch(e){}
+    location.replace((m[1]==='y'?'c/gift/index.html':'c/index.html')+'#'+inner); return true; }
+  if(!go()) window.addEventListener('hashchange',go);
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Secular+One&family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: one column for a salesperson's phone. Paste the quote, tap the main tiles, press, send. The night look of ״ארץ האריחים״. */
+:root{
+  --night:#0F1114; --panel:#14171B; --stone:#F3EEE6; --mist:#ADA89F; --brass:#E2A866; --light:#FFDDA8;
+  --line:rgba(226,168,102,.38); --ok:#5fc48f; --field:#1b2027;
+  --he:"Heebo","Assistant","Arial Hebrew",Arial,sans-serif; --la:"Secular One","Heebo",Arial,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--night)}
+body{margin:0;background:var(--night);color:var(--stone);font-family:var(--he);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  padding-block:calc(12px + env(safe-area-inset-top,0px)) 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:560px;margin:0 auto;display:grid;gap:16px;min-width:0}
+h1,h2{margin:0;font-weight:400;font-family:var(--la)}
+h1{font-size:28px;color:var(--light);line-height:1.1}
+h2{font-size:17px;color:var(--brass);margin-bottom:8px}
+p{margin:0}
+.top{display:flex;align-items:center;gap:12px}
+.top img{height:48px;width:auto}
+.top .s{color:var(--mist);font-size:13px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+label{display:grid;gap:4px;font-size:13.5px;color:var(--mist)}
+input,select,textarea{font:inherit;color:var(--stone);background:var(--field);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:11px 12px;min-height:46px;width:100%}
+textarea{min-height:120px;line-height:1.4}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--brass);outline-offset:1px;border-color:transparent}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid{display:grid;gap:10px}
+.num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.hint{color:var(--mist);font-size:13px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:999px;border:1px solid var(--brass);color:var(--stone);text-decoration:none;font:inherit;font-family:var(--la);font-size:17px;background:transparent;width:100%;cursor:pointer}
+.btn.wa{background:#1f8f5a;border-color:#1f8f5a;color:#fff}
+.btn.sm{min-height:42px;font-size:15px}
+.go{display:flex;align-items:center;justify-content:center;min-height:58px;border-radius:999px;border:0;background:var(--brass);color:var(--night);font:inherit;font-family:var(--la);font-size:21px;width:100%;box-shadow:0 12px 34px rgba(0,0,0,.45);cursor:pointer}
+.go:disabled{opacity:.5}
+
+/* parsed quote */
+.rows{display:grid;gap:6px}
+.row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1.1fr) minmax(0,.75fr) minmax(0,1.15fr) 24px;gap:6px;align-items:center;padding:8px 0;border-top:1px solid rgba(255,255,255,.07)}
+.row [data-k="t"]{grid-column:1/-1}
+.row input{min-height:38px;padding:6px 6px;font-size:14px;border-radius:8px;min-width:0}
+.row.needs input,.row.needs .qu{border-color:rgba(255,205,96,.75)}
+.row .warn{display:none;grid-column:1/-1;font-size:12px;color:#ffcd60;margin:0}
+.row.needs .warn{display:block}
+.psum{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:14.5px;color:var(--mist);margin-top:8px}
+.psum .num{text-align:left;color:var(--stone)}
+.pcheck{font-size:14px;border-radius:10px;padding:8px 10px;margin-top:8px}
+.pcheck.ok{background:rgba(95,196,143,.12);color:var(--ok)}
+.pcheck.bad{background:rgba(217,138,122,.14);color:#f0a08f}
+.pcheck.warn{background:rgba(255,205,96,.13);color:#ffcd60}
+.pcheck[hidden]{display:none}
+[hidden]{display:none!important}
+.btn.shoot{background:var(--brass);border-color:var(--brass);color:var(--night)}
+.row .x{background:transparent;border:0;color:var(--mist);font-size:18px;cursor:pointer;padding:0}
+.rows .h{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1.1fr) minmax(0,.75fr) minmax(0,1.15fr) 24px;gap:6px;font-size:12px;color:var(--mist)}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:10px;margin-top:6px}
+.total b{font-family:var(--la);font-weight:400;font-size:26px;color:var(--light)}
+
+/* heroes */
+.heroes{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));grid-auto-rows:max-content;gap:8px}
+.hero{position:relative;border:2px solid var(--brass);border-radius:10px;overflow:hidden;background:#222;height:128px}
+.hero img{width:100%;height:100%;object-fit:cover;display:block}
+.hero .noimg{height:100%;display:grid;place-items:center;font-family:var(--la);color:var(--brass)}
+.hero .n{position:absolute;inset-inline:0;bottom:0;background:rgba(15,17,20,.75);font-size:11px;padding:4px 6px;line-height:1.25}
+.hero .x{position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(15,17,20,.8);color:#fff;font-size:14px;cursor:pointer}
+.pick{display:none;gap:8px}
+.pick.on{display:grid}
+.cat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:max-content;align-content:start;gap:8px;max-height:60vh;overflow:auto;border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:8px}
+.cat .c{display:block;min-height:208px;border:2px solid transparent;border-radius:10px;background:var(--field);overflow:hidden;cursor:pointer;color:var(--stone);text-align:center;min-width:0}
+.cat .c .im{display:block;width:100%;height:150px;background:#2a2f36 center/cover no-repeat}
+.cat .c .t{font-size:12px;line-height:1.25;padding:6px 6px 8px;color:var(--mist);display:block;height:3.6em;overflow:hidden}
+.cat .c .noimg{height:150px;display:grid;place-items:center;font-family:var(--la);color:var(--brass);font-size:16px}
+.cat .c:active,.cat .c:focus-visible{border-color:var(--brass)}
+.busy{opacity:.6;pointer-events:none}
+#which{display:none}
+#which.on{display:grid}
+
+.out{display:none;gap:10px}
+.out.on{display:grid}
+.link{font-size:12px;color:var(--mist);word-break:break-all;overflow-wrap:anywhere;direction:ltr;text-align:left;background:var(--field);border-radius:10px;padding:10px;max-height:110px;overflow:auto}
+.msg{font-size:14.5px;background:var(--field);border-radius:10px;padding:10px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+.hist{display:grid;gap:6px;font-size:14px}
+.hist div{display:flex;justify-content:space-between;gap:10px;border-top:1px solid rgba(255,255,255,.08);padding-top:6px}
+.hist a{color:var(--brass);text-decoration:none}
+.count{font-family:var(--la);font-size:34px;color:var(--light);line-height:1}
+:focus-visible{outline:2px solid var(--light);outline-offset:3px}
+#hist .del{font:inherit;font-size:13px;color:#d98a7a;background:none;border:0;padding:4px 2px;cursor:pointer;min-height:32px}
+/* the handshake settings: set once, kept on this phone */
+.hsbox{border:1px solid var(--brass);border-radius:12px;padding:12px;display:grid;gap:10px;background:linear-gradient(180deg,rgba(226,168,102,.10),rgba(226,168,102,0))}
+.chk{display:flex;align-items:flex-start;gap:10px;color:var(--stone);font-size:14.5px;line-height:1.45;cursor:pointer}
+.chk input{flex:none;width:24px;height:24px;min-height:24px;padding:0;margin:0;accent-color:var(--brass)}
+.chk b{font-family:var(--la);font-weight:400;font-size:17px;color:var(--light)}
+input[type=range]{padding:0;min-height:36px;border:0;background:transparent;accent-color:var(--brass);direction:ltr}
+.hsout{font-family:var(--la);font-size:22px;color:var(--light);line-height:1.2}
+/* the quote by voice: one big brass button, what was heard, and what was understood */
+.voice{display:grid;gap:12px;border-color:var(--brass);background:linear-gradient(180deg,rgba(226,168,102,.12),var(--panel) 46%)}
+.voice h2{margin-bottom:2px}
+.mic{justify-self:center;width:112px;height:112px;border-radius:50%;border:0;background:var(--brass);color:var(--night);display:grid;place-items:center;align-content:center;gap:2px;font:inherit;font-family:var(--la);font-size:18px;cursor:pointer;box-shadow:0 12px 34px rgba(0,0,0,.45)}
+.mic.on{background:var(--light);animation:vpulse 1.4s ease-out infinite}
+@keyframes vpulse{0%{box-shadow:0 0 0 0 rgba(255,221,168,.55)}100%{box-shadow:0 0 0 26px rgba(255,221,168,0)}}
+@media (prefers-reduced-motion:reduce){.mic.on{animation:none;outline:4px solid var(--light);outline-offset:4px}}
+.vex{color:var(--stone);font-size:14.5px;line-height:1.5;text-align:center;text-wrap:balance}
+#vtext{min-height:84px}
+.btn.ghost{border-color:rgba(255,255,255,.25);color:var(--mist)}
+#vstate:empty{display:none}
+#vstate.warn,.vmiss{color:#f0b9a8}
+#vsum{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:12px}
+#vsum[hidden]{display:none}
+.vlist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.vlist li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:baseline;font-size:15.5px}
+.vlist .k{color:var(--mist);font-size:13px}
+.vlist .v{min-width:0;overflow-wrap:anywhere}
+.vlist b{font-weight:500;color:var(--light)}
+.vlist small{display:block;color:var(--mist);font-size:13.5px}
+.vlist i{color:#f0b9a8;font-style:normal}
+.vmiss{font-size:14.5px}
+/* the unit of each line sits inside the quantity box: tap to change it */
+.row .qu{display:flex;align-items:stretch;min-width:0;background:var(--field);border:1px solid rgba(255,255,255,.12);border-radius:8px;overflow:hidden}
+.row .qu:focus-within{outline:2px solid var(--brass);outline-offset:1px;border-color:transparent}
+.row .qu input{flex:1;min-width:0;width:auto;border:0;border-radius:0;background:transparent;padding:6px 6px 6px 2px;outline:0}
+.row .qu .u{flex:none;border:0;border-inline-start:1px solid rgba(255,255,255,.12);background:transparent;color:var(--brass);font:inherit;font-size:11.5px;line-height:1.1;padding:0 4px;min-width:34px;max-width:40px;cursor:pointer;white-space:normal;overflow-wrap:anywhere}
+/* what the page corrected by itself, and the phone's dictionary */
+.vfix{color:var(--mist);font-size:14px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.vfix[hidden]{display:none}
+.vfix .fx{display:inline-flex;align-items:center;max-width:100%;color:var(--stone)}
+.vfix button,.vdl button{flex:none;border:1px solid rgba(255,255,255,.25);background:transparent;color:var(--stone);font:inherit;font-size:13px;border-radius:999px;padding:6px 14px;min-height:40px;cursor:pointer;margin-inline-start:6px}
+.vdict{border-top:1px solid var(--line);padding-top:10px}
+.vdict summary{cursor:pointer;color:var(--brass);font-family:var(--la);font-size:16px;min-height:40px;display:flex;align-items:center;gap:8px;list-style:none}
+.vdict summary::-webkit-details-marker{display:none}
+.vdict summary::before{content:"+";display:inline-grid;place-items:center;width:24px;height:24px;border:1px solid var(--line);border-radius:50%;font-family:var(--body)}
+.vdict[open] summary::before{content:"−"}
+.vdbody{display:grid;gap:12px;padding-top:6px}
+#vdn:empty,#vdsay:empty{display:none}
+.vdl{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.vdl li{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:15px;border-bottom:1px solid rgba(255,255,255,.08);padding:4px 0}
+.vdl li span{min-width:0;overflow-wrap:anywhere}
+
+/* sayegh · the logo, exactly as on the showroom's site: the S is drawn, the navy and gold halves slide in, the mark turns
+   to its 15 degrees, a sheen runs across the gold, and the name rises. On start it opens along its S onto the film. */
+.zl{display:flex;flex-direction:column;align-items:center}
+.zl .en-mk{width:var(--zlw,112px);height:auto;overflow:visible;filter:drop-shadow(0 14px 26px rgba(0,0,0,.6))}
+.zl .en-rot{transform-box:view-box;transform-origin:50px 50px;transform:rotate(0deg)}
+.zl .en-n,.zl .en-g,.zl .en-s,.zl .en-sheen{opacity:0}
+.zl .en-line{stroke-dasharray:1;stroke-dashoffset:1}
+.zl .en-wm{font-family:"Cinzel","Trajan Pro",Georgia,serif;font-weight:600;font-size:var(--zlf,1.5rem);letter-spacing:.035em;line-height:1;margin:var(--zlm,14px) 0 0;color:#f2ece0;opacity:0;direction:ltr;text-shadow:0 2px 14px rgba(0,0,0,.75);white-space:nowrap}
+.zl.go .en-line{animation:zlLine 1.15s cubic-bezier(.2,.7,.2,1) .15s forwards,zlOut .5s ease 1.75s forwards}
+.zl.go .en-n{animation:zlN .95s cubic-bezier(.2,.7,.2,1) .8s forwards}
+.zl.go .en-g{animation:zlG .95s cubic-bezier(.2,.7,.2,1) .8s forwards}
+.zl.go .en-s{animation:zlIn .7s ease 1.35s forwards}
+.zl.go .en-rot{animation:zlRot 1s cubic-bezier(.5,0,.2,1.25) 1.75s forwards}
+.zl.go .en-sheen{animation:zlSheen 1.3s ease 2.45s forwards}
+.zl.go .en-wm{animation:zlUp .9s cubic-bezier(.2,.7,.2,1) 2.2s forwards}
+.zl.done .en-line{opacity:0;animation:none}
+.zl.done .en-n,.zl.done .en-g,.zl.done .en-s,.zl.done .en-wm{opacity:1;transform:none;animation:none}
+.zl.done .en-rot{transform:rotate(15deg);animation:none}
+.zl.done .en-sheen{opacity:0;animation:none}
+.zl.open .en-n{transition:transform 1.15s cubic-bezier(.7,0,.2,1),opacity .6s ease .55s;transform:translate(-150px,12px) rotate(-7deg);opacity:0}
+.zl.open .en-g{transition:transform 1.15s cubic-bezier(.7,0,.2,1),opacity .6s ease .55s;transform:translate(150px,-12px) rotate(7deg);opacity:0}
+.zl.open .en-s{transition:opacity .35s;opacity:0}
+.zl.open .en-wm{transition:opacity .45s,transform .6s;opacity:0;transform:translateY(-8px)}
+@keyframes zlLine{to{stroke-dashoffset:0}}
+@keyframes zlN{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+@keyframes zlG{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+@keyframes zlRot{from{transform:rotate(0)}to{transform:rotate(15deg)}}
+@keyframes zlSheen{0%{opacity:1;transform:translateX(-160px)}100%{opacity:1;transform:translateX(170px)}}
+@keyframes zlIn{to{opacity:1}}
+@keyframes zlOut{to{opacity:0}}
+@keyframes zlUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.zl.go .en-line,.zl.go .en-n,.zl.go .en-g,.zl.go .en-s,.zl.go .en-rot,.zl.go .en-sheen,.zl.go .en-wm{animation:none}}
+.top .zl{--zlw:52px;flex:none}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="zlN" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#24376d"/><stop offset=".55" stop-color="#18264c"/><stop offset="1" stop-color="#101a36"/></linearGradient><linearGradient id="zlG" x1=".1" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#f6e1a2"/><stop offset=".38" stop-color="#ddb867"/><stop offset=".7" stop-color="#c79c4b"/><stop offset="1" stop-color="#9f7532"/></linearGradient><linearGradient id="zlSh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="zlC"><path d="M100 0H47.6C46.8 0.5 44.1 2.0 42.8 3.0C41.5 4.0 40.4 4.9 39.6 5.9C38.8 6.9 38.4 8.0 38.1 9.0C37.7 10.0 37.5 10.9 37.4 11.9C37.4 12.9 37.4 14.0 37.6 15.0C37.8 16.0 38.1 17.0 38.5 18.0C38.9 18.9 39.3 19.9 39.9 20.9C40.5 21.9 41.3 23.0 42.0 24.0C42.8 25.0 43.6 25.9 44.5 26.9C45.4 27.9 46.4 29.0 47.4 30.0C48.4 31.0 49.5 32.0 50.6 32.9C51.7 33.9 52.9 34.9 54.0 35.9C55.1 36.9 56.2 37.9 57.3 39.0C58.4 40.0 59.5 40.9 60.5 41.9C61.6 42.9 62.7 44.0 63.7 45.0C64.8 46.0 65.7 46.9 66.7 47.9C67.6 48.9 68.7 49.9 69.6 50.9C70.5 51.9 71.4 52.9 72.2 53.9C73.0 54.9 73.8 55.9 74.5 56.9C75.1 57.9 75.8 58.9 76.4 59.9C76.9 61.0 77.4 61.9 77.9 62.9C78.3 63.9 78.7 64.9 79.0 65.9C79.3 66.9 79.6 67.9 79.8 68.9C80.0 69.9 80.1 70.9 80.2 71.9C80.3 72.9 80.3 73.9 80.2 74.9C80.2 75.9 80.0 76.9 79.8 77.9C79.5 78.9 79.2 79.9 78.9 80.9C78.5 81.9 78.1 82.9 77.6 83.9C77.1 84.9 76.6 85.9 75.9 86.9C75.2 87.9 74.5 88.9 73.6 89.9C72.7 90.9 71.7 91.9 70.5 92.9C69.2 93.9 67.9 94.8 66.1 95.9C64.2 96.9 60.8 98.2 59.4 98.9C58.0 99.6 57.9 99.8 57.6 100.0H100Z"/></clipPath></defs></svg>
+<div class="wrap">
+  <div class="top">
+    <div class="zl" id="zl" role="img" aria-label="סאיג ובניו"><svg class="en-mk" focusable="false" viewBox="-11.5 -11.5 123 123" aria-hidden="true">
+      <g class="en-rot">
+        <path class="en-s" d="M45.5 0.0C44.9 0.5 43.2 2.0 41.8 3.0C40.5 4.0 38.7 4.9 37.3 5.9C35.9 6.9 34.6 8.0 33.5 9.0C32.4 10.0 31.6 10.9 30.8 11.9C30.1 12.9 29.4 14.0 28.9 15.0C28.3 16.0 27.9 17.0 27.6 18.0C27.2 18.9 27.0 19.9 26.8 20.9C26.6 21.9 26.4 23.0 26.3 24.0C26.2 25.0 26.2 25.9 26.3 26.9C26.3 27.9 26.5 29.0 26.6 30.0C26.8 31.0 27.1 32.0 27.4 32.9C27.7 33.9 28.1 34.9 28.5 35.9C28.9 36.9 29.4 37.9 30.0 39.0C30.5 40.0 31.2 40.9 31.9 41.9C32.6 42.9 33.4 44.0 34.2 45.0C35.0 46.0 35.9 46.9 36.8 47.9C37.7 48.9 38.7 49.9 39.7 50.9C40.8 51.9 41.9 52.9 42.9 53.9C44.0 54.9 45.1 55.9 46.1 56.9C47.2 57.9 48.4 58.9 49.5 59.9C50.6 61.0 51.7 61.9 52.7 62.9C53.8 63.9 54.9 64.9 56.0 65.9C57.1 66.9 58.1 67.9 59.2 68.9C60.2 69.9 61.2 70.9 62.1 71.9C63.0 72.9 63.9 73.9 64.7 74.9C65.5 75.9 66.2 76.9 66.7 77.9C67.3 78.9 67.8 79.9 68.1 80.9C68.5 81.9 68.7 82.9 68.9 83.9C69.1 84.9 69.1 85.9 69.1 86.9C69.0 87.9 68.9 88.9 68.6 89.9C68.3 90.9 68.1 91.9 67.5 92.9C66.8 93.9 66.4 94.8 64.8 95.9C63.1 96.9 58.9 98.2 57.3 98.9C55.7 99.6 55.5 99.8 55.2 100.0L57.6 100.0C57.9 99.8 58.0 99.6 59.4 98.9C60.8 98.2 64.2 96.9 66.1 95.9C67.9 94.8 69.2 93.9 70.5 92.9C71.7 91.9 72.7 90.9 73.6 89.9C74.5 88.9 75.2 87.9 75.9 86.9C76.6 85.9 77.1 84.9 77.6 83.9C78.1 82.9 78.5 81.9 78.9 80.9C79.2 79.9 79.5 78.9 79.8 77.9C80.0 76.9 80.2 75.9 80.2 74.9C80.3 73.9 80.3 72.9 80.2 71.9C80.1 70.9 80.0 69.9 79.8 68.9C79.6 67.9 79.3 66.9 79.0 65.9C78.7 64.9 78.3 63.9 77.9 62.9C77.4 61.9 76.9 61.0 76.4 59.9C75.8 58.9 75.1 57.9 74.5 56.9C73.8 55.9 73.0 54.9 72.2 53.9C71.4 52.9 70.5 51.9 69.6 50.9C68.7 49.9 67.6 48.9 66.7 47.9C65.7 46.9 64.8 46.0 63.7 45.0C62.7 44.0 61.6 42.9 60.5 41.9C59.5 40.9 58.4 40.0 57.3 39.0C56.2 37.9 55.1 36.9 54.0 35.9C52.9 34.9 51.7 33.9 50.6 32.9C49.5 32.0 48.4 31.0 47.4 30.0C46.4 29.0 45.4 27.9 44.5 26.9C43.6 25.9 42.8 25.0 42.0 24.0C41.3 23.0 40.5 21.9 39.9 20.9C39.3 19.9 38.9 18.9 38.5 18.0C38.1 17.0 37.8 16.0 37.6 15.0C37.4 14.0 37.4 12.9 37.4 11.9C37.5 10.9 37.7 10.0 38.1 9.0C38.4 8.0 38.8 6.9 39.6 5.9C40.4 4.9 41.5 4.0 42.8 3.0C44.1 2.0 46.8 0.5 47.6 0.0Z" fill="#f4eee2"/>
+        <path class="en-n" d="M0 0H45.5C44.9 0.5 43.2 2.0 41.8 3.0C40.5 4.0 38.7 4.9 37.3 5.9C35.9 6.9 34.6 8.0 33.5 9.0C32.4 10.0 31.6 10.9 30.8 11.9C30.1 12.9 29.4 14.0 28.9 15.0C28.3 16.0 27.9 17.0 27.6 18.0C27.2 18.9 27.0 19.9 26.8 20.9C26.6 21.9 26.4 23.0 26.3 24.0C26.2 25.0 26.2 25.9 26.3 26.9C26.3 27.9 26.5 29.0 26.6 30.0C26.8 31.0 27.1 32.0 27.4 32.9C27.7 33.9 28.1 34.9 28.5 35.9C28.9 36.9 29.4 37.9 30.0 39.0C30.5 40.0 31.2 40.9 31.9 41.9C32.6 42.9 33.4 44.0 34.2 45.0C35.0 46.0 35.9 46.9 36.8 47.9C37.7 48.9 38.7 49.9 39.7 50.9C40.8 51.9 41.9 52.9 42.9 53.9C44.0 54.9 45.1 55.9 46.1 56.9C47.2 57.9 48.4 58.9 49.5 59.9C50.6 61.0 51.7 61.9 52.7 62.9C53.8 63.9 54.9 64.9 56.0 65.9C57.1 66.9 58.1 67.9 59.2 68.9C60.2 69.9 61.2 70.9 62.1 71.9C63.0 72.9 63.9 73.9 64.7 74.9C65.5 75.9 66.2 76.9 66.7 77.9C67.3 78.9 67.8 79.9 68.1 80.9C68.5 81.9 68.7 82.9 68.9 83.9C69.1 84.9 69.1 85.9 69.1 86.9C69.0 87.9 68.9 88.9 68.6 89.9C68.3 90.9 68.1 91.9 67.5 92.9C66.8 93.9 66.4 94.8 64.8 95.9C63.1 96.9 58.9 98.2 57.3 98.9C55.7 99.6 55.5 99.8 55.2 100.0H0Z" fill="url(#zlN)"/>
+        <g class="en-g"><path d="M100 0H47.6C46.8 0.5 44.1 2.0 42.8 3.0C41.5 4.0 40.4 4.9 39.6 5.9C38.8 6.9 38.4 8.0 38.1 9.0C37.7 10.0 37.5 10.9 37.4 11.9C37.4 12.9 37.4 14.0 37.6 15.0C37.8 16.0 38.1 17.0 38.5 18.0C38.9 18.9 39.3 19.9 39.9 20.9C40.5 21.9 41.3 23.0 42.0 24.0C42.8 25.0 43.6 25.9 44.5 26.9C45.4 27.9 46.4 29.0 47.4 30.0C48.4 31.0 49.5 32.0 50.6 32.9C51.7 33.9 52.9 34.9 54.0 35.9C55.1 36.9 56.2 37.9 57.3 39.0C58.4 40.0 59.5 40.9 60.5 41.9C61.6 42.9 62.7 44.0 63.7 45.0C64.8 46.0 65.7 46.9 66.7 47.9C67.6 48.9 68.7 49.9 69.6 50.9C70.5 51.9 71.4 52.9 72.2 53.9C73.0 54.9 73.8 55.9 74.5 56.9C75.1 57.9 75.8 58.9 76.4 59.9C76.9 61.0 77.4 61.9 77.9 62.9C78.3 63.9 78.7 64.9 79.0 65.9C79.3 66.9 79.6 67.9 79.8 68.9C80.0 69.9 80.1 70.9 80.2 71.9C80.3 72.9 80.3 73.9 80.2 74.9C80.2 75.9 80.0 76.9 79.8 77.9C79.5 78.9 79.2 79.9 78.9 80.9C78.5 81.9 78.1 82.9 77.6 83.9C77.1 84.9 76.6 85.9 75.9 86.9C75.2 87.9 74.5 88.9 73.6 89.9C72.7 90.9 71.7 91.9 70.5 92.9C69.2 93.9 67.9 94.8 66.1 95.9C64.2 96.9 60.8 98.2 59.4 98.9C58.0 99.6 57.9 99.8 57.6 100.0H100Z" fill="url(#zlG)"/><g clip-path="url(#zlC)"><rect class="en-sheen" x="-40" y="-20" width="36" height="140" fill="url(#zlSh)" transform="rotate(18 50 50)"/></g></g>
+        <path class="en-line" d="M46.5 0C45.8 0.5 43.7 2.0 42.3 3.0C41.0 4.0 39.5 4.9 38.4 5.9C37.3 6.9 36.5 8.0 35.8 9.0C35.1 10.0 34.6 10.9 34.1 11.9C33.7 12.9 33.4 14.0 33.2 15.0C33.1 16.0 33.0 17.0 33.0 18.0C33.0 18.9 33.1 19.9 33.3 20.9C33.5 21.9 33.8 23.0 34.2 24.0C34.5 25.0 34.9 25.9 35.4 26.9C35.9 27.9 36.4 29.0 37.0 30.0C37.6 31.0 38.3 32.0 39.0 32.9C39.7 33.9 40.5 34.9 41.2 35.9C42.0 36.9 42.8 37.9 43.6 39.0C44.5 40.0 45.3 40.9 46.2 41.9C47.1 42.9 48.0 44.0 49.0 45.0C49.9 46.0 50.8 46.9 51.7 47.9C52.7 48.9 53.7 49.9 54.7 50.9C55.6 51.9 56.6 52.9 57.6 53.9C58.5 54.9 59.4 55.9 60.3 56.9C61.2 57.9 62.1 58.9 62.9 59.9C63.7 61.0 64.5 61.9 65.3 62.9C66.1 63.9 66.8 64.9 67.5 65.9C68.2 66.9 68.9 67.9 69.5 68.9C70.1 69.9 70.6 70.9 71.1 71.9C71.6 72.9 72.1 73.9 72.5 74.9C72.8 75.9 73.1 76.9 73.2 77.9C73.4 78.9 73.5 79.9 73.5 80.9C73.5 81.9 73.4 82.9 73.2 83.9C73.1 84.9 72.8 85.9 72.5 86.9C72.1 87.9 71.7 88.9 71.1 89.9C70.5 90.9 69.9 91.9 69.0 92.9C68.0 93.9 67.2 94.8 65.4 95.9C63.6 96.9 59.9 98.2 58.4 98.9C56.8 99.6 56.7 99.8 56.4 100.0" fill="none" stroke="url(#zlG)" stroke-width="1.1" pathLength="1"/>
+      </g>
+    </svg></div>
+    <div><h1>חדר הבעלים</h1><p class="s">כל הצעת מחיר הופכת לסרט אישי. דקה אחת.</p></div>
+  </div>
+
+  <section class="card voice" id="voice" aria-labelledby="vh" hidden>
+    <div>
+      <h2 id="vh">הצעה בקול</h2>
+      <p class="hint">אומרים הכול ברצף, והטופס מתמלא לבד.</p>
+    </div>
+    <button type="button" class="mic" id="vmic" aria-pressed="false">
+      <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 0 0-7 0v6A3.5 3.5 0 0 0 12 15Z" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span id="vmicT">לדבר</span>
+    </button>
+    <p class="vex">״משפחת כהן, טלפון 052-1234567, 80 מטר סמנט גריי ב־66, שלושה ברזים ב־450, הובלה מתנה״</p>
+    <label>מה שנאמר (אפשר גם להקליד, או לדבר דרך המיקרופון שבמקלדת)
+      <textarea id="vtext" rows="3" enterkeyhint="done"></textarea></label>
+    <div class="grid2">
+      <button class="btn sm" type="button" id="vfill">למלא את הטופס</button>
+      <button class="btn sm ghost" type="button" id="vclear">לנקות</button>
+    </div>
+    <p class="hint" id="vstate" role="status" aria-live="polite"></p>
+    <div id="vsum" hidden>
+      <h2>הבנתי כך</h2>
+      <ul class="vlist" id="vlist"></ul>
+      <p class="vfix" id="vfix" hidden></p>
+      <p class="vmiss" id="vmiss" role="status" aria-live="polite" hidden></p>
+      <button class="go" type="button" id="vgo">נכון. צור את הסרט האישי</button>
+      <p class="hint">משהו לא נכון? מתקנים בשדות למטה, או מדברים שוב. שם של פריט שתוקן למטה, הדף זוכר לפעם הבאה.</p>
+    </div>
+    <details class="vdict" id="vdict">
+      <summary>המילון של הטלפון הזה <span class="num" id="vdn"></span></summary>
+      <div class="vdbody">
+      <p class="hint">מילה שהטלפון שומע לא נכון? מלמדים אותו פעם אחת, והדף מתקן אותה לבד מעכשיו. נשמר רק בטלפון הזה.</p>
+      <div class="grid2">
+        <label>הטלפון כותב<input id="vdh" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+        <label>צריך להיות<input id="vds" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+      </div>
+      <button class="btn sm" type="button" id="vdadd">ללמד</button>
+      <p class="hint" id="vdsay" role="status" aria-live="polite"></p>
+      <ul class="vdl" id="vdl"></ul>
+      </div>
+    </details>
+  </section>
+
+  <form id="f" class="card grid" autocomplete="off">
+    <h2>1 · מי הלקוח</h2>
+    <div class="grid2">
+      <label>שם משפחה<input name="fam" required placeholder="בן משה"></label>
+      <label>שם מלא (איך פונים)<input name="name" placeholder="זיו בן משה"></label>
+    </div>
+    <div class="grid2">
+      <label>טלפון נייד<input name="phone" inputmode="tel" required placeholder="052-4476717"></label>
+      <label>כתובת<input name="addr" placeholder="האדמון 9, נוף הגליל"></label>
+    </div>
+    <label>מה העבודה<input name="work" placeholder="ריצוף לכל הבית"></label>
+
+    <h2 style="margin-top:8px">2 · הדף: הצעת מחיר, הזמנה או חשבונית</h2>
+    <div class="grid2">
+      <label class="btn sm shoot" style="margin:0" id="ocrlbl"><span>לצלם את הדף</span><input id="ocr" type="file" accept="image/*" capture="environment" hidden></label>
+      <label class="btn sm" style="margin:0" id="ocrlbl2"><span>תמונה מהגלריה</span><input id="ocr2" type="file" accept="image/*" hidden></label>
+    </div>
+    <p class="hint" id="ocrhint">מצלמים את כל הדף, ישר מלמעלה ובאור טוב, או בוחרים צילום מסך שלו. הטלפון קורא אותו שלוש פעמים (פחות מדקה), ממלא את הלקוח, השורות והסכומים, ובודק שהסה״כ יוצא כמו בדף.</p>
+    <p class="pcheck" id="ocrsay" role="status" aria-live="polite" hidden></p>
+    <label>או מדביקים כאן את הטקסט של הדף, כמו שהוא
+      <textarea id="paste" placeholder="פריט   כמות   מחיר   סה״כ&#10;פורצלן דמוי שיש 60/120   80   120   9,600&#10;כיור מונח לבן   1   850   850&#10;..."></textarea></label>
+    <button class="btn sm" type="button" id="parse">לקרוא את הטקסט</button>
+    <div id="parsed" hidden>
+      <div class="rows" id="rows"><div class="h"><span>כמות</span><span>מחיר ליח׳</span><span>הנחה %</span><span>סה״כ</span><span></span></div></div>
+      <button class="btn sm" type="button" id="addrow" style="margin-top:8px">+ שורה</button>
+      <div class="psum" id="psum" hidden></div>
+      <div class="total"><span>סה״כ לתשלום</span><b id="tot" class="num">0 ₪</b></div>
+      <p class="pcheck" id="pcheck" hidden></p>
+      <label style="margin-top:6px">סה״כ אחר (אם בהצעה כתוב סכום סופי שונה, למשל אחרי הנחה)<input id="totover" inputmode="decimal" placeholder="לא חובה"></label>
+    </div>
+
+    <div hidden><h2 style="margin-top:8px">3 · האריחים הראשיים (עד 4, אלה שמקבלים תמונה גדולה)</h2>
+    <div class="heroes" id="heroes"></div>
+    <div class="grid2">
+      <button class="btn sm" type="button" id="openpick">לבחור מהקטלוג</button>
+      <label class="btn sm" style="margin:0" id="camlbl">צלם אריח<input id="cam" type="file" accept="image/*" capture="environment" hidden></label>
+    </div>
+    <div class="pick" id="pick">
+      <input id="q" placeholder="חיפוש: שיש, בטון, 120/60, פרקט...">
+      <div class="cat" id="cat"></div>
+      <button class="btn sm" type="button" id="closepick">סגירה</button>
+    </div>
+    <p class="hint" id="camhint">הצילום עולה למגירת התמונות של cinemacome ונכנס לכרטיס של האריח.</p></div>
+
+    <label>המתנה ללקוח (לא חובה)<input name="gift" maxlength="80" placeholder="אתם מחליטים: למשל ״אריחי דקור לנישה במקלחת, במתנה״"></label>
+    <div hidden><label>ההדמיה מ־Design Pro Max (לא חובה)<input name="viz" inputmode="url" placeholder="מדביקים כאן את הקישור של ההדמיה"></label>
+    <p style="margin:-4px 0 6px;font-size:14px"><a href="../design/" target="_blank" rel="noopener" style="color:inherit">לפתוח את Design Pro Max ולעצב עם הלקוח ←</a></p></div>
+    <label>הערה בהצעה (לא חובה)<textarea name="note" rows="2" style="min-height:60px" placeholder="המחירים כוללים מע״מ. הובלה, פחת חיתוך ואביזרים נקבעים מול נציג האולם."></textarea></label>
+    <div class="hsbox" id="hsbox">
+      <label class="chk"><input type="checkbox" id="hsOn"><span><b>לחיצת יד</b><br>המלכה מתמקחת עם הלקוח בסוף הסרט, עד המילה האחרונה שלכם, והוא סוגר בלילה.</span></label>
+      <div class="grid" id="hsSet" hidden>
+        <label>המילה האחרונה שלי: עד כמה יורדים מהסכום
+          <span class="hsout num" id="hsOut">5%</span>
+          <input type="range" id="hsP" min="0" max="15" step="1" value="5"></label>
+        <div class="grid2">
+          <label>כמה הצעות ללקוח<select id="hsN"><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option></select></label>
+          <label>לחיצת היד שמורה<select id="hsH"><option value="24">24 שעות</option><option value="48" selected>48 שעות</option><option value="72">72 שעות</option></select></label>
+        </div>
+        <label>מתנה ללוחצי יד (לא חובה)<input id="hsG" maxlength="60" placeholder="למשל: הובלה עד הבית"></label>
+        <label class="chk"><input type="checkbox" id="hsTwo"><span>שתי ידיים: המחיר ננעל רק כשגם מי שלא היה באולם לוחץ, מהטלפון שלו.</span></label>
+        <p class="hint" id="hsRule"></p>
+        <p class="hint">מה אומרים ללקוח באולם: ״זה המחיר הרשמי. הערב תקבלו את הסרט שלכם, ובתוכו מחכה לכם המלכה. איתה אפשר לדבר על המחיר.״</p>
+      </div>
+    </div>
+    <p class="pcheck bad" id="gosay" role="alert" hidden></p>
+    <button class="go" type="submit" id="go">צור את הסרט האישי</button>
+  </form>
+
+  <div id="which" style="position:fixed;inset:0;z-index:50;background:rgba(15,17,20,.92);place-items:center;padding:16px">
+    <div class="card" style="width:100%;max-width:520px;max-height:85vh;overflow:auto">
+      <h2>איזה פריט בהצעה זה?</h2>
+      <div id="whichlist" class="grid"></div>
+      <button class="btn sm" type="button" id="whichother" style="margin-top:10px">פריט אחר (להקליד שם)</button>
+      <button class="btn sm" type="button" id="whichcancel" style="margin-top:6px;border-color:rgba(255,255,255,.25)">ביטול</button>
+    </div>
+  </div>
+
+  <section class="card out" id="out">
+    <h2>מוכן. ככה זה יוצא ללקוח:</h2>
+    <p class="msg" id="msg"></p>
+    <a class="btn wa" id="wa" href="#" target="_blank" rel="noopener">לשלוח בוואטסאפ ללקוח</a>
+    <div class="grid2">
+      <a class="btn sm" id="open" href="#" target="_blank" rel="noopener">לפתוח ולבדוק</a>
+      <button class="btn sm" type="button" id="copy">להעתיק קישור</button>
+    </div>
+    <p class="link" id="link"></p>
+    <p class="pcheck warn" id="inside" hidden>כאן, בתוך Claude, מציגים את הסרט ואת ההצעה על המסך הזה. שליחה ללקוח בוואטסאפ עובדת כשהחדר יושב באתר של העסק.</p>
+  </section>
+
+  <section class="card">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px">
+      <h2>נשלחו מהטלפון הזה</h2><span class="count" id="count">0</span>
+    </div>
+    <div class="hist" id="hist"></div>
+    <p class="hint" style="margin-top:8px">הספירה נשמרת רק בטלפון הזה. לקוח שחוזר כותב ״ראיתי את הסרט״ בוואטסאפ של האולם.</p>
+  </section>
+</div>
+
+<script>
+(function(){ var z=document.getElementById('zl'), still=false; try{ still=window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+  if(z){ void z.offsetWidth; z.classList.add(still?'done':'go'); setTimeout(function(){ z.classList.add('done'); z.classList.remove('go'); },3600); } })();
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  var BASE=new URL(location.protocol==='file:'?'../index.html':'../',location.href).href;   /* on the site: the customers' page sits one folder up, as in Expo's room */
+  var SHARE='';      /* when the room lives in a Claude artifact: the artifact's public address. Empty on a site of its own */
+  function shareName(inner){ return String(inner).replace(/[-_=&.]/g,function(c){ return '-'+'abcde'.charAt('-_=&.'.indexOf(c)); }); }
+  function custLink(code){ return SHARE?SHARE+'#x-'+shareName('q='+code):BASE+'#q='+code; }
+  var FILM='';       /* inside Claude: a public link to the business's own film. It opens for anyone, so it is what is sent to the customer */
+  function insideLink(code){ return 'c/index.html#q='+code+'&r=1'; }
+  document.addEventListener('click',function(e){ var a=SHARE&&e.target.closest&&e.target.closest('#hist a'); if(a&&/^c\/index\.html#/.test(a.getAttribute('href')||'')){ e.preventDefault(); location.assign(a.getAttribute('href')); } });
+  function giftLink(code){ return SHARE?SHARE+'#y-'+shareName('q='+code):BASE+'gift/#q='+code; }
+  var CLOUD='gtqmsqvz', PRESET='verse_photos';
+  var CAT=window.CAT||[];
+  var f=$('#f'), rows=$('#rows'), tot=$('#tot'), out=$('#out'), heroesEl=$('#heroes');
+  var heroes=[], lastTotal=0;
+
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function money(n){ return Math.round(n).toLocaleString('he-IL')+' ₪'; }
+  function num(s){ s=String(s==null?'':s).replace(/[^\d.,-]/g,'').replace(/,/g,''); var n=parseFloat(s); return isFinite(n)?n:0; }
+  function today(){ var d=new Date(); return d.getDate()+'.'+(d.getMonth()+1)+'.'+d.getFullYear(); }
+  function plus14(){ var d=new Date(); d.setDate(d.getDate()+14); return d.getDate()+'.'+(d.getMonth()+1)+'.'+d.getFullYear(); }
+  function quoteNo(){ var d=new Date(), k='bq_no_'+d.getFullYear()+(d.getMonth()+1)+d.getDate(), n=1; try{ n=(+localStorage.getItem(k)||0)+1; localStorage.setItem(k,n); }catch(e){} return (d.getMonth()+1<10?'0':'')+(d.getMonth()+1)+(d.getDate()<10?'0':'')+d.getDate()+'-'+(n<10?'0':'')+n; }
+  function intl(p){ var d=String(p||'').replace(/\D/g,''); if(d.indexOf('972')===0) return d; if(d.charAt(0)==='0') d=d.slice(1); return '972'+d; }
+
+  /* ---- link encoding: deflate when the browser can, plain otherwise ---- */
+  function b64(u8){ var b=''; for(var i=0;i<u8.length;i++) b+=String.fromCharCode(u8[i]); return btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
+  async function encode(obj){
+    var json=JSON.stringify(obj), u8=new TextEncoder().encode(json);
+    try{
+      if(window.CompressionStream){
+        var cs=new CompressionStream('deflate-raw'); var w=cs.writable.getWriter(); w.write(u8); w.close();
+        var buf=await new Response(cs.readable).arrayBuffer(); return 'z'+b64(new Uint8Array(buf));
+      }
+    }catch(e){}
+    return 'j'+b64(u8);
+  }
+
+  /* grey, stretched so the darkest 1% is black and the lightest 1% is white: the printed digits come out cleaner */
+  function grey(ctx,w,h){ var im=ctx.getImageData(0,0,w,h), d=im.data, n=w*h, hist=new Uint32Array(256), L=new Uint8Array(n), i;
+    for(i=0;i<n;i++){ var y=Math.round(0.2126*d[i*4]+0.7152*d[i*4+1]+0.0722*d[i*4+2]); L[i]=y; hist[y]++; }
+    var lo=0,hi=255,acc=0; for(i=0;i<256;i++){ acc+=hist[i]; if(acc>=n*0.01){ lo=i; break; } } acc=0; for(i=255;i>=0;i--){ acc+=hist[i]; if(acc>=n*0.01){ hi=i; break; } }
+    var span=Math.max(1,hi-lo); for(i=0;i<n;i++){ var v=Math.max(0,Math.min(255,Math.round((L[i]-lo)*255/span))); d[i*4]=d[i*4+1]=d[i*4+2]=v; }
+    ctx.putImageData(im,0,0); }
+  function shrink(file,max,gr){ return new Promise(function(res,rej){ var img=new Image(); var u=URL.createObjectURL(file); img.onload=function(){ var w=img.width,h=img.height,k=Math.min(1,max/Math.max(w,h)); var c=document.createElement('canvas'); c.width=Math.round(w*k); c.height=Math.round(h*k); var cx=c.getContext('2d'); cx.drawImage(img,0,0,c.width,c.height); if(gr) grey(cx,c.width,c.height); URL.revokeObjectURL(u); c.toBlob(function(b){ b?res(b):rej(new Error('blob')); },'image/jpeg',0.86); }; img.onerror=rej; img.src=u; }); }
+
+  /*SPEECH*/
+  /* One spoken sentence becomes a quote. Pure: no page, no network, so it can be tested alone.
+     It reads who the customer is, the phone, each line (quantity, unit, name, price), the gift, a final total and the last word.
+     Speech engines write no commas, so lines are told apart by their numbers: a line is whole once it has a quantity and a price. */
+  var SP=(function(){
+    var UNITS={'אפס':0,'אחד':1,'אחת':1,'שניים':2,'שתיים':2,'שנים':2,'שתים':2,'שני':2,'שתי':2,'שלוש':3,'שלושה':3,'שלשה':3,'ארבע':4,'ארבעה':4,'חמש':5,'חמישה':5,'חמשה':5,'שש':6,'שישה':6,'ששה':6,'שבע':7,'שבעה':7,'שמונה':8,'תשע':9,'תשעה':9};
+    var TENS={'עשרים':20,'שלושים':30,'שלשים':30,'ארבעים':40,'חמישים':50,'חמשים':50,'שישים':60,'ששים':60,'שבעים':70,'שמונים':80,'תשעים':90};
+    var HUNDS={'מאה':100,'מאתיים':200,'מאתים':200};
+    var CONSTR={'שלושת':3,'שלשת':3,'ארבעת':4,'חמשת':5,'חמישת':5,'ששת':6,'שבעת':7,'שמונת':8,'תשעת':9,'עשרת':10};
+    var DIG=/^\d{1,3}(?:,\d{3})+(?:\.\d+)?$|^\d+(?:\.\d+)?$/;
+    /* the unit a quantity is counted in; '' is square metres, the default of the quote */
+    var UNIT={'מטר':'','מטרים':'','מ"ר':'','מר':'','יחידות':'יח׳','יחידה':'יח׳',"יח'":'יח׳','יח':'יח׳','קרטון':'קרטון','קרטונים':'קרטון','חבילות':'חבילה','חבילה':'חבילה','שקים':'שק','שק':'שק','שקי':'שק','משטח':'משטח','משטחים':'משטח','ליטר':'ליטר','ליטרים':'ליטר','קילו':'ק״ג','ק"ג':'ק״ג','קילוגרם':'ק״ג'};
+    var PRICE_MARK={'ב':1,'לפי':1,'במחיר':1,'מחיר':1};
+    var PRICE_SUF={'שקל':1,'שקלים':1,'ש"ח':1,'שח':1,'₪':1};
+    var PER={'למטר':'','למ"ר':'','למר':'','מרובע':'','רבוע':'','ליחידה':'יח׳',"ליח'":'יח׳','ליח':'יח׳','לקרטון':'קרטון','לשק':'שק','לחבילה':'חבילה','למשטח':'משטח','לליטר':'ליטר','לקילו':'ק״ג'};
+    var FAMKEY={'משפחת':1,'למשפחת':1};
+    var NAMEKEY={'לקוח':1,'ללקוח':1,'הלקוח':1,'לקוחה':1,'ללקוחה':1,'הלקוחה':1,'לכבוד':1};
+    var PHONEKEY={'טלפון':1,'הטלפון':1,'נייד':1,'הנייד':1,'פלאפון':1,'סלולרי':1};
+    var ADDRKEY={'כתובת':1,'הכתובת':1,'בכתובת':1,'רחוב':1,'ברחוב':1};
+    var WORKKEY={'עבודה':1,'העבודה':1};
+    var GIFTKEY={'מתנה':1,'במתנה':1,'המתנה':1,'ומתנה':1,'חינם':1,'בחינם':1};
+    var NOTEKEY={'הערה':1,'הערות':1};
+    var PART={'בן':1,'בר':1,'אבו':1,'אבן':1,'בת':1,'דה':1,'ון':1,'אל':1,'עבד':1};
+    var FILL={'ו':1,'וגם':1,'ועוד':1,'גם':1,'עוד':1,'בנוסף':1,'פלוס':1,'אז':1,'יש':1,'של':1,'את':1,'כולל':1};
+    var SKIP={'היא':1,'הוא':1,'זה':1,'זו':1,'של':1,'שלו':1,'שלה':1,'שלהם':1,'שלי':1};
+    var TOTFILL={'לתשלום':1,'סופי':1,'על':1,'כולל':1,'מע"מ':1};
+    var SIZEWORD={'מידה':1,'במידה':1,'מידות':1,'גודל':1,'בגודל':1};
+    var KEY={'סה"כ':1,'סהכ':1,'סך':1,'בסך':1,'סגרנו':1,'מילה':1,'המילה':1,'לחיצת':1,'כמות':1,'וגם':1,'ועוד':1,'בנוסף':1};
+    [FAMKEY,NAMEKEY,PHONEKEY,ADDRKEY,WORKKEY,GIFTKEY,NOTEKEY,PRICE_MARK].forEach(function(o){ for(var k in o) KEY[k]=1; });
+    function has(o,k){ return k!=null&&Object.prototype.hasOwnProperty.call(o,k); }
+
+    function kind(w){
+      if(w==null) return null;
+      if(DIG.test(w)) return {k:'d',v:parseFloat(w.replace(/,/g,'')),s:w.replace(/,/g,'')};
+      if(has(UNITS,w)) return {k:'u',v:UNITS[w]};
+      if(w==='עשר'||w==='עשרה') return {k:'ten',v:10};
+      if(has(TENS,w)) return {k:'tens',v:TENS[w]};
+      if(has(HUNDS,w)) return {k:'h',v:HUNDS[w]};
+      if(w==='מאות') return {k:'hm'};
+      if(w==='אלף') return {k:'th'};
+      if(w==='אלפיים') return {k:'th2'};
+      if(w==='אלפים') return {k:'thp'};
+      if(has(CONSTR,w)) return {k:'c',v:CONSTR[w]};
+      if(w==='חצי') return {k:'half'};
+      if(w==='רבע') return {k:'quarter'};
+      return null;
+    }
+    /* a number said in digits or in words, starting at word i. "ב" stuck to it marks a price, "ו" joins it to what came before. */
+    function readNumber(W,i){
+      function tk(idx,first){
+        var w=W[idx]; if(w==null) return null;
+        var k=kind(w); if(k) return {k:k.k,v:k.v,s:k.s,and:false,pre:''};
+        var m=w.match(/^(ו)?-?(ב)?-?(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)$/);
+        if(m&&(m[1]||m[2])) return {k:'d',v:parseFloat(m[3].replace(/,/g,'')),s:m[3].replace(/,/g,''),and:!!m[1],pre:m[2]?'ב':''};
+        if(w.length>2&&w.charAt(0)==='ו'){
+          k=kind(w.slice(1)); if(k&&k.k!=='d') return {k:k.k,v:k.v,and:true,pre:''};
+          if(w.charAt(1)==='ב'&&w.length>3){ k=kind(w.slice(2)); if(k&&k.k!=='d'&&k.k!=='half'&&k.k!=='quarter') return {k:k.k,v:k.v,and:true,pre:'ב'}; }
+        }
+        if(w.length>2&&w.charAt(0)==='ב'){ k=kind(w.slice(1)); if(k&&k.k!=='d'&&k.k!=='half'&&k.k!=='quarter'&&k.k!=='hm'&&k.k!=='thp') return {k:k.k,v:k.v,and:false,pre:'ב'}; }
+        return null;
+      }
+      var j=i, tot=0, cur=0, frac=0, got=false, raw=null, digits=false, lastK='';
+      var t=tk(j,true); if(!t) return null;
+      var pre=t.pre, conj=t.and;
+      while(t){
+        var k=t.k, ok=false, nx=kind(W[j+1]);
+        if(k==='d'){
+          if(!got){ cur=t.v; raw=t.s; digits=true; ok=true; }
+          else if(lastK==='th'&&cur===0&&t.v<1000&&!t.pre){ cur=t.v; ok=true; }
+        } else if(k==='u'){
+          if(nx&&nx.k==='ten'&&cur%100===0&&!digits&&(!got||t.and||lastK==='h'||lastK==='th')){ cur+=10+t.v; j++; ok=true; k='teen'; }
+          else if(nx&&nx.k==='hm'&&cur===0&&t.v>=3&&(!got||tot>0)){ cur=t.v*100; j++; ok=true; k='h'; }
+          else if(nx&&nx.k==='thp'&&cur===0&&tot===0&&t.v>=3&&!got){ tot=t.v*1000; j++; ok=true; k='th'; }
+          else if(!got){ cur=t.v; ok=true; }
+          else if(t.and&&!digits&&cur%10===0&&(cur>0||tot>0)){ cur+=t.v; ok=true; }
+        } else if(k==='ten'){
+          if(!got){ cur=10; ok=true; }
+          else if(!digits&&cur%100===0&&(cur>0||tot>0)){ cur+=10; ok=true; }
+        } else if(k==='tens'){
+          if(!got){ cur=t.v; ok=true; }
+          else if(!digits&&cur%100===0&&(cur>0||tot>0)){ cur+=t.v; ok=true; }
+        } else if(k==='h'){
+          if(!got){ cur=t.v; ok=true; }
+          else if(cur===0&&tot>0){ cur=t.v; ok=true; }
+        } else if(k==='th'){
+          if(!got){ tot=1000; ok=true; }
+          else if(tot===0&&cur>0&&cur<1000){ tot=cur*1000; cur=0; raw=null; ok=true; }
+        } else if(k==='thp'){
+          if(!got){ tot=2000; ok=true; k='th'; }
+          else if(tot===0&&cur>0&&cur<1000&&digits){ tot=cur*1000; cur=0; raw=null; ok=true; k='th'; }
+        } else if(k==='th2'){
+          if(!got){ tot=2000; ok=true; k='th'; }
+        } else if(k==='c'){
+          if(!got&&nx&&nx.k==='thp'){ tot=t.v*1000; j++; ok=true; k='th'; }
+        } else if(k==='half'||k==='quarter'){
+          var fr=k==='half'?0.5:0.25;
+          if(got&&t.and&&frac===0){ frac=fr; ok=true; }
+          else if(!got&&!t.and&&!t.pre&&has(UNIT,W[j+1])){ frac=fr; ok=true; }
+        }
+        if(!ok) break;
+        got=true; lastK=k; j++;
+        if(frac) break;
+        t=tk(j,false);
+        if(t&&t.pre) break;
+      }
+      if(!got) return null;
+      var v=Math.round((tot+cur+frac)*100)/100;
+      return {v:v,s:(raw!=null&&!frac&&!tot)?raw:String(v),n:j-i,pre:pre,conj:conj};
+    }
+
+    function tokenize(text){
+      var s=String(text||'').replace(/[״“”„]/g,'"').replace(/[׳’‘`]/g,"'").replace(/[־–—]/g,'-')
+        .replace(/(\d)\s*(?:₪|ש"ח)/g,'$1 ₪ ').replace(/₪\s*(\d)/g,'₪ $1').replace(/(\d)\s*%/g,'$1 אחוז ')
+        .replace(/(\d)\s*[xX×*]\s*(\d)/g,'$1/$2')
+        .replace(/\r?\n/g,' ; ').replace(/,(?!\d{3}(?!\d))/g,' , ').replace(/;/g,' ; ');
+      var out=[];
+      s.split(/\s+/).forEach(function(ch){
+        if(!ch) return;
+        if(ch===','||ch===';'){ out.push({sep:true}); return; }
+        var sep=false;
+        ch=ch.replace(/^[,;:.!?()\[\]-]+/,'');
+        ch=ch.replace(/[,;:.!?()\[\]-]+$/,function(m){ if(/[,;.!?]/.test(m)) sep=true; return ''; });
+        if(ch){
+          var d=ch.replace(/\D/g,'');
+          if(/^\+?\d[\d-]{7,14}$/.test(ch)&&d.length>=9&&d.length<=12&&/^(0|972)/.test(d)&&/-|^\+|^0\d{8,9}$|^972/.test(ch)) out.push({w:ch,ph:d});
+          else out.push({w:ch});
+        }
+        if(sep) out.push({sep:true});
+      });
+      return out;
+    }
+    function phoneShow(d){ d=String(d||'').replace(/\D/g,''); if(d.indexOf('972')===0) d='0'+d.slice(3); return d.length===10?d.slice(0,3)+'-'+d.slice(3):d; }
+    function nstr(n){ return String(Math.round(n*100)/100); }
+
+    function parse(text){
+      var R={fam:'',name:'',phone:'',addr:'',work:'',items:[],gift:'',over:0,note:'',hs:null,left:[]};
+      var toks=tokenize(text), W=toks.map(function(t){ return t.sep?null:t.w; }), T=[], i=0, k;
+      while(i<toks.length){
+        var t=toks[i];
+        if(t.sep){ T.push({t:'sep'}); i++; continue; }
+        if(t.ph){ T.push({t:'ph',s:t.ph}); i++; continue; }
+        /* "כל אחד" is "each", not the number one */
+        if((t.w==='אחד'||t.w==='אחת')&&i>0&&/^ל?כל$/.test(W[i-1]||'')){ T.push({t:'w',w:t.w}); i++; continue; }
+        var n=readNumber(W,i);
+        if(n){ T.push({t:'n',v:n.v,s:n.s,pre:n.pre,conj:n.conj,raw:W.slice(i,i+n.n).join(' ')}); i+=n.n; }
+        else { T.push({t:'w',w:t.w}); i++; }
+      }
+      /* sizes said as "60 על 120" become one word of the name */
+      for(i=0;i<T.length-2;i++){
+        if(T[i].t==='n'&&T[i+1].t==='w'&&T[i+1].w==='על'&&T[i+2].t==='n'&&!T[i].pre&&!T[i+2].pre&&T[i].v>=5&&T[i].v<=400&&T[i+2].v>=5&&T[i+2].v<=400) T.splice(i,3,{t:'w',w:T[i].s+'/'+T[i+2].s,size:true});
+      }
+      for(i=0;i<T.length;i++){ if(T[i].t==='w'&&/^\d+(?:\.\d+)?\/\d+(?:\.\d+)?$/.test(T[i].w)) T[i].size=true; }
+      /* a run of digits that reads as a mobile number, said with or without the word "טלפון" */
+      for(i=0;i<T.length;i++){
+        if(T[i].t!=='n'||T[i].pre||!/^0\d*$/.test(T[i].s)) continue;
+        var d=T[i].s, j=i+1;
+        while(d.length<10&&T[j]&&T[j].t==='n'&&!T[j].pre&&/^\d+$/.test(T[j].s)&&(d+T[j].s).length<=10){ d+=T[j].s; j++; }
+        if(d.length>=9){ T.splice(i,j-i,{t:'ph',s:d}); }
+      }
+
+      var cur, pendP=false, pendQ=false;
+      function fresh(){ cur={name:[],q:null,p:null,u:null,unit:false}; }
+      function whole(){ return cur.q!=null&&cur.p!=null; }
+      function close(){ if(cur.name.length||cur.q!=null||cur.p!=null) R.items.push(cur); fresh(); pendP=false; pendQ=false; }
+      function word(x){ return T[x]&&T[x].t==='w'?T[x].w:null; }
+      function stop(x){ var w=word(x); return w==null||T[x].size||has(KEY,w)||has(UNIT,w)||has(PRICE_SUF,w); }
+      function skip(x){ while(has(SKIP,word(x))) x++; return x; }
+      function unitAfter(x){ var w=word(x+1); return has(UNIT,w)||has(PRICE_SUF,w)||has(PER,w); }
+      fresh();
+
+      for(i=0;i<T.length;i++){
+        var x=T[i];
+        if(x.t==='sep'){ if(whole()) close(); continue; }
+        if(x.t==='ph'){ if(whole()) close(); if(!R.phone) R.phone=phoneShow(x.s); continue; }
+
+        if(x.t==='w'){
+          var w=x.w, w2=word(i+1);
+          /* who */
+          if(has(FAMKEY,w)||(w==='שם'&&w2==='משפחה')){
+            close(); k=skip(i+(w==='שם'?2:1)); var fm=[];
+            if(!stop(k)){ fm.push(word(k)); k++; if(has(PART,fm[0])&&!stop(k)){ fm.push(word(k)); k++; } }
+            if(fm.length) R.fam=fm.join(' ');
+            i=k-1; continue;
+          }
+          if(has(NAMEKEY,w)){
+            close(); k=skip(i+1); var nm=[];
+            if(!stop(k)){ nm.push(word(k)); k++;
+              if(!stop(k)){ nm.push(word(k)); k++; if(has(PART,nm[1])&&!stop(k)){ nm.push(word(k)); k++; } } }
+            if(nm.length===1) R.fam=nm[0];
+            else if(nm.length===2&&has(PART,nm[0])) R.fam=nm.join(' ');
+            else if(nm.length>=2){ R.name=nm.join(' '); R.fam=nm.slice(1).join(' '); }
+            i=k-1; continue;
+          }
+          if(has(PHONEKEY,w)){
+            close(); k=skip(i+1); var ph='';
+            if(T[k]&&T[k].t==='ph'){ ph=T[k].s; k++; }
+            else while(T[k]&&T[k].t==='n'&&!T[k].pre&&/^\d+$/.test(T[k].s)&&(ph+T[k].s).length<=12){ ph+=T[k].s; k++; }
+            if(ph.length>=7){ R.phone=phoneShow(ph); i=k-1; }
+            continue;
+          }
+          if(has(ADDRKEY,w)){
+            close(); k=skip(i+1); var a=[], c=0;
+            if(w==='רחוב'||w==='ברחוב') a.push('רחוב');
+            while(!stop(k)&&c<4){ a.push(word(k)); k++; c++; }
+            if(c&&T[k]&&T[k].t==='n'&&!T[k].pre&&T[k].v<1000&&/^\d+$/.test(T[k].s)&&!unitAfter(k)){
+              var hn=T[k].s, city=[]; k++; if(T[k]&&T[k].t==='sep'&&!stop(k+1)) k++;
+              c=0; while(!stop(k)&&c<3){ city.push(word(k)); k++; c++; }
+              R.addr=a.join(' ')+' '+hn+(city.length?', '+city.join(' '):'');
+            } else if(c) R.addr=a.join(' ');
+            i=k-1; continue;
+          }
+          if(has(WORKKEY,w)){
+            close(); k=skip(i+1); var wk=[];
+            while(!stop(k)&&wk.length<6){ wk.push(word(k)); k++; }
+            if(wk.length) R.work=wk.join(' ');
+            i=k-1; continue;
+          }
+          /* the gift: "הובלה מתנה" (said after) or "מתנה: הובלה עד הבית" (said before) */
+          if(has(GIFTKEY,w)){
+            if(!whole()&&cur.name.length){ R.gift=((cur.q!=null?nstr(cur.q)+' ':'')+cur.name.join(' ')).trim(); fresh(); continue; }
+            close(); k=skip(i+1); var g=[];
+            while(T[k]&&g.length<8&&T[k].t!=='sep'&&T[k].t!=='ph'&&!(T[k].t==='w'&&has(KEY,T[k].w))&&!(T[k].t==='n'&&(unitAfter(k)||T[k].pre))){ g.push(T[k].t==='n'?T[k].s:T[k].w); k++; }
+            if(g.length) R.gift=g.join(' ');
+            i=k-1; continue;
+          }
+          if(has(NOTEKEY,w)){
+            close(); k=i+1; var nt=[];
+            while(T[k]&&!(T[k].t==='w'&&(has(FAMKEY,T[k].w)||has(PHONEKEY,T[k].w)||has(GIFTKEY,T[k].w)))){ nt.push(T[k].t==='sep'?',':T[k].t==='n'?T[k].raw:T[k].t==='ph'?phoneShow(T[k].s):T[k].w); k++; }
+            R.note=nt.join(' ').replace(/\s+,/g,',').replace(/^[,\s]+|[,\s]+$/g,'');
+            i=k-1; continue;
+          }
+          /* a final total: "סך הכול 12,000", "סגרנו על 12 אלף", "אחרי הנחה 11,500" */
+          var tl=0;
+          if(w==='סה"כ'||w==='סהכ') tl=1;
+          else if((w==='סך'||w==='בסך')&&/^הכו?ל$/.test(w2||'')) tl=2;
+          else if(w==='סגרנו'&&w2==='על') tl=2;
+          else if(w==='מחיר'&&w2==='סופי') tl=2;
+          else if(w==='אחרי'&&/^ה?הנחה$/.test(w2||'')) tl=2;
+          if(tl){
+            close(); k=i+tl; while(has(SKIP,word(k))||has(TOTFILL,word(k))) k++;
+            if(T[k]&&T[k].t==='n'){ R.over=T[k].v; k++; while(has(PRICE_SUF,word(k))) k++; }
+            i=k-1; continue;
+          }
+          /* the last word of the handshake: "מילה אחרונה חמישה אחוז" */
+          if((/^ה?מילה$/.test(w)&&/^ה?אחרונה$/.test(w2||''))||(w==='לחיצת'&&w2==='יד')){
+            close(); k=i+2; while(has(SKIP,word(k))||word(k)==='עד') k++;
+            R.hs=R.hs||{};
+            if(T[k]&&T[k].t==='n'){ R.hs.p=Math.max(0,Math.min(15,Math.round(T[k].v))); k++; while(/^אחוז(ים)?$/.test(word(k)||'')) k++; }
+            i=k-1; continue;
+          }
+          /* inside a line */
+          if(has(PRICE_MARK,w)){ pendP=true; continue; }
+          if(w==='של'&&pendP) continue;
+          if(w==='כמות'){ pendQ=true; continue; }
+          if(has(PRICE_SUF,w)||has(PER,w)||has(UNIT,w)) continue;
+          if((w==='כל'||w==='לכל')&&/^אח[דת]$/.test(w2||'')){ if(!cur.unit&&cur.u==null&&(cur.q!=null||cur.p!=null)) cur.u='יח׳'; i++; continue; }
+          if(has(SIZEWORD,w)&&T[i+1]&&T[i+1].size) continue;
+          if(whole()) close();
+          if(has(FILL,w)&&!cur.name.length) continue;
+          cur.name.push(w); pendP=false; pendQ=false;
+          continue;
+        }
+
+        /* a number: is it a quantity or a price? */
+        var nw=word(i+1), role='';
+        if(x.pre||pendP) role='p';
+        else if(pendQ) role='q';
+        else if(has(PRICE_SUF,nw)||has(PER,nw)) role='p';
+        else if(has(UNIT,nw)) role='q';
+        pendP=false; pendQ=false;
+        if(!role){
+          if(cur.q==null) role='q';
+          else if(cur.p==null) role='p';
+          else { close(); role='q'; }
+        }
+        if(role==='p'){
+          if(cur.p!=null) close();
+          cur.p=x.v; k=i+1;
+          for(;;){
+            var pw=word(k); if(pw==null) break;
+            if(has(PRICE_SUF,pw)){ k++; continue; }
+            if(has(PER,pw)){ if(PER[pw]){ if(!cur.unit) cur.u=PER[pw]; } else cur.m2=true; k++; continue; }
+            if(has(UNIT,pw)&&UNIT[pw]===''){ cur.m2=true; k++; continue; }
+            if((pw==='כל'||pw==='לכל')&&/^אח[דת]$/.test(word(k+1)||'')){ if(!cur.unit) cur.u='יח׳'; k+=2; continue; }
+            break;
+          }
+          i=k-1;
+        } else {
+          if(cur.q!=null) close();
+          cur.q=x.v;
+          if(has(UNIT,nw)){
+            cur.unit=true; cur.u=UNIT[nw]||null; k=i+2; var uw=word(k);
+            if(UNIT[nw]===''&&/^(מרובע|רבוע|מרובעים|רבועים)$/.test(uw||'')) k++;
+            else if(UNIT[nw]===''&&/^(אורך|רץ)$/.test(uw||'')){ cur.u='מ׳ אורך'; k++; }
+            i=k-1;
+          }
+        }
+      }
+      close();
+
+      var out=[];
+      R.items.forEach(function(it,idx){
+        var name=it.name.join(' ').replace(/^(?:של|את)\s+/,'').replace(/\s+(?:של|את)$/,'').trim();
+        if(it.q==null&&it.p==null){
+          if(name&&out.length&&!out[out.length-1].t) out[out.length-1].t=name; else if(name) R.left.push(name);
+          return;
+        }
+        /* a lone price at the very end is the total that was agreed */
+        if(it.q==null&&!name&&idx===R.items.length-1&&out.length){ R.over=it.p; return; }
+        /* "3 ברזים": a small whole number with no unit said is a count of things, not square metres */
+        if(!it.u&&!it.unit&&!it.m2&&it.q!=null&&it.q===Math.round(it.q)&&it.q<=30) it.u='יח׳';
+        var o={t:name,q:it.q==null?'':it.q,p:it.p==null?'':it.p}; if(it.u) o.u=it.u; out.push(o);
+      });
+      R.items=out;
+      return R;
+    }
+    /* ---- words the phone hears wrong. The ear of the phone cannot be changed, so the page corrects after it:
+       a dictionary of pairs, names that were already sent, and the shop's own words. ---- */
+    var FIN={'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'};
+    var CLS={'א':1,'ע':1,'ה':1,'ו':2,'י':2,'ס':3,'צ':3,'ש':3,'ז':3,'ט':4,'ת':4,'ד':4,'כ':5,'ק':5,'ח':5,'ג':5,'ב':6,'פ':6};
+    function softL(c){ return c==='א'||c==='ה'||c==='ע'||c==='ו'||c==='י'; }
+    /* roughly how a word sounds: letters only, final forms folded, doubled vav and yod folded */
+    function norm(s){ return String(s||'').toLowerCase().replace(/[ךםןףץ]/g,function(c){ return FIN[c]; }).replace(/[^א-תa-z0-9]/g,'').replace(/יי+/g,'י').replace(/וו+/g,'ו'); }
+    /* the distance between two words by ear: letters that sound alike, and the vowel letters, cost half.
+       With hard=10 the result is under 10 only when every difference is of that soft kind. */
+    function dist(a,b,hard){
+      a=norm(a); b=norm(b); hard=hard||1;
+      var n=a.length, m=b.length, i, j, prev=[0], cur;
+      for(j=1;j<=m;j++) prev[j]=prev[j-1]+(softL(b.charAt(j-1))?0.5:hard);
+      for(i=1;i<=n;i++){
+        var x=a.charAt(i-1); cur=[prev[0]+(softL(x)?0.5:hard)];
+        for(j=1;j<=m;j++){
+          var y=b.charAt(j-1), sub=x===y?0:((CLS[x]&&CLS[x]===CLS[y])||(x==='ב'&&y==='ו')||(x==='ו'&&y==='ב')?0.5:hard);
+          cur[j]=Math.min(prev[j-1]+sub,prev[j]+(softL(x)?0.5:hard),cur[j-1]+(softL(y)?0.5:hard));
+        }
+        prev=cur;
+      }
+      return prev[m];
+    }
+    function near(a,b){ var L=Math.max(norm(a).length,norm(b).length); return L?dist(a,b)/L:1; }
+    var SIZE_W=/^[\d.,\/x×X*-]+$/;
+    /* the words of a name, without sizes and numbers */
+    function wordsOnly(t){ return String(t||'').split(/\s+/).filter(function(w){ return w&&!SIZE_W.test(w); }).join(' '); }
+    function swapWords(it,said){ var sizes=String(it.t).split(/\s+/).filter(function(w){ return SIZE_W.test(w); }); it.t=(said+(sizes.length?' '+sizes.join(' '):'')).trim(); }
+    /* replaces what the phone wrote with what was meant: whole words only, longest first */
+    function applyDict(text,dict){
+      var used=[], s=String(text||'');
+      (dict||[]).slice().sort(function(a,b){ return String(b.h).length-String(a.h).length; }).forEach(function(p){
+        if(!p||!p.h||!p.s) return;
+        var pat=String(p.h).trim().replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/\s+/g,'\\s+'); if(!pat) return;
+        var hit=false, re=new RegExp('(^|[\\s,.;:!?()\\[\\]"\\u05F4\\u05BE-])'+pat+'(?=$|[\\s,.;:!?()\\[\\]"\\u05F4\\u05BE-])','gi');
+        s=s.replace(re,function(m,pre){ hit=true; return pre+p.s; });
+        if(hit) used.push({h:p.h,s:p.s});
+      });
+      return {text:s,used:used};
+    }
+    /* corrects the names of the lines by ear. A whole name is matched to a name this phone already sent, when all that
+       differs is how it was heard (up to two such letters). Then single words are matched to the shop's own words, when
+       exactly one letter was swapped for one that sounds like it. Anything in keep is left as it was heard. */
+    function fixNames(items,known,vocab,keep){
+      var fixes=[], kn=[], seen={}, keepN={}, vset={};
+      (keep||[]).forEach(function(w){ keepN[norm(w)]=1; });
+      (known||[]).forEach(function(nm){ nm=wordsOnly(nm); var k=norm(nm); if(k&&!seen[k]){ seen[k]=1; kn.push(nm); nm.split(/\s+/).forEach(function(w){ var wk=norm(w); if(wk&&!keepN[wk]) keepN[wk]=2; }); } });
+      (vocab||[]).forEach(function(w){ var k=norm(w); if(k.length>=4&&!vset[k]) vset[k]=w; });
+      (items||[]).forEach(function(it){
+        var heard=wordsOnly(it.t), hn=norm(heard); if(!heard||keepN[hn]===1) return;
+        var best=null, bd=99;
+        if(hn.length>=4) kn.forEach(function(nm){ var d=dist(heard,nm,10); if(d<bd){ bd=d; best=nm; } });
+        if(best&&bd<=1){ if(best!==heard){ swapWords(it,best); if(bd>0) fixes.push({h:heard,s:best}); } return; }
+        var out=heard.split(/\s+/).map(function(w){
+          var k=norm(w); if(k.length<4||keepN[k]||vset[k]) return w;
+          for(var v in vset){ if(v.length===k.length&&dist(k,v,10)===0.5){ fixes.push({h:w,s:vset[v]}); return vset[v]; } }
+          return w;
+        }).join(' ');
+        if(out!==heard) swapWords(it,out);
+      });
+      return fixes;
+    }
+    return {parse:parse,readNumber:readNumber,tokenize:tokenize,phoneShow:phoneShow,norm:norm,dist:dist,near:near,wordsOnly:wordsOnly,applyDict:applyDict,fixNames:fixNames};
+  })();
+  /*END SPEECH*/
+
+  /* ---- 2 · parse the pasted quote ---- */
+  /*ROWS · puts the words of the readings back into the rows of the page, by where each word stands.
+    The reader often returns a table column by column, breaks a row in two, or misses a corner of the page in one
+    reading and catches it in another. The place of every word on the page does not lie. So the words of all the readings
+    are pooled; words standing on the same spot are one word, and the readings vote on what it says (for a number, every
+    version is kept, and the arithmetic of the line chooses later). Words on the same height are one row, read from right
+    to left; a wide gap is the wall between two cells (written as "|"); inside a cell, a stretch of Latin words and
+    numbers keeps its own left-to-right order.
+    passes: one list of words for each reading, all measured on the same picture: {t,c,x0,y0,x1,y1}.
+    A list marked .heb came from a reading that knows only Hebrew: it reads Hebrew words best and numbers worst.*/
+  function paperRows(passes){
+    if(passes&&passes.length&&!Array.isArray(passes[0])) passes=[passes];
+    var W=[];
+    (passes||[]).forEach(function(words,pi){ (words||[]).forEach(function(w){ var t=String(w.t||'').replace(/[‎‏‪-‮⁦-⁩\s]+/g,''); if(!t) return;
+      var h=w.y1-w.y0, wd=w.x1-w.x0; if(h<3||wd<2) return;
+      if(/^[|\[\]{}_\-—–=~.,:;'"`^°*\\\/()<>!]+$/.test(t)&&!/^[\-.,:]$/.test(t)&&(w.c<70||/[|\[\]{}_—=~\\]/.test(t))) return;   /* the table's borders, read as marks */
+      if(h>wd*6&&t.length<=2) return;                                               /* a tall thin sliver: a border */
+      W.push({t:t,c:w.c,p:pi,heb:!!words.heb,x0:w.x0,x1:w.x1,y0:w.y0,y1:w.y1,xc:(w.x0+w.x1)/2,yc:(w.y0+w.y1)/2,h:h}); }); });
+    if(!W.length) return {lines:[],conf:[]};
+    function med(a){ a=a.slice().sort(function(x,y){ return x-y; }); return a.length?a[a.length>>1]:0; }
+    var H=med(W.filter(function(w){ return w.t.length>=2; }).map(function(w){ return w.h; }))||W[0].h;
+    /* the tilt of the page. A photo is never square to the page: rows climb or fall, and not by the same amount at the
+       top and at the bottom, or on the right and on the left. Each word and its neighbour on the same row give one
+       measure of the slope there; a plane through those measures says how every row runs across the page. */
+    var prs=[];
+    W.forEach(function(a){ if(a.h<H*0.55||a.h>H*1.6) return; var best=null, bd=1e9;
+      W.forEach(function(b){ if(b===a||b.p!==a.p||b.h<H*0.55||b.h>H*1.6) return; var dx=b.xc-a.xc; if(dx<H*1.2||dx>H*10) return;
+        /* the same line of text, not the line above or below it: the two words overlap in height almost fully */
+        var ov=Math.min(a.y1,b.y1)-Math.max(a.y0,b.y0); if(ov<Math.min(a.h,b.h)*0.6||Math.abs(b.yc-a.yc)>H*0.25+dx*0.035) return; if(dx<bd){ bd=dx; best=b; } });
+      if(best) prs.push({x:(a.xc+best.xc)/2,y:(a.yc+best.yc)/2,s:(best.yc-a.yc)/(best.xc-a.xc),w:Math.min(best.xc-a.xc,H*8)}); });
+    /* least squares for s = A + B·y + C·x, weighted by how far apart the two words are; then once more without the wild ones */
+    function fit(P){ var m=[[0,0,0],[0,0,0],[0,0,0]], v=[0,0,0];
+      P.forEach(function(p){ var f=[1,p.y,p.x]; for(var r=0;r<3;r++){ v[r]+=p.w*f[r]*p.s; for(var c=0;c<3;c++) m[r][c]+=p.w*f[r]*f[c]; } });
+      function det(q){ return q[0][0]*(q[1][1]*q[2][2]-q[1][2]*q[2][1])-q[0][1]*(q[1][0]*q[2][2]-q[1][2]*q[2][0])+q[0][2]*(q[1][0]*q[2][1]-q[1][1]*q[2][0]); }
+      var d=det(m); if(!(Math.abs(d)>1e-9)) return null;
+      var out=[]; for(var z=0;z<3;z++){ var q=m.map(function(r){ return r.slice(); }); for(var r2=0;r2<3;r2++) q[r2][z]=v[r2]; out.push(det(q)/d); }
+      return out; }
+    var sA=0, sB=0, sC=0;
+    if(prs.length>=8) sA=med(prs.map(function(p){ return p.s; }));
+    if(prs.length>=30){ var xm=med(prs.map(function(p){ return p.x; })), ym=med(prs.map(function(p){ return p.y; }));
+      var Pn=prs.map(function(p){ return {x:(p.x-xm)/1000,y:(p.y-ym)/1000,s:p.s,w:p.w}; }), f1=fit(Pn);
+      if(f1){ var res=Pn.map(function(p){ return Math.abs(p.s-(f1[0]+f1[1]*p.y+f1[2]*p.x)); }), cut=Math.max(0.004,med(res)*3), f2=fit(Pn.filter(function(p,ix){ return res[ix]<=cut; }))||f1;
+        if(Math.abs(f2[1])<0.2&&Math.abs(f2[2])<0.2){ sB=f2[1]/1000; sC=f2[2]/1000; sA=f2[0]-sB*ym-sC*xm; } } }
+    var xr=med(W.map(function(w){ return w.xc; }));
+    W.forEach(function(w){ w.yy=w.yc-(sA+sB*w.yc)*(w.xc-xr)-sC*(w.xc*w.xc-xr*xr)/2; });
+    /* rows: words of the same height on the page */
+    W.sort(function(a,b){ return a.yy-b.yy; });
+    var rows=[], cur=null;
+    W.forEach(function(w){ var tol=0.5*(w.h>H*1.6?Math.min(w.h,H*2.5):H*0.9);
+      if(cur&&Math.abs(w.yy-cur.y)<=Math.max(tol,cur.tol)&&w.yy-cur.y0<=H*0.85){ cur.w.push(w); cur.y=(cur.y*(cur.w.length-1)+w.yy)/cur.w.length; cur.tol=Math.max(cur.tol,tol); }
+      else { cur={w:[w],y:w.yy,y0:w.yy,tol:tol}; rows.push(cur); } });
+    var NUMW=/^[\d.,%\-]+$/, MONEY=/^(?:\d{1,3}(?:,\d{3})+|\d+)\.\d\d$/, SIZE=/^\d+(?:\.\d+)?[*xX×]\d+(?:\.\d+)?$/;
+    var lines=[], conf=[], ys=[];
+    rows.forEach(function(r){
+      /* slots: words of different readings that stand on the same spot are one word */
+      r.w.sort(function(a,b){ return a.x0-b.x0; });
+      var slots=[];
+      r.w.forEach(function(w){ var s=slots[slots.length-1], ov=s?Math.min(s.x1,w.x1)-Math.max(s.x0,w.x0):-1;
+        if(s&&ov>0.4*Math.min(w.x1-w.x0,s.x1-s.x0)&&(s.w.some(function(o){ return o.p!==w.p; })||ov>0.6*(w.x1-w.x0))){ s.w.push(w); s.x1=Math.max(s.x1,w.x1); }
+        else slots.push({w:[w],x0:w.x0,x1:w.x1}); });
+      slots.forEach(function(s){
+        var by={}; s.w.forEach(function(w){ (by[w.p]=by[w.p]||[]).push(w); });
+        var cands=Object.keys(by).map(function(p){ var ws=by[p].sort(function(a,b){ return b.x0-a.x0; });
+          /* one reading's version of this spot. Latin and numbers read left to right */
+          if(ws.every(function(w){ return !/[\u05D0-\u05EA]/.test(w.t); })) ws=ws.slice().reverse();
+          var tt=ws.map(function(w){ return w.t; }).join(' ');
+          /* a price whose point was read as a space: 598 80 → 598.80, 8.746 20 → 8,746.20 */
+          tt=tt.replace(/^(\d{1,3}(?:[.,]\d{3})*) (\d{2})$/,function(z,x,y){ return x.replace(/\./g,',')+'.'+y; });
+          return {t:tt,k:tt.replace(/\s+/g,''),c:Math.min.apply(null,ws.map(function(w){ return w.c; })),heb:ws[0].heb}; });
+        var full=cands.filter(function(c){ return !c.heb; }), numeric=full.length>0&&full.some(function(c){ return NUMW.test(c.k); });
+        var sized=cands.filter(function(c){ return SIZE.test(c.k); });
+        /* a Hebrew word that the two-language readings took for a number (לבן → 125): the Hebrew-only reading reads plain
+           numbers as numbers, so when it is sure it sees a word, it is a word */
+        var hw=cands.filter(function(c){ return c.heb&&c.c>=85&&/^[\u05D0-\u05EA]{3,}$/.test(c.k); })[0];
+        s.alts=[];
+        if(sized.length){ /* a size, 60*120: the reading that kept its star is right */
+          sized.forEach(function(c){ var d=c.k.split(/[*xX×]/); c.sc=(+d[0]>=5&&+d[1]>=5?1000:0)+c.c; });
+          sized.sort(function(a,b){ return b.sc-a.sc; }); s.t=sized[0].t; s.c=sized[0].c;
+        } else if(numeric&&hw&&!full.some(function(c){ return MONEY.test(c.k); })){ s.t=hw.t; s.c=hw.c;
+        } else if(numeric){ /* a number: only the readings that know numbers have a say, and every version is kept for the arithmetic */
+          var votes={}; full.forEach(function(c){ votes[c.k]=(votes[c.k]||0)+1; });
+          full.forEach(function(c){ c.sc=(MONEY.test(c.k)?1000:0)+(NUMW.test(c.k)?300:0)+votes[c.k]*200+c.c; });
+          full.sort(function(a,b){ return b.sc-a.sc; });
+          s.t=full[0].t; s.c=full[0].c; full.slice(1).forEach(function(c){ if(NUMW.test(c.k)&&c.t!==s.t&&s.alts.indexOf(c.t)<0) s.alts.push(c.t); });
+        } else { /* a word: the version the readings are surest of, their certainty added up */
+          var sum={}, top=null; cands.forEach(function(c){ var e=sum[c.k]=sum[c.k]||{t:c.t,s:0,m:0,heb:0}; e.s+=Math.max(c.c,1); e.m=Math.max(e.m,c.c); if(c.heb) e.heb=Math.max(e.heb,c.c); });
+          Object.keys(sum).forEach(function(k){ if(!top||sum[k].s>top.s||(sum[k].s===top.s&&sum[k].m>top.m)) top=sum[k]; });
+          /* a Hebrew word that the two-language readings took for English (אגוז → TIAN): the Hebrew-only reading knows better
+             when it is sure. A real English word comes out of it as a short, unsure scrap, and is left alone */
+          if(!/[\u05D0-\u05EA]/.test(top.t)&&/[A-Za-z]/.test(top.t)&&!/\d/.test(top.t)){ var lat=top;
+            Object.keys(sum).forEach(function(k){ var e=sum[k]; if(e!==lat&&e.heb>=80&&e.heb>=lat.m-6&&/^[\u05D0-\u05EA'".\-]{3,}$/.test(e.t)&&(top===lat||e.heb>top.heb)) top=e; }); }
+          s.t=top.t; s.c=top.m;
+        }
+        s.h=med(s.w.map(function(w){ return w.h; }));
+        /* a word only one reading saw, and was not sure of, where the others saw nothing: more likely dirt than a word */
+        s.drop=(cands.length===1&&passes.length>=3&&s.c<25&&!MONEY.test(s.t))||(!full.length&&/\d|₪/.test(s.t)&&cands.length===1);
+      });
+      slots=slots.filter(function(s){ return !s.drop; }); if(!slots.length) return;
+      slots.sort(function(a,b){ return b.x0-a.x0; });
+      var rh=med(slots.map(function(s){ return s.h; })), cells=[[]];
+      slots.forEach(function(s,ix){ if(ix&&slots[ix-1].x0-s.x1>Math.max(H,rh)*1.15) cells.push([]); cells[cells.length-1].push(s); });
+      var out=[], cf=[];
+      cells.forEach(function(c,ci){
+        /* inside a cell: Hebrew runs right to left; a stretch of Latin and numbers runs left to right */
+        var res=[], run=[];
+        function flush(){ if(run.length){ if(run.some(function(s){ return /[A-Za-z]/.test(s.t); })) run.reverse(); res=res.concat(run); run=[]; } }
+        c.forEach(function(s){ if(/[\u05D0-\u05EA]/.test(s.t)) { flush(); res.push(s); } else run.push(s); });
+        flush();
+        /* one number in two pieces: its point was read as a space (689 90, 8.746 20). The agorot stand on the right of the shekels,
+           so in a row read from the right they come first */
+        for(var z=0;z<res.length-1;z++){ var A=res[z], B=res[z+1];
+          if(/^\d{2}$/.test(A.t)&&/^\d{1,3}(?:[.,]\d{3})*$/.test(B.t)&&A.x0-B.x1<Math.max(H,rh)*0.7&&A.x0-B.x1>-3)
+            res.splice(z,2,{t:B.t.replace(/\./g,',')+'.'+A.t,c:Math.min(A.c,B.c),alts:[],x0:B.x0,x1:A.x1}); }
+        if(ci) out.push('|');
+        res.forEach(function(s){ out.push(s.t); cf.push([s.t,s.c,s.alts||[]]); }); });
+      lines.push(out.join(' ')); conf.push(cf); ys.push(r.y/H); });
+    return {lines:lines,conf:conf,ys:ys};       /* ys: how far down the page each row stands, counted in heights of a letter */
+  }
+  /*END ROWS*/
+  /*PAPER · reads a printed page (a price quote, an order or a tax invoice) from the text of its photo.
+    Nothing here leans on the wording or the layout of one business's page. An item line is known by its arithmetic:
+    quantity × price × (1 − discount/100) = line total, in whatever order the reader returns the numbers.
+    The totals are known the same way: before VAT + VAT = to pay. The words on the page are only hints.
+    The header above the table and the fine print under the totals are never read as items.*/
+  var P_BIDI=/[‎‏‪-‮⁦-⁩]/g;
+  var P_KW=/ס[הח]\s?["']{0,2}\s?כ(?![א-ת])|סהכ|מע\s?["']{0,2}\s?מ(?![א-ת])|לתשלו|סכום|ביניים|עיגול|total/i;
+  var P_PART={'בן':1,'בר':1,'אבו':1,'אבן':1,'בת':1,'דה':1,'ון':1,'אל':1,'עבד':1};
+  var P_KINDS=[[/חשבונית\s*מס\s*[\/\\-]?\s*קבלה/,'חשבונית מס קבלה'],[/חשבונית\s*מס/,'חשבונית מס'],[/חשבו(?:נית|ן)\s*עסקה/,'חשבון עסקה'],[/הצעת\s*מחיר/,'הצעת מחיר'],[/הזמנ[הת]/,'הזמנה'],[/תעודת\s*משלוח/,'תעודת משלוח']];
+  /* the family name out of "דוד ורחל אברהמי", "משפחת בן משה" */
+  function paperFam(name){
+    var w=String(name||'').replace(/בע"?מ/g,' ').split(/\s+/).filter(function(x){ return x&&x!=='משפחת'&&x!=='למשפחת'; });
+    if(!w.length) return '';
+    return w.length>=2&&P_PART[w[w.length-2]]?w.slice(-2).join(' '):w[w.length-1];
+  }
+  function parsePaper(text,conf,ys){
+    var lines=String(text||'').replace(P_BIDI,'').replace(/[״”“]/g,'"').replace(/[׳’‘`]/g,"'").split(/\r?\n/).map(function(s){ return fixNum(s).replace(/\s+/g,' ').trim(); });
+    var n=lines.length, i, k;
+    /* a comma that was read as a point, or a point that was not read: 1.450.00 → 1,450.00, 3.86206 → 3,862.06 */
+    function fixNum(s){ return String(s).replace(/(\d)\.(\d{3})\.(\d\d)(?!\d)/g,'$1,$2.$3').replace(/(^|[^\d.,])(\d{1,3})\.(\d{3})(\d\d)(?![\d.,])/g,'$1$2,$3.$4'); }
+    /* the other versions of a number: what the other readings saw on the same spot of the page */
+    function altsOf(li,raw){ var out=[]; if(conf&&conf.length===lines.length&&conf[li]) conf[li].forEach(function(p){ if(p[2]&&p[2].length&&fixNum(p[0]).replace(/[^\d.,]/g,'')===raw) out=out.concat(p[2]); }); return out; }
+    function val(s){ return parseFloat(String(s).replace(/,/g,'')); }
+    function r2(x){ return Math.round(x*100)/100; }
+    function same(a,b){ return Math.abs(a-b)<0.0051; }
+    function blank(s,re){ return s.replace(re,function(m){ return new Array(m.length+1).join(' '); }); }
+    /* the numbers of a line, each with its place on the line. Dates, hours, sizes (60*120), codes with letters and
+       long codes are not numbers of the page */
+    function toks(L,li){
+      var s=blank(L,/\d{1,2}[\/.]\d{1,2}[\/.]\d{2,4}/g); s=blank(s,/\d{1,2}:\d{2}(?::\d{2})?/g);
+      s=blank(s,/\d+(?:\.\d+)?\s*[*xX×\/]\s*\d+(?:\.\d+)?/g); s=blank(s,/[A-Za-z]+\d[\w]*|\d+[A-Za-z][\w]*/g);
+      var out=[], m, re=/\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?/g;
+      while((m=re.exec(s))){ var raw=m[0], v=val(raw), whole=/^\d+$/.test(raw);
+        if(whole&&raw.length>=7) continue;                                   /* a barcode, a phone, a company number */
+        var t={raw:raw,v:v,c:[v],g:[],dec:/\.\d\d$/.test(raw),i:m.index,e:m.index+raw.length};   /* c: what the number may be; g: the versions that read like money */
+        t.pct=/^\s?%/.test(s.slice(t.e,t.e+2))||/%\s?$/.test(s.slice(Math.max(0,t.i-2),t.i));
+        if(t.dec) t.g.push(v);
+        if(whole&&raw.length===6){ t.lost=v/100; t.c=[t.lost]; t.g=[t.lost]; t.weak=true; }   /* 245775 can only be 2,457.75 */
+        else if(whole&&raw.length>=3){ t.lost=v/100; t.c.push(t.lost); t.g.push(t.lost); }    /* the point fell off: 8000 → 80.00 */
+        altsOf(li,raw).forEach(function(a){
+          a=fixNum(String(a).replace(/^(\d[\d.,]*)\s(\d\d)$/,function(z,x,y){ return x.replace(/\./g,',')+'.'+y; }));
+          var ma=a.match(/\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?/); if(!ma) return;
+          var ar=ma[0], av=val(ar), aw=/^\d+$/.test(ar); if(aw&&ar.length>=7) return;
+          function add(x,gd){ if(t.c.indexOf(x)<0) t.c.push(x); if(gd&&t.g.indexOf(x)<0) t.g.push(x); }
+          if(/\.\d\d$/.test(ar)) add(av,true); else if(aw&&ar.length===6) add(av/100,true); else { add(av,false); if(aw&&ar.length>=3) add(av/100,true); } });
+        out.push(t); }
+      return out;
+    }
+    var T=lines.map(toks), decN=0;
+    T.forEach(function(tk){ tk.forEach(function(t){ if(t.dec) decN++; }); });
+    var strict=decN>=4;                 /* a page that prints its money with agorot; a page of whole shekels is read more loosely */
+    function good(t,v){ return t.g.indexOf(v)>=0||(!strict&&!t.weak&&v===t.v); }
+    function money(t,x){ return x>=10&&good(t,x); }
+    function hasMoney(tk){ return tk.some(function(t){ return t.dec; }); }
+
+    /* the column titles, when the reader caught them: they say which of quantity and price stands next to the line total */
+    var HK=[/כמות/,/מחיר/,/ס[הח]\s?["']{0,2}\s?כ|סהכ/,/פריט|תי?אור|מוצר/,/מק\s?["']?\s?ט|קוד/,/הנחה/,/אספקה|מחסן|יחידה|יח'/];
+    var hdr=-1, qNear=false;
+    for(i=0;i<n&&hdr<0;i++){ if(hasMoney(T[i])) continue; var H=lines[i], hits=0; HK.forEach(function(re){ if(re.test(H)) hits++; });
+      if(hits>=3||(hits>=2&&/כמות/.test(H)&&/מחיר/.test(H))){ hdr=i;
+        var iq=H.indexOf('כמות'), ip=H.indexOf('מחיר'), ix=-1, mm, rx=/ס[הח]\s?["']{0,2}\s?כ|סהכ/g; while((mm=rx.exec(H))) ix=mm.index;
+        if(iq>=0&&ip>=0&&ix>=0) qNear=Math.abs(iq-ix)<Math.abs(ip-ix); } }
+
+    /* quantity, price and line total, all three on the line. D is the discount most lines share (null: not known yet) */
+    function triple(tk,D){
+      var best=null, ds=[0], m=tk.length, a, b, c;
+      if(D) ds.push(D);
+      tk.forEach(function(t){ t.c.forEach(function(v){ if(v>0&&v<100&&(t.pct||t.g.indexOf(v)>=0)&&!ds.some(function(d){ return same(d,v); })) ds.push(v); }); });
+      for(c=0;c<m;c++) for(a=0;a<m;a++) for(b=0;b<m;b++){ if(a===b||b===c||a===c) continue;
+        (function(tq,tp,tx,nat,rev,ti){
+          tx.c.forEach(function(x){ if(!money(tx,x)) return;
+            tq.c.forEach(function(q){ if(!(q>0)) return;
+              tp.c.forEach(function(p){ if(!(p>0)) return;
+                ds.forEach(function(d){ if(d&&(same(p,d)||same(q,d))) return;
+                  var err=Math.abs(q*p*(1-d/100)-x); if(err>Math.max(0.011,x*0.0004)) return;
+                  var sc=(nat?200:0)+(D!=null&&same(d,D)?300:0)+(err<0.006?40:0)+(good(tq,q)?5:0)+(good(tp,p)?5:0)+(q===tq.v?2:0)+(p===tp.v?2:0)+(x===tx.v?2:0)+Math.log(x)*10;
+                  if(!best||sc>best.sc) best={q:r2(q),p:r2(p),x:r2(x),d:d,sc:sc,how:'all',rev:rev,nat:nat,ti:ti}; }); }); }); });
+        })(tk[a],tk[b],tk[c],qNear?Math.abs(a-c)<Math.abs(b-c):Math.abs(a-c)>Math.abs(b-c),c<a,[a,b,c]); }
+      return best;
+    }
+    /* two of the three on the line, and the third worked out (the reader lost one number) */
+    function two(tk,D){
+      var best=null, f=1-D/100, a, c;
+      for(c=0;c<tk.length;c++) for(a=0;a<tk.length;a++){ if(a===c) continue;
+        (function(ty,tx,rev,ti){ tx.c.forEach(function(x){ if(!money(tx,x)) return; ty.c.forEach(function(y){ if(!(y>0)||!good(ty,y)||ty.weak||tx.weak||(D&&same(y,D))) return;
+          var o=r2(x/(y*f)); if(!(o>0)||Math.abs(y*o*f-x)>Math.max(0.011,x*0.0004)) return;
+          var sc=(o%1===0?8:0)+(y%1===0?2:0)+Math.log(x)*10;
+          if(!best||sc>best.sc) best={q:r2(Math.min(y,o)),p:r2(Math.max(y,o)),x:r2(x),d:D,sc:sc,how:'two',rev:rev,nat:true,ti:ti}; }); }); })(tk[a],tk[c],c<a,[a,c]); }
+      return best;
+    }
+    var A=[], cnt={}, nA=0, D=0, top=0;
+    for(i=0;i<n;i++){ A[i]=T[i].length>=3?triple(T[i],null):null; if(A[i]){ nA++; if(A[i].d){ k=A[i].d.toFixed(2); cnt[k]=(cnt[k]||0)+1; } } }
+    for(k in cnt) if(cnt[k]>top){ top=cnt[k]; D=+k; }
+    if(top<2&&nA>2) D=0;
+    for(i=0;i<n;i++) A[i]=T[i].length>=(D?2:3)?triple(T[i],D):null;
+
+    /* where the table is: from the first line whose arithmetic holds, down to the first line of the totals */
+    var first=-1; for(i=hdr+1;i<n;i++) if(A[i]){ first=i; break; }
+    if(first<0) return null;
+    function itemish(j){ var c=0; T[j].forEach(function(t){ if(t.dec) c++; }); return c>=2&&/[א-תA-Za-z]{2}/.test(lines[j])&&!P_KW.test(lines[j]); }
+    var start=first, end=-1, last=first;
+    if(hdr>=0&&first-hdr<=8) start=hdr+1; else while(start>0&&itemish(start-1)) start--;
+    /* the table ends where the totals begin: the first line after it that names a sum and carries one. Names that run over
+       several lines, and a line the reader broke, may stand between two good lines; they do not end the table. */
+    var kwEnd=-1; for(i=first+1;i<n;i++){ if(!A[i]&&P_KW.test(lines[i])&&T[i].some(function(t){ return t.dec||t.lost!=null; })){ kwEnd=i; break; } }
+    var lim=kwEnd>0?kwEnd:n;
+    for(i=first+1;i<lim;i++){ if(A[i]){ if(i-last<=6) last=i; else break; } }
+    if(kwEnd>0&&kwEnd-last<=10) end=kwEnd; else { end=last+1; while(end<lim&&itemish(end)) end++; }
+
+    /* how sure the reader was of each word on a line (when the reading came with it) */
+    function wkey(w){ return String(w||'').replace(P_BIDI,'').replace(/^[|\[\]{}<>\\_~^:;,!?'"().]+|[|\[\]{}<>\\_~^:;,!?'"().]+$/g,''); }
+    function cmap(li){ var m={}; if(conf&&conf.length===lines.length&&conf[li]) conf[li].forEach(function(p){ var kk=wkey(p[0]); if(kk) m[kk]=Math.max(m[kk]||0,+p[1]||0); }); return m; }
+    /* the name: what is left of the line after the table's numbers, the codes and the stray marks of the table's borders */
+    var KEEPQ=/^(?:בז|יח|מס|טל|גר|אינצ|אינץ|חב|מח|דק|קר)'$/;
+    function nameOf(L,tk,ui,rev){
+      var ch=L.split(''), lo=1e9, hi=-1, j;
+      function wipe(t){ for(var z=t.i;z<t.e;z++) ch[z]=' '; }
+      (ui||[]).forEach(function(x){ var t=tk[x]; if(t){ lo=Math.min(lo,t.i); hi=Math.max(hi,t.e); } });
+      if(hi<0) tk.forEach(function(t){ if(t.dec){ lo=Math.min(lo,t.i); hi=Math.max(hi,t.e); } });
+      tk.forEach(function(t){ if(t.dec||t.pct) wipe(t); });
+      /* a number that stands among the table's numbers, or beyond them, is a column of the table and not part of the name */
+      if(hi>=0){ var let=[]; for(j=0;j<L.length;j++) if(/[א-תA-Za-z]/.test(L.charAt(j))) let.push(j);
+        var mid=let.length?let[let.length>>1]:0, right=lo>mid;
+        tk.forEach(function(t){ if(right?t.i>=lo:t.e<=hi) wipe(t); }); }
+      var ws=ch.join('').replace(/(^|\s)ג\s*[.,]?\s*פורצלן/g,'$1ג.פורצלן').replace(/(\d+(?:\.\d+)?)\s*[*xX×]\s*(\d+(?:\.\d+)?)/g,'$1*$2').replace(/\d{7,}\]?/g,' \u0001 ').split(' ');
+      var out=ws.map(function(w){ return w.replace(/^[|\[\]{}<>\\_~^:;,!?*=]+|[|\[\]{}<>\\_~^:;,!?*=]+$/g,'').replace(/([֐-׿])\.$/,'$1'); }).filter(function(w){
+        if(!w) return false;
+        if(w==='\u0001') return true;
+        if(/^\d+(?:\.\d+)?\*\d+(?:\.\d+)?$/.test(w)) return true;
+        if(/^[\d,.\-%]+$/.test(w)) return /^\d{1,6}$/.test(w)&&w!=='0';
+        if(/^[A-Za-z'.\-]+$/.test(w)) return /[A-Z]/.test(w)&&w.replace(/[^A-Za-z]/g,'').length>=2;
+        if(/^[א-ת]'$/.test(w)) return true;                              /* a grade: סוג א' */
+        if(/^[֐-׿'".+\-]+$/.test(w)) return w.replace(/[^֐-׿]/g,'').length>=2;
+        return /[A-Za-z]/.test(w)&&/\d/.test(w)&&!/[֐-׿]/.test(w);   /* codes like HXT612A013L */
+      });
+      while(out.length&&/^\d$/.test(out[0])) out.shift();            /* stray digits at the edges: a column that was read badly */
+      while(out.length&&/^\d$/.test(out[out.length-1])) out.pop();
+      if(rev){ /* the reader returned this line backwards: put its Hebrew and Latin pieces back in the paper's order */
+        var runs=[], kind=function(w){ return /[֐-׿]/.test(w)?'H':(/[A-Za-z\u0001]/.test(w)?'L':'N'); };
+        out.forEach(function(w){ var kd=kind(w), lr=runs[runs.length-1];
+          if(lr&&(kd==='N'||kd===lr.k)) lr.w.push(w); else runs.push({k:kd,w:[w]}); });
+        out=[]; runs.reverse().forEach(function(r){ out=out.concat(r.w); });
+      }
+      /* the printed small yod is often read as an apostrophe: סינ' → סיני, מצב' → מצבי (but בז', יח' are what they are) */
+      out=out.map(function(w){ return /^[א-ת]{2,}['"]$/.test(w)&&!KEEPQ.test(w.replace(/"$/,"'"))?w.slice(0,-1)+'י':w; });
+      while(out.length>1&&/^\d{1,2}$/.test(out[0])) out.shift();     /* a short number before the first word: a column, not the name */
+      /* does the line open with a catalogue number? (decided for the whole page below) */
+      var cell0=L.indexOf('|')>0?L.split('|')[0].trim():'';
+      var code=out.length>0&&(isCode(out[0])||/^\d{4,6}$/.test(out[0])||(out[0]===cell0&&/^[A-Z0-9\-]+$/.test(cell0)&&/\d/.test(cell0)));
+      return {w:out,code:code};
+    }
+    function isCode(x){ return x==='\u0001'||(/^[A-Z0-9\-]{5,}$/.test(x)&&/[A-Z]/.test(x)&&/\d/.test(x)); }
+    function nameStr(nm,strip){ var w=nm.w.slice(); if(strip&&nm.code) w.shift(); w=w.filter(function(x){ return x!=='\u0001'; });
+      return paperCanon(w.join(' ')).replace(/^[.\-'"]+|[.\-]+$/g,'').replace(/\s{2,}/g,' ').trim(); }
+
+    /* the rows of the table. A long name runs over two or three lines inside its cell, while its numbers stand once, often at
+       mid-height: those lines carry words only. Each goes to the item it stands nearest to (when the place of the rows on the
+       page is known), or to the item above it. */
+    var items=[], loose=[], li;
+    for(li=start;li<end;li++){
+      var L=lines[li], tk=T[li], best=A[li];
+      if(!best){
+        if(!/[א-תA-Za-z]/.test(L)) continue;
+        if(P_KW.test(L)&&!hasMoney(tk)) continue;
+        if(!hasMoney(tk)&&!/\d{6,}/.test(L)){ loose.push(li); continue; }
+        best=two(tk,D);
+      }
+      var row={li:li,nm:nameOf(L,tk,best?best.ti:null,best&&best.rev),q:0,p:0,d:D,x:0,chk:true,vals:[],L:L,tk:tk,rev:best&&best.rev,cm:cmap(li),pre:[],post:[]};
+      tk.forEach(function(t){ t.c.forEach(function(v){ if(v>0&&good(t,v)&&!same(v,D)) row.vals.push(v); }); });
+      if(best){ row.q=best.q; row.p=best.p; row.x=best.x; row.d=best.d; row.chk=best.how!=='all'||!best.nat; }
+      items.push(row);
+    }
+    function bare(it){ return !it.nm.w.some(function(x){ return !isCode(x)&&/[א-ת]{2}|[A-Za-z]{2}/.test(x); }); }
+    loose.forEach(function(lj){
+      var w=nameStr(nameOf(lines[lj],T[lj],[],false),false); if(!w) return;
+      var up=null, dn=null, tgt=null, where='post';
+      items.forEach(function(it){ if(it.li<lj) up=it; else if(!dn) dn=it; });
+      if(ys&&ys.length===lines.length){ var du=up?ys[lj]-ys[up.li]:1e9, dd=dn?ys[dn.li]-ys[lj]:1e9;
+        if(Math.min(du,dd)>2.2) return;                  /* far from every item: not a piece of a name */
+        if(dd<du){ tgt=dn; where='pre'; } else tgt=up; }
+      else if(dn&&dn.li===lj+1&&bare(dn)){ tgt=dn; where='pre'; }      /* words right above numbers that have no name */
+      else if(up&&(bare(up)||(w.split(' ').length<=3&&!/[A-Za-z]/.test(w)))) tgt=up;
+      if(!tgt) return;
+      tgt[where].push(w); var cm=cmap(lj); Object.keys(cm).forEach(function(kk){ tgt.cm[kk]=Math.max(tgt.cm[kk]||0,cm[kk]); });
+    });
+    /* the catalogue-number column: when most lines open with a code, the code is not part of the name */
+    var withCode=items.filter(function(it){ return it.nm.code; }).length;
+    var strip=items.length===1?(withCode===1&&(isCode(items[0].nm.w[0])||/^\d{5,6}$/.test(items[0].nm.w[0]))):(withCode>=2&&withCode>=items.length*0.6);
+    items.forEach(function(it){ it.t=it.pre.concat([nameStr(it.nm,strip)],it.post).join(' ').replace(/\s{2,}/g,' ').trim();
+      if(!it.t){ it.t='פריט'; it.chk=true; } });               /* a line whose name was not read is still a line of the page */
+
+    /* the totals, by their arithmetic: a sum before VAT, the VAT on it, and the two together */
+    function total(){ return r2(items.reduce(function(a,it){ return a+it.x; },0)); }
+    var M=[], vp=null, sum={}, S=total();
+    for(i=end;i<Math.min(n,end+12);i++){ var Lt=lines[i], pc=Lt.match(/(\d{1,2}(?:\.\d+)?)\s*%|%\s*(\d{1,2}(?:\.\d+)?)/), pcv=pc?val(pc[1]||pc[2]):null;
+      if(pcv!=null&&pcv>=15&&pcv<=20&&/מע/.test(Lt)) vp=pcv;
+      (function(row,pcv){ T[row].forEach(function(t){ if(t.pct) return; t.c.forEach(function(v){ if(v>0&&t.g.indexOf(v)>=0&&!(pcv!=null&&same(v,pcv)&&t.v<100)) M.push({v:v,i:row,t:t}); }); }); })(i,pcv); }
+    var rates=[18,17]; if(vp!=null&&rates.indexOf(vp)<0) rates.unshift(vp);
+    var cand=null;
+    M.forEach(function(mb){ M.forEach(function(mv){ if(mv.t===mb.t) return; rates.forEach(function(r){
+      if(mb.v<1||Math.abs(mv.v-mb.v*r/100)>0.06) return;
+      var tt=null; M.forEach(function(mt){ if(mt.t!==mb.t&&mt.t!==mv.t&&Math.abs(mt.v-(mb.v+mv.v))<=0.11&&(!tt||mt.i>=tt.i)) tt=mt; });
+      if(!tt) return;
+      var sc=(same(mb.v,S)||same(tt.v,S)?100:0)+(mb.i<=mv.i?5:0)+(mv.i<=tt.i?5:0)+(r===vp?3:0)+(mb.t.dec?2:0)+Math.min(mb.v,1e7)/1e7;
+      if(!cand||sc>cand.sc) cand={B:mb.v,V:mv.v,T:tt.v,r:r,sc:sc,bi:mb.i}; }); }); });
+    /* what the lines should add up to. Usually the sum before VAT; when a discount was taken off the whole page, the larger
+       sum that stands above it; and on a page whose lines already include VAT, the sum to pay. */
+    var targets=[];
+    if(cand){ sum.before=cand.B; sum.vat=cand.V; sum.vatP=cand.r; sum.total=cand.T;
+      var gx=null; M.forEach(function(mx){ if(mx.v<=cand.B+0.005||mx.i>cand.bi||same(mx.v,cand.T)) return; M.forEach(function(md){ if(md.t===mx.t) return;
+        if(Math.abs(mx.v-md.v-cand.B)<=0.011&&(!gx||same(mx.v,S))) gx={X:mx.v,Dv:md.v}; }); });
+      if(gx) targets.push({sub:gx.X,disc:-gx.Dv});
+      targets.push({sub:cand.B}); targets.push({sub:cand.T,incl:true});
+    } else { /* no VAT arithmetic on the page (or it was not read): go by the words */
+      var pay=null, any=null;
+      for(i=end;i<Math.min(n,end+12);i++){ var mx2=0; T[i].forEach(function(t){ if(!t.pct) t.c.forEach(function(v){ if(t.g.indexOf(v)>=0&&v>mx2) mx2=v; }); });
+        if(!mx2) continue;
+        if(/לתשלו|כולל|סופי/.test(lines[i])) pay=mx2; else if(P_KW.test(lines[i])&&(any==null||mx2>any)) any=mx2; }
+      if(pay==null) pay=any;
+      if(pay!=null){ sum.total=pay; rates.forEach(function(r){ var bf=r2(pay/(1+r/100)); targets.push({sub:bf,before:bf,vatP:r,vat:r2(pay-bf),loose:true}); }); targets.push({sub:pay,incl:true}); sum.guess=true; }
+      else { sum.none=true; sum.sub=0; sum.total=0; }
+    }
+    /* one line that was read badly can be mended from the page's own sum, but only on the strength of what stands on that
+       line: its quantity and price, which together give the missing amount, or the missing amount itself. Nothing is made up. */
+    function mend(target,apply){
+      var diff=r2(target-total()); if(Math.abs(diff)<0.0051) return true;
+      var list=items.filter(function(it){ return !it.x; }).concat(items.filter(function(it){ return it.x&&it.chk; })), f=1-D/100;
+      for(var a=0;a<list.length;a++){ var it=list[a], x2=r2(it.x+diff); if(!(x2>0)) continue;
+        var dg=String(Math.round(x2*100)), seen=it.tk.some(function(t){ return t.raw.replace(/\D/g,'')===dg; }), hit=null, v=it.vals, y1, y2;
+        for(y1=0;y1<v.length&&!hit;y1++) for(y2=y1+1;y2<v.length&&!hit;y2++){ if(Math.abs(r2(v[y1]*v[y2]*f)-x2)<0.006) hit=qNear?{q:v[y2],p:v[y1]}:{q:v[y1],p:v[y2]}; }
+        if(!hit&&seen) for(y1=0;y1<v.length&&!hit;y1++){ var y=v[y1], o=r2(x2/(y*f)); if(o>0&&!same(y,x2)&&Math.abs(r2(y*o*f)-x2)<0.006&&(o%1===0||y%1===0)) hit={q:Math.min(y,o),p:Math.max(y,o)}; }
+        if(hit){ if(apply){ it.q=hit.q; it.p=hit.p; it.x=x2; it.d=D; it.chk=true; } return true; } }
+      return false;
+    }
+    if(targets.length){
+      var pick=null;
+      targets.forEach(function(t){ if(!pick&&same(S,t.sub)&&!t.loose) pick=t; });
+      targets.forEach(function(t){ if(!pick&&Math.abs(S-t.sub)<=(t.loose?0.11:0.0051)) pick=t; });
+      targets.forEach(function(t){ if(!pick&&mend(t.sub,false)) pick=t; });
+      if(pick){ mend(pick.sub,true); if(sum.guess) delete sum.guess; if(pick.loose) pick.sub=total(); } else pick=targets[0];
+      sum.sub=pick.sub; if(pick.incl) sum.incl=true; if(pick.disc) sum.disc=pick.disc;
+      if(pick.vatP){ sum.vatP=pick.vatP; sum.before=pick.sub; sum.vat=r2(sum.total-pick.sub); }
+    }
+    items.forEach(function(it){
+      if(conf) it.wc=it.t.split(' ').map(function(w){ var kk=wkey(w), c=it.cm[kk]; if(c==null) c=it.cm[kk.slice(0,-1)]; if(c==null){ var lg=kk.split('.').sort(function(x,y){ return y.length-x.length; })[0]; c=it.cm[lg]; } return c==null?60:c; });
+      if(it.wc&&it.wc.length&&Math.min.apply(null,it.wc)<50) it.chk=true;
+      delete it.vals; delete it.L; delete it.tk; delete it.nm; delete it.rev; delete it.cm; delete it.pre; delete it.post; delete it.li; });
+    items=items.filter(function(it){ return it.x>0||it.t; });
+    if(!items.length) return null;
+    sum.ok=sum.none?null:same(total(),sum.sub);
+
+    /* the top of the page: what kind of page it is, its number and date, and who it is for */
+    var head=lines.slice(0,start), info={}, hs=head.join('\n');
+    head.forEach(function(l){ if(info.kind) return; for(var z=0;z<P_KINDS.length;z++){ if(P_KINDS[z][0].test(l)){ info.kind=P_KINDS[z][1];
+      var mNo=blank(l,/\d{1,2}[\/.]\d{1,2}[\/.]\d{2,4}/g).match(/(?:^|\D)(\d{3,8})(?!\d)/); if(mNo) info.no=mNo[1]; break; } } });
+    var mDt=hs.match(/(\d{1,2})[\/.](\d{1,2})[\/.](20\d\d)/); if(mDt) info.date=(+mDt[1])+'.'+(+mDt[2])+'.'+mDt[3];
+    var LABEL=/תאריך|שם\s*סוכן|סוכן|שעה|ע\.\s?מ\.?|ח\.\s?פ\.?|עוסק\s*מורשה|טלפון|טל'|נייד|פקס|דף\s*\d|מס'|מספר|כתובת|אסמכתא|הודפס/;
+    for(i=0;i<head.length;i++){ if(!/לכבוד/.test(head[i])) continue;
+      var cl=[head[i].replace(/^.*?לכבוד\s*:?/,'')].concat(head.slice(i+1,i+4)), one=null;
+      for(var j=0;j<cl.length&&!info.name;j++){ var cellsN=cl[j].split('|');
+        for(var z=0;z<cellsN.length&&!info.name;z++){ var cell=cellsN[z], mL=cell.match(LABEL), seg=mL?cell.slice(0,mL.index):cell;
+          if(/\d/.test(seg)) continue;                                         /* a house number: this is the address */
+          var w2=seg.replace(/[:|\/.,]/g,' ').split(' ').filter(function(x){ return /^[\u05D0-\u05EA'"\-]{2,}$/.test(x)&&!/^(?:מר|גב'|גברת|לכבוד|אדון|ה"ה)$/.test(x); });
+          if(w2.length>=2){ info.name=w2.slice(0,4).join(' '); info.fam=paperFam(info.name); info.nameSure=!mL; }
+          else if(w2.length===1&&!one&&w2[0].length>=3&&!mL) one=w2[0]; } }
+      if(!info.name&&one){ info.name=one; info.fam=one; info.nameSure=false; }
+      /* the customer's own mobile stands under the name */
+      var near=head.slice(i,i+6).join('\n').match(/(?:^|\D)(05\d[\s-]?\d{3}[\s-]?\d{4})(?!\d)/); if(near) info.phone=near[1].replace(/\D/g,'');
+      break; }
+    if(!info.phone){ var mPh=hs.match(/(?:^|\D)(05\d[\s-]?\d{3}[\s-]?\d{4})(?!\d)/g); if(mPh){ var ph=mPh.map(function(s){ return s.replace(/\D/g,''); }).filter(function(s){ return s.length===10; }); if(ph.length) info.phone=ph[ph.length-1]; } }
+    return {items:items,sum:sum,d:D,info:info};
+  }
+  /* one way to write a name, however the reader ordered it: inside each piece without Hebrew, the Latin words come
+     before the numbers, the way the paper prints them (HORIZON CREAM 119.2*59.5, OP 305368) */
+  function paperCanon(t){
+    var ws=String(t||'').split(' ').filter(Boolean), out=[], run=[];
+    function flush(){ out=out.concat(run.filter(function(w){return /[A-Za-z]/.test(w);}),run.filter(function(w){return !/[A-Za-z]/.test(w);})); run=[]; }
+    ws.forEach(function(w){ if(/[א-ת]/.test(w)){ flush(); out.push(w); } else run.push(w); });
+    flush(); return out.join(' ');
+  }
+  /* a name the reader garbled: Hebrew final letters in the middle of a word, or a word ending in a non-final one */
+  function paperGarbled(t){ return /\d[א-ת]|[א-ת]\d/.test(String(t||''))||String(t||'').split(/\s+/).some(function(w){ w=w.replace(/[^֐-׿]/g,''); return w.length>=2&&(/[ךםןףץ](?=[א-ת])/.test(w)||/[מנצפכ]$/.test(w)&&w.length<=2); }); }
+  /* several readings of the same photo. The numbers come from the reading that matches the page's own total;
+     each name is voted word by word across the readings, so one misread letter is outvoted by the others.
+     A line one reading lost is taken from another reading, when that makes the page's sum exact. */
+  function paperMerge(){
+    var all=[].slice.call(arguments).filter(Boolean); if(!all.length) return null;
+    function sure(r){ return r.items.filter(function(it){return !it.chk;}).length; }
+    function tot(r){ return Math.round(r.items.reduce(function(a,it){ return a+it.x; },0)*100)/100; }
+    all.sort(function(x,y){ return (y.sum.ok?1:0)-(x.sum.ok?1:0)||(y.sum.none?0:1)-(x.sum.none?0:1)||sure(y)-sure(x)||y.items.length-x.items.length; });
+    var base=all[0], rest=all.slice(1), used=rest.map(function(){return [];});
+    /* the page's totals, from whichever reading caught them */
+    if(base.sum.none){ var rs=rest.filter(function(r){ return !r.sum.none; })[0]; if(rs){ base.sum=JSON.parse(JSON.stringify(rs.sum)); base.sum.ok=Math.abs(tot(base)-base.sum.sub)<0.0051; } }
+    base.items.forEach(function(it){
+      var names=[{t:it.t,wc:it.wc}];
+      rest.forEach(function(r,ri){ for(var k=0;k<r.items.length;k++){ var o=r.items[k]; if(used[ri].indexOf(k)>=0) continue;
+        if(Math.abs(o.x-it.x)<0.006&&it.x>0){ used[ri].push(k); names.push({t:o.t,wc:o.wc}); break; } } });
+      var res=paperVote(names); it.t=res.t;
+      /* numbers worked out from two of three are confirmed when another reading printed all three the same */
+      if(it.chk&&rest.some(function(r){ return r.items.some(function(o){ return !o.chk&&Math.abs(o.x-it.x)<0.006&&Math.abs(o.q-it.q)<0.006&&Math.abs(o.p-it.p)<0.006; }); })) it.chk=false;
+      if(res.unsure) it.chk=true; delete it.wc;
+    });
+    /* lines this reading lost or misread, that another reading has whole */
+    if(base.sum.sub>0&&!base.sum.ok){
+      var guard=0;
+      while(guard++<6&&Math.abs(tot(base)-base.sum.sub)>=0.0051){
+        var diff=Math.round((base.sum.sub-tot(base))*100)/100, done=false;
+        rest.forEach(function(r,ri){ if(done) return; r.items.forEach(function(o,k){ if(done||used[ri].indexOf(k)>=0||o.chk||!(o.x>0)) return;
+          /* a whole line that is missing here */
+          if(o.x<=diff+0.0051){ var at=base.items.length, prev=k>0?r.items[k-1]:null;
+            if(prev) base.items.forEach(function(b,bi){ if(Math.abs(b.x-prev.x)<0.006) at=bi+1; }); else at=0;
+            var cp=JSON.parse(JSON.stringify(o)); delete cp.wc; base.items.splice(at,0,cp); used[ri].push(k); done=true; return; }
+        }); });
+        if(!done){ /* a line that is here, but with wrong numbers: the same place in another reading has it right */
+          rest.forEach(function(r,ri){ if(done) return; r.items.forEach(function(o,k){ if(done||used[ri].indexOf(k)>=0||o.chk||!(o.x>0)) return;
+            base.items.forEach(function(b){ if(done||!b.chk) return; if(Math.abs(o.x-b.x-diff)<0.0051){ b.q=o.q; b.p=o.p; b.x=o.x; b.d=o.d; if(!b.t) b.t=o.t; b.chk=false; used[ri].push(k); done=true; } }); }); });
+        }
+        if(!done) break;
+      }
+      base.sum.ok=Math.abs(tot(base)-base.sum.sub)<0.0051;
+    }
+    /* the customer: the reading that saw the name on a line of its own is believed first */
+    var infos=all.map(function(r){ return r.info||{}; }), bn=infos.filter(function(x){ return x.name&&x.nameSure; })[0]||infos.filter(function(x){ return x.name; })[0];
+    if(bn){ base.info.name=bn.name; base.info.fam=bn.fam; }
+    ['kind','no','date','phone'].forEach(function(k){ var c={}, bestV=null, bc=0; infos.forEach(function(x){ if(x[k]){ c[x[k]]=(c[x[k]]||0)+1; if(c[x[k]]>bc){ bc=c[x[k]]; bestV=x[k]; } } }); if(bestV) base.info[k]=bestV; });
+    return base;
+  }
+  /* the name of one line, from several readings. Words are lined up across the readings; where they differ,
+     the word the readings are surest of (their certainty added up) wins. A word only one shaky reading saw is left out. */
+  function paperVote(cands){
+    cands=cands.filter(function(c){return c&&c.t;});
+    if(!cands.length) return {t:'',unsure:true};
+    var R=cands.map(function(c){ var ws=c.t.split(' '); return ws.map(function(w,i){ return {w:w,c:c.wc&&c.wc[i]!=null?c.wc[i]:(paperGarbled(w)?20:60)}; }); });
+    function score(r){ return r.reduce(function(a,x){ return a+(x.c-50); },0); }
+    var bi=0; R.forEach(function(r,i){ if(score(r)>score(R[bi])) bi=i; });
+    var base=R[bi], slots=base.map(function(x){ var o={}, n={}; o[x.w]=x.c; n[x.w]=1; return {alt:o,n:n,ins:[]}; });
+    slots.push({alt:{},n:{},ins:[],end:true});
+    /* line up every other reading against the base by their common words */
+    R.forEach(function(r,ri){ if(ri===bi) return;
+      var n=base.length, m=r.length, L=[], i, j;
+      for(i=0;i<=n;i++){ L.push([]); for(j=0;j<=m;j++) L[i].push(0); }
+      for(i=n-1;i>=0;i--) for(j=m-1;j>=0;j--) L[i][j]=base[i].w===r[j].w?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+      i=0; j=0; var gapB=[], gapR=[];
+      function flush(){ /* words between two common words: same count = the same words read differently */
+        if(gapB.length&&gapB.length===gapR.length) gapB.forEach(function(bk,t){ var x=gapR[t]; slots[bk].alt[x.w]=(slots[bk].alt[x.w]||0)+x.c; slots[bk].n[x.w]=(slots[bk].n[x.w]||0)+1; });
+        else if(!gapB.length&&gapR.length) slots[i].ins.push(gapR.slice());
+        gapB=[]; gapR=[]; }
+      while(i<n||j<m){
+        if(i<n&&j<m&&base[i].w===r[j].w){ flush(); slots[i].alt[base[i].w]+=r[j].c; slots[i].n[base[i].w]++; i++; j++; }
+        else if(j<m&&(i>=n||L[i][j+1]>=L[i+1][j])){ gapR.push(r[j]); j++; }
+        else { gapB.push(i); i++; }
+      }
+      flush();
+    });
+    var out=[], unsure=false;
+    slots.forEach(function(sl){
+      /* words another reading saw here and the base missed: kept when sure enough */
+      sl.ins.forEach(function(g){ g.forEach(function(x){ var isNum=!/[A-Za-zא-ת]/.test(x.w);
+        if(out.indexOf(x.w)>=0||paperGarbled(x.w)||!/[A-Za-zא-ת\d]/.test(x.w)) return;
+        if(x.c>=(isNum?88:60)&&!(isNum&&!out.length)){ out.push(x.w); return; }
+        /* a Hebrew word at the end of the line that only one reading caught, faintly: kept, and the line is marked to check */
+        if(sl.end&&/^[א-ת]{3,}$/.test(x.w)&&x.c>=20){ out.push(x.w); unsure=true; } }); });
+      if(sl.end) return;
+      var best=null, bc=-1, tot=0; Object.keys(sl.alt).forEach(function(w){ tot+=sl.alt[w]; if(sl.alt[w]>bc){ bc=sl.alt[w]; best=w; } });
+      if(bc<35&&R.length>1) return;                 /* a word nobody is sure of is dropped */
+      if(bc<60&&(sl.n[best]||0)<2) unsure=true;   /* two readings that agree are enough */
+      out.push(best);
+    });
+    return {t:paperCanon(out.join(' ')),unsure:unsure};
+  }
+  /*END PAPER*/
+  var SECOND='=== קריאה נוספת ===';
+  var ocrConf=null;                                   /* the last photo's reading: its text, how sure the reader was of each word, and how far down the page each row stands */
+  var paperMode=null, paperInfo=null, paperNote='';   /* the printed totals and the customer, when the lines came from a printed page */
+  function r2(n){ return Math.round((+n||0)*100)/100; }
+  /* what a line is counted in: tiles in square metres, everything else in pieces (glue for tiles is still glue) */
+  function unitFor(t,q){ if(/^(?:דבק|רובה|פריימר|סיליקון|ברז|אסלה|כיור|ארון|מראה|אינטרפוץ|ראש|מקלחון|אמבט|פנל|סף|פרופיל|הובלה|התקנה|משלוח|מדף|מתלה|סיפון|ניאגרה|מושב)/.test(String(t||'').trim())) return 'יח׳';
+    return /פורצלן|קרמיקה|אריח|ריצוף|חיפוי|פרקט|גרניט|שיש/.test(t)||(q&&q%1!==0)?'':'יח׳'; }
+  var NUM=/-?\d{1,3}(?:,\d{3})+(?:\.\d+)?|-?\d+(?:\.\d+)?/g;
+  function parseQuote(text){
+    /* a photo's reading carries the certainty of each word and the place of each row, as long as its text was not edited */
+    var photo=!!(ocrConf&&ocrConf.text===text), pp;
+    if(photo) pp=parsePaper(text,ocrConf.conf,ocrConf.ys);
+    else pp=paperMerge.apply(null,String(text||'').split(SECOND).map(function(t){ return parsePaper(t,null); }));
+    /* typed or pasted lines count as a printed page only when the page's own totals are there too; a few lines typed by hand are read below */
+    if(pp&&(photo||!pp.sum.none)) return {items:pp.items.map(function(it){ return {t:it.t,q:it.q,p:it.p,d:it.d,u:unitFor(it.t,it.q),chk:it.chk}; }),over:0,paper:pp};
+    if(photo) return {items:[],over:0,failed:true};     /* a photo that did not read as a page: say so, and guess nothing */
+    text=String(text||'').split(SECOND)[0];
+    var items=[], over=0;
+    text.split(/\r?\n/).forEach(function(line){
+      /* a date, a phone or a company number is never a quantity or a price */
+      var L=line.replace(/\d{1,2}[\/.]\d{1,2}[\/.]\d{2,4}/g,' ').replace(/0\d{1,2}-\d{6,7}/g,' ').replace(/\d{7,}/g,' ').trim(); if(!L) return;
+      if(/הצעת מחיר|מס'|מספר|תאריך|לכבוד|טלפון/.test(L)&&!/\d+\s*[x×*]\s*\d+/.test(L)&&(L.match(NUM)||[]).length<3) return;
+      if(/סה.?כ|לתשלום|מע.?מ|הנחה|total/i.test(L)){ var ns=(L.match(NUM)||[]).map(num).filter(function(n){return n>0;}); if(/לתשלום|סה.?כ/.test(L)&&ns.length) over=ns[ns.length-1]; return; }
+      if(!/[֐-׿A-Za-z]/.test(L)) return;
+      var nums=(L.match(NUM)||[]); if(nums.length<2) return;
+      var vals=nums.map(num);
+      var best=null;
+      for(var i=0;i<vals.length;i++) for(var j=0;j<vals.length;j++) for(var k=0;k<vals.length;k++){
+        if(i===j||j===k||i===k) continue;
+        var q=vals[i],pr=vals[j],t=vals[k];
+        if(q>0&&pr>0&&t>0&&Math.abs(q*pr-t)<=Math.max(1,t*0.015)&&(!best||t>best.t)){ var idx=[i,j,k].sort(function(a,b){return a-b;}); var mid=idx[1], oth=[idx[0],idx[2]]; var ti=vals[oth[0]]>=vals[oth[1]]?oth[0]:oth[1], qi=ti===oth[0]?oth[1]:oth[0]; best={q:vals[qi],p:vals[mid],t:vals[ti],ni:[nums[qi],nums[mid],nums[ti]]}; }
+      }
+      if(!best){ /* a written line with only quantity and price: "סמנט גריי 188 מר לפי 66 שח למר" (sizes like 120/60 are ignored) */
+        var L2=L.replace(/\d+(?:\.\d+)?\s*[\/x×*]\s*\d+(?:\.\d+)?/g,' '); var re=/(\d[\d,]*(?:\.\d+)?)/g, mm, cand=[];
+        while((mm=re.exec(L2))){ var after=L2.slice(mm.index+mm[0].length,mm.index+mm[0].length+8), before=L2.slice(Math.max(0,mm.index-8),mm.index); cand.push({s:mm[0],v:num(mm[0]),pr:/^\s*(ש.?ח|₪|למ.?ר|ליח|ל.?יח)/.test(after)||/(לפי|במחיר|₪)\s*$/.test(before),qt:/^\s*(מ.?ר|מטר|יח|יחידות|קרטון)/.test(after)}); }
+        if(cand.length===2){ var pi=cand[0].pr&&!cand[1].pr?0:(cand[1].pr&&!cand[0].pr?1:(cand[0].qt?1:(cand[1].qt?0:1))); var qc=cand[1-pi], pc=cand[pi];
+          if(qc.v>0&&pc.v>0) best={q:qc.v,p:pc.v,t:qc.v*pc.v,ni:[qc.s,pc.s]}; } }
+      if(!best){ var t2=vals[vals.length-1], p2=vals[vals.length-2]; if(!(t2>0&&p2>0&&t2>=p2)) return; best={q:Math.round(t2/p2*100)/100,p:p2,t:t2,ni:[nums[nums.length-1],nums[nums.length-2]]}; }
+      var desc=L; best.ni.forEach(function(n){ var i2=desc.lastIndexOf(n); if(i2>=0) desc=desc.slice(0,i2)+desc.slice(i2+n.length); });
+      desc=desc.replace(/^[\s|:;]*[A-Za-z0-9][A-Za-z0-9\-\.]{2,14}\s+(?=[֐-׿A-Za-z])/,'').replace(/^[\s|:;]*\d{1,3}[\s.|]+(?=[֐-׿])/,'').replace(/[|\t]+/g,' ').replace(/\s{2,}/g,' ').replace(/[\s\-:;|%₪]+$/,'').replace(/^[\s\-:;|]+/,'').trim();
+      desc=(' '+desc+' ').replace(/(^|\s)(לפי|במחיר|ל?מ["״׳']?ר|מטר|ש["״׳']?ח|₪|ליח["״׳']?|יח["״׳']?|יחידות|כ"?א)(?=\s|$)/g,' ').replace(/\s{2,}/g,' ').trim();
+      if(!desc) desc='פריט';
+      items.push({t:desc,q:best.q,p:best.p});
+    });
+    return {items:items,over:over};
+  }
+  var UCYC=['','יח׳','קרטון','מ׳ אורך'];
+  function addRow(v){
+    v=v||{}; var d=document.createElement('div'); d.className='row'; d.dataset.u=v.u||''; if(v.chk) d.classList.add('needs');
+    d.innerHTML='<input data-k="t" placeholder="פריט" value="'+esc(v.t||'')+'"><span class="qu"><input data-k="q" inputmode="decimal" aria-label="כמות" value="'+esc(v.q||'')+'"><button class="u" type="button" aria-label="יחידת המידה. נגיעה מחליפה">'+esc(v.u||'מ״ר')+'</button></span><input data-k="p" inputmode="decimal" aria-label="מחיר ליחידה" class="num" value="'+esc(v.p||'')+'"><input data-k="d" inputmode="decimal" aria-label="הנחה באחוזים" class="num" placeholder="0" value="'+esc(v.d||'')+'"><input data-k="s" readonly tabindex="-1" aria-label="סה״כ לשורה" class="num"><button class="x" type="button" aria-label="הסרה">×</button><p class="warn">כדאי לבדוק את השורה הזו מול הדף</p>';
+    d.querySelector('.x').addEventListener('click',function(){ d.remove(); calc(); });
+    d.querySelector('.u').addEventListener('click',function(){ d.dataset.u=UCYC[(UCYC.indexOf(d.dataset.u)+1)%UCYC.length]; this.textContent=d.dataset.u||'מ״ר'; });
+    d.addEventListener('input',function(){ d.classList.remove('needs'); calc(); }); rows.appendChild(d); calc();
+  }
+  function readRows(){ return [].map.call(rows.querySelectorAll('.row'),function(d){ var g=function(k){return d.querySelector('[data-k="'+k+'"]').value.trim();}; var o={t:g('t'),q:num(g('q')),p:num(g('p'))}, dc=num(g('d')); if(d.dataset.u) o.u=d.dataset.u; if(dc) o.d=dc; if(paperMode){ o.x=lineOf(o.q,o.p,dc); if(!o.u) o.u='מ״ר'; } return o; }).filter(function(x){return x.t;}); }
+  function lineOf(q,p,dc){ return r2(q*p*(1-(dc||0)/100)); }
+  function money2(n){ return (+n||0).toLocaleString('he-IL',{minimumFractionDigits:2,maximumFractionDigits:2})+' ₪'; }
+  /* the sums. From a printed page: the lines are as on the paper (before VAT, or with it when that is how the page prints
+     them), and as long as the lines add up to the paper's own sum, the totals are the paper's, to the agora */
+  function paperSums(sub){
+    var S=paperMode||{}, vp=S.vatP||18, same=S.sub>0&&Math.abs(S.sub-sub)<0.006;
+    if(S.incl){ var tI=same&&S.total?S.total:r2(sub), bI=same&&S.before?S.before:r2(tI/(1+vp/100)); return {incl:true,sub:r2(sub),disc:0,before:bI,vatP:vp,vat:same&&S.vat?S.vat:r2(tI-bI),total:tI,match:same}; }
+    var disc=same&&S.disc?S.disc:0, before=same&&S.before?S.before:r2(sub+disc);
+    var vat=same&&S.vat?S.vat:r2(before*vp/100), total=same&&S.total?S.total:r2(before+vat);
+    return {sub:r2(sub),disc:disc,before:before,vatP:vp,vat:vat,total:total,match:same};
+  }
+  function calc(){ var t=0, n=0, yellow=0; [].forEach.call(rows.querySelectorAll('.row'),function(d){ var q=num(d.querySelector('[data-k="q"]').value), p=num(d.querySelector('[data-k="p"]').value), dc=num(d.querySelector('[data-k="d"]').value), x=lineOf(q,p,dc); t+=x; n++; if(d.classList.contains('needs')) yellow++; d.querySelector('[data-k="s"]').value=x.toLocaleString('he-IL',{minimumFractionDigits:paperMode?2:0,maximumFractionDigits:2}); });
+    var ps=$('#psum'), pc=$('#pcheck');
+    if(paperMode){ var P=paperSums(t), what=paperInfo&&paperInfo.kind?paperInfo.kind+(paperInfo.no?' '+paperInfo.no:'')+' · ':'';
+      ps.innerHTML=(P.incl?'':'<span>סה״כ</span><span class="num">'+money2(P.sub)+'</span>'+(P.disc?'<span>הנחה</span><span class="num">'+money2(P.disc)+'</span>':''))+'<span>'+(P.incl?'מזה לפני מע״מ':'סה״כ לפני מע״מ')+'</span><span class="num">'+money2(P.before)+'</span><span>מע״מ '+P.vatP+'%</span><span class="num">'+money2(P.vat)+'</span>';
+      ps.hidden=false; tot.textContent=money2(P.total); t=P.total; pc.hidden=false;
+      /* three answers, and only one of them is a green light: the same as the page, the same but with lines to look at, not the same */
+      if(!P.match){ pc.className='pcheck bad'; pc.textContent='✗ '+what+(paperMode.guess?'השורות לא מסתכמות לסכום שבדף (לתשלום '+money2(paperMode.total)+').':'בדף כתוב '+(paperMode.incl?'לתשלום ':'סה״כ ')+money2(paperMode.sub)+', וכאן יוצא '+money2(P.sub)+'.')+' בודקים את השורות מול הדף'+(yellow?', קודם את הצהובות.':'.'); }
+      else if(yellow){ pc.className='pcheck warn'; pc.textContent='◐ '+what+'הסה״כ יוצא כמו בדף, אבל '+(yellow===1?'שורה אחת מסומנת':yellow+' שורות מסומנות')+' בצהוב: שם הקורא לא היה בטוח. מעיפים מבט מול הדף.'; }
+      else { pc.className='pcheck ok'; pc.textContent='✓ '+what+'זהה לדף: '+(n===1?'שורה אחת':n+' שורות')+', '+(paperMode.incl?'':'סה״כ '+money2(paperMode.sub)+', ')+'לתשלום '+money2(paperMode.total)+(paperMode.incl?' (המחירים בדף כוללים מע״מ).':'.'); }
+    } else { ps.hidden=true; tot.textContent=money(t);
+      if(paperNote==='none'&&n){ pc.hidden=false; pc.className='pcheck warn'; pc.textContent='◐ קראתי את השורות, אבל לא מצאתי בדף את הסכום לתשלום. הסכום כאן הוא סכום השורות. אם בדף כתוב סכום אחר, מקלידים אותו ב״סה״כ אחר״.'; }
+      else pc.hidden=true; }
+    lastTotal=t; hsShow(); var gs=$('#gosay'); if(gs){ gs.hidden=true; $('#go').dataset.sure=''; } return t; }
+  function fillFrom(r){
+    if(r.failed){ osay('לא מצאתי בצילום טבלה של פריטים, כמויות ומחירים. מצלמים שוב את כל הדף, ישר מלמעלה ובאור טוב, או מקלידים את השורות למטה.',true); return false; }
+    var S=r.paper?r.paper.sum:null;
+    paperMode=S&&!S.none?S:null; paperInfo=r.paper?r.paper.info:null; paperNote=S&&S.none?'none':'';
+    rows.querySelectorAll('.row').forEach(function(d){ d.remove(); });
+    r.items.forEach(addRow); if(!r.items.length) addRow();
+    $('#totover').value=r.over?r.over:'';             /* a total typed for the page before this one does not belong to this one */
+    if(paperInfo){ /* the customer, from the top of the page: into an empty field, or over what the page before this one put there. What was typed by hand stays */
+      var put=function(n,v){ var el=f.elements[n]; if(el&&v&&(!el.value.trim()||el.value===el.dataset.auto)){ el.value=v; el.dataset.auto=v; } };
+      put('fam',paperInfo.fam); put('name',paperInfo.name); put('phone',paperInfo.phone); }
+    $('#parsed').hidden=false; calc();
+    autoHeroes(r.items);
+    return true;
+  }
+  $('#parse').addEventListener('click',function(){ osay(''); fillFrom(parseQuote($('#paste').value)); });
+  $('#addrow').addEventListener('click',function(){ addRow(); });
+
+  /*EYE · makes the photo ready for the reader: grey, in even light, straight, and without the lines of the table.
+    A phone photo of a page on a counter is never what a reader wants: one side is darker, a hand throws a shadow,
+    the page is turned a little, and the borders of the table get read as letters.*/
+  function eyeLoad(file){ return new Promise(function(res,rej){ var img=new Image(), u=URL.createObjectURL(file); img.onload=function(){ res(img); setTimeout(function(){ URL.revokeObjectURL(u); },4000); }; img.onerror=function(){ URL.revokeObjectURL(u); rej(new Error('image')); }; img.src=u; }); }
+  function eyeGrey(c){ var w=c.width,h=c.height, d=c.getContext('2d').getImageData(0,0,w,h).data, L=new Uint8Array(w*h); for(var i=0;i<w*h;i++) L[i]=(d[i*4]*54+d[i*4+1]*183+d[i*4+2]*19)>>8; return L; }
+  function eyePut(c,L){ var cx=c.getContext('2d'), w=c.width,h=c.height, im=cx.createImageData(w,h), d=im.data; for(var i=0;i<w*h;i++){ d[i*4]=d[i*4+1]=d[i*4+2]=L[i]; d[i*4+3]=255; } cx.putImageData(im,0,0); return c; }
+  /* even light: every spot is measured against the paper around it, so a shadow or a dim corner reads like the rest.
+     What is not paper at all (the counter around the page) turns white. */
+  function eyeFlat(L,w,h){
+    var bs=Math.max(12,Math.round(Math.max(w,h)/56)), bw=Math.ceil(w/bs), bh=Math.ceil(h/bs), B=new Float32Array(bw*bh), S=new Float32Array(bw*bh), hist=new Uint32Array(256), bx,by,x,y,i;
+    for(by=0;by<bh;by++) for(bx=0;bx<bw;bx++){ hist.fill(0); var cnt=0;
+      for(y=by*bs;y<Math.min(h,(by+1)*bs);y+=2) for(x=bx*bs;x<Math.min(w,(bx+1)*bs);x+=2){ hist[L[y*w+x]]++; cnt++; }
+      var acc=0, v=255; for(i=255;i>=0;i--){ acc+=hist[i]; if(acc>=cnt*0.12){ v=i; break; } } B[by*bw+bx]=v; }
+    for(by=0;by<bh;by++) for(bx=0;bx<bw;bx++){ var s=0,c=0; for(var dy=-1;dy<=1;dy++) for(var dx=-1;dx<=1;dx++){ var yy=by+dy,xx=bx+dx; if(yy>=0&&yy<bh&&xx>=0&&xx<bw){ s+=B[yy*bw+xx]; c++; } } S[by*bw+bx]=s/c; }
+    var sorted=Array.prototype.slice.call(S).sort(function(a,b){ return a-b; }), floor=sorted[Math.floor(sorted.length*0.9)]*0.45;
+    var o=new Uint8Array(w*h), lo=0.40, k=255/(0.92-lo);
+    for(y=0;y<h;y++){ var fy=Math.min(bh-1,Math.max(0,(y+0.5)/bs-0.5)), y0=Math.floor(fy), y1=Math.min(bh-1,y0+1), ty=fy-y0;
+      for(x=0;x<w;x++){ var fx=Math.min(bw-1,Math.max(0,(x+0.5)/bs-0.5)), x0=Math.floor(fx), x1=Math.min(bw-1,x0+1), tx=fx-x0;
+        var bg=(S[y0*bw+x0]*(1-tx)+S[y0*bw+x1]*tx)*(1-ty)+(S[y1*bw+x0]*(1-tx)+S[y1*bw+x1]*tx)*ty;
+        if(bg<floor){ o[y*w+x]=255; continue; }
+        var r=(L[y*w+x]/bg-lo)*k; o[y*w+x]=r<0?0:r>255?255:r; } }
+    return o;
+  }
+  /* how much the page is turned: the angle at which the dark points fall into the sharpest rows */
+  function eyeSkew(L,w,h){
+    var fq=Math.max(1,Math.ceil(Math.max(w,h)/800)), px=[], py=[], x,y;
+    for(y=0;y<h;y+=fq) for(x=0;x<w;x+=fq) if(L[y*w+x]<128){ px.push(x/fq); py.push(y/fq); }
+    var n=px.length; if(n<200) return 0; var hh=Math.ceil(h/fq), off=Math.ceil(Math.ceil(w/fq)*0.25), bins=new Int32Array(hh+2*off+2);
+    function score(t){ bins.fill(0); for(var i=0;i<n;i++) bins[Math.round(py[i]+px[i]*t)+off]++; var s=0; for(var j=0;j<bins.length;j++) s+=bins[j]*bins[j]; return s; }
+    var best=0, bsc=-1, d, sc;
+    for(d=-10;d<=10;d+=1){ sc=score(Math.tan(d*Math.PI/180)); if(sc>bsc){ bsc=sc; best=d; } }
+    var c0=best; for(d=c0-0.8;d<=c0+0.81;d+=0.2){ sc=score(Math.tan(d*Math.PI/180)); if(sc>bsc){ bsc=sc; best=d; } }
+    return best;
+  }
+  function eyeTurn(c,deg){ var q=Math.abs(deg)===90, w=c.width,h=c.height, o=document.createElement('canvas'); o.width=q?h:w; o.height=q?w:h; var cx=o.getContext('2d'); cx.fillStyle='#fff'; cx.fillRect(0,0,o.width,o.height);
+    cx.imageSmoothingEnabled=true; cx.imageSmoothingQuality='high'; cx.translate(o.width/2,o.height/2); cx.rotate(deg*Math.PI/180); cx.drawImage(c,-w/2,-h/2); return o; }
+  /* the lines of the table: long, thin, straight dark runs, across or down, are borders and not letters.
+     A row of blurred letters can also make a long dark run, but it is as thick as the letters are tall; a border is thin. */
+  function eyeUnrule(L,w,h){
+    var o=new Uint8Array(L), x,y,run,i, thr=205, len=Math.max(48,Math.round(Math.max(w,h)/22)), T=Math.max(5,Math.round(Math.max(w,h)/420));
+    function thinH(y,x0,x1){ var ok=0,n=0; for(var x=x0;x<x1;x+=3){ n++; if((y-T<0||L[(y-T)*w+x]>=thr)&&(y+T>=h||L[(y+T)*w+x]>=thr)) ok++; } return ok>=n*0.7; }
+    function thinV(x,y0,y1){ var ok=0,n=0; for(var y=y0;y<y1;y+=3){ n++; if((x-T<0||L[y*w+x-T]>=thr)&&(x+T>=w||L[y*w+x+T]>=thr)) ok++; } return ok>=n*0.7; }
+    for(y=0;y<h;y++){ run=0; for(x=0;x<=w;x++){ if(x<w&&L[y*w+x]<thr) run++; else { if(run>=len&&thinH(y,x-run,x)) for(i=x-run;i<x;i++){ o[y*w+i]=255; if(y>0) o[(y-1)*w+i]=255; if(y<h-1) o[(y+1)*w+i]=255; } run=0; } } }
+    for(x=0;x<w;x++){ run=0; for(y=0;y<=h;y++){ if(y<h&&L[y*w+x]<thr) run++; else { if(run>=len&&thinV(x,y-run,y)) for(i=y-run;i<y;i++){ o[i*w+x]=255; if(x>0) o[i*w+x-1]=255; if(x<w-1) o[i*w+x+1]=255; } run=0; } } }
+    return o;
+  }
+  function eyeBlob(c){ return new Promise(function(res,rej){ c.toBlob(function(b){ b?res(b):rej(new Error('blob')); },'image/png'); }); }
+  async function eyePrep(file){
+    var img=await eyeLoad(file), w0=img.naturalWidth||img.width, h0=img.naturalHeight||img.height, big=Math.max(w0,h0), k=big>2600?2600/big:1;
+    var c=document.createElement('canvas'); c.width=Math.round(w0*k); c.height=Math.round(h0*k);
+    var cx=c.getContext('2d'); cx.imageSmoothingEnabled=true; cx.imageSmoothingQuality='high'; cx.drawImage(img,0,0,c.width,c.height);
+    var w=c.width, h=c.height, L=eyeFlat(eyeGrey(c),w,h), deg=eyeSkew(L,w,h);
+    eyePut(c,L); if(Math.abs(deg)>=0.3){ c=eyeTurn(c,deg); L=eyeGrey(c); }
+    return eyePut(c,eyeUnrule(L,w,h));
+  }
+  /*END EYE*/
+
+  /* photograph the page: the phone reads it three times (the reader is loaded only when it is needed).
+     Twice with the reader that knows Hebrew, English and numbers, each time looking for the text in another way, and once
+     with the reader that knows only Hebrew, which reads Hebrew words best. All three look at the same prepared picture,
+     so their words can be laid one on the other (paperRows). */
+  function loadScript(u){ return new Promise(function(res,rej){ var sc=document.createElement('script'); sc.src=u; sc.onload=res; sc.onerror=rej; document.head.appendChild(sc); }); }
+  function osay(t,warn){ var el=$('#ocrsay'); if(!el) return; el.textContent=t||''; el.className='pcheck '+(warn?'bad':'warn'); el.hidden=!t; }
+  function ocrWords(rr){ var out=[]; ((rr&&rr.data&&rr.data.blocks)||[]).forEach(function(bk){ (bk.paragraphs||[]).forEach(function(pg){ (pg.lines||[]).forEach(function(ln){ (ln.words||[]).forEach(function(w){ if(w&&w.bbox) out.push({t:w.text,c:Math.round(w.confidence),x0:w.bbox.x0,y0:w.bbox.y0,x1:w.bbox.x1,y1:w.bbox.y1}); }); }); }); }); return out; }
+  /* how sure a reading is of itself, 0 to 100. A page that lies on its side or upside down reads as scraps */
+  function ocrSure(ws){ var s=0,n=0; ws.forEach(function(w){ var t=String(w.t||'').replace(/[^א-תA-Za-z0-9]/g,''); if(t.length>=2){ s+=w.c*t.length; n+=t.length; } }); return n>=40?s/n:0; }
+  async function readPhoto(file,say){
+    if(!window.Tesseract) await loadScript(new URL('ocr/tesseract.min.js',location.href).href);
+    say('מכין את הצילום');
+    var pic=await eyePrep(file), blob=await eyeBlob(pic), step=1, STEPS=3;
+    var opt={workerPath:new URL('ocr/worker_wrap.js',location.href).href,corePath:new URL('ocr/',location.href).href,langPath:new URL('ocr/lang',location.href).href,workerBlobURL:false,cacheMethod:'none',logger:function(m){ if(m.status==='recognizing text') say('קורא '+step+'/'+STEPS+' · '+Math.round((m.progress||0)*100)+'%'); }};
+    var worker=await Tesseract.createWorker('heb+eng',1,opt);
+    try{
+      var read=async function(b,psm){ await worker.setParameters({tessedit_pageseg_mode:psm}); return ocrWords(await worker.recognize(b,{},{text:true,blocks:true})); };
+      var p1=await read(blob,'6'), sure=ocrSure(p1);
+      if(sure<50){ /* the page may lie upside down or on its side in the photo: turn it and keep the way that reads best */
+        var turns=[180,90,-90];
+        for(var ti=0;ti<turns.length&&sure<50;ti++){ if(ti===1&&sure>=38) break;
+          var c2=eyeTurn(pic,turns[ti]), b2=await eyeBlob(c2), q1=await read(b2,'6'), s2=ocrSure(q1);
+          if(s2>sure+8){ sure=s2; p1=q1; blob=b2; } }
+      }
+      step=2; var p2=await read(blob,'11');
+      step=3; var p3;
+      if(worker.reinitialize){ await worker.reinitialize('heb',1); p3=await read(blob,'11'); }
+      else { await worker.terminate(); worker=await Tesseract.createWorker('heb',1,opt); p3=await read(blob,'11'); }
+      p3.heb=true;
+      var R=paperRows([p1,p2,p3]);
+      return {text:R.lines.join('\n'),conf:R.conf,ys:R.ys,sure:sure};
+    } finally { try{ await worker.terminate(); }catch(e){} }
+  }
+  async function onPhoto(){
+    var file=this.files&&this.files[0]; if(!file) return; this.value='';
+    var lbl=this.parentNode, sp=lbl.querySelector('span'), was=sp.textContent, both=[$('#ocrlbl'),$('#ocrlbl2')];
+    both.forEach(function(b){ if(b) b.classList.add('busy'); }); osay('');
+    try{
+      var r=await readPhoto(file,function(t){ sp.textContent=t; });
+      if(!r.text.trim()) throw new Error('empty');
+      ocrConf={text:r.text,conf:r.conf,ys:r.ys,sure:Math.round(r.sure)}; window.__bqOcr=ocrConf;
+      $('#paste').value=r.text;
+      if(fillFrom(parseQuote(r.text))&&r.sure<72) osay('הצילום לא חד, אז כדאי לעבור על השורות מול הדף. לקריאה בטוחה: מצלמים שוב, קרוב יותר, ביד יציבה ובאור טוב.',false);
+    }catch(e){ osay('לא הצלחתי לקרוא את הצילום. מצלמים שוב ישר מול הדף, באור טוב, או מקלידים את השורות למטה.',true); }
+    both.forEach(function(b){ if(b) b.classList.remove('busy'); }); sp.textContent=was;
+  }
+  $('#ocr').addEventListener('change',onPhoto); if($('#ocr2')) $('#ocr2').addEventListener('change',onPhoto);
+  $('#totover').addEventListener('input',calc);
+
+  /* ---- the handshake: the owner's settings. Set once, kept on this phone, and carried inside each new link as hs:{p,n,h,two,g}.
+     Off until someone turns it on. The page of the personal film does the bargaining; this room only says how far it may go. ---- */
+  /*ENGINE · keep identical to the one in ../index.html*/
+  /* The bargaining engine. The owner gives one number (the last word, in percent). The character walks down a fixed
+     path of asks toward it; an offer at or above the round's ask closes at the offer; the last round ends at the last word. */
+  var HS=(function(){
+    function stepOf(T){ return T<2000?5:T<10000?10:T<50000?50:100; }
+    function bumpOf(T){ return T<2000?10:T<10000?50:100; }
+    function plan(T,p,n){
+      var st=stepOf(T), L=Math.min(T,Math.ceil(T*(1-p/100)/st)*st), gap=T-L;
+      if(gap<st) return {step:st,L:T,asks:[T],fixed:true};
+      var FR={1:[1],2:[.55,1],3:[.4,.75,1],4:[.3,.55,.8,1]}[n]||[.4,.75,1];
+      var top=Math.floor((T-1)/st)*st, asks=[];
+      for(var i=0;i<FR.length;i++){
+        var a=i===FR.length-1?L:Math.round((T-gap*FR[i])/st)*st;
+        a=Math.max(L,Math.min(a,top));
+        if(!asks.length||a<asks[asks.length-1]) asks.push(a);
+      }
+      if(asks[asks.length-1]!==L) asks.push(L);
+      return {step:st,L:L,asks:asks,fixed:false};
+    }
+    function respond(g,O){
+      var n=g.asks.length, k=g.k+1, A=g.asks[Math.min(k,n)-1];
+      if(!g.fixed&&O>=A) return {k:k,type:'deal',price:Math.min(O,g.ask)};
+      if(k>=n) return {k:k,type:'final',price:g.L};
+      var gap=g.T-g.L, tone=O<g.L-Math.max(gap,0.06*g.T)?'insult':(O<g.L?'far':'near');
+      return {k:k,type:'counter',price:A,tone:tone};
+    }
+    return {stepOf:stepOf,bumpOf:bumpOf,plan:plan,respond:respond};
+  })();
+  /*END ENGINE*/
+  var hsOn=$('#hsOn'), hsSet=$('#hsSet'), hsP=$('#hsP'), hsN=$('#hsN'), hsH=$('#hsH'), hsG=$('#hsG'), hsTwo=$('#hsTwo');
+  function hsShow(){
+    if(!hsOn) return;
+    hsSet.hidden=!hsOn.checked;
+    var over=num($('#totover').value), T=over>0?over:lastTotal, p=+hsP.value, L=T>0?HS.plan(T,p,3).L:0;
+    $('#hsOut').textContent=p+'%'+(T>0?'  ·  '+money(L):'');
+    $('#hsRule').textContent=!(T>0)?'אחרי שקוראים את ההצעה, יופיע כאן הסכום של המילה האחרונה.'
+      :p===0?(hsG.value.trim()?'המחיר לא זז. המלכה נותנת רק את המתנה, ורק למי שלוחץ יד.':'בלי הנחה ובלי מתנה אין למלכה על מה לדבר, והשולחן לא יופיע בסרט.')
+      :'אף אחד לא סוגר מתחת ל־'+money(L)+'. מי שהציע יותר, סגר ביותר. לחיצת יד מחייבת את האולם עד השעה שכתובה בה.';
+  }
+  function hsStore(){
+    try{ localStorage.setItem('vq_hs',JSON.stringify({on:hsOn.checked,p:+hsP.value,n:+hsN.value,h:+hsH.value,g:hsG.value.trim(),two:hsTwo.checked})); }catch(e){}
+    hsShow();
+  }
+  (function(){
+    var s=null; try{ s=JSON.parse(localStorage.getItem('vq_hs')||'null'); }catch(e){}
+    if(s&&typeof s==='object'){ hsOn.checked=!!s.on; if(s.p>=0&&s.p<=15) hsP.value=s.p; if([2,3,4].indexOf(s.n)>=0) hsN.value=s.n; if([24,48,72].indexOf(s.h)>=0) hsH.value=s.h; hsG.value=String(s.g||'').slice(0,60); hsTwo.checked=!!s.two; }
+  })();
+  [hsOn,hsP,hsN,hsH,hsG,hsTwo].forEach(function(el){ el.addEventListener('input',hsStore); el.addEventListener('change',hsStore); });
+  hsShow();
+
+  /* ---- 3 · heroes: from the catalog, from a photo, or matched automatically ---- */
+  var GENERIC=/^(פורצלן|אריח|אריחי|ריצוף|חיפוי|מט|מבריק|גימור|תוצרת|דמוי|במידה|מידה|דרגת|r10|סמ|לריצוף|וחיפוי|איטלקי|איטליה|ספרד|תואם|יח|כמות|גוון|בגימור|קיים|נוגד|החלקה|אנטי|סליפ|פנים|חוץ|ס״מ|ס"מ|מ״ר|מ"ר)$/;
+  function words(s){ return String(s||'').toLowerCase().replace(/[^\u0590-\u05FFa-z0-9\/]+/g,' ').split(' ').filter(function(w){return w.length>1&&!GENERIC.test(w);}); }
+  function catUrl(c){ return c.img ? new URL('../../cat/img/'+c.id+'.jpg',location.href).href : ''; }
+  function autoHeroes(items){
+    if(heroes.length) return;
+    items.slice(0,6).forEach(function(it){
+      if(heroes.length>=3) return;
+      var ws=words(it.t); if(!ws.length) return;
+      var best=null,bs=0;
+      CAT.forEach(function(c){ if(!c.img) return; var cw=words(c.full+' '+c.s+' '+c.l); var sc=0; ws.forEach(function(w){ if(cw.indexOf(w)>=0) sc+=w.length; }); if(sc>bs){bs=sc;best=c;} });
+      if(best&&bs>=6) heroes.push({t:it.t,s:best.s,img:catUrl(best),q:it.q,p:it.p});
+    });
+    drawHeroes();
+  }
+  /* which quote item does this picture belong to? */
+  function askWhich(img,defaultName,defaultSize){
+    var items=readRows(); var box=$('#which'), list=$('#whichlist');
+    function done(t,sz){ box.classList.remove('on'); if(heroes.length>=4) heroes.shift(); heroes.push({t:t,s:sz||'',img:img}); drawHeroes(); }
+    function guessSize(t){ var m=String(t).match(/\d{2,3}\s*[\/x×X]\s*\d{2,3}/); return m?m[0].replace(/\s+/g,''):(defaultSize||''); }
+    if(!items.length){ var n=prompt('שם האריח כמו שהלקוח מכיר אותו:',defaultName||''); if(n===null) return; var sz=prompt('מידה (למשל 120/60):',defaultSize||'')||''; done(n||defaultName||'אריח',sz); return; }
+    list.innerHTML=items.map(function(it,i){ return '<button class="btn sm" type="button" data-i="'+i+'" style="justify-content:space-between"><span style="text-align:right;overflow:hidden;text-overflow:ellipsis">'+esc(it.t)+'</span><span class="num" style="color:var(--mist);font-family:var(--he);font-size:13px">'+esc(it.q)+' × '+esc(it.p)+'</span></button>'; }).join('');
+    list.querySelectorAll('button').forEach(function(b){ b.addEventListener('click',function(){ var it=items[+b.dataset.i]; var t=it.t.replace(/\s*\d{2,3}\s*[\/x×X]\s*\d{2,3}.*$/,'').trim()||it.t; done(t,guessSize(it.t)); }); });
+    $('#whichother').onclick=function(){ var n=prompt('שם האריח כמו שהלקוח מכיר אותו:',defaultName||''); if(n===null) return; var sz=prompt('מידה (למשל 120/60):',defaultSize||'')||''; done(n||defaultName||'אריח',sz); };
+    $('#whichcancel').onclick=function(){ box.classList.remove('on'); };
+    box.classList.add('on');
+  }
+  function drawHeroes(){
+    heroesEl.innerHTML=heroes.map(function(h,i){ return '<div class="hero">'+(h.img?'<img src="'+esc(h.img)+'" alt="">':'<div class="noimg">'+esc(h.s||'')+'</div>')+'<div class="n">'+esc(h.t)+'</div><button class="x" type="button" data-i="'+i+'" aria-label="הסרה">×</button></div>'; }).join('');
+    heroesEl.querySelectorAll('.x').forEach(function(b){ b.addEventListener('click',function(){ heroes.splice(+b.dataset.i,1); drawHeroes(); }); });
+  }
+  function drawCat(q){
+    var ws=words(q); var list=CAT.filter(function(c){ if(!ws.length) return true; var s=(c.full+' '+c.s+' '+c.l+' '+c.f).toLowerCase(); return ws.every(function(w){return s.indexOf(w)>=0;}); }).slice(0,80);
+    $('#cat').innerHTML=list.map(function(c){ return '<div class="c" role="button" tabindex="0" data-id="'+c.id+'">'+(c.img?'<span class="im" style="background-image:url(\''+esc(catUrl(c))+'\')"></span>':'<span class="noimg">'+esc(c.s||'')+'</span>')+'<span class="t">'+esc(c.n)+(c.s?' · '+esc(c.s):'')+'</span></div>'; }).join('');
+    $('#cat').querySelectorAll('.c').forEach(function(b){ var pick=function(){ var c=CAT.find(function(x){return x.id==b.dataset.id;}); if(!c) return; $('#pick').classList.remove('on'); askWhich(catUrl(c), c.n.replace(/^אריח(י)? פורצלן /,'').slice(0,40), c.s); }; b.addEventListener('click',pick); b.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); pick(); } }); });
+  }
+  $('#openpick').addEventListener('click',function(){ $('#pick').classList.add('on'); drawCat($('#q').value); $('#q').focus(); });
+  $('#closepick').addEventListener('click',function(){ $('#pick').classList.remove('on'); });
+  $('#q').addEventListener('input',function(){ drawCat($('#q').value); });
+
+  /* photo: shrink on the phone, upload, keep the address */
+  $('#cam').addEventListener('change',async function(){
+    var file=this.files&&this.files[0]; if(!file) return; this.value='';
+    var lbl=$('#camlbl'); lbl.classList.add('busy'); lbl.firstChild.textContent='מעלה...';
+    try{
+      var blob=await shrink(file,1400);
+      var fd=new FormData(); fd.append('file',blob,'tile.jpg'); fd.append('upload_preset',PRESET); fd.append('folder','verse/sayegh');
+      var r=await fetch('https://api.cloudinary.com/v1_1/'+CLOUD+'/image/upload',{method:'POST',body:fd});
+      var j=await r.json(); if(!j.secure_url) throw new Error(j.error&&j.error.message||'upload');
+      var url=j.secure_url.replace('/upload/','/upload/f_auto,q_auto,w_1200/');
+      askWhich(url,'','');
+    }catch(e){ var ch=$('#camhint'); if(ch) ch.textContent='ההעלאה לא הצליחה. אפשר לנסות שוב, או לשלוח את התמונה בוואטסאפ ליד הקישור.'; }
+    lbl.classList.remove('busy'); lbl.firstChild.textContent='צלם אריח';
+  });
+
+  /* ---- 0 · the quote by voice: say it once, the form fills itself, look it over, send.
+     The page's own microphone is used where the browser has one; everywhere else the keyboard's microphone types into the same box. ---- */
+  var vText=$('#vtext'), vMic=$('#vmic'), vState=$('#vstate'), vSum=$('#vsum');
+  var SRC=window.SpeechRecognition||window.webkitSpeechRecognition, rec=null, listening=false, wantStop=true, vBase='', vTimer=0, vWatch=0;
+  var V_KEYB='כאן מדברים דרך המקלדת: נוגעים בתיבה, לוחצים על המיקרופון של המקלדת (בשורה שמעליה, או בפינה שמתחתיה), מדברים, ואז ״למלא את הטופס״.';
+  function vSay(t,warn){ vState.textContent=t||''; vState.classList.toggle('warn',!!warn); }
+  function vUi(on){ listening=on; vMic.classList.toggle('on',on); vMic.setAttribute('aria-pressed',on?'true':'false'); $('#vmicT').textContent=on?'לסיים':'לדבר'; }
+  function vStop(fill){
+    wantStop=true; clearTimeout(vTimer); clearTimeout(vWatch);
+    try{ if(rec) rec.stop(); }catch(e){}
+    vUi(false);
+    if(fill&&vText.value.trim()) vFill(); else if(fill) vSay('לא שמעתי כלום. אפשר לנסות שוב, או לדבר דרך המיקרופון שבמקלדת.',true);
+  }
+  /* listening again after a pause: some phones need a moment before the microphone can be opened again */
+  function vAgain(n){
+    clearTimeout(vWatch);
+    vWatch=setTimeout(function(){
+      if(wantStop) return;
+      try{ rec.start(); vWatch=setTimeout(function(){ if(listening) vStop(true); },3000); }
+      catch(e){ if(n<2) vAgain(n+1); else vStop(true); }
+    },n?300:120);
+  }
+  function vStart(){
+    if(!SRC){ vText.focus(); vSay(V_KEYB); return; }
+    wantStop=false; vBase=vText.value.trim(); if(vBase) vBase+=' ';
+    try{
+      rec=new SRC(); rec.lang='he-IL'; rec.interimResults=true; rec.continuous=false; rec.maxAlternatives=1;
+      rec.onstart=function(){ clearTimeout(vWatch); };
+      rec.onresult=function(e){
+        var fin='', inter='';
+        for(var i=0;i<e.results.length;i++){ var r=e.results[i]; if(r.isFinal) fin+=r[0].transcript+' '; else inter+=r[0].transcript; }
+        vText.value=(vBase+fin+inter).replace(/\s+/g,' ').trim();
+      };
+      rec.onerror=function(e){
+        var c=e&&e.error;
+        if(c==='not-allowed'||c==='service-not-allowed'||c==='audio-capture'){ vStop(false); vSay('המיקרופון של הדף חסום כאן. '+V_KEYB,true); vText.focus(); }
+        else if(c==='network'){ vStop(false); vSay('אין חיבור לזיהוי הדיבור. '+V_KEYB,true); }
+        else if(c==='no-speech'){ vStop(true); }   /* a long silence: the sentence is over */
+      };
+      /* a short pause ends one stretch of listening: keep what was said and go on listening until ״לסיים״ or a long silence */
+      rec.onend=function(){
+        if(wantStop) return;
+        vBase=vText.value.trim(); if(vBase) vBase+=' ';
+        vAgain(0);
+      };
+      rec.start(); vUi(true); vSay('מקשיב. אומרים הכול ברצף, ובסוף לוחצים ״לסיים״.');
+      vTimer=setTimeout(function(){ if(listening) vStop(true); },90000);
+    }catch(e){ vUi(false); wantStop=true; vText.focus(); vSay('המיקרופון של הדף לא נפתח. '+V_KEYB,true); }
+  }
+  vMic.addEventListener('click',function(){ if(listening) vStop(true); else vStart(); });
+  $('#vfill').addEventListener('click',function(){ if(listening) vStop(false); if(vText.value.trim()) vFill(); else { vText.focus(); vSay('קודם אומרים או מקלידים משפט.',true); } });
+  $('#vclear').addEventListener('click',function(){ if(listening) vStop(false); vText.value=''; vSum.hidden=true; vSay(''); vText.focus(); });
+
+  /* ---- words the phone hears wrong ----
+     Three things correct them after the phone: pairs this phone was taught (bq_dict), names it has already sent (bq_names),
+     and the shop's own words from the catalogue. bq_keep holds what the salesperson said to leave as it was heard. */
+  var SEED=[];   /* pairs every phone starts with: {h:'what the phone writes',s:'what was meant'} */
+  function lsGet(k){ try{ var v=JSON.parse(localStorage.getItem(k)||'[]'); return Array.isArray(v)?v:[]; }catch(e){ return []; } }
+  function lsSet(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+  function sameH(a,b){ return SP.norm(a)===SP.norm(b)&&String(a).trim().split(/\s+/).length===String(b).trim().split(/\s+/).length; }
+  /* this phone's pairs first; a pair with nothing in it means "forget the one every phone starts with" */
+  function dictAll(){ var mine=lsGet('bq_dict'); return mine.concat(SEED.filter(function(p){ return !mine.some(function(m){ return sameH(m.h,p.h); }); })).filter(function(p){ return p&&p.h&&p.s; }); }
+  function dictAdd(h,s){
+    h=String(h||'').replace(/\s+/g,' ').trim(); s=String(s||'').replace(/\s+/g,' ').trim();
+    if(!h||!s||h===s||!SP.norm(h)) return false;
+    var d=lsGet('bq_dict').filter(function(p){ return p&&!sameH(p.h,h); }); d.unshift({h:h,s:s}); lsSet('bq_dict',d.slice(0,300)); return true;
+  }
+  function dictDel(h){
+    var d=lsGet('bq_dict').filter(function(p){ return p&&!sameH(p.h,h); });
+    if(SEED.some(function(p){ return sameH(p.h,h); })) d.unshift({h:h,s:''});
+    lsSet('bq_dict',d);
+  }
+  var VOC=(function(){
+    var m={}; (window.CAT||[]).forEach(function(c){ String((c.n||'')+' '+(c.l||'')+' '+(c.f||'')+' '+(c.full||'')).split(/[^\u05D0-\u05EA]+/).forEach(function(w){ if(w.length>=4) m[w]=1; }); });
+    ['ברזים','אסלה','אסלות','כיור','כיורים','אמבטיה','מקלחון','אינטרפוץ','שיפולים','פנלים','מראה','ארון','משטח','דבק','רובה'].forEach(function(w){ m[w]=1; });
+    return Object.keys(m);
+  })();
+  var vLast=null;
+  function vDictDraw(){
+    var d=dictAll();
+    $('#vdn').textContent=d.length?'('+d.length+')':'';
+    $('#vdl').innerHTML=d.map(function(p){ return '<li><span>״'+esc(p.h)+'״ ← ״'+esc(p.s)+'״</span><button type="button" data-forget="'+esc(p.h)+'">לשכוח</button></li>'; }).join('');
+  }
+  $('#vdadd').addEventListener('click',function(){
+    var h=$('#vdh').value, s=$('#vds').value;
+    if(!dictAdd(h,s)){ $('#vdsay').textContent='ממלאים את שתי התיבות: מה הטלפון כותב, ומה צריך להיות.'; return; }
+    $('#vdh').value=''; $('#vds').value=''; $('#vdsay').textContent='נלמד.'; vDictDraw();
+    if(vText.value.trim()) vFill();
+  });
+  function vForget(e){
+    var b=e.target.closest('button'); if(!b) return;
+    if(b.dataset.forget){ dictDel(b.dataset.forget); }
+    else if(b.dataset.keep){ var k=lsGet('bq_keep'); k.unshift(b.dataset.keep); lsSet('bq_keep',k.slice(0,300)); }
+    else return;
+    vDictDraw(); if(vText.value.trim()) vFill();
+  }
+  $('#vdl').addEventListener('click',vForget); $('#vfix').addEventListener('click',vForget);
+  /* when a film is made: remember the names that were sent, and learn from what the salesperson corrected by hand.
+     Only a correction that sounds like what was heard is learned, so choosing another product teaches nothing. */
+  function vLearn(D){
+    var names=lsGet('bq_names'), seen={};
+    (D.items||[]).forEach(function(it){ var w=SP.wordsOnly(it.t); if(w&&w.length<=60) names.unshift(w); });
+    lsSet('bq_names',names.filter(function(n){ var k=SP.norm(n); if(!k||seen[k]) return false; seen[k]=1; return true; }).slice(0,400));
+    if(vLast){
+      if(vLast.items.length===(D.items||[]).length) D.items.forEach(function(it,i){ var h=vLast.items[i], s=SP.wordsOnly(it.t); if(h&&s&&h!==s&&SP.near(h,s)<=0.5) dictAdd(h,s); });
+      if(vLast.fam&&D.fam&&vLast.fam!==D.fam&&SP.near(vLast.fam,D.fam)<=0.34) dictAdd(vLast.fam,D.fam);
+      vLast=null;
+    }
+    vDictDraw();
+  }
+  vDictDraw();
+
+  function nshow(n){ return (+n||0).toLocaleString('he-IL',{maximumFractionDigits:2}); }
+  function vFill(){
+    var dd=SP.applyDict(vText.value,dictAll()), r=SP.parse(dd.text), E=f.elements;
+    vLast={fam:r.fam,items:r.items.map(function(it){ return SP.wordsOnly(it.t); }),dict:dd.used,auto:[]};
+    vLast.auto=SP.fixNames(r.items,lsGet('bq_names'),VOC,lsGet('bq_keep'));
+    if(r.fam){ E.fam.value=r.fam; E.name.value=r.name||''; }
+    if(r.phone) E.phone.value=r.phone;
+    if(r.addr) E.addr.value=r.addr;
+    if(r.work) E.work.value=r.work;
+    if(r.gift) E.gift.value=r.gift.slice(0,80);
+    if(r.note) E.note.value=r.note;
+    if(r.items.length){
+      paperMode=null; paperInfo=null;
+      rows.querySelectorAll('.row').forEach(function(d){ d.remove(); });
+      r.items.forEach(addRow); $('#parsed').hidden=false;
+      $('#totover').value=r.over>0?r.over:'';
+      autoHeroes(r.items);
+    } else if(r.over>0&&rows.querySelector('.row')) $('#totover').value=r.over;
+    if(r.hs){ hsOn.checked=true; if(r.hs.p!=null) hsP.value=r.hs.p; hsStore(); }
+    calc();
+    vRecap(r);
+  }
+  /* what was understood, in words a salesperson can check at a glance, and what is still missing */
+  function vRecap(r){
+    var E=f.elements, fam=E.fam.value.trim(), ph=E.phone.value.trim(), items=readRows(), L=[], miss=[];
+    function li(k,v){ L.push('<li><span class="k">'+k+'</span><span class="v">'+v+'</span></li>'); }
+    li('לקוח',fam?esc(E.name.value.trim()||('משפחת '+fam))+(ph?' · <span class="num">'+esc(ph)+'</span>':''):'<i>לא שמעתי שם</i>');
+    if(!fam) miss.push('שם המשפחה'); if(!ph) miss.push('טלפון');
+    if(r.addr) li('כתובת',esc(r.addr));
+    if(r.work) li('עבודה',esc(r.work));
+    var sum=0;
+    items.forEach(function(it,i){
+      var s=(+it.q||0)*(+it.p||0); sum+=s;
+      li(String(i+1),'<b>'+esc(it.t||'פריט')+'</b><small><span class="num">'+(it.q?nshow(it.q):'?')+'</span> '+esc(it.u||'מ״ר')+' × <span class="num">'+(it.p?nshow(it.p)+' ₪':'?')+'</span>'+(s?' · <span class="num">'+money(s)+'</span>':'')+'</small>');
+      if(!it.p) miss.push('מחיר ל״'+it.t+'״'); if(!it.q) miss.push('כמות ל״'+it.t+'״');
+    });
+    if(!items.length) miss.push('פריטים');
+    if(r.gift) li('מתנה',esc(r.gift));
+    var over=num($('#totover').value);
+    if(items.length) li('סה״כ','<b class="num">'+money(over>0?over:sum)+'</b>'+(over>0&&Math.round(over)!==Math.round(sum)?' <small>במקום <span class="num">'+money(sum)+'</span></small>':''));
+    if(r.hs&&hsOn.checked) li('לחיצת יד','מילה אחרונה <span class="num">'+esc(hsP.value)+'%</span>');
+    $('#vlist').innerHTML=L.join('');
+    var fxs=[];
+    if(vLast){
+      vLast.dict.forEach(function(p){ fxs.push('<span class="fx">״'+esc(p.h)+'״ ← ״'+esc(p.s)+'״<button type="button" data-forget="'+esc(p.h)+'">לשכוח</button></span>'); });
+      vLast.auto.forEach(function(p){ fxs.push('<span class="fx">״'+esc(p.h)+'״ ← ״'+esc(p.s)+'״<button type="button" data-keep="'+esc(p.h)+'">לבטל</button></span>'); });
+    }
+    $('#vfix').innerHTML=fxs.length?'תיקנתי לבד: '+fxs.join(' '):''; $('#vfix').hidden=!fxs.length;
+    var w=$('#vmiss'), parts=[];
+    if(miss.length) parts.push('חסר: '+miss.map(esc).join(', ')+'.');
+    if(r.left.length) parts.push('לא הבנתי: ״'+r.left.map(esc).join('״, ״')+'״.');
+    w.innerHTML=parts.join(' ')+(parts.length?' אומרים שוב, או משלימים בשדות למטה.':''); w.hidden=!parts.length;
+    vSum.hidden=false; vSay(''); vBtn();
+    try{ vSum.scrollIntoView({behavior:'smooth',block:'nearest'}); }catch(e){}
+  }
+  /* the big button under the summary: sends when everything is there, otherwise takes the salesperson to the first thing that is missing */
+  function vFirstMissing(){
+    var E=f.elements; if(!E.fam.value.trim()) return E.fam; if(!E.phone.value.trim()) return E.phone;
+    var rw=rows.querySelectorAll('.row'); if(!rw.length) return vText;
+    for(var i=0;i<rw.length;i++){ var q=rw[i].querySelector('[data-k="q"]'), p=rw[i].querySelector('[data-k="p"]'); if(!num(q.value)) return q; if(!num(p.value)) return p; }
+    return null;
+  }
+  function vBtn(){ $('#vgo').textContent=vFirstMissing()?'להשלים את החסר':'נכון. צור את הסרט האישי'; }
+  f.addEventListener('input',function(){ if(!vSum.hidden) vBtn(); });
+  $('#vgo').addEventListener('click',function(){
+    var el=vFirstMissing();
+    if(el){ try{ el.scrollIntoView({behavior:'smooth',block:'center'}); }catch(e){} try{ el.focus({preventScroll:true}); }catch(e){ el.focus(); } return; }
+    if(f.requestSubmit) f.requestSubmit($('#go')); else $('#go').click();
+  });
+
+  /* ---- 4 · make the link ---- */
+  f.addEventListener('submit',async function(e){
+    e.preventDefault();
+    var fd=new FormData(f);
+    var items=readRows();
+    if(!items.length&&$('#paste').value.trim()){ fillFrom(parseQuote($('#paste').value)); items=readRows(); }
+    var gs=$('#gosay'), go=$('#go');
+    if(!items.length&&!heroes.length){ gs.textContent='קודם מצלמים את הדף, מדביקים אותו או אומרים את ההצעה בקול.'; gs.hidden=false; try{ gs.scrollIntoView({behavior:'smooth',block:'center'}); }catch(x0){} return; }
+    /* the lines came from a printed page and do not add up to that page's own sum: say so once, and send only on a second press */
+    if(paperMode&&!(num($('#totover').value)>0)&&!paperSums(items.reduce(function(a,it){ return a+(it.x||0); },0)).match&&go.dataset.sure!=='1'){
+      gs.textContent='רגע: הסכום כאן לא זהה לסכום שבדף המצולם. בודקים את השורות מול הדף, או לוחצים שוב כדי ליצור את הסרט בכל זאת.'; gs.hidden=false; go.dataset.sure='1'; return; }
+    gs.hidden=true; go.dataset.sure='';
+    var D={v:2,fam:(fd.get('fam')||'').trim(),name:(fd.get('name')||'').trim(),phone:(fd.get('phone')||'').trim(),addr:(fd.get('addr')||'').trim(),
+      work:(fd.get('work')||'').trim(),no:quoteNo(),date:today(),until:plus14(),items:items,heroes:heroes.map(function(h){return {t:h.t,s:h.s,img:h.img};})};
+    var over=num($('#totover').value); if(over>0) D.total=over;
+    if(paperMode){ /* exactly the printed page: its number, its date, its totals */
+      var P=paperSums(items.reduce(function(a,it){return a+(it.x||0);},0));
+      D.pv={sub:P.sub,before:P.before,vp:P.vatP,vat:P.vat,total:P.total}; if(P.disc) D.pv.disc=P.disc;
+      if(!(over>0)) D.total=P.total;
+      if(paperInfo&&paperInfo.no) D.no=paperInfo.no; if(paperInfo&&paperInfo.date) D.date=paperInfo.date; }
+    var note=(fd.get('note')||'').trim(); if(note) D.note=note; var gift=(fd.get('gift')||'').trim(); if(gift) D.gift=gift; var viz=(fd.get('viz')||'').trim(); var vm=viz.match(/\/design\/?#(.+)$/); if(vm) D.viz=vm[1];
+    if(!D.name) D.name='משפחת '+D.fam;
+    /* the handshake rides in the link only when it is on and has something to give */
+    var hsT=over>0?over:(D.total||items.reduce(function(a,it){ return a+(+it.q||0)*(+it.p||0); },0)), hsLw=0;
+    if(hsOn.checked&&hsT>0){ var hp=+hsP.value, hg=hsG.value.trim(); if(hp>0||hg){ D.hs={p:hp,n:+hsN.value,h:+hsH.value}; if(hsTwo.checked) D.hs.two=1; if(hg) D.hs.g=hg; hsLw=HS.plan(hsT,hp,D.hs.n).L; } }
+    $('#go').disabled=true;
+    var code=await encode(D);
+    $('#go').disabled=false;
+    var link=custLink(code);
+    var total=D.total||calc();
+    var msg='שלום משפחת '+D.fam+', תודה שביקרתם היום באולם של סאיג ובניו. הכנו לכם את הבית שלכם: הסרט והצעת המחיר שלכם, כאן:\n'+link+'\nפותחים בטלפון, עם סאונד.'+(D.hs?'\nובסוף הסרט מחכה לכם המלכה. איתה אפשר לדבר על המחיר.':'')+(D.gift?'\n\nויש לכם גם מתנה מאיתנו 🎁\n'+giftLink(code):'');
+    /* inside Claude the customer's own page cannot be linked to. What is sent is the business's film, a link that opens for
+       anyone, with the sum of the quote in words; the full page is shown here, on this screen */
+    var sendFilm=!!(SHARE&&FILM);
+    if(sendFilm){ link=FILM;
+      /* the whole quote goes in the message itself, line by line, under the link to the film */
+      var ql=items.map(function(it,i){ var x=it.x!=null?it.x:lineOf(it.q,it.p,it.d); return (i+1)+'. '+it.t+' · '+nshow(it.q)+' '+(it.u||'מ״ר')+' × '+money2(it.p)+(it.d?' (הנחה '+nshow(it.d)+'%)':'')+' = '+money2(x); });
+      msg='שלום משפחת '+D.fam+', תודה שביקרתם היום באולם של סאיג ובניו. הכנו לכם סרט, כאן:\n'+FILM+'\nפותחים בטלפון, עם סאונד.\n\nהצעת המחיר שלכם'+(D.no?' מספר '+D.no:'')+':\n'+ql.join('\n')
+        +(D.pv?'\n'+(D.pv.disc?'הנחה '+money2(D.pv.disc)+' · ':'')+'לפני מע״מ '+money2(D.pv.before)+' · מע״מ '+D.pv.vp+'% '+money2(D.pv.vat):'')
+        +'\n*סה״כ לתשלום '+money2(total)+'*'+(D.pv?'':' (כולל מע״מ)')+(D.gift?'\n\nויש לכם גם מתנה מאיתנו 🎁 '+D.gift:''); }
+    $('#msg').textContent=msg; $('#link').textContent=link; $('#open').href=link;
+    /* inside Claude the customer's page opens on this same screen, with a way back; a link sent from here would only reach
+       the room, because Claude's address cannot carry a whole quote. So here the film is shown, not sent */
+    if(SHARE){ var op=$('#open'); op.href=insideLink(code); op.removeAttribute('target'); op.textContent='להציג את הסרט וההצעה';
+      op.onclick=function(e){ e.preventDefault(); location.assign(op.getAttribute('href')); };
+      $('#wa').hidden=!sendFilm; $('#copy').hidden=!sendFilm; $('#link').hidden=!sendFilm; $('#inside').hidden=false;
+      if(sendFilm) $('#inside').textContent='בוואטסאפ נשלחים הסרט של סאיג ובניו והצעת המחיר המלאה, שורה אחרי שורה. את הדף האישי מציגים כאן על המסך.'; }
+    $('#wa').href='https://wa.me/'+intl(D.phone)+'?text='+encodeURIComponent(msg);
+    vLearn(D);
+    out.classList.add('on'); out.scrollIntoView({behavior:'smooth',block:'start'});
+    try{ var h=JSON.parse(localStorage.getItem('vq_hist')||'[]'); h.unshift({fam:D.fam,no:D.no,total:total,link:link,code:SHARE?code:undefined,at:D.date,lw:hsLw}); localStorage.setItem('vq_hist',JSON.stringify(h.slice(0,50))); }catch(x){}
+    hist();
+  });
+  $('#copy').addEventListener('click',function(){ var t=$('#link').textContent, b=$('#copy'); try{ navigator.clipboard.writeText(t).then(function(){ b.textContent='הועתק'; setTimeout(function(){ b.textContent='להעתיק קישור'; },1500); }); }catch(e){} });
+  function hist(){ var h=[]; try{ h=JSON.parse(localStorage.getItem('vq_hist')||'[]'); }catch(e){} $('#count').textContent=h.length; $('#hist').innerHTML=h.slice(0,8).map(function(x,i){ return '<div><span>משפחת '+esc(x.fam)+' · '+esc(x.at)+(x.lw?' · מילה אחרונה <b class="num">'+money(x.lw)+'</b>':'')+'</span><span><b class="num">'+money(x.total)+'</b> · <a href="'+esc(SHARE&&x.code?insideLink(x.code):x.link)+'"'+(SHARE&&x.code?'':' target="_blank" rel="noopener"')+'>לפתוח</a> · <button type="button" class="del" data-i="'+i+'" aria-label="למחוק את ההצעה של משפחת '+esc(x.fam)+'">מחיקה</button></span></div>'; }).join(''); }
+  document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('#hist .del'); if(!b) return; var i=+b.dataset.i; var h=[]; try{ h=JSON.parse(localStorage.getItem('vq_hist')||'[]'); }catch(x){} var x=h[i]; if(!x) return;
+    if(b.dataset.sure!=='1'){ b.dataset.sure='1'; b.textContent='בטוח? לחצו שוב'; setTimeout(function(){ if(b.isConnected){ b.dataset.sure=''; b.textContent='מחיקה'; } },3000); return; }
+    h.splice(i,1); try{ localStorage.setItem('vq_hist',JSON.stringify(h)); }catch(x2){} hist(); });
+  hist();
+})();
+</script>
+</body>
+</html>
