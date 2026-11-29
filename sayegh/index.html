@@ -606,7 +606,7 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
   };
   function hsSay(html){ hsBubble.classList.remove('in'); hsBubble.innerHTML='<span>'+html+'</span>'; void hsBubble.offsetWidth; hsBubble.classList.add('in'); }
   function hsThink(deep){ hsSay('<span class="hs-think"><span class="hs-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>'+(deep?'בעל האולם פותח את הפנקס':'בעל האולם חושב')+'</span></span>'); }
-  function hsKey(){ return 'hs_'+String(D.no||'x')+'_'+Math.round(hs.T); }
+  function hsKey(){ return 'sayegh:hs_'+String(D.no||'x')+'_'+Math.round(hs.T); }
   function hsPos(v){ var p=(v-hs.lo)/(hs.T-hs.lo); return Math.max(0,Math.min(1,p)); }
   function hsMax(){ return Math.floor((hs.ask-1)/hs.step)*hs.step; }
   function hsSetOffer(v,typed){

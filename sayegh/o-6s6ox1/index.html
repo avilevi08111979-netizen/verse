@@ -348,6 +348,14 @@ input[type=range]{padding:0;min-height:36px;border:0;background:transparent;acce
   if(z){ void z.offsetWidth; z.classList.add(still?'zl-done':'zl-go'); setTimeout(function(){ z.classList.add('zl-done'); z.classList.remove('zl-go'); },3600); } })();
 (function(){
   var $=function(s){return document.querySelector(s)};
+  /* this business's own memory on the phone: the rooms of all the businesses share one site */
+  var BQ='sayegh:';
+  try{ if(localStorage.getItem(BQ+'vq_hist')==null){
+    var all=JSON.parse(localStorage.getItem('vq_hist')||'[]'), mine=[], rest=[];
+    all.forEach(function(x){ (x&&/\/sayegh\/|C87g5PU1JcQjsPyPcztsAs/.test(String(x.link||''))?mine:rest).push(x); });
+    localStorage.setItem(BQ+'vq_hist',JSON.stringify(mine));
+    if(mine.length) localStorage.setItem('vq_hist',JSON.stringify(rest));
+  } }catch(e){}
   var BASE=new URL(location.protocol==='file:'?'../index.html':'../',location.href).href;   /* on the site: the customers' page sits one folder up, as in Expo's room */
   var SHARE='';      /* when the room lives in a Claude artifact: the artifact's public address. Empty on a site of its own */
   function shareName(inner){ return String(inner).replace(/[-_=&.]/g,function(c){ return '-'+'abcde'.charAt('-_=&.'.indexOf(c)); }); }
@@ -366,7 +374,7 @@ input[type=range]{padding:0;min-height:36px;border:0;background:transparent;acce
   function num(s){ s=String(s==null?'':s).replace(/[^\d.,-]/g,'').replace(/,/g,''); var n=parseFloat(s); return isFinite(n)?n:0; }
   function today(){ var d=new Date(); return d.getDate()+'.'+(d.getMonth()+1)+'.'+d.getFullYear(); }
   function plus14(){ var d=new Date(); d.setDate(d.getDate()+14); return d.getDate()+'.'+(d.getMonth()+1)+'.'+d.getFullYear(); }
-  function quoteNo(){ var d=new Date(), k='bq_no_'+d.getFullYear()+(d.getMonth()+1)+d.getDate(), n=1; try{ n=(+localStorage.getItem(k)||0)+1; localStorage.setItem(k,n); }catch(e){} return (d.getMonth()+1<10?'0':'')+(d.getMonth()+1)+(d.getDate()<10?'0':'')+d.getDate()+'-'+(n<10?'0':'')+n; }
+  function quoteNo(){ var d=new Date(), k=BQ+'bq_no_'+d.getFullYear()+(d.getMonth()+1)+d.getDate(), n=1; try{ n=(+localStorage.getItem(k)||0)+1; localStorage.setItem(k,n); }catch(e){} return (d.getMonth()+1<10?'0':'')+(d.getMonth()+1)+(d.getDate()<10?'0':'')+d.getDate()+'-'+(n<10?'0':'')+n; }
   function intl(p){ var d=String(p||'').replace(/\D/g,''); if(d.indexOf('972')===0) return d; if(d.charAt(0)==='0') d=d.slice(1); return '972'+d; }
 
   /* ---- link encoding: deflate when the browser can, plain otherwise ---- */
@@ -1506,11 +1514,11 @@ input[type=range]{padding:0;min-height:36px;border:0;background:transparent;acce
       :'אף אחד לא סוגר מתחת ל־'+money(L)+'. מי שהציע יותר, סגר ביותר. לחיצת יד מחייבת את האולם עד השעה שכתובה בה.';
   }
   function hsStore(){
-    try{ localStorage.setItem('vq_hs',JSON.stringify({on:hsOn.checked,p:+hsP.value,n:+hsN.value,h:+hsH.value,g:hsG.value.trim(),two:hsTwo.checked})); }catch(e){}
+    try{ localStorage.setItem(BQ+'vq_hs',JSON.stringify({on:hsOn.checked,p:+hsP.value,n:+hsN.value,h:+hsH.value,g:hsG.value.trim(),two:hsTwo.checked})); }catch(e){}
     hsShow();
   }
   (function(){
-    var s=null; try{ s=JSON.parse(localStorage.getItem('vq_hs')||'null'); }catch(e){}
+    var s=null; try{ s=JSON.parse(localStorage.getItem(BQ+'vq_hs')||'null'); }catch(e){}
     if(s&&typeof s==='object'){ hsOn.checked=!!s.on; if(s.p>=0&&s.p<=15) hsP.value=s.p; if([2,3,4].indexOf(s.n)>=0) hsN.value=s.n; if([24,48,72].indexOf(s.h)>=0) hsH.value=s.h; hsG.value=String(s.g||'').slice(0,60); hsTwo.checked=!!s.two; }
   })();
   [hsOn,hsP,hsN,hsH,hsG,hsTwo].forEach(function(el){ el.addEventListener('input',hsStore); el.addEventListener('change',hsStore); });
@@ -1632,16 +1640,16 @@ input[type=range]{padding:0;min-height:36px;border:0;background:transparent;acce
   function lsSet(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
   function sameH(a,b){ return SP.norm(a)===SP.norm(b)&&String(a).trim().split(/\s+/).length===String(b).trim().split(/\s+/).length; }
   /* this phone's pairs first; a pair with nothing in it means "forget the one every phone starts with" */
-  function dictAll(){ var mine=lsGet('bq_dict'); return mine.concat(SEED.filter(function(p){ return !mine.some(function(m){ return sameH(m.h,p.h); }); })).filter(function(p){ return p&&p.h&&p.s; }); }
+  function dictAll(){ var mine=lsGet(BQ+'bq_dict'); return mine.concat(SEED.filter(function(p){ return !mine.some(function(m){ return sameH(m.h,p.h); }); })).filter(function(p){ return p&&p.h&&p.s; }); }
   function dictAdd(h,s){
     h=String(h||'').replace(/\s+/g,' ').trim(); s=String(s||'').replace(/\s+/g,' ').trim();
     if(!h||!s||h===s||!SP.norm(h)) return false;
-    var d=lsGet('bq_dict').filter(function(p){ return p&&!sameH(p.h,h); }); d.unshift({h:h,s:s}); lsSet('bq_dict',d.slice(0,300)); return true;
+    var d=lsGet(BQ+'bq_dict').filter(function(p){ return p&&!sameH(p.h,h); }); d.unshift({h:h,s:s}); lsSet(BQ+'bq_dict',d.slice(0,300)); return true;
   }
   function dictDel(h){
-    var d=lsGet('bq_dict').filter(function(p){ return p&&!sameH(p.h,h); });
+    var d=lsGet(BQ+'bq_dict').filter(function(p){ return p&&!sameH(p.h,h); });
     if(SEED.some(function(p){ return sameH(p.h,h); })) d.unshift({h:h,s:''});
-    lsSet('bq_dict',d);
+    lsSet(BQ+'bq_dict',d);
   }
   var VOC=(function(){
     var m={}; (window.CAT||[]).forEach(function(c){ String((c.n||'')+' '+(c.l||'')+' '+(c.f||'')+' '+(c.full||'')).split(/[^\u05D0-\u05EA]+/).forEach(function(w){ if(w.length>=4) m[w]=1; }); });
@@ -1663,7 +1671,7 @@ input[type=range]{padding:0;min-height:36px;border:0;background:transparent;acce
   function vForget(e){
     var b=e.target.closest('button'); if(!b) return;
     if(b.dataset.forget){ dictDel(b.dataset.forget); }
-    else if(b.dataset.keep){ var k=lsGet('bq_keep'); k.unshift(b.dataset.keep); lsSet('bq_keep',k.slice(0,300)); }
+    else if(b.dataset.keep){ var k=lsGet(BQ+'bq_keep'); k.unshift(b.dataset.keep); lsSet(BQ+'bq_keep',k.slice(0,300)); }
     else return;
     vDictDraw(); if(vText.value.trim()) vFill();
   }
@@ -1671,9 +1679,9 @@ input[type=range]{padding:0;min-height:36px;border:0;background:transparent;acce
   /* when a film is made: remember the names that were sent, and learn from what the salesperson corrected by hand.
      Only a correction that sounds like what was heard is learned, so choosing another product teaches nothing. */
   function vLearn(D){
-    var names=lsGet('bq_names'), seen={};
+    var names=lsGet(BQ+'bq_names'), seen={};
     (D.items||[]).forEach(function(it){ var w=SP.wordsOnly(it.t); if(w&&w.length<=60) names.unshift(w); });
-    lsSet('bq_names',names.filter(function(n){ var k=SP.norm(n); if(!k||seen[k]) return false; seen[k]=1; return true; }).slice(0,400));
+    lsSet(BQ+'bq_names',names.filter(function(n){ var k=SP.norm(n); if(!k||seen[k]) return false; seen[k]=1; return true; }).slice(0,400));
     if(vLast){
       if(vLast.items.length===(D.items||[]).length) D.items.forEach(function(it,i){ var h=vLast.items[i], s=SP.wordsOnly(it.t); if(h&&s&&h!==s&&SP.near(h,s)<=0.5) dictAdd(h,s); });
       if(vLast.fam&&D.fam&&vLast.fam!==D.fam&&SP.near(vLast.fam,D.fam)<=0.34) dictAdd(vLast.fam,D.fam);
@@ -1687,7 +1695,7 @@ input[type=range]{padding:0;min-height:36px;border:0;background:transparent;acce
   function vFill(){
     var dd=SP.applyDict(vText.value,dictAll()), r=SP.parse(dd.text), E=f.elements;
     vLast={fam:r.fam,items:r.items.map(function(it){ return SP.wordsOnly(it.t); }),dict:dd.used,auto:[]};
-    vLast.auto=SP.fixNames(r.items,lsGet('bq_names'),VOC,lsGet('bq_keep'));
+    vLast.auto=SP.fixNames(r.items,lsGet(BQ+'bq_names'),VOC,lsGet(BQ+'bq_keep'));
     if(r.fam){ E.fam.value=r.fam; E.name.value=r.name||''; }
     if(r.phone) E.phone.value=r.phone;
     if(r.addr) E.addr.value=r.addr;
@@ -1803,14 +1811,14 @@ input[type=range]{padding:0;min-height:36px;border:0;background:transparent;acce
     $('#wa').href='https://wa.me/'+intl(D.phone)+'?text='+encodeURIComponent(msg);
     vLearn(D);
     out.classList.add('on'); out.scrollIntoView({behavior:'smooth',block:'start'});
-    try{ var h=JSON.parse(localStorage.getItem('vq_hist')||'[]'); h.unshift({fam:D.fam,no:D.no,total:total,link:link,code:SHARE?code:undefined,at:D.date,lw:hsLw}); localStorage.setItem('vq_hist',JSON.stringify(h.slice(0,50))); }catch(x){}
+    try{ var h=JSON.parse(localStorage.getItem(BQ+'vq_hist')||'[]'); h.unshift({fam:D.fam,no:D.no,total:total,link:link,code:SHARE?code:undefined,at:D.date,lw:hsLw}); localStorage.setItem(BQ+'vq_hist',JSON.stringify(h.slice(0,50))); }catch(x){}
     hist();
   });
   $('#copy').addEventListener('click',function(){ var t=$('#link').textContent, b=$('#copy'); try{ navigator.clipboard.writeText(t).then(function(){ b.textContent='הועתק'; setTimeout(function(){ b.textContent='להעתיק קישור'; },1500); }); }catch(e){} });
-  function hist(){ var h=[]; try{ h=JSON.parse(localStorage.getItem('vq_hist')||'[]'); }catch(e){} $('#count').textContent=h.length; $('#hist').innerHTML=h.slice(0,8).map(function(x,i){ return '<div><span>משפחת '+esc(x.fam)+' · '+esc(x.at)+(x.lw?' · מילה אחרונה <b class="num">'+money(x.lw)+'</b>':'')+'</span><span><b class="num">'+money(x.total)+'</b> · <a href="'+esc(SHARE&&x.code?insideLink(x.code):x.link)+'"'+(SHARE&&x.code?'':' target="_blank" rel="noopener"')+'>לפתוח</a> · <button type="button" class="del" data-i="'+i+'" aria-label="למחוק את ההצעה של משפחת '+esc(x.fam)+'">מחיקה</button></span></div>'; }).join(''); }
-  document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('#hist .del'); if(!b) return; var i=+b.dataset.i; var h=[]; try{ h=JSON.parse(localStorage.getItem('vq_hist')||'[]'); }catch(x){} var x=h[i]; if(!x) return;
+  function hist(){ var h=[]; try{ h=JSON.parse(localStorage.getItem(BQ+'vq_hist')||'[]'); }catch(e){} $('#count').textContent=h.length; $('#hist').innerHTML=h.slice(0,8).map(function(x,i){ return '<div><span>משפחת '+esc(x.fam)+' · '+esc(x.at)+(x.lw?' · מילה אחרונה <b class="num">'+money(x.lw)+'</b>':'')+'</span><span><b class="num">'+money(x.total)+'</b> · <a href="'+esc(SHARE&&x.code?insideLink(x.code):x.link)+'"'+(SHARE&&x.code?'':' target="_blank" rel="noopener"')+'>לפתוח</a> · <button type="button" class="del" data-i="'+i+'" aria-label="למחוק את ההצעה של משפחת '+esc(x.fam)+'">מחיקה</button></span></div>'; }).join(''); }
+  document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('#hist .del'); if(!b) return; var i=+b.dataset.i; var h=[]; try{ h=JSON.parse(localStorage.getItem(BQ+'vq_hist')||'[]'); }catch(x){} var x=h[i]; if(!x) return;
     if(b.dataset.sure!=='1'){ b.dataset.sure='1'; b.textContent='בטוח? לחצו שוב'; setTimeout(function(){ if(b.isConnected){ b.dataset.sure=''; b.textContent='מחיקה'; } },3000); return; }
-    h.splice(i,1); try{ localStorage.setItem('vq_hist',JSON.stringify(h)); }catch(x2){} hist(); });
+    h.splice(i,1); try{ localStorage.setItem(BQ+'vq_hist',JSON.stringify(h)); }catch(x2){} hist(); });
   hist();
 })();
 </script>
