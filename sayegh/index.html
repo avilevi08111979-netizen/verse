@@ -271,6 +271,23 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
 #entry .top .zl{--zlw:clamp(92px,26vw,128px);--zlf:clamp(1.05rem,4.4vw,1.45rem);--zlm:12px}
 #entry.leaving{background:transparent;transition:background .9s ease .2s}
 #entry.leaving .bg,#entry.leaving .bot{transition:opacity .7s ease .15s;opacity:0}
+/* the start button is always on screen: on a phone lying down the screen is short, so the logo and the type
+   follow its height; and if a screen is shorter still, the entry scrolls rather than hiding the button */
+#entry{overflow-y:auto;overscroll-behavior:contain}
+@media (orientation:landscape){
+  #entry .top .zl{--zlw:clamp(40px,15vh,104px);--zlf:clamp(.8rem,4.2vh,1.3rem);--zlm:clamp(4px,1.6vh,12px)}
+  #entry .top{padding-top:calc(clamp(6px,2.4vh,14px) + env(safe-area-inset-top,0px))}
+  #entry .bot{gap:clamp(3px,1.2vh,8px);padding-bottom:calc(clamp(8px,3vh,18px) + env(safe-area-inset-bottom,0px))}
+  #entry h1{font-size:clamp(20px,min(5vw,8vh),40px)}
+  #entry .sub{font-size:clamp(13px,3.6vh,15.5px);max-width:52ch}
+  #entry .big{min-height:clamp(42px,12vh,60px);font-size:clamp(17px,5vh,21px);margin-top:2px}
+  #entry .hint{font-size:12px}
+}
+@media (orientation:landscape) and (max-height:380px){ #entry .hint{display:none} #entry .eyebrow{margin:0} }
+@media (orientation:portrait) and (max-height:620px){
+  #entry .top .zl{--zlw:clamp(64px,16vh,112px);--zlf:clamp(.95rem,3.4vh,1.35rem);--zlm:8px}
+  #entry h1{font-size:clamp(24px,min(8.5vw,6.4vh),40px)}
+}
 </style>
 </head>
 <body>
