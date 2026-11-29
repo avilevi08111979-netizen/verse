@@ -294,7 +294,7 @@ input[type=range]{padding:0;min-height:36px;border:0;background:transparent;acce
     <p style="margin:-4px 0 6px;font-size:14px"><a href="../design/" target="_blank" rel="noopener" style="color:inherit">לפתוח את Design Pro Max ולעצב עם הלקוח ←</a></p></div>
     <label>הערה בהצעה (לא חובה)<textarea name="note" rows="2" style="min-height:60px" placeholder="המחירים כוללים מע״מ. הובלה, פחת חיתוך ואביזרים נקבעים מול נציג האולם."></textarea></label>
     <div class="hsbox" id="hsbox">
-      <label class="chk"><input type="checkbox" id="hsOn"><span><b>לחיצת יד</b><br>המלכה מתמקחת עם הלקוח בסוף הסרט, עד המילה האחרונה שלכם, והוא סוגר בלילה.</span></label>
+      <label class="chk"><input type="checkbox" id="hsOn"><span><b>לחיצת יד</b><br>בעל האולם מהסרט מתמקח עם הלקוח בסוף הסרט, עד המילה האחרונה שלכם, והלקוח סוגר בלילה.</span></label>
       <div class="grid" id="hsSet" hidden>
         <label>המילה האחרונה שלי: עד כמה יורדים מהסכום
           <span class="hsout num" id="hsOut">5%</span>
@@ -306,7 +306,7 @@ input[type=range]{padding:0;min-height:36px;border:0;background:transparent;acce
         <label>מתנה ללוחצי יד (לא חובה)<input id="hsG" maxlength="60" placeholder="למשל: הובלה עד הבית"></label>
         <label class="chk"><input type="checkbox" id="hsTwo"><span>שתי ידיים: המחיר ננעל רק כשגם מי שלא היה באולם לוחץ, מהטלפון שלו.</span></label>
         <p class="hint" id="hsRule"></p>
-        <p class="hint">מה אומרים ללקוח באולם: ״זה המחיר הרשמי. הערב תקבלו את הסרט שלכם, ובתוכו מחכה לכם המלכה. איתה אפשר לדבר על המחיר.״</p>
+        <p class="hint">מה אומרים ללקוח באולם: ״זה המחיר הרשמי. הערב תקבלו את הסרט שלכם, ובתוכו מחכה לכם בעל האולם. איתו אפשר לדבר על המחיר.״</p>
       </div>
     </div>
     <p class="pcheck bad" id="gosay" role="alert" hidden></p>
@@ -1502,7 +1502,7 @@ input[type=range]{padding:0;min-height:36px;border:0;background:transparent;acce
     var over=num($('#totover').value), T=over>0?over:lastTotal, p=+hsP.value, L=T>0?HS.plan(T,p,3).L:0;
     $('#hsOut').textContent=p+'%'+(T>0?'  ·  '+money(L):'');
     $('#hsRule').textContent=!(T>0)?'אחרי שקוראים את ההצעה, יופיע כאן הסכום של המילה האחרונה.'
-      :p===0?(hsG.value.trim()?'המחיר לא זז. המלכה נותנת רק את המתנה, ורק למי שלוחץ יד.':'בלי הנחה ובלי מתנה אין למלכה על מה לדבר, והשולחן לא יופיע בסרט.')
+      :p===0?(hsG.value.trim()?'המחיר לא זז. בעל האולם נותן רק את המתנה, ורק למי שלוחץ יד.':'בלי הנחה ובלי מתנה אין לבעל האולם על מה לדבר, והשולחן לא יופיע בסרט.')
       :'אף אחד לא סוגר מתחת ל־'+money(L)+'. מי שהציע יותר, סגר ביותר. לחיצת יד מחייבת את האולם עד השעה שכתובה בה.';
   }
   function hsStore(){
@@ -1783,7 +1783,7 @@ input[type=range]{padding:0;min-height:36px;border:0;background:transparent;acce
     $('#go').disabled=false;
     var link=custLink(code);
     var total=D.total||calc();
-    var msg='שלום משפחת '+D.fam+', תודה שביקרתם היום באולם של סאיג ובניו. הכנו לכם את הבית שלכם: הסרט והצעת המחיר שלכם, כאן:\n'+link+'\nפותחים בטלפון, עם סאונד.'+(D.hs?'\nובסוף הסרט מחכה לכם המלכה. איתה אפשר לדבר על המחיר.':'')+(D.gift?'\n\nויש לכם גם מתנה מאיתנו 🎁\n'+giftLink(code):'');
+    var msg='שלום משפחת '+D.fam+', תודה שביקרתם היום באולם של סאיג ובניו. הכנו לכם את הבית שלכם: הסרט והצעת המחיר שלכם, כאן:\n'+link+'\nפותחים בטלפון, עם סאונד.'+(D.hs?'\nובסוף הסרט מחכה לכם בעל האולם. איתו אפשר לדבר על המחיר.':'')+(D.gift?'\n\nויש לכם גם מתנה מאיתנו 🎁\n'+giftLink(code):'');
     /* inside Claude the customer's own page cannot be linked to. What is sent is the business's film, a link that opens for
        anyone, with the sum of the quote in words; the full page is shown here, on this screen */
     var sendFilm=!!(SHARE&&FILM);

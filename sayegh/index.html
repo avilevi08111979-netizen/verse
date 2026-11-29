@@ -327,23 +327,23 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
       </div>
       <p class="meta">סאיג ובניו · אולם תצוגה<br>הגביש 3, נוף הגליל<br><span class="num">04-6564596</span></p>
     </div>
-    <span class="demo">הדגמה · cinemacome</span>
+    
   </header>
   <button type="button" class="hs-tease" id="hsTease" hidden></button>
 
   <section class="who" aria-label="פרטי הלקוח" id="who"></section>
   <section class="items" aria-label="הפריטים" id="items"></section>
   <section class="total" aria-label="סיכום" id="total"></section>
-  <section class="hs" id="hs" aria-label="השולחן של המלכה" hidden>
+  <section class="hs" id="hs" aria-label="השולחן של בעל האולם" hidden>
     <div class="hs-stage">
-      <div class="hs-arch" id="hsArch"><div class="hs-fig" role="img" aria-label="מלכת השיש, מתוך הסרט"></div></div>
-      <div class="hs-talk"><p class="hs-who">מלכת השיש</p><div class="hs-bubble" id="hsBubble" aria-live="polite"></div></div>
+      <div class="hs-arch" id="hsArch"><div class="hs-fig" role="img" aria-label="בעל האולם, מתוך הסרט"></div></div>
+      <div class="hs-talk"><p class="hs-who">בעל האולם</p><div class="hs-bubble" id="hsBubble" aria-live="polite"></div></div>
     </div>
     <div class="hs-meta"><p class="hs-tok" id="hsTok"></p><button type="button" class="hs-link" id="hsReset" hidden>להתחיל מחדש</button></div>
 
     <div class="hs-bid" id="hsBid">
       <div class="hs-track" id="hsTrack">
-        <div class="hs-flag"><b dir="rtl">המלכה · <span class="num" id="hsFlagV"></span></b></div>
+        <div class="hs-flag"><b dir="rtl">בעל האולם · <span class="num" id="hsFlagV"></span></b></div>
         <i class="hs-stem"></i>
         <div class="hs-rail"><div class="hs-fill"></div><div class="hs-zone"></div></div>
         <input type="range" id="hsSlide" aria-label="ההצעה שלכם">
@@ -574,12 +574,12 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
   var HSL={
     open:'המחיר שקיבלתם באולם הוא המחיר הרשמי. אצלי אפשר להציע.',
     insult:function(A){ return 'בסכום הזה אני לא מכסה אפילו את הדבק. אבל באתי לסגור: '+hsM(A)+'.'; },
-    far:function(r,A){ return r===1?'רחוק מדי. אני יורדת ל־'+hsM(A)+'.':r===2?'פתחתי את הפנקס של בעל הבית. יש לי רשות לרדת עוד: '+hsM(A)+'.':'עוד צעד מהצד שלי: '+hsM(A)+'.'; },
-    near:function(r,A){ return r===1?'קרוב. '+hsM(A)+', וסוגרים.':r===2?'כמעט שם. בעל הבית מרשה לי '+hsM(A)+'.':'עוד קצת. '+hsM(A)+'.'; },
-    deal:function(O,i){ return i%2?hsM(O)+'? יש עסקה.':'על '+hsM(O)+' אני לוחצת יד.'; },
-    final:function(L){ return hsM(L)+'. זו המילה האחרונה שלי. מתחתיה גם בעל הבית לא יורד.'; },
+    far:function(r,A){ return r===1?'רחוק מדי. אני יורד ל־'+hsM(A)+'.':r===2?'פתחתי את הפנקס. אני יכול לרדת עוד: '+hsM(A)+'.':'עוד צעד מהצד שלי: '+hsM(A)+'.'; },
+    near:function(r,A){ return r===1?'קרוב. '+hsM(A)+', וסוגרים.':r===2?'כמעט שם. אני מוכן לרדת ל־'+hsM(A)+'.':'עוד קצת. '+hsM(A)+'.'; },
+    deal:function(O,i){ return i%2?hsM(O)+'? יש עסקה.':'על '+hsM(O)+' אני לוחץ יד.'; },
+    final:function(L){ return hsM(L)+'. זו המילה האחרונה שלי. מתחתיה אני לא יורד.'; },
     take:function(A){ return hsM(A)+'. מחיר טוב לשני הצדדים. יד?'; },
-    fixed:function(g){ return 'המחיר הזה לא זז, ואני אומרת את זה ישר. מה שכן: '+esc(g)+', עליי, למי שלוחץ יד.'; },
+    fixed:function(g){ return 'המחיר הזה לא זז, ואני אומר את זה ישר. מה שכן: '+esc(g)+', עליי, למי שלוחץ יד.'; },
     stand:function(A,left){ return hsM(A)+'. זה המחיר שלי כרגע. '+(left===1?'נשארה לכם הצעה אחת.':'אפשר להציע שוב.'); },
     again:'בבקשה. אני כאן.',
     half:'יד אחת יש. חסרה היד של מי שלא היה באולם.',
@@ -588,7 +588,7 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
     gone:'לחיצת היד שלנו פגה, והמחיר חזר למחיר הרשמי. אפשר לבקש מהאולם הצעה חדשה.'
   };
   function hsSay(html){ hsBubble.classList.remove('in'); hsBubble.innerHTML='<span>'+html+'</span>'; void hsBubble.offsetWidth; hsBubble.classList.add('in'); }
-  function hsThink(deep){ hsSay('<span class="hs-think"><span class="hs-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>'+(deep?'המלכה פותחת את הפנקס של בעל הבית':'המלכה חושבת')+'</span></span>'); }
+  function hsThink(deep){ hsSay('<span class="hs-think"><span class="hs-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>'+(deep?'בעל האולם פותח את הפנקס':'בעל האולם חושב')+'</span></span>'); }
   function hsKey(){ return 'hs_'+String(D.no||'x')+'_'+Math.round(hs.T); }
   function hsPos(v){ var p=(v-hs.lo)/(hs.T-hs.lo); return Math.max(0,Math.min(1,p)); }
   function hsMax(){ return Math.floor((hs.ask-1)/hs.step)*hs.step; }
@@ -653,7 +653,7 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
   }
   function hsSecondDo(){ if(!hs||hs.mode!=='half') return; hs.hands=2; hs.mode='sealed'; hsSay(HSL.sealed(hs.gift)); hsSave(); hsDraw(); }
   function hsMsg(){
-    return 'שלום, '+(D.name||'משפחת '+D.fam)+'. ראיתי את הסרט, ו'+(hs.two?'שנינו לחצנו יד':'לחצנו יד')+' עם המלכה על '+money(hs.price)+' להצעת מחיר'+(D.no?' מספר '+D.no:'')+
+    return 'שלום, '+(D.name||'משפחת '+D.fam)+'. ראיתי את הסרט, ו'+(hs.two?'שנינו לחצנו יד':'לחצנו יד')+' עם בעל האולם על '+money(hs.price)+' להצעת מחיר'+(D.no?' מספר '+D.no:'')+
       (hs.price<hs.T?' (במקום '+money(hs.T)+')':'')+(hs.gift?', כולל '+hs.gift:'')+'. לחיצת היד שמורה עד '+hsWhen(hs.deadline)+'. אני רוצה לאשר את ההזמנה.';
   }
   /* the hold: a ring that closes while the finger stays, and two halves of a seal that meet */
@@ -719,7 +719,7 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
       $('#hsSend').hidden=!self; $('#hsTogether').hidden=!self||hs.together;
       if(self){
         var link=pageLink((code?'q='+code+'&':'')+'k='+hsCode());
-        $('#hsSend').href='https://wa.me/?text='+encodeURIComponent('לחצתי יד עם המלכה של סאיג ובניו על '+money(hs.price)+(hs.price<hs.T?' במקום '+money(hs.T):'')+(hs.gift?', כולל '+hs.gift:'')+
+        $('#hsSend').href='https://wa.me/?text='+encodeURIComponent('לחצתי יד עם בעל האולם של סאיג ובניו על '+money(hs.price)+(hs.price<hs.T?' במקום '+money(hs.T):'')+(hs.gift?', כולל '+hs.gift:'')+
           '. המחיר שמור לנו עד '+hsWhen(hs.deadline)+'. הסרט וההצעה כאן, וחסרה רק היד שלך:\n'+link);
       }
       $('#hsWa').hidden=!full; if(full) $('#hsWa').href='https://wa.me/'+(hs.demo?'':WA_BIZ)+'?text='+encodeURIComponent(hsMsg());
@@ -732,7 +732,7 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
       $('#hsGoneT').innerHTML='לחיצת היד על '+hsM(hs.price)+' הייתה שמורה עד '+esc(hsWhen(hs.deadline))+'.';
       $('#hsGoneWa').href='https://wa.me/'+(hs.demo?'':WA_BIZ)+'?text='+encodeURIComponent('שלום, '+(D.name||'משפחת '+D.fam)+'. ראיתי את הסרט. לחיצת היד שלנו על '+money(hs.price)+' להצעת מחיר'+(D.no?' מספר '+D.no:'')+' פגה. אפשר לקבל הצעה חדשה?');
     }
-    var tz=m==='talk'?'המלכה מחכה לכם למטה. איתה אפשר לדבר על המחיר.':shaking?'המלכה מושיטה לכם יד, למטה.':m==='half'?(hs.via==='partner'?'יד אחת כבר לחצה. חסרה רק היד שלך, למטה.':'יד אחת מתוך שתיים. חסרה היד השנייה.'):m==='sealed'?'לחצתם יד על '+money(hs.price)+'.':'';
+    var tz=m==='talk'?'בעל האולם מחכה לכם למטה. איתו אפשר לדבר על המחיר.':shaking?'בעל האולם מושיט לכם יד, למטה.':m==='half'?(hs.via==='partner'?'יד אחת כבר לחצה. חסרה רק היד שלך, למטה.':'יד אחת מתוך שתיים. חסרה היד השנייה.'):m==='sealed'?'לחצתם יד על '+money(hs.price)+'.':'';
     hsTease.hidden=!tz; hsTease.textContent=tz;
     if(m==='sealed') ap.hidden=true;
     else if(m==='gone'){ ap.hidden=false; ap.innerHTML=hsApprove; ap.classList.add('go'); }
@@ -831,7 +831,7 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
     if(which==='quote') window.scrollTo(0,0);
   }
   function playFilm(){
-    show('film'); setSrc(false); tap.hidden=true; ded.classList.remove('on');
+    v2hide(); show('film'); setSrc(false); tap.hidden=true; ded.classList.remove('on');
     try{ v.currentTime=0; }catch(e){}
     tryPlay();
     skip.classList.remove('on'); clearTimeout(skipTimer);
@@ -851,7 +851,41 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
   });
 
   /* never swap the film file while it is on screen: iPhone stalls on a mid-play swap. The film keeps playing, fitted to the new shape; the right version is picked on the next start. */
-  var onOrient=function(){ if(film.hidden) setSrc(false); };
+  /* the phone turned while the film plays: the version that fits the screen takes over, with no pause.
+     The sound stays on the film that started (an iPhone pauses a film that is unmuted without a tap);
+     a silent copy in the other shape plays in step with it and is shown in its place. */
+  var v2=null, v2k=null, v2raf=0;
+  function v2hide(){ if(v2){ v2.style.opacity='0'; try{ v2.pause(); }catch(e){} } cancelAnimationFrame(v2raf); v2raf=0; }
+  function v2sync(){
+    v2raf=0; if(!v2) return;
+    if(film.hidden || v.ended){ v2hide(); return; }
+    var mine=want()===v2k;
+    if(!mine){ v2.style.opacity='0'; try{ v2.pause(); }catch(e){} return; }
+    if(v.paused){ try{ v2.pause(); }catch(e){} }
+    else if(v2.paused && v2.readyState>=2){ var p=v2.play(); if(p&&p.catch) p.catch(function(){}); }
+    var d=v2.currentTime-v.currentTime;
+    if(Math.abs(d)>0.4 && v2.readyState>=1){ try{ v2.currentTime=Math.min(v.currentTime+0.12,(v2.duration||1e9)-0.2); }catch(e){} v2.playbackRate=1; }
+    else v2.playbackRate=Math.max(0.9,Math.min(1.1,1-d*0.8));
+    if(Math.abs(d)<0.09 && v2.readyState>=3) v2.style.opacity='1';
+    v2raf=requestAnimationFrame(v2sync);
+  }
+  function liveSwap(){
+    var k=want();
+    if(k===cur){ v2hide(); return; }
+    if(!v2){
+      v2=document.createElement('video'); v2.muted=true; v2.defaultMuted=true; v2.setAttribute('muted','');
+      v2.playsInline=true; v2.setAttribute('playsinline',''); v2.setAttribute('webkit-playsinline',''); v2.preload='auto';
+      v2.setAttribute('aria-hidden','true'); v2.tabIndex=-1;
+      v2.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;opacity:0;transition:opacity .2s;pointer-events:none;z-index:1';
+      v.parentNode.insertBefore(v2,v.nextSibling);
+    }
+    if(v2k!==k){ v2k=k; v2.style.opacity='0'; v2.poster=POSTER[k]; v2.src=SRC[k]; v2.load(); }
+    var go2=function(){ try{ v2.currentTime=Math.min(v.currentTime+0.12,(v2.duration||1e9)-0.2); }catch(e){} if(!v.paused){ var p=v2.play(); if(p&&p.catch) p.catch(function(){}); } };
+    if(v2.readyState>=1) go2(); else v2.addEventListener('loadedmetadata',go2,{once:true});
+    if(!v2raf) v2raf=requestAnimationFrame(v2sync);
+  }
+  var onOrient=function(){ if(film.hidden) setSrc(false); else liveSwap(); };
+  v.addEventListener('play',function(){ if(v2 && want()===v2k && !v2raf) v2raf=requestAnimationFrame(v2sync); });
   if(mq.addEventListener) mq.addEventListener('change',onOrient); else if(mq.addListener) mq.addListener(onOrient);
 
   var wasPlaying=false;
