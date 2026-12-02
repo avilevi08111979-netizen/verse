@@ -1,0 +1,1158 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>א.מגדוב קרמיקה · 200 מיליון שנה</title>
+<meta name="description" content="״200 מיליון שנה, בשביל צעד אחד״, קונספט בלתי רשמי לא.מגדוב קרמיקה: סרט קצר באולם שנבנה סביבכם, ואתר שממשיך בתוכו.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;700&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<script>
+/* zibo · safe seeking for every film on the page.
+   Some connections can't stream a video in byte ranges. On those, setting currentTime throws the film back to 0:00
+   (or leaves it stuck). This layer makes every video seek only where the stream can reach; when it can't, it holds
+   the frame, downloads a full copy once, swaps to it, and lands exactly where the viewer asked. Never back to the start. */
+(function(){
+  'use strict';
+  var MP=window.HTMLMediaElement&&HTMLMediaElement.prototype;
+  if(!MP||MP.__ziboSafe) return;
+  var CT=Object.getOwnPropertyDescriptor(MP,'currentTime'), SRC=Object.getOwnPropertyDescriptor(MP,'src'),
+      CSRC=Object.getOwnPropertyDescriptor(MP,'currentSrc'), PAUSED=Object.getOwnPropertyDescriptor(MP,'paused');
+  if(!CT||!CT.set||!SRC||!SRC.set) return;
+  MP.__ziboSafe=1;
+  var play0=MP.play, pause0=MP.pause, load0=MP.load, fast0=MP.fastSeek;
+  var S=new WeakMap(), blobs={}, orig={}, inflight={}, range={};
+  function isV(v){ return typeof HTMLVideoElement!=='undefined' && v instanceof HTMLVideoElement; }
+  function st(v){ var s=S.get(v); if(!s){ s={pend:null,want:false,swapping:false,intent:0,last:0,restores:0}; S.set(v,s); } return s; }
+  function rawT(v){ return CT.get.call(v); }
+  function setRaw(v,t){ try{ CT.set.call(v,t); }catch(e){} }
+  function cur(v){ var u=CSRC.get.call(v)||SRC.get.call(v)||''; return orig[u]||u; }
+  function local(u){ return /^(blob:|data:)/.test(u||''); }
+  function abs(u){ try{ return new URL(u,location.href).href; }catch(e){ return u; } }
+  function canSeek(v,t){ try{ var r=v.seekable; for(var i=0;i<r.length;i++){ if(t>=r.start(i)-0.05 && t<=r.end(i)+0.05) return true; } }catch(e){} return false; }
+  function probe(u){ /* does the server stream in byte ranges? a 2-byte question, asked once per film */
+    if(local(u)||range[u]!==undefined) return; range[u]=null;
+    try{ var c=new AbortController(); fetch(u,{headers:{Range:'bytes=0-1'},cache:'no-store',signal:c.signal})
+      .then(function(r){ range[u]=(r.status===206); try{c.abort();}catch(e){} }).catch(function(){ range[u]=undefined; }); }catch(e){ range[u]=undefined; }
+  }
+  function full(u){
+    if(blobs[u]) return Promise.resolve(blobs[u]);
+    if(inflight[u]) return inflight[u];
+    return inflight[u]=fetch(u).then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.blob(); })
+      .then(function(b){ var o=URL.createObjectURL(b); blobs[u]=o; orig[o]=u; delete inflight[u]; return o; })
+      .catch(function(e){ delete inflight[u]; throw e; });
+  }
+  /* a quiet spinner on the film while it waits */
+  var spin=null, waiting=0;
+  function spinner(on){
+    waiting=Math.max(0,waiting+(on?1:-1));
+    if(!spin){ if(!document.body) return; spin=document.createElement('div'); spin.setAttribute('aria-hidden','true');
+      spin.style.cssText='position:fixed;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:#fff;z-index:2147483646;pointer-events:none;opacity:0;transition:opacity .3s';
+      try{ spin.animate([{transform:'rotate(0)'},{transform:'rotate(360deg)'}],{duration:900,iterations:Infinity}); }catch(e){}
+      document.body.appendChild(spin); }
+    spin.style.opacity=waiting>0?'1':'0';
+  }
+  function swapTo(v,blobUrl){
+    var s=st(v); if(s.swapping) return;
+    var t=(s.pend!=null)?s.pend:rawT(v), rate=v.playbackRate;
+    s.swapping=true; s.intent=Date.now();
+    SRC.set.call(v,blobUrl);
+    v.addEventListener('loadedmetadata',function f(){ v.removeEventListener('loadedmetadata',f);
+      var tt=(s.pend!=null)?s.pend:t; setRaw(v,tt); s.last=tt; s.pend=null; s.swapping=false; s.intent=Date.now();
+      try{ v.playbackRate=rate; }catch(e){}
+      spinner(false);
+      if(s.want){ s.want=false; var p=play0.call(v); if(p&&p.catch) p.catch(function(){}); }
+    });
+  }
+  function hold(v,t){ /* the stream can't reach t: keep this frame, fetch the whole film once, then land on t */
+    var s=st(v), u=cur(v);
+    if(s.pend!=null){ s.pend=t; return; }
+    s.pend=t; s.want=!PAUSED.get.call(v); pause0.call(v); spinner(true);
+    full(u).then(function(o){ swapTo(v,o); }).catch(function(){
+      var tt=s.pend; s.pend=null; spinner(false); setRaw(v,tt); s.last=tt;   /* could not download: fall back to the plain seek */
+      if(s.want){ s.want=false; var p=play0.call(v); if(p&&p.catch) p.catch(function(){}); }
+    });
+  }
+  function seek(v,t){
+    var s=st(v); t=+t; s.intent=Date.now(); s.restores=0;
+    if(!(t>=0)||!isV(v)) return setRaw(v,t);
+    if(s.pend!=null){ s.pend=t; return; }                         /* still waiting: just retarget */
+    var u=cur(v);
+    if(v.readyState<1||local(u)||range[u]===true||canSeek(v,t)){ setRaw(v,t); s.last=t; return; }
+    if(blobs[u]){ s.pend=t; s.want=!PAUSED.get.call(v); pause0.call(v); spinner(true); return swapTo(v,blobs[u]); }
+    if(t<0.05){ setRaw(v,0); s.last=0; return; }                   /* back to the top: the stream can always do that */
+    if(Math.abs(rawT(v)-t)<0.35){ return; }                        /* a frame-exact nudge the stream can't do: stay put */
+    hold(v,t);
+  }
+  Object.defineProperty(MP,'currentTime',{configurable:true,enumerable:CT.enumerable,
+    get:function(){ var s=S.get(this); return (s&&s.pend!=null)?s.pend:rawT(this); },
+    set:function(t){ seek(this,t); }});
+  Object.defineProperty(MP,'paused',{configurable:true,enumerable:PAUSED.enumerable,
+    get:function(){ var s=S.get(this); return (s&&(s.pend!=null||s.swapping))?!s.want:PAUSED.get.call(this); }});
+  Object.defineProperty(MP,'src',{configurable:true,enumerable:SRC.enumerable,
+    get:function(){ var u=SRC.get.call(this); return orig[u]||u; },
+    set:function(u){ var a=abs(u), b=blobs[a], s=st(this); s.intent=Date.now(); s.last=0; s.pend=null;
+      if(s.swapping){ s.swapping=false; spinner(false); }
+      SRC.set.call(this,b||u); }});
+  if(CSRC&&CSRC.get) Object.defineProperty(MP,'currentSrc',{configurable:true,enumerable:CSRC.enumerable,
+    get:function(){ var u=CSRC.get.call(this); return orig[u]||u; }});
+  MP.play=function(){ var s=S.get(this);
+    if(s&&(s.pend!=null||s.swapping)){ s.want=true; return Promise.resolve(); }
+    if(this.ended) st(this).intent=Date.now();
+    return play0.apply(this,arguments); };
+  MP.pause=function(){ var s=S.get(this); if(s&&(s.pend!=null||s.swapping)) s.want=false; return pause0.apply(this,arguments); };
+  MP.load=function(){ var s=st(this); s.intent=Date.now(); s.last=0;
+    var a=SRC.get.call(this); if(orig[a] && this.querySelector && this.querySelector('source')) this.removeAttribute('src');   /* let <source> pick again */
+    return load0.apply(this,arguments); };
+  if(fast0) MP.fastSeek=function(t){ seek(this,t); };
+  /* watch every film: learn the server, and undo any jump back the viewer didn't ask for */
+  document.addEventListener('loadedmetadata',function(e){ var v=e.target; if(isV(v)) probe(cur(v)); },true);
+  document.addEventListener('loadstart',function(e){ var v=e.target; if(isV(v)){ var s=st(v); if(!s.swapping){ s.intent=Date.now(); s.last=0; } } },true);
+  document.addEventListener('timeupdate',function(e){ var v=e.target; if(!isV(v)||v.loop) return; var s=st(v);
+    if(s.pend!=null||s.swapping) return; var t=rawT(v);
+    if(Date.now()-s.intent<1500||v.ended){ s.last=t; return; }
+    if(s.last>3 && t<s.last-2.5 && s.restores<2){ s.restores++; var back=s.last; s.intent=Date.now();
+      if(canSeek(v,back)) setRaw(v,back); else hold(v,back); return; }
+    if(t>=s.last) s.restores=0; s.last=t; },true);
+  window.__ziboSafe={raw:function(v,t){ setRaw(v,t); }, state:function(v){ return S.get(v)||null; }, range:range, blobs:blobs};
+})();
+
+</script>
+<style>
+/* Layout: one dark hall. Landscape = centre screen + two hinged walls that rise during the film (0:13 left = 2222, 0:58 right = 2422),
+   fold flat at the release (1:04), return for the builders (1:23), and end as two windows. After the film the hall stays and becomes the site:
+   past on the left wall, present in the centre, tomorrow on the right; a swipe turns the hall. Portrait = vertical film, then a vertical page.
+   Single dark look by choice: a cinema is dark. Hall copied 1:1 from KATA; palette tokens in Osem gold. */
+:root{
+  --night:#0E1013; --deep:#151a1f; --panel:#12161a; --stone:#F2EFE9; --mist:#A7ABB1; --brass:#E2A93B; --light:#FFDA8F; --line:rgba(226,169,59,.38);
+  --he:"Heebo","Assistant","Arial Hebrew",Arial,sans-serif; --la:"Jost","Futura","Century Gothic","Heebo",sans-serif;
+  --gl:40 55 80; --gc:120 100 70; --gr:200 160 100; --fs:1; --siteFs:15px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--night);color:var(--stone);overflow:hidden;font-family:var(--he);font-weight:300;-webkit-font-smoothing:antialiased}
+button,a,input,textarea{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+img{max-width:100%;display:block}
+:focus-visible{outline:2px solid var(--light);outline-offset:3px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[hidden]{display:none!important}
+.la{font-family:var(--la);letter-spacing:.08em}
+
+/* ---------- app frame (rotated as a whole when the viewer asks for the hall with rotation lock on) ---------- */
+#app{position:fixed;left:0;top:0;width:100vw;height:100vh;overflow:hidden;background:var(--night)}
+.forced #app{transform-origin:0 0;transform:translateX(100vw) rotate(90deg)}
+
+/* ---------- film ---------- */
+#v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;z-index:1}
+.flat #v{object-fit:contain}
+.theater #v{inset:auto;left:0;bottom:0;width:4px;height:4px;opacity:.01;pointer-events:none;z-index:0}
+.siteMode #v{visibility:hidden}
+
+/* ---------- the hall ---------- */
+#hall{position:absolute;inset:0;display:none;z-index:2;overflow:hidden}
+.theater.filmMode #hall,.theater.entryMode #hall{display:block}
+#room{position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(60% 46% at 50% -8%, rgb(var(--gc) / .45), transparent 70%),
+  radial-gradient(60% 40% at 50% 108%, rgb(var(--gc) / .32), transparent 72%),
+  radial-gradient(36% 80% at -4% 50%, rgb(var(--gl) / .5), transparent 75%),
+  radial-gradient(36% 80% at 104% 50%, rgb(var(--gr) / .5), transparent 75%),
+  var(--night);transition:background .4s linear}
+.scene{position:absolute;inset:0;perspective:var(--p,700px);perspective-origin:50% 50%}
+.rig{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;transition:transform .95s cubic-bezier(.7,0,.2,1)}
+.scr,.wall,.ghost{position:absolute;background:#000;backface-visibility:hidden}
+.scr{box-shadow:0 0 0 1px rgba(11,10,9,.8),0 0 40px rgb(var(--gc) / .25)}
+.scr canvas,.wall canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.wall{overflow:hidden;box-shadow:0 0 0 1px rgba(11,10,9,.8);transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+#wL{transform-origin:100% 50%;box-shadow:0 0 0 1px rgba(11,10,9,.8),0 0 40px rgb(var(--gl) / .3)}
+#wR{transform-origin:0 50%;box-shadow:0 0 0 1px rgba(11,10,9,.8),0 0 40px rgb(var(--gr) / .3)}
+.wall img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}
+.wall canvas{opacity:0;transition:opacity .5s ease}
+.wall[data-show="era"] img.era,.wall[data-show="end"] img.end,.wall[data-show="pano"] canvas{opacity:1}
+.ghost{background:transparent;border:1px solid var(--line);opacity:.55;transition:opacity .6s,transform .95s cubic-bezier(.7,0,.2,1)}
+#gL{transform-origin:100% 50%}#gR{transform-origin:0 50%}
+.ghost.gone{opacity:0}
+.corner{position:absolute;left:0;top:0;display:block;transform-origin:0 0;backface-visibility:visible;opacity:0;transition:opacity .5s}
+.corner.on{opacity:1}
+#bg{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .6s;filter:brightness(.82) saturate(1.05);pointer-events:none}
+#bg.on{opacity:1}
+#wT{transform-origin:50% 100%;box-shadow:0 0 0 1px rgba(11,10,9,.8),0 0 40px rgb(var(--gc) / .25)}
+#wB{transform-origin:50% 0;box-shadow:0 0 0 1px rgba(11,10,9,.8),0 0 40px rgb(var(--gc) / .25)}
+#seats{position:absolute;left:0;right:0;bottom:0;height:var(--seatH,14px);pointer-events:none;
+  background:radial-gradient(44% 100% at 50% 100%, rgba(4,3,3,.92) 96%, transparent 100%) 0 100%/var(--seatW,80px) 100% repeat-x}
+.still .rig,.still .wall,.still .wall img,.still .wall canvas,.still .ghost,.still #room{transition:none!important}
+
+/* ---------- film controls ---------- */
+#fui{position:absolute;inset:0;z-index:6;pointer-events:none;display:none}
+.filmMode #fui{display:block}
+#fui .bar{position:absolute;left:0;right:0;display:flex;align-items:center;gap:8px;padding:10px 14px;pointer-events:auto;transition:opacity .35s}
+#fui .top{top:0;justify-content:space-between;background:linear-gradient(rgba(14,16,19,.75),rgba(14,16,19,0))}
+#fui .bot{bottom:0;padding-right:min(210px,40vw)!important;background:linear-gradient(rgba(14,16,19,0),rgba(14,16,19,.8));direction:ltr;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+#fui.off .bar{opacity:0;pointer-events:none}
+.lgs{width:78px;color:#fff;opacity:.92}
+.lgs svg{width:100%;height:auto;display:block}
+.ctl{display:flex;gap:8px;align-items:center}
+.ic{min-width:44px;min-height:44px;border-radius:999px;border:1px solid rgba(226,169,59,.55);background:rgba(14,16,19,.62);display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 12px;font-size:.92rem;font-weight:400;white-space:nowrap}
+.ic svg{width:18px;height:18px}
+.tt{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--la);font-size:.8rem;letter-spacing:.06em;min-width:84px;color:#e9e4da}
+#scrub{flex:1;accent-color:var(--brass);height:36px;min-width:60px}
+#cap{position:absolute;left:50%;top:64px;transform:translateX(-50%);z-index:7;pointer-events:none;max-width:80%}
+#cap span{display:inline-block;background:rgba(14,16,19,.88);color:#fff;font-size:.95rem;padding:5px 12px;border-radius:6px}
+#aiNote{position:absolute;z-index:7;inset-inline-end:12px;bottom:calc(64px + env(safe-area-inset-bottom,0px));background:rgba(14,16,19,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(242,239,233,.14);color:#f2efe9;font-size:.7rem;letter-spacing:.02em;padding:3px 10px;border-radius:999px;pointer-events:none;opacity:0;transition:opacity .5s ease}
+#aiNote.on{opacity:.75}
+#finInfo{position:absolute;z-index:5;left:50%;transform:translateX(-50%);text-align:center;pointer-events:none;opacity:0;transition:opacity .6s ease;display:none;white-space:pre}
+.theater.filmMode #finInfo{display:block}
+#finInfo.on{opacity:1}
+#finInfo.on a{pointer-events:auto}
+#finInfo p{margin:0;line-height:1.35;text-shadow:0 1px 3px rgba(0,0,0,.9)}
+#finInfo .l1{color:#F3E5C8;font-weight:500;direction:rtl}
+#finInfo .l2{color:#E6DFD3;font-variant-numeric:tabular-nums;margin-top:.15em}
+#finInfo a{color:#F3E5C8;text-decoration:underline;text-underline-offset:3px}
+#turnHint{position:absolute;left:50%;top:70px;transform:translateX(-50%);z-index:7;display:none;align-items:center;gap:8px;background:rgba(14,16,19,.82);border:1px solid var(--line);color:var(--light);border-radius:999px;padding:8px 14px;font-size:.92rem;white-space:nowrap}
+.portrait.filmMode:not(.forced) #turnHint.show{display:inline-flex}
+#turnHint svg{width:18px;height:18px}
+
+/* ---------- entry ---------- */
+#entry{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:var(--night) center/cover no-repeat;background-image:linear-gradient(rgba(14,16,19,.55),rgba(14,16,19,.9)),url("m/entry_h.jpg");overflow:auto}
+.portrait #entry{background-image:linear-gradient(rgba(14,16,19,.5),rgba(14,16,19,.9)),url("m/entry_v.jpg")}
+#entry .wrap{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:24px;max-width:640px}
+#entry .lg{width:150px;color:#fff}#entry .lg svg{width:100%;height:auto;display:block}
+#entry h1{font-weight:300;font-size:clamp(1.4rem,3.4vw,2.1rem);line-height:1.3;margin:4px 0 0;text-wrap:balance}
+#entry .sub{margin:0;color:#d9d4ca;font-size:1rem}
+#start{min-height:54px;padding:0 30px;border-radius:999px;border:1px solid var(--brass);background:var(--brass);color:var(--night);font-weight:600;font-size:1.1rem}
+#start:hover{background:var(--light)}
+#entry .alt{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+#entry .alt button{background:none;border:0;color:var(--mist);text-decoration:underline;text-underline-offset:4px;padding:8px;min-height:44px}
+#entry .ai{font-size:.85rem;color:#e2ddd3;background:rgba(14,16,19,.75);padding:6px 12px;border-radius:6px;margin:0}
+#entry .rot{display:none;align-items:center;gap:8px;font-size:.9rem;color:var(--light)}
+.portrait #entry .rot{display:inline-flex}
+#entry .rot svg{width:20px;height:20px}
+@media (max-height:480px){#entry .wrap{gap:8px;padding:12px}#entry .lg{width:110px}#entry h1{font-size:1.15rem}#start{min-height:46px}}
+.entryMode #fui,.entryMode #dock{display:none}
+
+/* ---------- the site ---------- */
+#site{position:absolute;inset:0;z-index:3;display:none;font-size:calc(var(--siteFs) * var(--fs));line-height:1.6}
+.siteMode #site{display:block}
+.theater #site{overflow:hidden;background:
+  radial-gradient(60% 46% at 50% -8%, rgba(226,169,59,.22), transparent 70%),
+  radial-gradient(36% 80% at -4% 50%, rgb(40 55 80 / .45), transparent 75%),
+  radial-gradient(36% 80% at 104% 50%, rgb(200 160 100 / .35), transparent 75%),var(--night)}
+.portrait:not(.forced) #site{overflow-y:auto;-webkit-overflow-scrolling:touch}
+#siteScene{touch-action:pan-y}
+.sec{color:var(--stone)}
+.sec h2{font-weight:300;font-size:1.9em;line-height:1.12;margin:0 0 .35em;text-wrap:balance}
+.sec h3{font-weight:600;font-size:1.1em;margin:0 0 .2em}
+.sec p{margin:0 0 .8em;max-width:62ch}
+.eyebrow{display:block;font-family:var(--la);letter-spacing:.18em;font-size:.78em;color:var(--brass);margin-bottom:.4em;direction:ltr;text-align:right}
+.muted{color:var(--mist)}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--brass);background:transparent;color:var(--stone);text-decoration:none;font-weight:600;font-size:.92em}
+.pill.solid{background:var(--brass);color:var(--night)}
+.pill:hover{background:rgba(226,169,59,.16)}.pill.solid:hover{background:var(--light)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.hero{position:relative;border-radius:12px;overflow:hidden;min-height:13em;display:flex;align-items:flex-end;isolation:isolate;margin-bottom:1.4em}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(14,16,19,.92),rgba(14,16,19,.35) 55%,rgba(14,16,19,0))}
+.hero .t{padding:1em 1.1em}
+.hero h3{font-family:var(--la);font-weight:300;font-size:2em;letter-spacing:.08em;margin:0;direction:ltr;text-align:right}
+.tag{display:inline-block;font-size:.8em;font-weight:600;color:var(--night);background:var(--light);border-radius:4px;padding:2px 8px;margin-bottom:.5em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:.4em 0 1em}
+.chip{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(242,239,233,.28);background:transparent;font-size:.92em}
+.chip[aria-pressed="true"]{background:var(--stone);color:var(--night);border-color:var(--stone)}
+.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(11em,1fr));gap:12px}
+.cards a{display:block;text-decoration:none;color:inherit;border:1px solid rgba(226,169,59,.25);border-radius:10px;overflow:hidden;background:var(--panel)}
+.cards a:hover{border-color:var(--brass)}
+.cards figure{margin:0;aspect-ratio:4/3;overflow:hidden;background:#1c2126}
+.cards img{width:100%;height:100%;object-fit:cover}
+.cards .meta{display:block;padding:.6em .8em .7em}
+.cards .name{display:block;font-weight:600}
+.cards .city{display:block;font-size:.85em;color:var(--mist)}
+.note{font-size:.82em;color:var(--mist);margin-top:1em}
+.facts{list-style:none;padding:0;margin:0 0 1.2em;display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px}
+.facts li{border-inline-start:2px solid var(--brass);padding-inline-start:12px}
+.facts b{display:block;font-family:var(--la);font-weight:300;font-size:2.1em;line-height:1.05;color:var(--light)}
+.vals{list-style:none;padding:0;margin:0 0 1.2em;display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:10px 18px}
+.vals li.key h3{color:var(--light)}
+.vals p{color:#d6d1c7;margin:0}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:12px;margin:0 0 1.4em}
+.quotes blockquote{margin:0;padding:12px 14px;border-top:2px solid var(--brass);background:var(--panel)}
+.quotes cite{display:block;margin-top:6px;font-style:normal;color:var(--mist);font-size:.85em}
+.press{list-style:none;padding:0;margin:0 0 1.2em;display:grid;gap:12px}
+.press li{border-top:1px solid rgba(242,239,233,.16);padding-top:10px}
+.press .src{font-size:.85em;color:var(--mist)}
+.press a,.promo a,.links a{color:var(--light);font-weight:600;text-underline-offset:4px}
+.promo{list-style:none;padding:0;margin:0 0 1.2em;display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:10px}
+.promo li{border:1px solid rgba(226,169,59,.4);border-radius:10px;padding:12px 14px;background:var(--panel)}
+.addr{font-size:1.25em;line-height:1.4;margin:0 0 .5em}
+.hours{list-style:none;padding:0;margin:0 0 1em;color:#d6d1c7}
+.form{display:grid;gap:10px;background:var(--panel);border:1px solid rgba(226,169,59,.3);border-radius:12px;padding:14px;margin:1.2em 0}
+.form label{display:grid;gap:4px;font-weight:600;font-size:.92em}
+.form input,.form textarea{font-weight:400;padding:10px 12px;border:1px solid #4a4f55;border-radius:8px;background:#0b0e11;color:var(--stone);min-height:44px}
+.form small{color:var(--mist)}
+.links{display:flex;flex-wrap:wrap;gap:8px 18px;margin:.4em 0 1.2em}
+.disc{font-size:.85em;color:#cfcac0;border-top:1px solid rgba(242,239,233,.14);padding-top:12px;margin-top:1.4em}
+.linkbtn{background:none;border:0;padding:0;color:var(--light);text-decoration:underline;text-underline-offset:4px;min-height:44px}
+
+/* theatre layout for the site */
+#siteScene{position:absolute;inset:0;display:none}
+.theater #siteScene{display:block}
+.theater .sec{position:absolute;overflow:hidden;background:var(--panel);box-shadow:0 0 0 1px rgba(11,10,9,.8);backface-visibility:hidden;transition:left .55s cubic-bezier(.5,0,.2,1),top .55s cubic-bezier(.5,0,.2,1),width .55s cubic-bezier(.5,0,.2,1),height .55s cubic-bezier(.5,0,.2,1),transform .55s cubic-bezier(.5,0,.2,1)}
+.still.theater .sec{transition:none}
+.theater .sec[data-pos="L"]{transform-origin:100% 50%}
+.theater .sec[data-pos="R"]{transform-origin:0 50%}
+.theater .sec .body{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:3.4em 1.3em 4.5em;overscroll-behavior:contain}
+.theater .sec[data-pos="L"] .body,.theater .sec[data-pos="R"] .body{display:none}
+.theater .sec[data-pos="C"] .poster{display:none}
+.poster{position:absolute;inset:0;border:0;padding:0;background:#000;color:#fff;text-align:start;display:block;width:100%}
+.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.78}
+.poster::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(14,16,19,.92),rgba(14,16,19,.1) 60%)}
+.poster span{position:absolute;z-index:1;inset-inline:10px;bottom:12px;display:grid;gap:2px}
+.poster b{font-family:var(--la);font-weight:300;letter-spacing:.1em;font-size:1.6em;color:var(--light);direction:ltr;text-align:right}
+.poster i{font-style:normal;font-weight:600;font-size:1em}
+.poster small{font-size:.78em;color:#d9d4ca}
+.tabs{position:absolute;z-index:5;top:6px;left:50%;transform:translateX(-50%);display:none;gap:4px;background:rgba(14,16,19,.75);border:1px solid var(--line);border-radius:999px;padding:3px}
+.theater.siteMode .tabs{display:flex}
+.tabs button{min-height:36px;padding:0 14px;border-radius:999px;border:0;background:transparent;color:var(--mist);font-size:.88rem;font-weight:600}
+.tabs button[aria-current="true"]{background:var(--brass);color:var(--night)}
+.axis{position:absolute;z-index:4;top:0;bottom:0;left:50%;width:1px;pointer-events:none;background:linear-gradient(rgba(255,217,160,0),rgba(255,217,160,.55) 20%,rgba(226,169,59,.25));display:none}
+.theater.siteMode .axis{display:none}
+
+/* portrait page */
+.portrait:not(.forced) .sec{display:block;padding:72px 20px 40px;border-top:1px solid rgba(226,169,59,.2)}
+.portrait:not(.forced) .poster{display:none}
+.portrait:not(.forced) #secNow{order:1}
+.portrait:not(.forced) #sects{display:flex;flex-direction:column;padding-bottom:110px}
+.portrait:not(.forced) #secPast{order:2}.portrait:not(.forced) #secFuture{order:3}
+.portrait:not(.forced) .tabs{display:flex;position:sticky;top:8px;margin:8px auto 0;width:max-content;transform:none;left:auto}
+
+/* ---------- dock, back, a11y ---------- */
+#dock{position:absolute;z-index:12;inset-inline-start:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:8px}
+#dock button{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;background:rgba(14,16,19,.85);color:var(--stone);border:1px solid rgba(226,169,59,.6);font-weight:600;font-size:.88rem}
+#dock .wa{background:var(--brass);color:var(--night);border-color:var(--brass)}
+#dock .sh{background:rgba(14,16,19,.85)}
+.theater.filmMode #dock button{width:44px;padding:0;justify-content:center;font-size:0;gap:0}
+.theater.filmMode #dock svg{width:18px;height:18px}
+.filmMode #fui.off ~ #a11yBtn{opacity:0;pointer-events:none}
+#a11yBtn{transition:opacity .35s}
+#shareDlg .link{direction:ltr;text-align:left;word-break:break-all;font-size:.9rem;background:#0b0e11;border:1px solid #3a3f45;border-radius:8px;padding:10px 12px;margin:0 0 12px;user-select:all}
+#dock svg{width:16px;height:16px}
+.theater.filmMode #dock{opacity:.85}
+#back{position:absolute;z-index:12;inset-inline-end:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));display:none;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--brass);background:rgba(14,16,19,.9);font-weight:600;font-size:.9rem}
+.siteMode #back{display:inline-flex}
+#back svg{width:16px;height:16px}
+#a11yBtn{position:absolute;z-index:13;top:8px;inset-inline-end:8px;width:44px;height:44px;border-radius:50%;border:1px solid var(--brass);background:var(--night);display:grid;place-items:center;padding:0}
+.filmMode #a11yBtn{top:62px}
+#a11yBtn svg{width:22px;height:22px}
+
+/* ---------- dialogs ---------- */
+dialog{border:1px solid rgba(226,169,59,.5);border-radius:14px;background:#14181c;color:var(--stone);padding:20px;max-width:min(92vw,560px);width:100%;font-family:var(--he);font-size:calc(16px * var(--fs))}
+dialog::backdrop{background:rgba(5,6,8,.72)}
+dialog h2{margin:0 0 8px;font-weight:600;font-size:1.3rem}
+dialog p{margin:0 0 12px;line-height:1.65}
+dialog.long{max-height:84vh;overflow:auto}
+dialog .num{font-family:var(--la);font-size:2rem;letter-spacing:.04em;direction:ltr;text-align:center;margin:8px 0 14px;user-select:all}
+.opts{display:grid;gap:8px}
+.opts .pill{justify-content:flex-start}
+#a11y [aria-pressed="true"]{background:var(--brass);color:var(--night)}
+
+/* modes from the accessibility menu */
+.hc{--mist:#E6E6E6;--brass:#FFD27A;--panel:#05070a}
+.hc .sec p,.hc .vals p,.hc .hours{color:#fff}
+.still *{animation:none!important}
+.clean .scr,.clean .wall,.clean #wT,.clean #wB{box-shadow:0 0 40px rgb(var(--gc) / .25)}
+.clean #wL{box-shadow:0 0 40px rgb(var(--gl) / .3)}
+.clean #wR{box-shadow:0 0 40px rgb(var(--gr) / .3)}
+.clean .ghost{border-color:transparent}
+.clean.theater .sec{box-shadow:none}
+/* the hall switch: clean or framed, always in view inside the hall */
+#hallSw{position:absolute;z-index:13;top:10px;left:14px;display:none;direction:rtl;padding:3px;gap:2px;border-radius:999px;border:1px solid rgba(226,169,59,.55);background:rgba(14,16,19,.72)}
+.theater:not(.entryMode) #hallSw{display:inline-flex}
+#hallSw{transition:opacity .45s ease}
+.filmMode #fui.off ~ #hallSw{opacity:.22}
+.filmMode #fui.off ~ #hallSw:hover,.filmMode #fui.off ~ #hallSw:focus-within{opacity:1}
+#hallSw button{min-height:38px;padding:0 13px;border-radius:999px;border:0;background:transparent;color:var(--stone);font-size:.88rem;font-weight:600;white-space:nowrap}
+#hallSw button[aria-pressed="true"]{background:var(--brass);color:var(--night)}
+.theater #fui .top{padding-left:190px}
+@media (prefers-reduced-motion:reduce){.rig,.wall,.wall img,.wall canvas,.ghost,.theater .sec{transition:none!important}}
+</style>
+
+<style>
+/* The steam rises out of the bowl under the finger: a gold lever scrubs 61 frames of the film's steam, and the sky of 1958 lands at the end.
+   Frames load only when the block comes near, so the rest of the site stays light. */
+.grow{display:grid;gap:8px;justify-items:center;text-align:center;margin:0 0 1.6em}
+.gstage{position:relative;width:min(100%,var(--gmax,560px));aspect-ratio:1;border-radius:12px;overflow:hidden;background:#1a1f24;box-shadow:0 18px 40px rgba(0,0,0,.45),0 0 0 1px var(--line)}
+.gstage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.gflash{position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 60% at 50% 45%,rgba(255,236,200,.95),rgba(255,217,160,0) 70%);opacity:0}
+.gload{position:absolute;inset:auto 0 10px;margin:0;font-size:.8em;color:var(--mist)}
+.gphase{display:grid;min-height:2.6em}
+.gphase b{font-weight:600;font-size:1.2em;color:var(--light)}
+.gphase span{font-size:.85em;color:var(--mist)}
+.glever{width:min(100%,var(--gmax,560px));display:block}
+.glever input{-webkit-appearance:none;appearance:none;width:100%;height:48px;margin:0;background:transparent;cursor:grab;touch-action:pan-y}
+.glever input::-webkit-slider-runnable-track{height:10px;border-radius:999px;background:linear-gradient(#6B4A12,#E4BE63 50%,#6B4A12);box-shadow:inset 0 1px 2px rgba(0,0,0,.6),0 0 0 1px rgba(242,220,158,.35)}
+.glever input::-moz-range-track{height:10px;border-radius:999px;background:linear-gradient(#6B4A12,#E4BE63 50%,#6B4A12)}
+.glever input::-webkit-slider-thumb{-webkit-appearance:none;width:42px;height:42px;margin-top:-16px;border-radius:50%;border:1px solid #6B4A12;background:radial-gradient(circle at 35% 30%,#FFF4C8,#E4BE63 45%,#8C6420);box-shadow:0 4px 14px rgba(0,0,0,.6),0 0 18px rgba(242,220,158,.45)}
+.glever input::-moz-range-thumb{width:42px;height:42px;border-radius:50%;border:1px solid #6B4A12;background:radial-gradient(circle at 35% 30%,#FFF4C8,#E4BE63 45%,#8C6420)}
+.gscale{width:min(100%,var(--gmax,560px));display:flex;justify-content:space-between;font-size:.74em;color:var(--mist)}
+.gbtns{justify-content:center}
+.grow .t{text-align:start;justify-self:stretch;margin-top:.4em}
+.grow .t h3{font-family:var(--la);font-weight:300;font-size:2em;letter-spacing:.08em;margin:0;direction:ltr;text-align:right}
+</style>
+<style>
+/* the other photos: a light, living camera on each one, and a soft arrival. Transforms and opacity only;
+   a photo moves only while it is on screen */
+@keyframes kbA{from{transform:scale(1.06) translate(2%,1.2%)}to{transform:scale(1.17) translate(-2.2%,-1.8%)}}
+@keyframes kbB{from{transform:scale(1.16) translate(-2%,1.5%)}to{transform:scale(1.05) translate(2%,-1%)}}
+@keyframes kbC{from{transform:scale(1.08) translate(0,2%)}to{transform:scale(1.15) translate(0,-2%)}}
+.cards figure img{animation:kbA 11s ease-in-out infinite alternate;animation-play-state:paused;opacity:0;filter:brightness(.7) saturate(.7);transition:opacity 1s ease var(--d,0s),filter 1.4s ease var(--d,0s);will-change:transform}
+.cards li:nth-child(3n+2) figure img{animation-name:kbB;animation-duration:13s;animation-delay:-4s}
+.cards li:nth-child(3n) figure img{animation-name:kbC;animation-duration:9.5s;animation-delay:-2s}
+.cards li.in figure img{opacity:1;filter:none}
+.cards li.vis figure img{animation-play-state:running}
+.poster img{animation:kbA 16s ease-in-out infinite alternate}
+.still .cards figure img,.still .poster img{animation:none;opacity:1;filter:none;transition:none}
+@media (prefers-reduced-motion:reduce){.cards figure img,.poster img{animation:none}}
+</style>
+<style>
+/* "floor by floor" in the past: under each heading the roofline of the 1958 camp from the film, a gold light runs
+   right to left and lights the heading word by word, sand pours, then the lines build. One small film, four framings. */
+.lch{margin:0 0 1.6em}
+.lh{font-weight:300!important;font-size:1.6em!important;margin:.2em 0 0!important}
+.ledge{position:relative;margin:-.3em -20px 0;aspect-ratio:960/502;overflow:hidden;pointer-events:none}
+.theater .ledge{margin:-.3em -1.3em 0}
+.ledge video,.ledge img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transform-origin:var(--ox,50%) 26.4%;transform:scale(var(--s,1));
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18%,#000 70%,transparent 100%),linear-gradient(to right,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(to bottom,transparent 0,#000 18%,#000 70%,transparent 100%),linear-gradient(to right,transparent,#000 8%,#000 92%,transparent);
+  -webkit-mask-composite:source-in;mask-composite:intersect}
+.ledge img{opacity:0}
+.lch .ledge + .build,.lch .ledge + .lbuild{margin-top:-11%;position:relative;z-index:1}
+.lightword .wd{display:inline-block;opacity:.16;transition:opacity .35s ease}
+.lightword .wd.lit{opacity:1;color:#fff;text-shadow:0 0 18px rgba(255,214,140,.9),0 0 4px rgba(255,236,200,.8);animation:lcool 1.8s ease forwards}
+@keyframes lcool{to{color:var(--stone);text-shadow:0 0 0 rgba(255,214,140,0)}}
+.lightword{position:relative;z-index:1}
+.build .ln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.build .li{display:block;transform:translateY(105%);opacity:0;transition:transform .7s cubic-bezier(.2,.75,.2,1),opacity .5s ease}
+.build.built .li{transform:none;opacity:1}
+.lbuild > li{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.75,.2,1)}
+.lbuild > li.built{opacity:1;transform:none}
+.still .lightword .wd,.still .build .li,.still .lbuild > li{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}
+.still .ledge video{display:none}.still .ledge img{opacity:1}
+@media (prefers-reduced-motion:reduce){.lightword .wd,.build .li,.lbuild > li{opacity:1!important;transform:none!important;animation:none!important}.ledge video{display:none}.ledge img{opacity:1}}
+</style>
+<style>
+/* the bottom of the site: the quick-contact buttons never run into "back to the film", and the text fades out under them */
+.siteMode #dock .sh,.siteMode #dock .wa{width:44px;padding:0;justify-content:center;font-size:0;gap:0}
+.siteMode #dock .sh svg,.siteMode #dock .wa svg{width:18px;height:18px}
+@media (max-width:400px){.siteMode #dock button{width:44px;padding:0;justify-content:center;font-size:0;gap:0}.siteMode #dock svg{width:18px;height:18px}}
+.siteMode #app::after{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(84px + env(safe-area-inset-bottom,0px));z-index:11;pointer-events:none;background:linear-gradient(rgba(14,16,19,0),rgba(14,16,19,.94) 55%)}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="logo" viewBox="0 0 533 289"><image href="m/logo.png" width="533" height="289"/></symbol>
+<symbol id="lam" viewBox="0 0 16 14"><path d="M1 13 L8 1 L15 13" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+<symbol id="rot" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20 9a8 8 0 0 1-2 8M18 17l-.2-3M18 17l3-.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+</defs></svg>
+
+<div id="app">
+  <video id="v" playsinline webkit-playsinline preload="metadata" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback" aria-describedby="filmDescShort"></video>
+  <p id="filmDescShort" class="vh">סרט בלי דיבור, כשתי דקות. תיאור כתוב מלא זמין בתפריט הנגישות.</p>
+
+  <div id="hall" aria-hidden="true">
+    <div id="room"></div>
+    <canvas id="bg" aria-hidden="true"></canvas>
+    <div class="scene" id="filmScene"><div class="rig" id="rig">
+      <canvas class="corner" id="k0"></canvas><canvas class="corner" id="k1"></canvas><canvas class="corner" id="k2"></canvas><canvas class="corner" id="k3"></canvas>
+      <div class="wall hz" id="wT" data-show="pano"><canvas id="cT"></canvas></div>
+      <div class="wall hz" id="wB" data-show="pano"><canvas id="cB"></canvas></div>
+      <div class="ghost" id="gL"></div><div class="ghost" id="gR"></div>
+      <div class="wall" id="wL" data-show="none"><canvas id="cL"></canvas><img class="era" src="m/era_L.jpg" alt=""><img class="end" src="m/end_L.jpg" alt=""></div>
+      <div class="scr" id="sC"><canvas id="cC"></canvas></div>
+      <div class="wall" id="wR" data-show="none"><canvas id="cR"></canvas><img class="era" src="m/era_R.jpg" alt=""><img class="end" src="m/end_R.jpg" alt=""></div>
+    </div></div>
+    <div id="seats"></div>
+  </div>
+
+  <div id="fui">
+    <div class="bar top">
+      <span class="lgs" aria-hidden="true"><svg viewBox="0 0 533 289"><use href="#logo"/></svg></span>
+      <div class="ctl">
+        <button class="ic" id="bHall" type="button" hidden><svg aria-hidden="true"><use href="#rot"/></svg>כניסה לאולם</button>
+        <button class="ic" id="bExit" type="button" hidden>יציאה מהאולם</button>
+        <button class="ic" id="bFull" type="button" aria-label="מסך מלא" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+        <button class="ic" id="pp" type="button" aria-label="השהיה"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="ppi" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+        <button class="ic" id="mute" type="button" aria-label="השתקה" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="mutei" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></button>
+        <button class="ic" id="toSite2" type="button">לאתר</button>
+      </div>
+    </div>
+    <div class="bar bot">
+      <span class="tt" id="tt" aria-hidden="true">0:00 / 1:09</span>
+      <input type="range" id="scrub" min="0" max="69" step="0.04" value="0" aria-label="מיקום בסרט">
+    </div>
+    <div id="cap" aria-live="polite" hidden><span></span></div>
+    <div id="finInfo" aria-hidden="true"><p class="l1">אולם התצוגה · טמרה  |  פתוחים א׳–ה׳ וגם בשבת</p><p class="l2" dir="ltr">09:00–19:00  ·  <a href="tel:049932137" data-contact="tel">04-993-2137</a></p></div>
+    <div id="aiNote">שחקנים שנוצרו בבינה מלאכותית</div>
+    <div id="turnHint" role="status"><svg aria-hidden="true"><use href="#rot"/></svg>סובבו את הטלפון, והאולם ייבנה סביבכם</div>
+  </div>
+
+  <main id="site" tabindex="-1" aria-label="האתר של ״200 מיליון שנה״">
+    <nav class="tabs" aria-label="אזורי האתר">
+      <button type="button" data-go="past">הדרך</button><button type="button" data-go="now">האבן</button><button type="button" data-go="future">האולם</button>
+    </nav>
+    <div class="axis" aria-hidden="true"></div>
+    <div id="siteScene" class="scene"><div class="rig" id="srig"></div></div>
+    <div id="sects">
+
+<section class="sec" id="secNow" data-key="now" aria-labelledby="nowH">
+  <button class="poster" type="button" data-go="now" tabindex="-1"><img src="m/now.jpg" alt=""><span><b>TAMRA</b><i>האבן</i><small>מה שבסרט, באולם</small></span></button>
+  <div class="body">
+    <span class="eyebrow">THE STONE</span>
+    <h2 id="nowH">הסרט נגמר. האבן כבר כאן.</h2>
+    <p class="muted">הדמויות נשארות בסרט. מה שאמיתי: אולם התצוגה של א.מגדוב קרמיקה בטמרה.</p>
+    <div class="grow" id="grow">
+      <div class="gstage" role="img" aria-label="אבן שחורה עם וריד זהב מהסרט. לפי מיקום הידית האור נכנס, והאבן הופכת לרצפה שעליה הפעוט עושה צעד ראשון"><canvas id="gcv"></canvas><div class="gflash" id="gflash"></div><p class="gload" id="gload">טוען…</p></div>
+      <div class="gphase" aria-live="polite"><b id="gph">אבן שחורה</b><span id="gphs">גררו את הידית שמאלה, והזהב יתעורר</span></div>
+      <label class="glever"><span class="vh">כמה אור נכנס לאבן</span><input type="range" id="glv" min="0" max="1000" step="1" value="0" dir="rtl" aria-valuetext="אבן שחורה"></label>
+      <div class="gscale" aria-hidden="true"><span>אבן</span><span>זהב</span><span>אור</span><span>בית</span><span>צעד</span></div>
+      <div class="row gbtns"><button class="pill solid" id="gbuild" type="button">תנו לאור להיכנס</button><button class="pill" id="greset" type="button">חזרה לאבן</button></div>
+      <div class="t"><span class="tag">באולם התצוגה</span><h3>האבן</h3><p>בסרט היא חיכתה 200 מיליון שנה. באולם התצוגה בטמרה אפשר לגעת בה.</p>
+      <button class="pill" type="button" data-contact="tel">לתיאום ביקור: 04-993-2137</button>
+      <p class="note" style="margin-top:.6em">האבן והאור לקוחים מהסרט ונוצרו בבינה מלאכותית.</p></div>
+    </div>
+    <h3>מתוך הסרט</h3>
+    <p class="muted"><span id="pc">5</span> רגעים, מהאדמה ועד הבית.</p>
+    <div class="chips" role="group" aria-label="סינון רגעים"><button class="chip" type="button" aria-pressed="true" data-f="all">הכל</button><button class="chip" type="button" aria-pressed="false" data-f="earth">האדמה</button><button class="chip" type="button" aria-pressed="false" data-f="home">הבית</button></div>
+    <ul class="cards" id="cards"><li data-city="earth"><a href="#secFuture" data-go="future"><figure><img src="m/c_1.jpg" alt="לבה רותחת, מתוך הסרט" loading="lazy" decoding="async"></figure><span class="meta"><span class="name">אש</span><span class="city">מתוך הסרט: הלבה</span></span></a></li>
+<li data-city="earth"><a href="#secFuture" data-go="future"><figure><img src="m/c_2.jpg" alt="גל מתנפץ על צוק, מתוך הסרט" loading="lazy" decoding="async"></figure><span class="meta"><span class="name">מים</span><span class="city">מתוך הסרט: הגלים</span></span></a></li>
+<li data-city="earth"><a href="#secFuture" data-go="future"><figure><img src="m/c_3.jpg" alt="להבות בכבשן, מתוך הסרט" loading="lazy" decoding="async"></figure><span class="meta"><span class="name">להבה</span><span class="city">מתוך הסרט: הכבשן</span></span></a></li>
+<li data-city="home"><a href="#secFuture" data-go="future"><figure><img src="m/c_4.jpg" alt="פעוט עושה צעד ראשון על רצפת אבן בסלון, מתוך הסרט" loading="lazy" decoding="async"></figure><span class="meta"><span class="name">הצעד הראשון</span><span class="city">מתוך הסרט: הסלון</span></span></a></li>
+<li data-city="home"><a href="#secFuture" data-go="future"><figure><img src="m/c_5.jpg" alt="אולם תצוגה עם לוחות אבן גדולים, מתוך הסרט" loading="lazy" decoding="async"></figure><span class="meta"><span class="name">אולם התצוגה</span><span class="city">מתוך הסרט: הגלריה</span></span></a></li></ul>
+    <p class="note">התמונות מתוך הסרט, לצורכי המחשה. את האבן האמיתית רואים באולם התצוגה בטמרה.</p>
+  </div>
+</section>
+
+<section class="sec" id="secPast" data-key="past" aria-labelledby="pastH">
+  <button class="poster" type="button" data-go="past" tabindex="-1"><img src="m/era_L.jpg" alt=""><span><b>200M</b><i>הדרך</i><small>מאיפה זה התחיל</small></span></button>
+  <div class="body">
+    <span class="eyebrow">200,000,000 YEARS</span>
+    <div class="lch"><h2 id="pastH" class="lightword">200 מיליון שנה</h2>
+    <div class="ledge" aria-hidden="true" style="--s:1;--ox:50%"><video muted playsinline preload="metadata" src="l/ledge.mp4" poster="l/ledge_start.jpg"></video><img src="l/ledge_end.jpg" alt=""></div>
+    <p class="build">הסרט מתחיל עמוק באדמה: לבה, גלים, חול וכבשן. ומסתיים בצעד ראשון על אבן, בסלון של בית.</p>
+    </div><div class="lch"><h3 class="lightword lh">אש, לחץ וזמן</h3>
+    <div class="ledge" aria-hidden="true" style="--s:1.45;--ox:72%"><video muted playsinline preload="metadata" src="l/ledge.mp4" poster="l/ledge_start.jpg"></video><img src="l/ledge_end.jpg" alt=""></div>
+    <ul class="vals lbuild">
+      <li><h3>אש</h3><p>לבה רותחת, בתחילת הסרט.</p></li>
+      <li><h3>מים</h3><p>גלים מתנפצים על צוק.</p></li>
+      <li><h3>חול</h3><p>קניון של חול ורוח.</p></li>
+      <li><h3>להבה</h3><p>הכבשן.</p></li>
+      <li class="key"><h3>אבן</h3><p>מונוליט שעולה מתוך האדים, ווריד של זהב.</p></li>
+      <li><h3>בית</h3><p>הצעד הראשון, החיבוק, והאבן באולם.</p></li>
+    </ul></div>
+    <div class="lch"><h3 class="lightword lh">במספרים</h3>
+    <div class="ledge" aria-hidden="true" style="--s:2;--ox:30%"><video muted playsinline preload="metadata" src="l/ledge.mp4" poster="l/ledge_start.jpg"></video><img src="l/ledge_end.jpg" alt=""></div>
+    <ul class="facts lbuild"><li><b>200</b>מיליון שנה, כמו שאומר הסרט</li><li><b>6</b>ימים בשבוע, א׳ עד ה׳ וגם בשבת</li><li><b>10</b>שעות ביום, מ־09:00 עד 19:00</li></ul>
+    </div>
+    <div class="quotes" aria-label="מתוך הסרט">
+      <blockquote>״200 מיליון שנה של אש, לחץ וזמן.״<cite>מתוך הסרט</cite></blockquote>
+      <blockquote>״רק כדי להחזיק את הצעד הראשון שלהם.״<cite>מתוך הסרט</cite></blockquote>
+      <blockquote>״את הדבר הזה לא בוחרים מקטלוג.״<cite>מתוך הסרט</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="secFuture" data-key="future" aria-labelledby="futH">
+  <button class="poster" type="button" data-go="future" tabindex="-1"><img src="m/era_R.jpg" alt=""><span><b>VISIT</b><i>האולם</i><small>בואו לגעת באבן</small></span></button>
+  <div class="body">
+    <span class="eyebrow">SHOWROOM · TAMRA</span>
+    <h2 id="futH">בואו להרגיש את האבן שחיכתה לכם.</h2>
+    <p class="addr">אולם התצוגה · טמרה</p>
+    <ul class="hours"><li>א׳ עד ה׳ וגם בשבת: 09:00 עד 19:00</li></ul>
+    <div class="row">
+      <button class="pill solid" type="button" data-contact="tel">חיוג: 04-993-2137</button>
+      <button class="pill" type="button" data-copy="04-993-2137">העתקת המספר</button>
+    </div>
+    <form class="form" id="lead" novalidate aria-labelledby="formH">
+      <h3 id="formH">הצעד הראשון של הבית</h3>
+      <p style="margin:0">בסרט, פעוט עושה צעד ראשון על אבן, אל הידיים של אבא. נסו גם אתם:</p>
+      <div class="row" style="align-items:center"><button class="pill solid" id="spoonTap" type="button" aria-describedby="spoonMsg"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="margin-inline-end:6px"><ellipse cx="9" cy="14" rx="3.2" ry="5"/><circle cx="15.5" cy="6" r="1.4"/><circle cx="12.5" cy="4.6" r="1.2"/></svg>צעד על האבן</button><span id="spoonMsg" role="status" class="muted">שני צעדים</span></div>
+      <label for="fn">של מי הצעד הראשון?<input id="fn" name="n" autocomplete="off" placeholder="למשל: נועה, בת שנה"></label>
+      <label for="fm">איפה הוא קרה?<textarea id="fm" name="m" rows="3" placeholder="למשל: בסלון, על הרצפה החדשה"></textarea></label>
+      <div class="row"><a class="pill solid" id="sendWa" href="https://wa.me/" target="_blank" rel="noopener">שליחה לחברים בוואטסאפ</a><button class="pill" type="button" id="copyRcp">העתקת ההודעה</button></div>
+      <small id="rcpMsg" role="status">הפרטים לא נשמרים באתר. ההודעה נשלחת רק למי שתבחרו.</small>
+    </form>
+    <div class="links">
+      <button class="linkbtn" type="button" data-open="stmt">הצהרת נגישות</button>
+      <button class="linkbtn" type="button" data-open="priv">פרטיות</button>
+      <button class="linkbtn" type="button" data-open="story">הסיפור המלא כטקסט</button>
+    </div>
+    <p class="disc">קונספט פרסומי בלתי רשמי. זה לא אתר של א.מגדוב קרמיקה. שחקנים שנוצרו בבינה מלאכותית, והסיפור בסרט בדוי. אולם התצוגה: 04-993-2137.</p>
+  </div>
+</section>
+
+    </div>
+  </main>
+
+  <div id="hallSw" role="group" aria-label="סוג האולם"><button type="button" data-hall="clean" aria-pressed="false">אולם נקי</button><button type="button" data-hall="framed" aria-pressed="true">עם מסגרות</button></div>
+  <nav id="dock" aria-label="יצירת קשר מהיר">
+    <button type="button" class="sh" id="bShare" aria-label="שיתוף הזיבו"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>שיתוף</button>
+    <button type="button" class="wa" data-contact="tel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>04-993-2137</button>
+  </nav>
+  <button id="back" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span id="backT">חזרה לסרט</span></button>
+  <button id="a11yBtn" type="button" aria-haspopup="dialog" aria-label="תפריט נגישות"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5l7 1.5 7-1.5M12 10v4.5M12 14.5l-3.5 6M12 14.5l3.5 6"/></svg></button>
+
+  <div id="entry" role="dialog" aria-modal="true" aria-labelledby="entryT">
+    <div class="wrap">
+      <div class="lg" aria-hidden="true"><svg viewBox="0 0 533 289"><use href="#logo"/></svg></div>
+      <h1 id="entryT">200 מיליון שנה.<br>בשביל צעד אחד.</h1>
+      <p class="sub">האולם נבנה סביבכם בזמן הצפייה, והאתר ממשיך בתוכו.</p>
+      <span class="rot"><svg aria-hidden="true"><use href="#rot"/></svg>לחוויית אולם, סובבו את הטלפון לרוחב</span>
+      <button id="start" type="button">לחצו כדי להתחיל</button>
+      <div class="alt"><button type="button" id="startMute">צפייה בלי סאונד</button><button type="button" id="toSite">ישר לאתר</button></div>
+      <p class="ai">שחקנים שנוצרו בבינה מלאכותית. קונספט בלתי רשמי, לא אתר של א.מגדוב קרמיקה.</p>
+    </div>
+  </div>
+</div>
+
+<dialog id="contactDlg" aria-labelledby="cdT"><h2 id="cdT"></h2><p class="num" id="cdN"></p>
+  <div class="row"><a class="pill solid" id="cdGo" href="#" target="_blank" rel="noopener"></a><button class="pill" type="button" id="cdCopy">העתקה</button><button class="pill" type="button" data-close>סגירה</button></div>
+  <p id="cdMsg" role="status" style="margin:10px 0 0;color:var(--mist)"></p></dialog>
+<dialog id="shareDlg" aria-labelledby="shT"><h2 id="shT">שיתוף הזיבו</h2>
+  <p>שלחו לחברים את ״200 מיליון שנה״ באולם. הקישור נפתח בכל דפדפן.</p>
+  <p class="link" id="shLink"></p>
+  <div class="row"><a class="pill solid" id="shWa" href="#" target="_blank" rel="noopener">שליחה בוואטסאפ</a><button class="pill" type="button" id="shCopy">העתקת הקישור</button><button class="pill" type="button" data-close>סגירה</button></div>
+  <p id="shMsg" role="status" style="margin:10px 0 0;color:var(--mist)"></p></dialog>
+<dialog id="a11y" aria-labelledby="a11yT"><h2 id="a11yT">נגישות</h2>
+  <div class="opts">
+    <div class="row"><button class="pill" type="button" data-fs="-1" aria-label="הקטנת טקסט">א-</button><button class="pill" type="button" data-fs="1" aria-label="הגדלת טקסט">א+</button></div>
+    <button class="pill" type="button" data-t="hc" aria-pressed="false">ניגודיות גבוהה</button>
+    <button class="pill" type="button" data-t="cap" aria-pressed="false">תיאורי סאונד בסרט</button>
+    <button class="pill" type="button" data-t="still" aria-pressed="false">בלי תנועה</button>
+    <button class="pill" type="button" data-t="flat" aria-pressed="false">מסך אחד, בלי אולם</button>
+    <button class="pill" type="button" id="aPause">עצירת הסרט</button>
+    <button class="pill" type="button" data-open="desc">תיאור כתוב של הסרט</button>
+    <button class="pill" type="button" data-open="story">הסיפור המלא כטקסט</button>
+    <button class="pill" type="button" data-open="stmt">הצהרת נגישות</button>
+    <button class="pill" type="button" data-close>סגירה</button>
+  </div></dialog>
+<dialog id="desc" class="long" aria-labelledby="descT"><h2 id="descT">תיאור כתוב של הסרט</h2>
+  <p>לבה רותחת מתפרצת מתוך האדמה. גל ענק מתנפץ על צוק לבן בסערה. רוח מעיפה חול בקניון צר. להבות בוערות בתוך כבשן. מונוליט של אבן שחורה עולה מתוך האדים, ועל אבן כהה זורח וריד של זהב באור הבוקר.</p>
+  <p>האור עובר לסלון חמים. פעוט עושה צעד ראשון על רצפת אבן, אל אבא שכורע מולו ומוחא כפיים. עוד כמה צעדים, והוא בתוך החיבוק. על המסך: ״200 מיליון שנה של אש, לחץ וזמן.״ ואחר כך: ״רק כדי להחזיק את הצעד הראשון שלהם.״</p>
+  <p>אולם תצוגה עם לוחות אבן גדולים. זוג הולך ביניהם, ונוגע בלוח עם וריד של זהב. ״את הדבר הזה לא בוחרים מקטלוג.״ ״בואו להרגיש את האבן שחיכתה לכם.״ בסוף, הלוגו של א.מגדוב בזהב על אבן שחורה, ופרטי אולם התצוגה בטמרה.</p>
+  <button class="pill" type="button" data-close>סגירה</button></dialog>
+<dialog id="story" class="long" aria-labelledby="storyT"><h2 id="storyT">200 מיליון שנה. הסיפור המלא</h2>
+  <p>לפני 200 מיליון שנה, אש, מים, חול ולחץ התחילו לבנות אבן. היא חיכתה בשקט, עמוק באדמה.</p>
+  <p>יום אחד היא הפכה לרצפה בסלון של בית. ועליה, פעוט עשה את הצעד הראשון שלו, אל הידיים של אבא.</p>
+  <p>אבן כזו לא בוחרים מקטלוג. באים לאולם, נוגעים בה, ומרגישים איזו מהן חיכתה לכם.</p>
+  <p>הדמויות והסיפור בדויים. זהו קונספט פרסומי בלתי רשמי, ולא תוכן של א.מגדוב קרמיקה.</p>
+  <button class="pill" type="button" data-close>סגירה</button></dialog>
+<dialog id="stmt" class="long" aria-labelledby="stmtT"><h2 id="stmtT">הצהרת נגישות</h2>
+  <p>האתר הונגש בהתאם לתקן הישראלי ת״י 5568, ברמה AA.</p>
+  <p>מה נבנה: תפריט נגישות מובנה בדף, בלי תוסף חיצוני. הגדלת טקסט, ניגודיות גבוהה, תיאורי סאונד לסרט (כבויים כברירת מחדל), תיאור כתוב של הסרט, הסיפור המלא כטקסט, עצירת הסרט, מצב בלי תנועה, מצב של מסך אחד בלי אולם, ניווט מלא במקלדת, תיאור טקסטואלי לכל תמונה, וניגודיות של 4.5:1 לפחות בכל טקסט.</p>
+  <p>מגבלות ידועות: הסרט הוא סרט בלי דיבור, ולכן אין בו כתוביות דיבור. התוכן שלו זמין כתיאור כתוב. האולם הוא חוויה חזותית, ומצב ״מסך אחד, בלי אולם״ מציג את אותו סרט ואת אותו אתר בלי קירות ובלי תנועה.</p>
+  <p>יצירת קשר בנושא נגישות: לאישור מול הלקוח. זמן מענה: לאישור מול הלקוח.</p>
+  <p>תאריך בדיקה אחרון: 2 בדצמבר 2026.</p>
+  <button class="pill" type="button" data-close>סגירה</button></dialog>
+<dialog id="priv" class="long" aria-labelledby="privT"><h2 id="privT">פרטיות</h2>
+  <p>האתר לא משתמש בעוגיות ולא במעקב. לא נאספים בו פרטים אישיים. ״הצעד הראשון של הבית״ לא שומר דבר: היא פותחת הודעת וואטסאפ שאתם שולחים בעצמכם, למי שתבחרו.</p>
+  <p>הגופנים Heebo ו־Jost נטענים מ־Google Fonts. ההגדרות של תפריט הנגישות ובחירת סוג האולם נשמרות רק בדפדפן שלכם.</p>
+  <button class="pill" type="button" data-close>סגירה</button></dialog>
+
+<noscript><div style="position:fixed;inset:0;z-index:99;background:#0E1013;color:#F2EFE9;display:grid;place-items:center;padding:24px;text-align:center;font:600 18px/1.6 Heebo,Arial,sans-serif">הצופה הזה לא מריץ את האולם. פתחו את הקישור בכרום או בספארי.</div></noscript>
+
+<script>
+"use strict";
+document.documentElement.lang="he"; document.documentElement.dir="rtl";
+const FPS=24, END=1656/FPS;
+const SRC={h:"m/film_h.mp4", v:"m/film_v.mp4"};
+/* the hall's timeline, on the film's own cuts and story beats */
+const T={L:5.65, R:31.6, U:31.6, F:58.55, E:59.5};
+const CAPS=[[0,'רעם עמוק של לבה'],[5.65,'גלים מתנפצים'],[10.7,'רוח בקניון'],[15.75,'שאגת להבות'],[20.35,'אדים שורקים'],[26.3,'המוזיקה מתעצמת'],[31.6,'בום עמוק, והמוזיקה נרגעת'],[44.1,'המוזיקה נפתחת'],[58.55,'המוזיקה דועכת'],[66.5,'שקט']];
+const ERA={L:"210 170 110", R:"190 150 100", eL:"200 150 95", eR:"190 130 90"};
+const CONTACT={
+  tel:{t:"אולם התצוגה · טמרה",n:"04-993-2137",href:"tel:049932137",go:"חיוג"}
+};
+
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+const root=document.documentElement, v=$("#v"), app=$("#app");
+const W={L:$("#wL"),R:$("#wR")}, GH={L:$("#gL"),R:$("#gR")}, sC=$("#sC"), rig=$("#rig");
+const CV={L:$("#cL"),C:$("#cC"),R:$("#cR"),T:$("#cT"),B:$("#cB")};
+const X={L:CV.L.getContext("2d",{alpha:false}),C:CV.C.getContext("2d",{alpha:false}),R:CV.R.getContext("2d",{alpha:false}),T:CV.T.getContext("2d",{alpha:false}),B:CV.B.getContext("2d",{alpha:false})};
+const WT=$("#wT"), WB=$("#wB"), BG=$("#bg"), XBG=BG.getContext("2d",{alpha:false});
+const probe=document.createElement("canvas"); probe.width=24; probe.height=6;
+const px=probe.getContext("2d",{willReadFrequently:true});
+
+let mode="entry", theater=false, forced=false, kind="", G=null, S=null, state=null, idx=1, fromEnd=false, drawn=0;
+const store=(()=>{ try{ return JSON.parse(localStorage.getItem("majdoub_hall")||"{}"); }catch(e){ return {}; } })();
+function save(){ try{ localStorage.setItem("majdoub_hall",JSON.stringify(store)); }catch(e){} }
+const reduceMQ=matchMedia("(prefers-reduced-motion: reduce)");
+
+/* ---------- geometry ---------- */
+function geo(W0,H0,ang,wcf){
+  const m=Math.max(4,Math.round(H0*.018)), g=store.clean?0:Math.max(2,Math.round(W0*.0028));
+  const th=ang*Math.PI/180, c=Math.cos(th), s=Math.sin(th);
+  const p=W0*(.75-(ang-50)*.0085), A=W0/2-m;
+  let Wc=W0*wcf, Ws=p*(A-Wc/2-g)/(c*p+A*s);
+  const k=p/(p-Ws*s);
+  let Hc=Math.min((H0-2*m)/k, Wc/1.12);
+  Wc=Math.round(Wc); Ws=Math.round(Ws); Hc=Math.round(Hc);
+  const flat=Math.min(1,A/(Wc/2+g+Ws),(H0-2*m)/Hc);
+  return {W:W0,H:H0,m,g,ang,p,Wc,Ws,Hc,flat};
+}
+/* the four corners between a wall and the ceiling or floor: each is a flat triangle that joins the two screens' edges,
+   textured with the matching corner of the film, so the picture runs on without a break */
+const KS=[[-1,-1],[1,-1],[-1,1],[1,1]], KC=[0,1,2,3].map(i=>$("#k"+i)), KX=KC.map(c=>c.getContext("2d",{alpha:true}));
+function placeCorners(){
+  if(!G) return;
+  const aA=G.ang*Math.PI/180, aV=G.angV*Math.PI/180, cA=Math.cos(aA), sA=Math.sin(aA), cV=Math.cos(aV), sV=Math.sin(aV);
+  const Wl=Math.max(2,(G.Ws+G.g)*G.q), Hl=Math.max(2,(G.Hs+G.g)*G.qv);
+  G.kW=Wl; G.kH=Hl;
+  KS.forEach(([sx,sy],i)=>{
+    const cv=KC[i]; cv.width=Math.round(Wl); cv.height=Math.round(Hl);
+    const I=[sx*(G.Wc/2+G.g), sy*(G.Hc/2+G.g), 0];
+    const A=[sx*(G.Wc/2+G.g+G.Ws*cA), sy*(G.Hc/2+G.g), G.Ws*sA];
+    const B=[sx*(G.Wc/2+G.g), sy*(G.Hc/2+G.g+G.Hs*cV), G.Hs*sV];
+    const lxI=sx<0?Wl:0, lyI=sy<0?Hl:0, lxA=sx<0?0:Wl, lyB=sy<0?0:Hl;
+    const ex=A.map((a,j)=>(a-I[j])/(lxA-lxI)), ey=B.map((b,j)=>(b-I[j])/(lyB-lyI));
+    const O=I.map((v0,j)=>v0-lxI*ex[j]-lyI*ey[j]);
+    let n=[ex[1]*ey[2]-ex[2]*ey[1], ex[2]*ey[0]-ex[0]*ey[2], ex[0]*ey[1]-ex[1]*ey[0]];
+    const ln=Math.hypot(n[0],n[1],n[2])||1; n=n.map(z=>z/ln);
+    cv.style.width=Wl+"px"; cv.style.height=Hl+"px";
+    cv.style.transform=`matrix3d(${ex[0]},${ex[1]},${ex[2]},0,${ey[0]},${ey[1]},${ey[2]},0,${n[0]},${n[1]},${n[2]},0,${O[0]},${O[1]},${O[2]},1)`;
+    const pct=(x,y)=>`${x/Wl*100}% ${y/Hl*100}%`;
+    cv.style.clipPath=`polygon(${pct(lxI,lyI)},${pct(lxA,lyI)},${pct(lxI,lyB)})`;
+  });
+}
+function place(el,x,y,w,h,t){ el.style.left=x+"px"; el.style.top=y+"px"; el.style.width=w+"px"; el.style.height=h+"px"; el.style.transform=t; }
+function size(cv,w,h){ const d=Math.min(devicePixelRatio||1,2), a=Math.round(w*d), b=Math.round(h*d); if(cv.width!==a||cv.height!==b){ cv.width=a; cv.height=b; } }
+
+function layout(){
+  const vw=innerWidth, vh=innerHeight, portrait=vh>vw*1.05;
+  if(!portrait) forced=false;
+  const flatPref=!!store.flat;
+  theater=(!portrait||forced)&&!flatPref;
+  root.classList.toggle("theater",theater);
+  root.classList.toggle("portrait",portrait);
+  root.classList.toggle("forced",forced&&portrait);
+  root.classList.toggle("flat",flatPref);
+  $("#bHall").hidden=!(portrait&&!forced&&!flatPref);
+  $("#bExit").hidden=!forced;
+  const Wd=forced?vh:vw, Hd=forced?vw:vh;
+  app.style.width=Wd+"px"; app.style.height=Hd+"px";
+  setKind(portrait&&!forced?"v":"h");
+  if(!theater){ G=S=null; return; }
+  /* film hall */
+  G=geo(Wd,Hd,64,.54);
+  $("#filmScene").style.setProperty("--p",G.p+"px");
+  G.q=.67;                                    /* side walls take 2/3 of their width from the film when they continue the panorama */
+  G.Vt=G.Wc+2*(G.Ws+G.g)*G.q;
+  root.style.setProperty("--seatH",Math.round(Hd*.04)+"px");
+  root.style.setProperty("--seatW",Math.round(Hd*.22)+"px");
+  size(CV.C,G.Wc,G.Hc); size(CV.L,G.Ws,G.Hc); size(CV.R,G.Ws,G.Hc);
+  place(sC,-G.Wc/2,-G.Hc/2,G.Wc,G.Hc,"none");
+  /* ceiling and floor screens, hinged on the centre screen's top and bottom edges, far edges reaching the top and bottom of the phone */
+  { const b=50*Math.PI/180, cb=Math.cos(b), sb=Math.sin(b), Am=G.H/2-G.m;
+    G.angV=50; G.Hs=Math.max(0,Math.round(G.p*(Am-G.Hc/2-G.g)/(G.p*cb+Am*sb)));
+    G.qv=.8; G.Vv=G.Hc+2*(G.Hs+G.g)*G.qv;
+    G.flat=Math.min(G.flat,(G.H-2*G.m)/(G.Hc+2*G.Hs+2*G.g)); }
+  size(CV.T,G.Wc,Math.max(1,G.Hs)); size(CV.B,G.Wc,Math.max(1,G.Hs));
+  placeCorners();
+  /* site hall: gentler walls so the centre has room for reading */
+  S=geo(Wd,Hd,40,.62);
+  $("#siteScene").style.setProperty("--p",S.p+"px");
+  root.style.setProperty("--siteFs",Math.max(12,Math.min(17,S.Wc/30))+"px");
+  applyState(true);
+  placeSite();
+  draw(true);
+}
+
+/* ---------- the hall follows the film ---------- */
+/* the showroom details, in HTML under the centre screen, once the logo stands alone */
+function syncInfo(t){
+  const el=$("#finInfo"); if(!el) return;
+  const on=mode==="film"&&theater&&!!G&&t>=60.5;
+  if(on){ const below=G.H/2-G.Hc/2-Math.round(G.H*.04)-6, fs=Math.max(11,Math.min(17,below/3.1,G.Wc/38));
+    el.style.top=(G.H/2+G.Hc/2+Math.max(4,below*.12))+"px"; el.style.fontSize=fs+"px"; el.style.maxWidth=G.Wc+"px"; }
+  el.classList.toggle("on",on); el.setAttribute("aria-hidden",String(!on));
+}
+function hallAt(t){
+  /* the centre always shows the middle of the panorama, so nothing jumps when the walls rise and the film flows onto them */
+  if(t<T.U) return {L:"pano",R:"pano",flat:false,c:"pano"};
+  if(t<T.E) return {L:"pano",R:"pano",flat:false,c:"pano"};
+  return {L:"end",R:"end",flat:false,c:"single"};
+}
+function applyState(force){
+  if(!G) return;
+  const s=hallAt(v.currentTime||0);
+  if(!force&&state&&s.L===state.L&&s.R===state.R&&s.flat===state.flat&&s.c===state.c) return;
+  state=s;
+  const a=s.flat?0:G.ang;
+  for(const k of ["L","R"]){
+    const up=s[k]!=="none", sign=k==="L"?1:-1;
+    const x=k==="L"?-G.Wc/2-G.g-G.Ws:G.Wc/2+G.g;
+    place(W[k],x,-G.Hc/2,G.Ws,G.Hc,`rotateY(${sign*a}deg) translateY(${up?0:G.H+40}px)`);
+    place(GH[k],x,-G.Hc/2,G.Ws,G.Hc,`rotateY(${sign*G.ang}deg)`);
+    GH[k].classList.toggle("gone",up);
+    W[k].dataset.show=s[k];
+  }
+  const av=s.flat?0:G.angV, vis=s.c==="pano"?"pano":"none";
+  KC.forEach(c=>c.classList.toggle("on",s.c==="pano"));
+  place(WT,-G.Wc/2,-G.Hc/2-G.g-G.Hs,G.Wc,G.Hs,`rotateX(${-av}deg)`); WT.dataset.show=vis;
+  place(WB,-G.Wc/2,G.Hc/2+G.g,G.Wc,G.Hs,`rotateX(${av}deg)`); WB.dataset.show=vis;
+  rig.style.transform=s.flat?`scale(${G.flat})`:"none";
+  root.style.setProperty("--gl",s.L==="era"?ERA.L:s.L==="end"?ERA.eL:"20 22 26");
+  root.style.setProperty("--gr",s.R==="era"?ERA.R:s.R==="end"?ERA.eR:"20 22 26");
+  draw(true);
+}
+
+/* ---------- one decoded film, painted onto the screens ---------- */
+function draw(force){
+  if(mode!=="film"||!theater||!G||v.readyState<2) return;
+  const sw=v.videoWidth, sh=v.videoHeight; if(!sw) return;
+  const s=state||hallAt(v.currentTime);
+  try{
+    if(s.c==="single"){
+      const ca=G.Wc/G.Hc; let w=sw,h=sh,x=0,y=0;
+      if(sw/sh>ca){ w=sh*ca; x=(sw-w)/2; } else { h=sw/ca; y=(sh-h)/2; }
+      X.C.drawImage(v,x,y,w,h,0,0,CV.C.width,CV.C.height);
+    } else {
+      /* one panorama spread over five screens: walls take the film's sides, ceiling and floor take its top and bottom */
+      const want=G.Vt/G.Vv; let w=sw,h=sh,x=0,y=0;
+      if(sw/sh>want){ w=sh*want; x=(sw-w)/2; } else { h=sw/want; y=(sh-h)/2; }
+      const u=w/G.Vt, q=G.q, qv=G.qv;
+      const cx=x+(G.Ws+G.g)*q*u, cw=G.Wc*u, cy=y+(G.Hs+G.g)*qv*u, ch=G.Hc*u, hs=G.Hs*qv*u;
+      X.C.drawImage(v,cx,cy,cw,ch,0,0,CV.C.width,CV.C.height);
+      /* corners: the film's own corner blocks, beside the centre */
+      const kw=G.kW*u, kh=G.kH*u, kx=[x,cx+cw], ky=[y,cy+ch];
+      KS.forEach(([sx,sy],i)=>{ KX[i].drawImage(v,kx[sx<0?0:1],ky[sy<0?0:1],kw,kh,0,0,KC[i].width,KC[i].height); });
+      X.L.drawImage(v,x,cy,G.Ws*q*u,ch,0,0,CV.L.width,CV.L.height);
+      X.R.drawImage(v,cx+cw+G.g*q*u,cy,G.Ws*q*u,ch,0,0,CV.R.width,CV.R.height);
+      if(G.Hs>2){
+        X.T.drawImage(v,cx,y,cw,hs,0,0,CV.T.width,CV.T.height);
+        X.B.drawImage(v,cx,cy+ch+G.g*qv*u,cw,hs,0,0,CV.B.width,CV.B.height);
+      }
+    }
+  }catch(e){}
+  drawn++;
+  if(force||drawn%6===0) light();
+}
+function light(){
+  try{
+    px.drawImage(v,0,0,24,6);
+    const d=px.getImageData(0,0,24,6).data, acc=[[0,0,0,0],[0,0,0,0],[0,0,0,0]];
+    for(let y=0;y<6;y++)for(let x=0;x<24;x++){ const i=(y*24+x)*4, b=x<6?0:(x<18?1:2); acc[b][0]+=d[i]; acc[b][1]+=d[i+1]; acc[b][2]+=d[i+2]; acc[b][3]++; }
+    const f=a=>a.slice(0,3).map(n=>Math.round(Math.min(255,n/a[3]*1.1))).join(" ");
+    root.style.setProperty("--gc",f(acc[1]));
+    if(state&&state.L==="pano") root.style.setProperty("--gl",f(acc[0]));
+    if(state&&state.R==="pano") root.style.setProperty("--gr",f(acc[2]));
+  }catch(e){}
+}
+function loop(){
+  if("requestVideoFrameCallback" in HTMLVideoElement.prototype){
+    const tick=()=>{ applyState(); draw(); tickUI(); v.requestVideoFrameCallback(tick); };
+    v.requestVideoFrameCallback(tick);
+    setInterval(()=>{ if(v.paused) { applyState(); tickUI(); } },250);
+  } else {
+    const tick=()=>{ if(mode==="film"){ applyState(); draw(); tickUI(); } requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  }
+}
+
+/* ---------- film source: vertical in portrait, horizontal everywhere else, same moment ---------- */
+function setKind(k){
+  if(k===kind) return;
+  const t=v.currentTime||0, playing=!v.paused&&mode==="film";
+  kind=k; v.src=srcOf(k);
+  v.addEventListener("loadedmetadata",function once(){ v.removeEventListener("loadedmetadata",once); if(t>0.05) v.currentTime=t; if(playing) play(); draw(true); });
+  v.load();
+}
+const BLOB={};
+function srcOf(k){ /* a film embedded in the file becomes a local blob, so the screens can draw it */
+  const u=SRC[k]; if(!u.startsWith("data:")) return u;
+  if(!BLOB[k]){ const bin=atob(u.slice(u.indexOf(",")+1)), a=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) a[i]=bin.charCodeAt(i); BLOB[k]=URL.createObjectURL(new Blob([a],{type:"video/mp4"})); }
+  return BLOB[k];
+}
+function play(){ const p=v.play(); if(p&&p.catch) p.catch(()=>{}); }
+
+/* ---------- film UI ---------- */
+const fmt=t=>{ t=Math.max(0,t|0); return (t/60|0)+":"+String(t%60).padStart(2,"0"); };
+let capI=-1;
+function tickUI(){
+  if(mode!=="film") return;
+  const t=v.currentTime||0;
+  $("#tt").textContent=fmt(t)+" / "+fmt(END);
+  $("#aiNote").classList.toggle("on",t>=31&&t<=57);
+  syncInfo(t);
+  if(!scrubbing) $("#scrub").value=t;
+  if(store.cap){ let i=-1; for(let j=0;j<CAPS.length;j++) if(t>=CAPS[j][0]) i=j; if(i!==capI){ capI=i; const c=$("#cap"); if(i>=0&&t-CAPS[i][0]<3.2){ c.hidden=false; c.firstChild.textContent=CAPS[i][1]; } else c.hidden=true; } else if(capI>=0&&t-CAPS[capI][0]>=3.2) $("#cap").hidden=true; }
+  if(t>=END-0.08&&!v.paused){ v.pause(); goSite(true); }
+}
+let scrubbing=false;
+$("#scrub").addEventListener("input",e=>{ scrubbing=true; v.currentTime=+e.target.value; wake(); });
+$("#scrub").addEventListener("change",()=>{ scrubbing=false; });
+function syncPlay(){ $("#ppi").setAttribute("d",v.paused?"M8 5v14l11-7z":"M7 5h4v14H7zM13 5h4v14h-4z"); $("#pp").setAttribute("aria-label",v.paused?"ניגון":"השהיה"); }
+v.addEventListener("play",syncPlay); v.addEventListener("pause",syncPlay);
+v.addEventListener("ended",()=>{ if(mode==="film") goSite(true); });
+$("#pp").addEventListener("click",e=>{ e.stopPropagation(); v.paused?play():v.pause(); wake(); });
+function syncMute(){ $("#mute").setAttribute("aria-pressed",String(v.muted)); $("#mute").setAttribute("aria-label",v.muted?"הפעלת קול":"השתקה"); $("#mutei").setAttribute("d",v.muted?"M16 9l4 6M20 9l-4 6":"M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"); }
+$("#mute").addEventListener("click",e=>{ e.stopPropagation(); v.muted=!v.muted; syncMute(); wake(); });
+$("#toSite2").addEventListener("click",e=>{ e.stopPropagation(); v.pause(); goSite(false); });
+$("#bHall").addEventListener("click",e=>{ e.stopPropagation(); forced=true; layout(); wake(); });
+$("#bExit").addEventListener("click",e=>{ e.stopPropagation(); forced=false; layout(); });
+let hideT=0;
+v.addEventListener("pause",()=>{ clearTimeout(hideT); $("#fui").classList.remove("off"); });
+app.addEventListener("pointermove",e=>{ if(mode==="film"&&e.pointerType==="mouse") wake(); });
+function wake(){ const u=$("#fui"); u.classList.remove("off"); clearTimeout(hideT); hideT=setTimeout(()=>{ if(!v.paused) u.classList.add("off"); },3000); }
+app.addEventListener("click",e=>{
+  if(mode!=="film") return;
+  if(e.target.closest("button,a,input,#dock")) return;
+  const u=$("#fui"); if(u.classList.contains("off")) wake(); else u.classList.add("off");
+});
+
+/* ---------- modes ---------- */
+function setMode(m){
+  mode=m;
+  root.classList.toggle("entryMode",m==="entry"); root.classList.toggle("filmMode",m==="film"); root.classList.toggle("siteMode",m==="site");
+}
+/* full screen: hides the browser's bars and the frame around the page, where the browser allows it */
+function fsEl(){ return document.fullscreenElement||document.webkitFullscreenElement||null; }
+function goFull(){
+  try{ const el=document.documentElement, r=el.requestFullscreen?el.requestFullscreen({navigationUI:"hide"}):(el.webkitRequestFullscreen?el.webkitRequestFullscreen():null); if(r&&r.catch) r.catch(()=>{}); }catch(e){}
+}
+function exitFull(){ try{ const r=document.exitFullscreen?document.exitFullscreen():(document.webkitExitFullscreen?document.webkitExitFullscreen():null); if(r&&r.catch) r.catch(()=>{}); }catch(e){} }
+if(document.fullscreenEnabled||document.webkitFullscreenEnabled) $("#bFull").hidden=false;
+$("#bFull").addEventListener("click",e=>{ e.stopPropagation(); fsEl()?exitFull():goFull(); wake(); });
+document.addEventListener("fullscreenchange",()=>{ $("#bFull").setAttribute("aria-label",fsEl()?"יציאה ממסך מלא":"מסך מלא"); setTimeout(()=>{ layout(); if(!theater) unmountSite(); },60); });
+function startFilm(muted){
+  goFull();
+  $("#entry").hidden=true; setMode("film"); v.muted=!!muted; syncMute();
+  play(); wake(); state=null; applyState(true);
+  const h=$("#turnHint"); h.classList.add("show"); setTimeout(()=>h.classList.remove("show"),7000);
+}
+$("#start").addEventListener("click",()=>startFilm(false));
+$("#startMute").addEventListener("click",()=>startFilm(true));
+$("#toSite").addEventListener("click",()=>{ goFull(); $("#entry").hidden=true; goSite(false); });
+function goSite(end){
+  fromEnd=end; setMode("site");
+  $("#backT").textContent=end?"צפו בסרט שוב":"חזרה לסרט";
+  idx=1; placeSite(true);
+  const site=$("#site"); site.scrollTop=0; site.focus({preventScroll:true});
+}
+$("#back").addEventListener("click",()=>{
+  setMode("film"); if(fromEnd) v.currentTime=0; state=null; applyState(true); play(); wake();
+});
+
+/* ---------- the site inside the hall ---------- */
+const SECS=["past","now","future"], EL={past:$("#secPast"),now:$("#secNow"),future:$("#secFuture")};
+function placeSite(){
+  const order={L:SECS[(idx+2)%3],C:SECS[idx],R:SECS[(idx+1)%3]};
+  for(const k of ["L","C","R"]) EL[order[k]].dataset.pos=k;
+  $$(".tabs button").forEach(b=>b.setAttribute("aria-current",String(b.dataset.go===SECS[idx])));
+  if(!theater||!S){ for(const k of SECS){ EL[k].removeAttribute("style"); } return; }
+  const srig=$("#srig"); for(const k of SECS) if(EL[k].parentNode!==srig) srig.appendChild(EL[k]);
+  const a=S.ang;
+  place(EL[order.C],-S.Wc/2,-S.Hc/2,S.Wc,S.Hc,"none");
+  place(EL[order.L],-S.Wc/2-S.g-S.Ws,-S.Hc/2,S.Ws,S.Hc,`rotateY(${a}deg)`);
+  place(EL[order.R],S.Wc/2+S.g,-S.Hc/2,S.Ws,S.Hc,`rotateY(${-a}deg)`);
+}
+function unmountSite(){ const box=$("#sects"); for(const k of ["now","past","future"]){ EL[k].removeAttribute("style"); box.appendChild(EL[k]); } }
+function turn(to){
+  if(to===idx) return;
+  idx=to; placeSite();
+  if(!theater){ EL[SECS[to]].scrollIntoView({behavior:"auto",block:"start"}); return; }
+  const b=EL[SECS[idx]].querySelector(".body"); if(b) b.scrollTop=0;
+}
+$$("[data-go]").forEach(b=>b.addEventListener("click",()=>turn(SECS.indexOf(b.dataset.go))));
+let sx=0, sy=0, sOn=false;
+$("#site").addEventListener("pointerdown",e=>{ sOn=true; sx=e.clientX; sy=e.clientY; });
+$("#site").addEventListener("pointercancel",()=>{ sOn=false; });
+$("#site").addEventListener("pointerup",e=>{
+  if(!sOn||!theater) return; sOn=false;
+  let dx=e.clientX-sx, dy=e.clientY-sy;
+  if(forced){ const t=dx; dx=dy; dy=-t; }
+  if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.3) turn(dx>0?(idx+2)%3:(idx+1)%3);
+});
+document.addEventListener("keydown",e=>{
+  if(mode==="site"&&theater&&!e.target.closest("input,textarea")){ if(e.key==="ArrowLeft") turn((idx+2)%3); if(e.key==="ArrowRight") turn((idx+1)%3); }
+  if(mode==="film"&&e.key===" "&&!e.target.closest("button,input")){ e.preventDefault(); v.paused?play():v.pause(); wake(); }
+});
+
+/* a film tile turns to the showroom */
+$$("#cards a[data-go]").forEach(a=>a.addEventListener("click",e=>e.preventDefault()));
+/* shelf filter */
+$$(".chip").forEach(c=>c.addEventListener("click",()=>{
+  $$(".chip").forEach(x=>x.setAttribute("aria-pressed",String(x===c)));
+  let n=0; $$("#cards li").forEach(li=>{ const on=c.dataset.f==="all"||li.dataset.city===c.dataset.f; li.hidden=!on; if(on) n++; });
+  $("#pc").textContent=n;
+}));
+/* years since 1942 */
+try{ const y=new Date().getFullYear(); $("#yrs").textContent=y-1942; }catch(e){}
+
+/* the spoon at home: two taps, like the mother in the film; then a home recipe the visitor sends to friends (nothing is stored) */
+let ac=null, taps=[];
+function tink(){ try{ const AC=window.AudioContext||window.webkitAudioContext; ac=ac||new AC(); if(ac.state==="suspended") ac.resume();
+  const t=ac.currentTime, o=ac.createOscillator(), o2=ac.createOscillator(), g=ac.createGain();
+  o.type="sine"; o.frequency.value=140; o2.type="sine"; o2.frequency.value=280;
+  g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.3,t+.004); g.gain.exponentialRampToValueAtTime(.0001,t+.4);
+  o.connect(g); o2.connect(g); g.connect(ac.destination); o.start(t); o2.start(t); o.stop(t+.45); o2.stop(t+.45); }catch(e){} }
+$("#spoonTap").addEventListener("click",e=>{ e.stopPropagation(); if(mode==="film") return; tink();
+  if(!root.classList.contains("still")&&!reduceMQ.matches){ try{ $("#spoonTap svg").animate([{transform:"rotate(0)"},{transform:"rotate(-22deg)"},{transform:"rotate(0)"}],{duration:200}); }catch(err){} }
+  const now=performance.now(); taps=taps.filter(x=>now-x<900); taps.push(now);
+  $("#spoonMsg").textContent=taps.length>=2?"שני צעדים. ככה זה מתחיל. ומי צעד ראשון אצלכם?":"עוד צעד";
+  if(taps.length>=2) taps=[]; });
+function leadText(){ const n=$("#fn").value.trim(), m=$("#fm").value.trim(); return "הצעד הראשון"+(n?" של "+n:"")+":\n"+(m||"…")+"\n\nמתוך ״200 מיליון שנה״, סרט קצר של א.מגדוב קרמיקה: "+SHARE_URL; }
+function syncLead(){ $("#sendWa").href="https://wa.me/?text="+encodeURIComponent(leadText()); }
+["#fn","#fm"].forEach(x=>$(x).addEventListener("input",syncLead));
+$("#sendWa").addEventListener("click",syncLead);
+$("#copyRcp").addEventListener("click",()=>{ try{ navigator.clipboard.writeText(leadText()).then(()=>{ $("#rcpMsg").textContent="ההודעה הועתקה"; },()=>{ $("#rcpMsg").textContent="סמנו את הטקסט והעתיקו אותו"; }); }catch(e){} });
+
+/* ---------- contact window: works even when the frame blocks phone links ---------- */
+const cd=$("#contactDlg"); let resumeAfter=false;
+function openContact(k){
+  const c=CONTACT[k]; if(!c) return;
+  resumeAfter=mode==="film"&&!v.paused; if(resumeAfter) v.pause();
+  $("#cdT").textContent=c.t; $("#cdN").textContent=c.n; $("#cdGo").href=c.href; $("#cdGo").textContent=c.go; $("#cdMsg").textContent="";
+  cd.showModal();
+}
+cd.addEventListener("close",()=>{ if(resumeAfter){ resumeAfter=false; play(); } });
+$$("[data-contact]").forEach(b=>b.addEventListener("click",e=>{ e.stopPropagation(); openContact(b.dataset.contact); }));
+$("#finInfo a").addEventListener("click",e=>e.preventDefault());
+function copy(text,out){
+  const done=()=>{ if(out) out.textContent="הועתק"; };
+  try{ navigator.clipboard.writeText(text).then(done,()=>{ sel(text); if(out) out.textContent="סמנו והעתיקו"; }); }catch(e){ sel(text); }
+}
+function sel(){ const r=document.createRange(); r.selectNodeContents($("#cdN")); const s=getSelection(); s.removeAllRanges(); s.addRange(r); }
+$("#cdCopy").addEventListener("click",()=>copy($("#cdN").textContent,$("#cdMsg")));
+$$("[data-copy]").forEach(b=>b.addEventListener("click",()=>{ const t=b.dataset.copy; try{ navigator.clipboard.writeText(t).then(()=>{ b.textContent="המספר הועתק"; },()=>{}); }catch(e){} }));
+
+/* ---------- share: the hall's own link, ready for WhatsApp ---------- */
+const SHARE_URL="https://claude.ai/artifact/PEEYXuo5cR8B5Bd5dbPTjD";
+const SHARE_TEXT="200 מיליון שנה של אש, לחץ וזמן, בשביל צעד אחד. סרט קצר של א.מגדוב קרמיקה, באולם קולנוע שנבנה סביבכם בטלפון. סובבו לרוחב: ";
+$("#shLink").textContent=SHARE_URL;
+$("#shWa").href="https://wa.me/?text="+encodeURIComponent(SHARE_TEXT+SHARE_URL);
+let shResume=false;
+$("#bShare").addEventListener("click",e=>{ e.stopPropagation(); shResume=mode==="film"&&!v.paused; if(shResume) v.pause(); $("#shMsg").textContent=""; $("#shareDlg").showModal(); });
+$("#shareDlg").addEventListener("close",()=>{ if(shResume){ shResume=false; play(); } });
+$("#shCopy").addEventListener("click",()=>{
+  const ok=()=>{ $("#shMsg").textContent="הקישור הועתק"; };
+  const fb=()=>{ const r=document.createRange(); r.selectNodeContents($("#shLink")); const s=getSelection(); s.removeAllRanges(); s.addRange(r); $("#shMsg").textContent="הקישור מסומן. העתיקו אותו"; };
+  try{ navigator.clipboard.writeText(SHARE_URL).then(ok,fb); }catch(e){ fb(); }
+});
+
+/* ---------- dialogs and accessibility ---------- */
+$$("dialog").forEach(d=>{ d.addEventListener("click",e=>{ if(e.target===d) d.close(); }); d.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>d.close())); });
+$$("[data-open]").forEach(b=>b.addEventListener("click",()=>{ const d=document.getElementById(b.dataset.open); $$("dialog[open]").forEach(x=>{ if(x!==d) x.close(); }); d.showModal(); }));
+$("#a11yBtn").addEventListener("click",e=>{ e.stopPropagation(); $("#a11y").showModal(); });
+$("#aPause").addEventListener("click",()=>{ v.pause(); $("#a11y").close(); });
+function applyPrefs(){
+  root.style.setProperty("--fs",store.fs||1);
+  root.classList.toggle("hc",!!store.hc); root.classList.toggle("still",!!store.still);
+  $$("[data-t]").forEach(b=>b.setAttribute("aria-pressed",String(!!store[b.dataset.t])));
+  if(!store.cap) $("#cap").hidden=true;
+}
+$$("[data-fs]").forEach(b=>b.addEventListener("click",()=>{ store.fs=Math.max(.85,Math.min(1.6,(store.fs||1)+(+b.dataset.fs)*.15)); save(); applyPrefs(); }));
+$$("[data-t]").forEach(b=>b.addEventListener("click",()=>{ const k=b.dataset.t; store[k]=!store[k]; save(); applyPrefs(); if(k==="flat"||k==="still"){ layout(); if(!theater) unmountSite(); } }));
+
+/* ---------- hall switch: clean or framed ---------- */
+function syncHall(){ root.classList.toggle("clean",!!store.clean); $$("#hallSw button").forEach(b=>b.setAttribute("aria-pressed",String((b.dataset.hall==="clean")===!!store.clean))); }
+$$("#hallSw button").forEach(b=>b.addEventListener("click",e=>{ e.stopPropagation(); store.clean=b.dataset.hall==="clean"; save(); syncHall(); layout(); if(mode==="film") wake(); }));
+syncHall();
+
+/* ---------- start ---------- */
+addEventListener("resize",()=>requestAnimationFrame(()=>{ layout(); if(!theater) unmountSite(); }));
+if(screen.orientation) screen.orientation.addEventListener("change",()=>setTimeout(()=>{ layout(); if(!theater) unmountSite(); },80));
+v.addEventListener("loadeddata",()=>draw(true));
+applyPrefs(); setMode("entry"); layout(); if(!theater) unmountSite(); loop(); syncMute();
+/* a returning visitor who pressed "back" in the browser lands on the entry; nothing else is remembered */
+</script>
+<script>
+"use strict";
+/* the steam rises out of the bowl under the lever, and becomes the sky of 1958 */
+(function(){
+  const cv=document.getElementById("gcv"), x=cv.getContext("2d"), lv=document.getElementById("glv"), N=61, frames=[], endImg=new Image();
+  const still=()=>reduceMQ.matches||root.classList.contains("still");
+  const PH=[[0,"אבן שחורה","גררו את הידית שמאלה, והזהב יתעורר"],[.08,"וריד של זהב","בדיוק כמו בסרט, לפני הבוקר"],[.3,"האור נכנס","שמש של בוקר על האבן"],[.6,"האבן מתחממת","עוד רגע היא רצפה של בית"],[.92,"הצעד הראשון","על אותה אבן, בסלון, כמו בסרט"]];
+  const SPLIT=.9; let started=false, loaded=0, lastEnd=false, anim=0;
+  /* sizes from offsets, so the rotated hall doesn't confuse them */
+  function size(){ const h=app.clientHeight||innerHeight; root.style.setProperty("--gmax",Math.round(theater?Math.min(560,h*.62):560)+"px");
+    const d=Math.min(devicePixelRatio||1,2), w=cv.offsetWidth; if(!w) return; const W=Math.round(w*d); if(cv.width!==W){ cv.width=W; cv.height=W; } draw(); }
+  function near(i){ for(let k=0;k<N;k++){ if(frames[i-k]&&frames[i-k].ok) return frames[i-k]; if(frames[i+k]&&frames[i+k].ok) return frames[i+k]; } return null; }
+  function draw(){ const v=+lv.value/1000, W=cv.width, H=cv.height; if(!W) return;
+    const f=near(Math.round(Math.min(1,v/SPLIT)*(N-1)));
+    x.globalAlpha=1; if(f) x.drawImage(f.img,0,0,W,H); else { x.fillStyle="#1a1f24"; x.fillRect(0,0,W,H); }
+    if(v>SPLIT&&endImg.complete&&endImg.naturalWidth){ const k=Math.min(1,(v-SPLIT)/(1-SPLIT)); x.globalAlpha=k*k*(3-2*k); x.drawImage(endImg,0,0,W,H); x.globalAlpha=1; }
+    let p=PH[0]; for(const q of PH) if(v>=q[0]) p=q;
+    const ph=document.getElementById("gph"); if(ph.textContent!==p[1]){ ph.textContent=p[1]; document.getElementById("gphs").textContent=p[2]; lv.setAttribute("aria-valuetext",p[1]); }
+    const atEnd=v>=.97; if(atEnd&&!lastEnd&&!still()){ document.getElementById("gflash").animate([{opacity:.9},{opacity:0}],{duration:700,easing:"ease-out"}); try{ navigator.vibrate&&navigator.vibrate(20); }catch(e){} }
+    lastEnd=atEnd; }
+  function start(){ if(started) return; started=true;
+    for(let i=0;i<N;i++){ const img=new Image(); frames[i]={img,ok:false}; img.decoding="async";
+      img.onload=()=>{ frames[i].ok=true; loaded++; if(i===0||loaded%8===0||loaded===N) draw(); const L=document.getElementById("gload"); L.textContent=loaded<N?"טוען "+Math.round(loaded/N*100)+"%":""; if(loaded===N) L.hidden=true; };
+      img.src="g/"+String(i+1).padStart(2,"0")+".jpg"; }
+    endImg.onload=draw; endImg.src="g/end.jpg"; size(); }
+  if("IntersectionObserver" in window) new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting)) start(); },{rootMargin:"600px"}).observe(cv); else start();
+  lv.addEventListener("input",()=>{ cancelAnimationFrame(anim); draw(); });
+  /* dragging the lever must not turn the hall */
+  ["pointerdown","pointermove","pointerup"].forEach(t=>lv.addEventListener(t,e=>e.stopPropagation()));
+  function fly(to,ms){ cancelAnimationFrame(anim); start(); const from=+lv.value, t0=performance.now(), D=still()?0:ms;
+    const step=now=>{ const k=D?Math.min(1,(now-t0)/D):1, e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2; lv.value=Math.round(from+(to-from)*e); draw(); if(k<1) anim=requestAnimationFrame(step); };
+    anim=requestAnimationFrame(step); }
+  document.getElementById("gbuild").addEventListener("click",e=>{ e.stopPropagation(); fly(1000,Math.max(800,(1000-+lv.value)*5)); });
+  document.getElementById("greset").addEventListener("click",e=>{ e.stopPropagation(); fly(0,1200); });
+  addEventListener("resize",()=>setTimeout(size,120));
+  document.addEventListener("fullscreenchange",()=>setTimeout(size,150));
+  /* the site's sections move and change size when it opens or the hall turns */
+  new MutationObserver(()=>requestAnimationFrame(size)).observe(document.getElementById("secNow"),{attributes:true,attributeFilter:["style","data-pos"]});
+  new MutationObserver(()=>requestAnimationFrame(size)).observe(root,{attributes:true,attributeFilter:["class"]});
+})();
+</script>
+<script>
+"use strict";
+/* photos arrive softly in small waves, and move only while they are visible */
+(function(){
+  const lis=[...document.querySelectorAll("#cards li")];
+  if(!("IntersectionObserver" in window)){ lis.forEach(li=>li.classList.add("in","vis")); return; }
+  const io=new IntersectionObserver(es=>{ let n=0; es.forEach(e=>{ const li=e.target;
+    if(e.isIntersecting){ if(!li.classList.contains("in")){ li.style.setProperty("--d",((n++%4)*0.12)+"s"); li.classList.add("in"); } li.classList.add("vis"); }
+    else li.classList.remove("vis"); }); },{threshold:0.12});
+  lis.forEach(li=>io.observe(li));
+})();
+</script>
+<script>
+"use strict";
+/* floor by floor: the spark writes each heading of "the past", then the lines and items build */
+(function(){
+  const TRACK=[[1.625,0.9917],[1.708,0.9885],[1.75,0.9885],[1.875,0.9862],[1.917,0.9828],[1.958,0.9785],[2.0,0.9734],[2.042,0.9678],[2.083,0.9621],[2.125,0.9564],[2.167,0.9506],[2.208,0.9444],[2.25,0.9384],[2.292,0.9312],[2.333,0.9261],[2.375,0.9201],[2.417,0.913],[2.458,0.9026],[2.5,0.8925],[2.542,0.8833],[2.583,0.8738],[2.625,0.8673],[2.667,0.8619],[2.708,0.857],[2.75,0.8501],[2.792,0.8433],[2.833,0.8364],[2.875,0.832],[2.917,0.8234],[2.958,0.8177],[3.0,0.8105],[3.042,0.8018],[3.083,0.7911],[3.125,0.7811],[3.167,0.7739],[3.208,0.7663],[3.25,0.7566],[3.292,0.7489],[3.333,0.7394],[3.375,0.7319],[3.417,0.7205],[3.458,0.709],[3.5,0.6971],[3.542,0.6925],[3.583,0.6884],[3.625,0.6837],[3.667,0.676],[3.708,0.6676],[3.75,0.6557],[3.792,0.6443],[3.833,0.6307],[3.875,0.6245],[3.917,0.6188],[3.958,0.6058],[4.0,0.5903],[4.042,0.5825],[4.083,0.5719],[4.125,0.5594],[4.167,0.5499],[4.208,0.5361],[4.25,0.5219],[4.292,0.5112],[4.333,0.5038],[4.375,0.5003],[4.417,0.4905],[4.458,0.4851],[4.5,0.475],[4.542,0.4642],[4.583,0.4542],[4.625,0.4438],[4.667,0.4305],[4.708,0.4199],[4.75,0.4128],[4.792,0.4049],[4.833,0.3921],[4.875,0.376],[4.917,0.3517],[4.958,0.3416],[5.0,0.3294],[5.042,0.3178],[5.083,0.3109],[5.125,0.2937],[5.167,0.2828],[5.208,0.2729],[5.25,0.2673],[5.292,0.2605],[5.333,0.2228],[5.375,0.2072],[5.417,0.191],[5.458,0.1751],[5.5,0.1638],[5.542,0.156],[5.583,0.1359],[5.625,0.1167],[5.667,0.1016],[5.708,0.0913],[5.75,0.0833],[5.792,0.0789]], RATE=1.4;
+  const still=()=>reduceMQ.matches||root.classList.contains("still");
+  function sparkAt(t){ if(t<=TRACK[0][0]) return 1.2; if(t>=TRACK[TRACK.length-1][0]) return -0.2;
+    for(let i=1;i<TRACK.length;i++) if(TRACK[i][0]>=t){ const a=TRACK[i-1],b=TRACK[i],k=(t-a[0])/(b[0]-a[0]); return a[1]+(b[1]-a[1])*k; } return -0.2; }
+  /* positions from offsets, so the rotated hall does not confuse them */
+  function offX(el){ let x=0,e=el; while(e){ x+=e.offsetLeft; e=e.offsetParent; } return x; }
+  document.querySelectorAll(".lightword").forEach(h=>{ const t=h.textContent.trim(); h.setAttribute("aria-label",t); h.innerHTML=t.split(/\s+/).map(w=>`<span class="wd" aria-hidden="true">${w}</span>`).join(" "); });
+  const SRC=new Map();
+  function split(el){ if(!SRC.has(el)) SRC.set(el,el.innerHTML); el.innerHTML=SRC.get(el);
+    const walk=document.createTreeWalker(el,NodeFilter.SHOW_TEXT), nodes=[]; while(walk.nextNode()) nodes.push(walk.currentNode);
+    nodes.forEach(n=>{ const f=document.createDocumentFragment(); n.textContent.split(/(\s+)/).forEach(w=>{ if(!w) return; if(/^\s+$/.test(w)) f.appendChild(document.createTextNode(" ")); else { const s=document.createElement("span"); s.className="wdx"; s.textContent=w; f.appendChild(s); } }); n.parentNode.replaceChild(f,n); });
+    const lines=[]; let top=null; el.querySelectorAll(".wdx").forEach(w=>{ const t=w.offsetTop; if(top===null||Math.abs(t-top)>3){ lines.push([]); top=t; } lines[lines.length-1].push(w.textContent); });
+    if(!lines.length) return;
+    el.innerHTML=lines.map((l,i)=>`<span class="ln"><span class="li" style="transition-delay:${(i*0.08).toFixed(2)}s">${l.join(" ")}</span></span>`).join(""); }
+  const blocks=[...document.querySelectorAll(".lch .build")];
+  function splitAll(){ blocks.forEach(el=>{ if(el.offsetWidth) split(el); }); }
+  function count(b){ const n=parseInt(b.textContent,10); if(!(n>0)||still()) return; const t0=performance.now(), D=1200;
+    const step=now=>{ const k=Math.min(1,(now-t0)/D), e=1-Math.pow(1-k,3); b.textContent=Math.round(n*e); if(k<1) requestAnimationFrame(step); }; b.textContent="0"; requestAnimationFrame(step); }
+  function play(ch){
+    const v=ch.querySelector("video"), led=ch.querySelector(".ledge"), ws=[...ch.querySelectorAll(".lightword .wd")], body=[...ch.querySelectorAll(".build")], items=[...ch.querySelectorAll(".lbuild > li")];
+    blocks.forEach(el=>{ if(ch.contains(el)&&el.offsetWidth&&!el.querySelector(".ln")) split(el); });
+    if(still()){ ws.forEach(w=>w.classList.add("lit")); body.forEach(b=>b.classList.add("built")); items.forEach(li=>li.classList.add("built")); return; }
+    const cs=getComputedStyle(led), S=parseFloat(cs.getPropertyValue("--s"))||1, OX=(parseFloat(cs.getPropertyValue("--ox"))||50)/100, W=led.offsetWidth, L0=offX(led);
+    let useVideo=true, t0=performance.now();
+    try{ v.currentTime=0; v.playbackRate=RATE; }catch(e){}
+    const p=v.play(); if(p&&p.catch) p.catch(()=>{ useVideo=false; t0=performance.now(); ch.querySelector(".ledge img").style.opacity=1; });
+    let bodyOn=false, done=false;
+    const tick=()=>{ const t=useVideo&&!v.paused?v.currentTime:(performance.now()-t0)/1000*RATE, sx=sparkAt(t), xEl=OX*W+(sx*W-OX*W)*S;
+      ws.forEach(w=>{ if(w.classList.contains("lit")) return; const wx=offX(w)-L0; if(xEl<=wx+w.offsetWidth*0.6) w.classList.add("lit"); });
+      if(!bodyOn&&(xEl<W*0.55||sx<0)){ bodyOn=true; body.forEach(b=>b.classList.add("built")); items.forEach((li,i)=>setTimeout(()=>{ li.classList.add("built"); const b=li.querySelector("b"); if(b&&ch.querySelector(".facts")) count(b); },i*140)); }
+      if(sx<0||t>7.5){ ws.forEach(w=>w.classList.add("lit")); if(!bodyOn){ bodyOn=true; body.forEach(b=>b.classList.add("built")); items.forEach(li=>li.classList.add("built")); } done=true; }
+      if(!done) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  }
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting&&e.target.offsetWidth){ io.unobserve(e.target); play(e.target); } }),{threshold:.3});
+  (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{ document.querySelectorAll(".lch").forEach(ch=>io.observe(ch)); });
+  let rt=0; addEventListener("resize",()=>{ clearTimeout(rt); rt=setTimeout(()=>{ blocks.forEach(el=>{ if(el.querySelector(".ln")){ const was=el.classList.contains("built"); split(el); if(was) el.classList.add("built"); } }); },200); });
+})();
+</script>
+
+</body></html>
