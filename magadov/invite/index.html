@@ -60,7 +60,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--cream);font-fami
     <a class="btn p" id="claim" href="#" target="_blank" rel="noopener"></a>
     <div class="row">
       <a class="btn" id="nav" href="#" target="_blank" rel="noopener">לנווט לאולם</a>
-      <a class="btn" id="call" href="tel:+972768618432">להתקשר</a>
+      <a class="btn" id="call" href="tel:+972504434335">להתקשר</a>
     </div>
   </div>
   <div id="top"><span></span><button id="again" type="button">שוב</button></div>
@@ -70,7 +70,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--cream);font-fami
 (function(){
 'use strict';
 var $=function(s){return document.querySelector(s)};
-var WA_BIZ='972768618432', ADDR='א.מגדוב קרמיקה, טמרה';
+var WA_BIZ='972504434335', ADDR='א.מגדוב קרמיקה, טמרה';
 function arg(k,max){ var m=String(location.hash||'').match(new RegExp('[#&]'+k+'=([^&]*)')); if(!m) return ''; var v=''; try{ v=decodeURIComponent(m[1].replace(/\+/g,' ')); }catch(e){ v=''; } return v.replace(/[\u0000-\u001f]/g,' ').trim().slice(0,max||80); }
 var D={};
 function read(){ var t=arg('t',1); D={t:/^[ofbpv]$/.test(t)?t:'f',n:arg('n',40)||'',g:arg('g',90),u:arg('u',30),c:arg('c',4).toUpperCase().replace(/[^0-9A-Z]/g,''),a:arg('a',40),r:arg('r',20),f:arg('f',1)==='1',s:arg('s',90)}; }
