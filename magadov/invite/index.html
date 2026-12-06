@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>הזמנה אישית · א. מגדוב קרמיקה</title>
+<meta name="description" content="הזמנה אישית מא. מגדוב קרמיקה, האולם באזור התעשייה בטמרה.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0906">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+/* One page, two invitations, on the film of the gift: a friend sent by a customer (t=f), or an offer only for customers (t=o).
+   Everything it says comes from its own address, and is only ever shown as text. */
+:root{--bg:#0b0906;--gold:#f0c46a;--cream:#fbf1dc;--mute:#bfae8f;--display:"Secular One","Heebo",sans-serif;--body:"Heebo","Arial Hebrew",Arial,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--cream);font-family:var(--body);overflow:hidden}
+#stage{position:fixed;inset:0}
+#poster,#vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#vid{opacity:0;transition:opacity .4s}
+#vid.on{opacity:1}
+.shade{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,0) 35%,rgba(0,0,0,0) 52%,rgba(0,0,0,.7));pointer-events:none}
+#ded{position:absolute;inset-inline:0;top:calc(14% + env(safe-area-inset-top,0px));margin:0;padding:0 20px;text-align:center;font-family:var(--display);font-size:clamp(22px,6vw,40px);line-height:1.2;color:var(--cream);text-shadow:0 2px 14px rgba(0,0,0,.7);opacity:0;transform:translateY(10px);transition:opacity .9s,transform .9s}
+#ded.on{opacity:1;transform:none}
+#gift{position:absolute;inset-inline:0;top:22%;z-index:1;isolation:isolate;display:grid;gap:10px;justify-items:center;text-align:center;padding:0 22px;opacity:0;transform:translateY(60px) scale(.96);transition:opacity 1.4s ease,transform 1.8s cubic-bezier(.2,.7,.2,1)}
+#gift.on{opacity:1;transform:none}
+#gift::before{content:"";position:absolute;z-index:-1;inset:-34px -6px;background:radial-gradient(closest-side,rgba(8,6,4,.62),rgba(8,6,4,.34) 62%,rgba(8,6,4,0));pointer-events:none}
+[hidden]{display:none!important}
+#gift small{font-size:clamp(14px,3.8vw,18px);color:var(--gold);letter-spacing:.06em}
+#gift b{font-family:var(--display);font-weight:400;font-size:clamp(28px,8.4vw,60px);line-height:1.14;color:#fff;text-shadow:0 0 22px rgba(255,196,90,.9),0 0 50px rgba(255,170,60,.6),0 2px 10px rgba(0,0,0,.6);max-width:900px;overflow-wrap:anywhere}
+#gift span{font-size:clamp(15px,4vw,19px);color:var(--cream);text-shadow:0 2px 10px rgba(0,0,0,.8);max-width:560px}
+#gift .code{display:inline-flex;gap:8px;align-items:center;margin-top:4px;padding:6px 16px;border:1px solid var(--gold);border-radius:999px;background:rgba(0,0,0,.45);font-size:16px}
+#gift .code bdi{font-family:var(--display);letter-spacing:.14em;color:var(--gold);font-size:20px}
+#acts{position:absolute;inset-inline:0;bottom:calc(22px + env(safe-area-inset-bottom,0px));display:grid;gap:10px;justify-items:center;padding:0 16px;opacity:0;transition:opacity .8s;pointer-events:none}
+#acts.on{opacity:1;pointer-events:auto}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;width:min(420px,100%);border-radius:999px;font-family:var(--display);font-size:19px;text-decoration:none;border:1px solid var(--gold);color:var(--cream);background:rgba(0,0,0,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.btn.p{background:var(--gold);color:#1a1206}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(420px,100%)}
+.row .btn{width:100%;font-size:17px}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:min(420px,100%)}
+.slots .btn{width:100%;min-height:50px;font-size:16px;line-height:1.15;padding:4px 8px;text-align:center}
+#start{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:14px;background:rgba(0,0,0,.35);border:0;color:var(--cream);font-family:var(--display);font-size:24px;cursor:pointer;width:100%;padding:0 20px;text-align:center}
+#start span{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;border:2px solid var(--gold);box-shadow:0 0 30px rgba(240,196,106,.5);font-size:30px;color:var(--gold)}
+#start small{font-family:var(--body);font-size:15px;color:var(--mute)}
+#top{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));inset-inline:12px;display:flex;justify-content:space-between;z-index:3}
+#top a,#top button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.35);color:var(--cream);font:inherit;font-size:14px;display:flex;align-items:center;text-decoration:none;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){#ded,#gift,#acts,#vid{transition:none}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <img id="poster" alt="האישה מ״השער״ נוגעת בלוח אוניקס, ואור זהב עולה מתחת ליד שלה">
+  <video id="vid" playsinline preload="auto"></video>
+  <div class="shade"></div>
+  <p id="ded"></p>
+  <div id="gift" aria-live="polite"><small id="giftK"></small><b id="giftT"></b><span id="giftS"></span><span class="code" id="code" hidden>הקוד שלכם <bdi id="codeT"></bdi></span></div>
+  <div id="acts">
+    <div class="slots" id="slots" hidden></div>
+    <a class="btn p" id="claim" href="#" target="_blank" rel="noopener"></a>
+    <div class="row">
+      <a class="btn" id="nav" href="#" target="_blank" rel="noopener">לנווט לאולם</a>
+      <a class="btn" id="call" href="tel:+972768618432">להתקשר</a>
+    </div>
+  </div>
+  <div id="top"><span></span><button id="again" type="button">שוב</button></div>
+  <button id="start" type="button"><span>▶</span><em id="startT" style="font-style:normal"></em><small id="startFor"></small></button>
+</div>
+<script>
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s)};
+var WA_BIZ='972768618432', ADDR='א.מגדוב קרמיקה, טמרה';
+function arg(k,max){ var m=String(location.hash||'').match(new RegExp('[#&]'+k+'=([^&]*)')); if(!m) return ''; var v=''; try{ v=decodeURIComponent(m[1].replace(/\+/g,' ')); }catch(e){ v=''; } return v.replace(/[\u0000-\u001f]/g,' ').trim().slice(0,max||80); }
+var D={};
+function read(){ var t=arg('t',1); D={t:/^[ofbpv]$/.test(t)?t:'f',n:arg('n',40)||'',g:arg('g',90),u:arg('u',30),c:arg('c',4).toUpperCase().replace(/[^0-9A-Z]/g,''),a:arg('a',40),r:arg('r',20),f:arg('f',1)==='1',s:arg('s',90)}; }
+/* the hours the showroom kept for this family: MMDD-HHMM, only the ones still ahead */
+var DN=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+function slots(){ var now=Date.now(); return String(D.s||'').split(',').map(function(c){ var m=c.match(/^(\d\d)(\d\d)-(\d\d)(\d\d)$/); if(!m) return 0; var y=new Date().getFullYear(), d=new Date(y,+m[1]-1,+m[2],+m[3],+m[4]); if(d.getTime()<now-864e5*60) d.setFullYear(y+1); return d.getTime(); }).filter(function(t){ return t>now; }).slice(0,6); }
+function d0(t){ var d=new Date(t); d.setHours(0,0,0,0); return d.getTime(); }
+function dayWord(t){ var n=Math.round((d0(t)-d0(Date.now()))/864e5), d=new Date(t); return n===0?'היום':n===1?'מחר':'ביום '+DN[d.getDay()]+' '+d.getDate()+'.'+(d.getMonth()+1); }
+function hm(t){ var d=new Date(t); return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2); }
+var v=$('#vid'), portrait=function(){ return window.innerHeight>window.innerWidth; };
+function setSources(){ var p=portrait(); $('#poster').src=p?'../gift/m/poster_v2.jpg?v=gate1':'../gift/m/poster_h.jpg?v=gate1'; var want=p?'../gift/m/gift_s_v2.mp4?v=gate12':'../gift/m/gift_s_h.mp4?v=gate12'; if(v.getAttribute('src')!==want){ var t=v.currentTime||0, playing=!v.paused; v.setAttribute('src',want); v.load(); if(t){ v.addEventListener('loadedmetadata',function f(){ v.removeEventListener('loadedmetadata',f); try{ v.currentTime=t; }catch(e){} }); } if(playing){ var pp=v.play(); if(pp&&pp.catch) pp.catch(function(){ $('#start').style.display=''; }); } } }
+function render(){ var fam=D.n?'משפחת '+D.n:'', msg;
+  if(D.t==='o'){
+    document.title='הטבה ללקוחות · א. מגדוב קרמיקה';
+    $('#ded').textContent=fam?'לכבוד '+fam:'ללקוחות שלנו'; $('#startT').textContent='לפתוח את ההטבה'; $('#startFor').textContent=fam?'רק בשביל '+fam:'רק ללקוחות של א. מגדוב קרמיקה';
+    $('#giftK').textContent='רק ללקוחות של א. מגדוב קרמיקה'; $('#giftT').textContent=D.g||'הטבה מיוחדת מחכה לכם באולם'; $('#giftS').textContent=D.u?'ההטבה בתוקף '+D.u.replace(/^בתוקף\s*/,'')+'.':'מחכה לכם באולם, באזור התעשייה בטמרה.';
+    $('#code').hidden=true; $('#claim').textContent='אני רוצה את ההטבה';
+    msg='שלום, כאן '+(fam||'לקוחות שלכם')+'. ראינו את ההטבה ללקוחות'+(D.g?': '+D.g:'')+'. נשמח לפרטים.';
+  } else if(D.t==='b'){
+    var bl=D.a?'ב'+D.a:'';
+    document.title='מחיר בניין · א. מגדוב קרמיקה';
+    $('#ded').textContent=fam?fam+' מהבניין שלכם ממליצים':'השכנים מהבניין ממליצים'; $('#startT').textContent='לפתוח את מחיר הבניין'; $('#startFor').textContent='לכל השכנים מהבניין'+(bl?' '+bl:'');
+    $('#giftK').textContent='מחיר בניין'+(D.a?' · '+D.a:''); $('#giftT').textContent=D.g||'מחיר מיוחד לשכנים מהבניין'; $('#giftS').textContent='לכל השכנים מהבניין'+(bl?' '+bl:'')+'. מגיעים לאולם, באזור התעשייה בטמרה, ואומרים מאיזה בניין.';
+    $('#code').hidden=!D.c; $('#codeT').textContent=D.c; $('#claim').textContent='לקבוע ביקור באולם';
+    msg='שלום, אנחנו מהבניין'+(bl?' '+bl:'')+(fam?', השכנים של '+fam:'')+(D.c?' (קוד '+D.c+')':'')+'. ראינו את מחיר הבניין'+(D.g?': '+D.g:'')+'. נשמח לקבוע ביקור באולם.';
+  } else if(D.t==='p'){
+    var who=D.n||'בעל מקצוע';
+    document.title='הזמנה מ'+who+' · א. מגדוב קרמיקה';
+    $('#ded').textContent='המלצה מ'+who; $('#startT').textContent='לפתוח את ההזמנה'; $('#startFor').textContent='הזמנה אישית לאולם, בהמלצת '+who+(D.r?', '+D.r:'');
+    $('#giftK').textContent='בהמלצת '+who+(D.r?' · '+D.r:''); $('#giftT').textContent=D.g||'הזמנה אישית לאולם'; $('#giftS').textContent=D.g?'מחכה לכם כשאתם מגיעים לאולם, באזור התעשייה בטמרה.':'מגיעים לאולם באזור התעשייה בטמרה, ובוחרים את הבית שלכם.';
+    $('#code').hidden=!D.c; $('#codeT').textContent=D.c; $('#claim').textContent='לקבוע ביקור באולם';
+    msg='שלום, הגענו בהמלצה של '+who+(D.r?' ('+D.r+')':'')+(D.c?', קוד '+D.c:'')+'.'+(D.g?' ראינו שמחכה לנו '+D.g+'.':'')+' נשמח לקבוע ביקור באולם.';
+  } else if(D.t==='v'){
+    var to=D.n?(D.f?'משפחת '+D.n:D.n):'', S=slots();
+    document.title='הזמנה לאולם · א. מגדוב קרמיקה';
+    $('#ded').textContent=to?'לכבוד '+to:'הזמנה אישית'; $('#startT').textContent='לפתוח את ההזמנה'; $('#startFor').textContent='שמרנו לכם שעה באולם';
+    $('#giftK').textContent='א. מגדוב קרמיקה מזמינים אתכם'; $('#giftT').textContent='שמרנו לכם שעה באולם'; $('#giftS').textContent=S.length?'בלי תור ועם קפה. בחרו מתי נוח לכם:':'בלי תור ועם קפה. כתבו לנו מתי נוח לכם, ונשמור לכם שעה.';
+    $('#code').hidden=true; $('#claim').textContent='לכתוב לנו מתי נוח';
+    $('#slots').hidden=!S.length; $('#claim').hidden=!!S.length;
+    $('#slots').innerHTML=S.map(function(t){ return '<a class="btn" target="_blank" rel="noopener" href="https://wa.me/'+WA_BIZ+'?text='+encodeURIComponent('שלום, כאן '+(to||'מי שקיבל את ההזמנה')+'. נשמח להגיע '+dayWord(t)+' ב־'+hm(t)+'.')+'">'+dayWord(t).replace(/^ביום /,'')+'<br>'+hm(t)+'</a>'; }).join('');
+    msg='שלום, כאן '+(to||'מי שקיבל את ההזמנה')+'. קיבלנו את ההזמנה לאולם. נשמח לקבוע ביקור.';
+  } else {
+    document.title='הזמנה מחברים · א. מגדוב קרמיקה';
+    $('#ded').textContent=fam?fam+' ממליצים לכם':'חברים ממליצים לכם'; $('#startT').textContent='לפתוח את ההזמנה'; $('#startFor').textContent=fam?'הזמנה אישית מ'+fam:'הזמנה אישית לאולם של א. מגדוב קרמיקה';
+    $('#giftK').textContent=fam?'ההמלצה של '+fam:'הזמנה מחברים'; $('#giftT').textContent=D.g||'הזמנה אישית לאולם'; $('#giftS').textContent=D.g?'מחכה לכם כשאתם מגיעים לאולם, באזור התעשייה בטמרה.':'מגיעים לאולם באזור התעשייה בטמרה, ובוחרים את הבית שלכם.';
+    $('#code').hidden=!D.c; $('#codeT').textContent=D.c; $('#claim').textContent='לקבוע ביקור באולם';
+    msg='שלום, הגענו בהמלצה של '+(fam||'חברים')+(D.c?' (קוד '+D.c+')':'')+'.'+(D.g?' ראינו שמחכה לנו '+D.g+'.':'')+' נשמח לקבוע ביקור באולם.';
+  }
+  $('#claim').href='https://wa.me/'+WA_BIZ+'?text='+encodeURIComponent(msg);
+  $('#nav').href='https://waze.com/ul?q='+encodeURIComponent(ADDR)+'&navigate=yes'; }
+var shown=false;
+v.addEventListener('timeupdate',function(){ var t=v.currentTime; $('#ded').classList.toggle('on',t>0.3&&t<3.6); if(t>4.3&&!shown){ shown=true; $('#gift').classList.add('on'); setTimeout(function(){ $('#acts').classList.add('on'); },1400); } });
+v.addEventListener('ended',function(){ $('#gift').classList.add('on'); $('#acts').classList.add('on'); });
+function play(){ $('#start').style.display='none'; shown=false; $('#gift').classList.remove('on'); $('#acts').classList.remove('on');
+  try{ var el=document.documentElement; if(!document.fullscreenElement&&el.requestFullscreen) el.requestFullscreen().catch(function(){}); }catch(e){}
+  v.muted=false; v.volume=1; v.currentTime=0; v.classList.add('on'); var p=v.play(); if(p&&p.catch) p.catch(function(){ $('#start').style.display=''; $('#gift').classList.add('on'); $('#acts').classList.add('on'); }); }
+$('#start').onclick=play; $('#again').onclick=play;
+function fit(){ if(!v.videoWidth) return; v.style.objectFit=((v.videoWidth<v.videoHeight)===portrait())?'cover':'contain'; v.style.background='#000'; }
+v.addEventListener('loadedmetadata',fit);
+window.addEventListener('resize',function(){ if(v.paused||v.ended) setSources(); fit(); });
+window.addEventListener('hashchange',function(){ read(); render(); });
+read(); setSources(); render();
+})();
+</script>
+</body>
+</html>
