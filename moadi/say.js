@@ -9,13 +9,14 @@
   function pick(){
     if(!synth) return null;
     try{
-      var vs=synth.getVoices()||[], best=null;
-      for(var i=0;i<vs.length;i++){
-        var v=vs[i];
-        if(!/^(he|iw)([-_]|$)/i.test(v.lang||'')) continue;
-        if(!best) best=v;
-        if(v.localService && !best.localService) best=v;
-      }
+      var vs=synth.getVoices()||[], best=null, he=[];
+      for(var i=0;i<vs.length;i++){ if(/^(he|iw)([-_]|$)/i.test(vs[i].lang||'')) he.push(vs[i]); }
+      /* the voice chosen on this phone in the voices page comes first */
+      var mine=''; try{ mine=localStorage.getItem('say_voice')||''; }catch(e){}
+      for(i=0;i<he.length;i++) if(mine&&he[i].name===mine) return he[i];
+      /* otherwise a man's voice, when the phone has one */
+      for(i=0;i<he.length;i++) if(/avri|אברי|male|\bman\b|גבר/i.test(he[i].name)) return he[i];
+      for(i=0;i<he.length;i++){ if(!best) best=he[i]; if(he[i].localService && !best.localService) best=he[i]; }
       return best;
     }catch(e){ return null; }
   }
@@ -71,5 +72,7 @@
     video.addEventListener('ended',function(){ said=false; });
   }
 
-  window.Say={speak:speak,textOf:textOf,dedicate:dedicate,hasHebrew:hasHebrew};
+  function voices(){ try{ return (synth.getVoices()||[]).filter(function(v){ return /^(he|iw)([-_]|$)/i.test(v.lang||''); }); }catch(e){ return []; } }
+  function use(name){ try{ if(name) localStorage.setItem('say_voice',name); else localStorage.removeItem('say_voice'); }catch(e){} voice=pick(); }
+  window.Say={speak:speak,textOf:textOf,dedicate:dedicate,hasHebrew:hasHebrew,voices:voices,use:use,current:function(){ if(!voice) voice=pick(); return voice; }};
 })();
