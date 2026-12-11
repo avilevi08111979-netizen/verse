@@ -503,6 +503,7 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
     document.title='הבית של '+fam;
     $('#h1').textContent='הבית של '+fam;
     $('#dedn').textContent=fam;
+    if(D.voice&&/^https:\/\/res\.cloudinary\.com\//.test(D.voice)) $('#ded').setAttribute('data-voice',D.voice); else $('#ded').removeAttribute('data-voice');
     $('#qt').textContent='הצעת מחיר · '+fam;
     $('#meta').innerHTML='מספר <b class="num">'+esc(D.no||'')+'</b> · <b>'+esc(D.date||'')+'</b>'+(D.until?' · בתוקף עד <b>'+esc(D.until)+'</b>':'');
     function fmt(n){ n=+n||0; return n.toLocaleString('he-IL',{maximumFractionDigits:2}); }
@@ -1003,7 +1004,7 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
   document.body.style.overflow='hidden';
 })();
 </script>
-<script src="say.js?v=20261211b"></script>
+<script src="say.js?v=20261211c"></script>
 <script>Say.dedicate(document.getElementById('v'),document.getElementById("ded"));</script>
 </body>
 </html>

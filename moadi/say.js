@@ -58,13 +58,40 @@
     return true;
   }
 
-  /* say the dedication once each time the film starts: when it appears on the screen */
+  /* the recorded opening: our narrator (Charon), one file per family, made in AI Studio and uploaded in the owners' room */
+  var rec=null, recUrl='';
+  function recFor(url){
+    if(!url) return null;
+    if(rec&&recUrl===url) return rec;
+    try{ rec=new Audio(); rec.preload='auto'; rec.src=url; recUrl=url; rec.load(); }catch(e){ rec=null; }
+    return rec;
+  }
+  /* phones play sound only after a touch: the first touch opens the recording too, silently */
+  var recOpen=false;
+  function openRec(url){
+    var a=recFor(url); if(!a||recOpen) return; recOpen=true;
+    try{ a.muted=true; var p=a.play(); var done=function(){ try{ a.pause(); a.currentTime=0; }catch(e){} a.muted=false; };
+      if(p&&p.then) p.then(done,function(){ a.muted=false; recOpen=false; }); else done(); }catch(e){ a.muted=false; recOpen=false; }
+  }
+  function playRec(url,video){
+    var a=recFor(url); if(!a) return false;
+    var was=null; if(video){ try{ was=video.volume; video.volume=Math.min(was,0.3); }catch(e){ was=null; } }
+    function back(){ if(video&&was!=null){ try{ video.volume=was; }catch(e){} was=null; } }
+    a.onended=back; a.onerror=back; setTimeout(back,6000);
+    try{ a.muted=false; a.currentTime=0; var p=a.play(); if(p&&p.catch) p.catch(back); }catch(e){ back(); return false; }
+    return true;
+  }
+
+  /* say the dedication once each time the film starts, when it appears on the screen.
+     Only the recorded opening is played: without one the name is shown, and nothing is said. */
   function dedicate(video,ded){
     if(!video||!ded) return;
     var said=false;
+    function url(){ return ded.getAttribute('data-voice')||''; }
+    ['click','touchend'].forEach(function(ev){ document.addEventListener(ev,function(){ if(url()) openRec(url()); },{capture:true,passive:true}); });
     function check(){
       var on=ded.classList.contains('on');
-      if(on&&!said){ said=true; speak(textOf(ded),{duck:video}); }
+      if(on&&!said){ said=true; if(url()) playRec(url(),video); }
     }
     try{ new MutationObserver(check).observe(ded,{attributes:true,attributeFilter:['class']}); }catch(e){ video.addEventListener('timeupdate',check); }
     video.addEventListener('seeking',function(){ if(video.currentTime<0.3) said=false; });
@@ -74,5 +101,5 @@
 
   function voices(){ try{ return (synth.getVoices()||[]).filter(function(v){ return /^(he|iw)([-_]|$)/i.test(v.lang||''); }); }catch(e){ return []; } }
   function use(name){ try{ if(name) localStorage.setItem('say_voice',name); else localStorage.removeItem('say_voice'); }catch(e){} voice=pick(); }
-  window.Say={speak:speak,textOf:textOf,dedicate:dedicate,hasHebrew:hasHebrew,voices:voices,use:use,current:function(){ if(!voice) voice=pick(); return voice; }};
+  window.Say={playRec:playRec,recFor:recFor,speak:speak,textOf:textOf,dedicate:dedicate,hasHebrew:hasHebrew,voices:voices,use:use,current:function(){ if(!voice) voice=pick(); return voice; }};
 })();

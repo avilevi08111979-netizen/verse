@@ -63,7 +63,7 @@ async function fromLink(){ try{ var c=code(); if(!c) return null; var json;
   var d=JSON.parse(json); return (d&&d.fam)?d:null; }catch(e){ return null; } }
 var v=$('#vid'), portrait=function(){ return window.innerHeight>window.innerWidth; };
 function setSources(){ var p=portrait(); $('#poster').src=p?'m/poster_v2.jpg?v=gate1':'m/poster_h.jpg?v=gate1'; var want=p?'m/gift_s_v2.mp4?v=gate12':'m/gift_s_h.mp4?v=gate12'; if(v.getAttribute('src')!==want){ var t=v.currentTime||0, playing=!v.paused; v.setAttribute('src',want); v.load(); if(t){ v.addEventListener('loadedmetadata',function f(){ v.removeEventListener('loadedmetadata',f); try{ v.currentTime=t; }catch(e){} }); } if(playing){ var pp=v.play(); if(pp&&pp.catch) pp.catch(function(){ $('#start').style.display=''; }); } } }
-function render(){ $('#ded').textContent='לכבוד משפחת '+D.fam; $('#startFor').textContent='לכבוד משפחת '+D.fam; $('#giftT').textContent=D.gift||'מתנה מאיתנו';
+function render(){ $('#ded').textContent='לכבוד משפחת '+D.fam; if(D.voice&&/^https:\/\/res\.cloudinary\.com\//.test(D.voice)) $('#ded').setAttribute('data-voice',D.voice); else $('#ded').removeAttribute('data-voice'); $('#startFor').textContent='לכבוד משפחת '+D.fam; $('#giftT').textContent=D.gift||'מתנה מאיתנו';
   var msg='שלום, '+(D.name||('משפחת '+D.fam))+'. פתחנו את המתנה ממועדי בית הקרמיקה: '+(D.gift||'')+(D.no?' (הצעה מספר '+D.no+')':'')+'. נשמח לממש אותה.';
   $('#claim').href='https://wa.me/'+WA_BIZ+'?text='+encodeURIComponent(msg);
   var back='../'+(code()?'#q='+code():''); $('#film').href=back; $('#back').href=back; }
@@ -80,7 +80,7 @@ window.addEventListener('resize',function(){ if(v.paused||v.ended) setSources();
 setSources(); render(); fromLink().then(function(d){ if(d){ D=d; render(); } });
 })();
 </script>
-<script src="../say.js?v=20261211b"></script>
+<script src="../say.js?v=20261211c"></script>
 <script>Say.dedicate(document.getElementById('vid'),document.getElementById("ded"));</script>
 </body>
 </html>
