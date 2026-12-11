@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>הבית של משפחת בן משה</title>
 <meta name="description" content="הסרט האישי ממועדי בית הקרמיקה: השער, שבו יד אחת נוגעת באבן והגלריה נפתחת, ואחריו הצעת המחיר האישית עם אישור הזמנה בוואטסאפ.">
+<!-- the picture and the two lines a message app shows with the link -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="מועדי בית הקרמיקה">
+<meta property="og:title" content="הסרט שלכם מוכן · מועדי בית הקרמיקה">
+<meta property="og:description" content="סרט אישי ממועדי בית הקרמיקה, ואחריו הצעת המחיר שלכם. לחצו לצפייה, עם סאונד.">
+<meta property="og:image" content="https://avilevi08111979-netizen.github.io/verse/moadi/m/share.jpg?v=m1">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="הסרט שלכם מוכן">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -283,6 +294,11 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
 .hmx-say{text-align:center;color:var(--stone);font-size:15.5px;line-height:1.5}
 .hmx .fine{color:var(--mist);font-size:13px;text-align:center}
 #hmxWa{min-height:54px;padding:8px 18px;text-align:center;line-height:1.25}
+body.wait #entry .bot>*{visibility:hidden}
+body.wait #entry .bot>#lnk{visibility:visible}
+#lnk{display:grid;gap:10px;justify-items:center;text-align:center;color:var(--light,#fff)}
+#lnk[hidden]{display:none}
+#lnk p{margin:0;font-size:17px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -293,6 +309,7 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
   <div class="top"><img src="m/logo.png" alt="מועדי בית הקרמיקה" width="600" height="537"></div>
   <div class="mid"></div>
   <div class="bot">
+    <div id="lnk" hidden><p>לא הצלחנו לפתוח את ההצעה שלכם.<br>בדקו שיש אינטרנט ונסו שוב.</p><button class="big" id="lnkRetry" type="button">לנסות שוב</button></div>
     <p class="eyebrow">מועדי בית הקרמיקה מגישים</p>
     <h1 id="h1">הבית של משפחת בן משה</h1>
     <p class="sub">הסרט שלכם, דקה, ואחריו הצעת המחיר שלכם.</p>
@@ -469,14 +486,31 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
       {t:'אבן גיר בהירה',s:'120/60',k:'ריצוף פורצלן · גימור מט',q:160,p:68,room:'m/r_cement.jpg',tile:'m/t_cement.jpg'}
     ]};
   function b64u8(s){ s=s.replace(/-/g,'+').replace(/_/g,'/'); while(s.length%4) s+='='; var b=atob(s); var u=new Uint8Array(b.length); for(var i=0;i<b.length;i++) u[i]=b.charCodeAt(i); return u; }
+  /* a short link: the link carries only a short name (#i=...), and the quote waits in the business's photo drawer */
+  var DRAWER='https://res.cloudinary.com/gtqmsqvz/raw/upload/verse/moadi/q/', LOADED=null;
+  function shortFromLink(){ var m=(location.hash||'').match(/[#&]i=([a-z0-9]{6,20})(?:&|$)/); return m?m[1]:null; }
   function codeFromLink(){
     var h=location.hash||''; var m=h.match(/[#&]q=([A-Za-z0-9_\-]+)/);
     if(!m){ var q=location.search||''; m=q.match(/[?&]q=([A-Za-z0-9_\-]+)/); }
-    return m?m[1]:null;
+    return m?m[1]:LOADED;
+  }
+  function linkKey(){ var s=shortFromLink(), c=codeFromLink(); return s&&LOADED?'i='+s:(c?'q='+c:''); }
+  async function fetchShort(id){
+    for(var n=0;n<3;n++){
+      try{
+        var ac=window.AbortController?new AbortController():null, t=setTimeout(function(){ if(ac) ac.abort(); },8000);
+        var r=await fetch(DRAWER+id+'.json',ac?{signal:ac.signal}:undefined); clearTimeout(t);
+        if(r.ok){ var j=await r.json(); if(j&&typeof j.q==='string'&&/^[A-Za-z0-9_\-]+$/.test(j.q)) return j.q; return null; }
+        if(r.status===404) return null;
+      }catch(e){}
+      await new Promise(function(res){ setTimeout(res,700*(n+1)); });
+    }
+    return null;
   }
   async function fromLink(){
     try{
-      var c=codeFromLink(); if(!c) return null;
+      var c=codeFromLink();
+      if(!c){ var sid=shortFromLink(); if(!sid) return null; c=await fetchShort(sid); if(!c) return null; LOADED=c; }
       var json;
       if(c.charAt(0)==='z'){
         if(!window.DecompressionStream) return null;
@@ -548,7 +582,7 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
     if(PV&&D.total) total=+D.total;
     $('#total').innerHTML='<h3 class="th">פירוט ההצעה</h3>'+lines+sumBox+'<div class="grand"><b>סה״כ לתשלום</b><span class="num">'+(PV?money2(total):money(total))+'</span></div><p class="fine">'+esc(D.note||(PV?'המחירים בשורות לפני מע״מ ואחרי ההנחה, כמו בהצעה המודפסת'+(D.no?' מספר '+D.no:'')+'. הסכום לתשלום כולל מע״מ.':'המחירים כוללים מע״מ. הובלה, פחת חיתוך ואביזרים נקבעים מול נציג האולם.'))+'</p>';
     var msg='שלום, '+(D.name||fam)+'. ראיתי את הסרט ואת הצעת המחיר'+(D.no?' מספר '+D.no:'')+' ('+money(total)+') ואני רוצה לאשר את ההזמנה.';
-    $('#approve').href='https://wa.me/'+WA_BIZ+'?text='+encodeURIComponent(msg); var qg=$('#qgift'); if(qg){ if(D.gift){ $('#qgiftT').textContent=D.gift; var cc=codeFromLink(); qg.href='gift/index.html'+(cc?'#q='+cc:''); if(SHARE) qg.onclick=function(e){ e.preventDefault(); location.assign(qg.getAttribute('href')); }; qg.hidden=false; } else qg.hidden=true; } var vz=$('#viz'); if(vz){ if(D.viz){ vz.href='https://avilevi08111979-netizen.github.io/verse/moadi/design/#'+D.viz; vz.style.display=''; } else vz.style.display='none'; }
+    $('#approve').href='https://wa.me/'+WA_BIZ+'?text='+encodeURIComponent(msg); var qg=$('#qgift'); if(qg){ if(D.gift){ $('#qgiftT').textContent=D.gift; var cc=linkKey(); qg.href='gift/index.html'+(cc?'#'+cc:''); if(SHARE) qg.onclick=function(e){ e.preventDefault(); location.assign(qg.getAttribute('href')); }; qg.hidden=false; } else qg.hidden=true; } var vz=$('#viz'); if(vz){ if(D.viz){ vz.href='https://avilevi08111979-netizen.github.io/verse/moadi/design/#'+D.viz; vz.style.display=''; } else vz.style.display='none'; }
     hsInit(total); lwBox(); hmxDraw();
   }
 
@@ -744,7 +778,7 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
       $('#hsKept').textContent='שמור עד '+hsWhen(hs.deadline);
       $('#hsSend').hidden=!self; $('#hsTogether').hidden=!self||hs.together;
       if(self){
-        var link=pageLink((code?'q='+code+'&':'')+'k='+hsCode());
+        var lk=linkKey(), link=pageLink((lk?lk+'&':'')+'k='+hsCode());
         $('#hsSend').href='https://wa.me/?text='+encodeURIComponent('לחצתי יד עם האישה מהגלריה של מועדי בית הקרמיקה על '+money(hs.price)+(hs.price<hs.T?' במקום '+money(hs.T):'')+(hs.gift?', כולל '+hs.gift:'')+
           '. המחיר שמור לנו עד '+hsWhen(hs.deadline)+'. הסרט וההצעה כאן, וחסרה רק היד שלך:\n'+link);
       }
@@ -890,7 +924,14 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
   setInterval(hsClock,1000);
 
   render();
-  fromLink().then(function(d){ if(d){ D=d; render(); } });
+  var lnk=$('#lnk');
+  function openLink(){
+    var waiting=!!shortFromLink()&&!/[#&]q=/.test(location.hash||'');
+    document.body.classList.toggle('wait',waiting); if(lnk) lnk.hidden=true;
+    fromLink().then(function(d){ if(d){ D=d; render(); document.body.classList.remove('wait'); } else if(waiting&&lnk){ lnk.hidden=false; } });
+  }
+  if(lnk) $('#lnkRetry').addEventListener('click',openLink);
+  openLink();
 
   /* ---- the screens ---- */
   var entry=$('#entry'), film=$('#film'), quote=$('#quote'), v=$('#v'), tap=$('#tap');

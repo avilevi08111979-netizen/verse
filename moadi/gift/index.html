@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>מתנה בשבילכם · מועדי בית הקרמיקה</title>
 <meta name="description" content="מתנה אישית ממועדי בית הקרמיקה.">
+<!-- the picture and the two lines a message app shows with the link -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="מועדי בית הקרמיקה">
+<meta property="og:title" content="מתנה מחכה לכם · מועדי בית הקרמיקה">
+<meta property="og:description" content="מתנה אישית ממועדי בית הקרמיקה. לחצו כדי לפתוח אותה, עם סאונד.">
+<meta property="og:image" content="https://avilevi08111979-netizen.github.io/verse/moadi/m/share_gift.jpg?v=m1">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="מתנה מחכה לכם">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b0906">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&family=Secular+One&display=swap" rel="stylesheet">
@@ -33,6 +44,10 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--cream);font-fami
 #top{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));inset-inline:12px;display:flex;justify-content:space-between;z-index:3}
 #top a,#top button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.35);color:var(--cream);font:inherit;font-size:14px;display:flex;align-items:center;text-decoration:none;cursor:pointer}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+html.wait #ded,html.wait #startFor,html.wait #gift{visibility:hidden}
+html.nolink #startFor{visibility:visible}
+html.nolink #start{pointer-events:none}
+html.nolink #start span{display:none}
 </style>
 </head>
 <body>
@@ -57,7 +72,11 @@ var WA_BIZ='';
 var D={fam:'בן משה',name:'זיו בן משה',gift:'אריחי דקור לנישה במקלחת, במתנה'};
 function b64u8(s){ s=s.replace(/-/g,'+').replace(/_/g,'/'); while(s.length%4) s+='='; var b=atob(s); var u=new Uint8Array(b.length); for(var i=0;i<b.length;i++) u[i]=b.charCodeAt(i); return u; }
 function code(){ var m=(location.hash||'').match(/[#&]q=([A-Za-z0-9_\-]+)/); return m?m[1]:null; }
-async function fromLink(){ try{ var c=code(); if(!c) return null; var json;
+var DRAWER='https://res.cloudinary.com/gtqmsqvz/raw/upload/verse/moadi/q/';
+function shortId(){ var m=(location.hash||'').match(/[#&]i=([a-z0-9]{6,20})(?:&|$)/); return m?m[1]:null; }
+function linkKey(){ return code()?'q='+code():(shortId()?'i='+shortId():''); }
+async function fetchShort(id){ for(var n=0;n<3;n++){ try{ var r=await fetch(DRAWER+id+'.json'); if(r.ok){ var j=await r.json(); return (j&&typeof j.q==='string'&&/^[A-Za-z0-9_\-]+$/.test(j.q))?j.q:null; } if(r.status===404) return null; }catch(e){} await new Promise(function(res){ setTimeout(res,700*(n+1)); }); } return null; }
+async function fromLink(){ try{ var c=code(); if(!c){ var sid=shortId(); if(!sid) return null; c=await fetchShort(sid); if(!c) return null; } var json;
   if(c.charAt(0)==='z'){ if(!window.DecompressionStream) return null; var ds=new DecompressionStream('deflate-raw'); var w=ds.writable.getWriter(); w.write(b64u8(c.slice(1))); w.close(); json=await new Response(ds.readable).text(); }
   else if(c.charAt(0)==='j'){ json=new TextDecoder().decode(b64u8(c.slice(1))); } else { json=new TextDecoder().decode(b64u8(c)); }
   var d=JSON.parse(json); return (d&&d.fam)?d:null; }catch(e){ return null; } }
@@ -66,7 +85,7 @@ function setSources(){ var p=portrait(); $('#poster').src=p?'m/poster_v2.jpg?v=g
 function render(){ $('#ded').textContent='לכבוד משפחת '+D.fam; $('#ded').setAttribute('data-voice',(D.voice&&/^https:\/\/res\.cloudinary\.com\//.test(D.voice))?D.voice:'../m/opening.mp3?v=1'); $('#startFor').textContent='לכבוד משפחת '+D.fam; $('#giftT').textContent=D.gift||'מתנה מאיתנו';
   var msg='שלום, '+(D.name||('משפחת '+D.fam))+'. פתחנו את המתנה ממועדי בית הקרמיקה: '+(D.gift||'')+(D.no?' (הצעה מספר '+D.no+')':'')+'. נשמח לממש אותה.';
   $('#claim').href='https://wa.me/'+WA_BIZ+'?text='+encodeURIComponent(msg);
-  var back='../'+(code()?'#q='+code():''); $('#film').href=back; $('#back').href=back; }
+  var back='../'+(linkKey()?'#'+linkKey():''); $('#film').href=back; $('#back').href=back; }
 var shown=false;
 v.addEventListener('timeupdate',function(){ var t=v.currentTime; $('#ded').classList.toggle('on',t>0.3&&t<3.6); if(t>4.3&&!shown){ shown=true; $('#gift').classList.add('on'); setTimeout(function(){ $('#acts').classList.add('on'); },1400); } });
 v.addEventListener('ended',function(){ $('#gift').classList.add('on'); $('#acts').classList.add('on'); });
@@ -77,7 +96,8 @@ $('#start').onclick=play; $('#again').onclick=play;
 function fit(){ if(!v.videoWidth) return; v.style.objectFit=((v.videoWidth<v.videoHeight)===portrait())?'cover':'contain'; v.style.background='#000'; }
 v.addEventListener('loadedmetadata',fit);
 window.addEventListener('resize',function(){ if(v.paused||v.ended) setSources(); fit(); });
-setSources(); render(); fromLink().then(function(d){ if(d){ D=d; render(); } });
+var waiting=!code()&&!!shortId(); if(waiting) document.documentElement.classList.add('wait');
+setSources(); render(); fromLink().then(function(d){ if(d){ D=d; render(); document.documentElement.classList.remove('wait'); } else if(waiting){ $('#startFor').textContent='לא הצלחנו לפתוח את המתנה. בדקו שיש אינטרנט ופתחו שוב את הקישור.'; document.documentElement.classList.add('nolink'); } });
 })();
 </script>
 <script src="../say.js?v=20261211e"></script>

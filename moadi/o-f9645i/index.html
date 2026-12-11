@@ -688,6 +688,30 @@ span.num,b.num{white-space:nowrap}
   document.addEventListener('click',function(e){ var a=SHARE&&e.target.closest&&e.target.closest('#hist a'); if(a&&/^c\/index\.html#/.test(a.getAttribute('href')||'')){ e.preventDefault(); location.assign(a.getAttribute('href')); } });
   function giftLink(code){ return SHARE?SHARE+'#y-'+shareName('q='+code):BASE+'gift/#q='+code; }
   var CLOUD='gtqmsqvz', PRESET='verse_photos';
+  /* a short link for WhatsApp: the quote goes into the business's photo drawer under a random name nobody can guess */
+  function shortId(){ var abc='abcdefghjkmnpqrstuvwxyz23456789', a=new Uint8Array(9), s=''; (window.crypto||window.msCrypto).getRandomValues(a); for(var i=0;i<a.length;i++) s+=abc.charAt(a[i]%abc.length); return s; }
+  async function saveShort(code){
+    if(location.protocol==='file:') return null;
+    try{
+      var id=shortId(), fd=new FormData();
+      fd.append('file',new Blob([JSON.stringify({v:1,q:code})],{type:'application/json'}),'q.json'); fd.append('upload_preset',PRESET);
+      fd.append('folder','verse/moadi/q'); fd.append('public_id',id+'.json');
+      var ac=window.AbortController?new AbortController():null, t=setTimeout(function(){ if(ac) ac.abort(); },8000);
+      var r=await fetch('https://api.cloudinary.com/v1_1/'+CLOUD+'/raw/upload',{method:'POST',body:fd,signal:ac?ac.signal:undefined}); clearTimeout(t);
+      if(!r.ok) return null; var j=await r.json(); return (j&&j.public_id==='verse/moadi/q/'+id+'.json')?id:null;
+    }catch(e){ return null; }
+  }
+  /* and a tiny address for it (is.gd, free, no account). It is asked from inside a sealed frame, so the shortener's answer
+     never touches the room's saved quotes. No answer within six seconds: the full address goes out */
+  function tinyLink(url){ return new Promise(function(res){
+    var done=false, f=document.createElement('iframe'), tok=Math.random().toString(36).slice(2);
+    function fin(v){ if(done) return; done=true; window.removeEventListener('message',on); try{ f.remove(); }catch(e){} res(v); }
+    function on(e){ if(e.source!==f.contentWindow) return; var d=e.data||{}; if(d.tok!==tok) return; var u=String(d.u||''); fin(/^https:\/\/is\.gd\/[A-Za-z0-9_]{4,30}$/.test(u)?u:null); }
+    window.addEventListener('message',on); setTimeout(function(){ fin(null); },6000);
+    f.setAttribute('sandbox','allow-scripts'); f.setAttribute('aria-hidden','true'); f.style.cssText='position:absolute;width:0;height:0;border:0;opacity:0';
+    f.srcdoc='<script>function cb(j){parent.postMessage({tok:"'+tok+'",u:j&&j.shorturl},"*")}<\/script><script src="https://is.gd/create.php?format=json&amp;callback=cb&amp;url='+encodeURIComponent(url)+'" onerror="cb(null)"><\/script>';
+    document.body.appendChild(f);
+  }); }
   var CAT=window.CAT||[];
   var f=$('#f'), rows=$('#rows'), tot=$('#tot'), out=$('#out'), heroesEl=$('#heroes');
   var heroes=[], lastTotal=0;
@@ -2113,11 +2137,12 @@ span.num,b.num{white-space:nowrap}
     if($('#lwOn').checked) D.lw=1;
     var hmS=items.length?hmState():''; if(hmS&&hmS.indexOf('1')>=0&&$('#hmShow').checked) D.hm=hmS;
     $('#go').disabled=true;
-    var code=await encode(D);
+    var code=await encode(D), sid=await saveShort(code);
+    var full=sid?BASE+'#i='+sid:custLink(code), link=(await tinyLink(full))||full;
     $('#go').disabled=false;
-    var link=custLink(code);
     var total=D.total||calc();
-    var msg='שלום משפחת '+D.fam+', תודה שביקרתם היום באולם של מועדי בית הקרמיקה. הכנו לכם את הבית שלכם: הסרט והצעת המחיר שלכם, כאן:\n'+link+'\nפותחים בטלפון, עם סאונד.'+(D.hs?'\nובסוף הסרט מחכה לכם האישה מהגלריה. איתה אפשר לדבר על המחיר.':'')+(D.gift?'\n\nויש לכם גם מתנה מאיתנו 🎁\n'+giftLink(code):'');
+    /* one tiny link at the end, under the business's picture: the gift waits inside the customer's page */
+    var msg='שלום משפחת '+D.fam+' 👋\nהכנו לכם את הבית שלכם במועדי בית הקרמיקה: סרט אישי והצעת מחיר'+(D.gift?', וגם מתנה מאיתנו 🎁':'.')+(D.hs?'\nבסוף הסרט מחכה לכם האישה מהגלריה, ואיתה אפשר לדבר על המחיר.':'')+'\nלוחצים על התמונה, עם סאונד.\n'+link;
     /* inside Claude the customer's own page cannot be linked to. What is sent is the business's film, a link that opens for
        anyone, with the sum of the quote in words; the full page is shown here, on this screen */
     var sendFilm=!!(SHARE&&FILM);
