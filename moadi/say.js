@@ -60,7 +60,10 @@
 
   /* the recorded opening: our narrator (Charon), one file per family, made in AI Studio and uploaded in the owners' room */
   var rec=null, recUrl='';
+  /* a clean address the phone can play: mp3, no settings the storage does not know */
+  function fixUrl(u){ return String(u||'').replace(/\/upload\/[^\/]*(?:ac_1|f_mp3)[^\/]*\//,'/upload/'); }
   function recFor(url){
+    url=fixUrl(url);
     if(!url) return null;
     if(rec&&recUrl===url) return rec;
     try{ rec=new Audio(); rec.preload='auto'; rec.src=url; recUrl=url; rec.load(); }catch(e){ rec=null; }
@@ -73,12 +76,13 @@
     try{ a.muted=true; var p=a.play(); var done=function(){ try{ a.pause(); a.currentTime=0; }catch(e){} a.muted=false; };
       if(p&&p.then) p.then(done,function(){ a.muted=false; recOpen=false; }); else done(); }catch(e){ a.muted=false; recOpen=false; }
   }
-  function playRec(url,video){
-    var a=recFor(url); if(!a) return false;
+  function playRec(url,video,onFail){
+    var a=recFor(url); if(!a){ if(onFail) onFail('no file'); return false; }
+    if(onFail){ a.onerror=function(){ onFail('error '+(a.error&&a.error.code)); }; }
     var was=null; if(video){ try{ was=video.volume; video.volume=Math.min(was,0.3); }catch(e){ was=null; } }
     function back(){ if(video&&was!=null){ try{ video.volume=was; }catch(e){} was=null; } }
-    a.onended=back; a.onerror=back; setTimeout(back,6000);
-    try{ a.muted=false; a.currentTime=0; var p=a.play(); if(p&&p.catch) p.catch(back); }catch(e){ back(); return false; }
+    a.onended=back; if(!onFail) a.onerror=back; setTimeout(back,6000);
+    try{ a.muted=false; a.currentTime=0; var p=a.play(); if(p&&p.catch) p.catch(function(e){ back(); if(onFail) onFail(e&&e.name||'blocked'); }); }catch(e){ back(); return false; }
     return true;
   }
 
@@ -101,5 +105,5 @@
 
   function voices(){ try{ return (synth.getVoices()||[]).filter(function(v){ return /^(he|iw)([-_]|$)/i.test(v.lang||''); }); }catch(e){ return []; } }
   function use(name){ try{ if(name) localStorage.setItem('say_voice',name); else localStorage.removeItem('say_voice'); }catch(e){} voice=pick(); }
-  window.Say={playRec:playRec,recFor:recFor,speak:speak,textOf:textOf,dedicate:dedicate,hasHebrew:hasHebrew,voices:voices,use:use,current:function(){ if(!voice) voice=pick(); return voice; }};
+  window.Say={fixUrl:fixUrl,playRec:playRec,recFor:recFor,speak:speak,textOf:textOf,dedicate:dedicate,hasHebrew:hasHebrew,voices:voices,use:use,current:function(){ if(!voice) voice=pick(); return voice; }};
 })();

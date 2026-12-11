@@ -2929,7 +2929,7 @@ span.num,b.num{white-space:nowrap}
   setTab(tab); render(); fromAddress(); itemsFill(); upsRender(); hmDraw(); tkUi();
 })();
 </script>
-<script src="../say.js?v=20261211c"></script>
+<script src="../say.js?v=20261211d"></script>
 <script>(function(){
   var f=document.getElementById('f'); if(!f) return;
   var $=function(s){ return document.querySelector(s); };
@@ -2959,12 +2959,13 @@ span.num,b.num{white-space:nowrap}
       var r=await fetch('https://api.cloudinary.com/v1_1/'+CLOUD+'/video/upload',{method:'POST',body:fd});
       var j=await r.json(); if(!j.secure_url) throw new Error(j.error&&j.error.message||'upload');
       /* one light file that plays on every phone */
-      var url=j.secure_url.replace('/upload/','/upload/f_mp3,ac_1,br_96k/').replace(/\.[a-z0-9]+$/i,'.mp3');
-      OPENING={url:url,fam:fam()};
+      var url=j.secure_url.replace(/\.[a-z0-9]+$/i,'.mp3');
+      OPENING={url:Say.fixUrl(url),fam:fam()};
     }catch(e){ $('#opSay').textContent='ההעלאה לא הצליחה ('+(e&&e.message||'')+'). אפשר לנסות שוב.'; pick.style.opacity=''; return; }
-    pick.style.opacity=''; sync(); try{ Say.playRec(OPENING.url); }catch(e){}
+    pick.style.opacity=''; sync(); try{ Say.playRec(OPENING.url,null,playFail); }catch(e){}
   });
-  $('#opPlay').addEventListener('click',function(){ if(OPENING.url) Say.playRec(OPENING.url); });
+  function playFail(why){ $('#opSay').textContent='הקובץ עלה, אבל הטלפון לא מצליח לנגן אותו ('+why+'). שלח לי צילום מסך של ההודעה הזו.'; }
+  $('#opPlay').addEventListener('click',function(){ if(OPENING.url) Say.playRec(OPENING.url,null,playFail); });
   $('#opDel').addEventListener('click',function(){ OPENING={url:'',fam:''}; sync(); });
   sync();
 })();</script>
