@@ -53,7 +53,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--cream);font-fami
   <img id="poster" alt="האישה מ״השער״ נוגעת בלוח אוניקס, ואור זהב עולה מתחת ליד שלה">
   <video id="vid" playsinline preload="auto"></video>
   <div class="shade"></div>
-  <p id="ded"></p>
+  <p id="ded" data-voice="../m/opening.mp3?v=1"></p>
   <div id="gift" aria-live="polite"><small id="giftK"></small><b id="giftT"></b><span id="giftS"></span><span class="code" id="code" hidden>הקוד שלכם <bdi id="codeT"></bdi></span></div>
   <div id="acts">
     <div class="slots" id="slots" hidden></div>
@@ -135,7 +135,7 @@ window.addEventListener('hashchange',function(){ read(); render(); });
 read(); setSources(); render();
 })();
 </script>
-<script src="../say.js?v=20261211d"></script>
+<script src="../say.js?v=20261211e"></script>
 <script>Say.dedicate(document.getElementById('vid'),document.getElementById("ded"));</script>
 </body>
 </html>
