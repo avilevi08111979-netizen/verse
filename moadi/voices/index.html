@@ -38,16 +38,23 @@ a.back{display:inline-block;margin-bottom:10px;color:var(--brass);text-decoratio
   <div id="list"></div>
   <p class="note" id="note"></p>
 </div>
-<script src="../say.js"></script>
+<script src="../say.js?v=20261211b"></script>
 <script>
 (function(){
   var list=document.getElementById('list'), fam=document.getElementById('fam'), note=document.getElementById('note');
+  var tries=0;
   function line(){ var f=(fam.value||'').trim().replace(/^משפחת\s+/,'')||'בן משה'; return 'לכבוד משפחת '+f; }
   function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  var hasSynth=false; try{ hasSynth=!!window.speechSynthesis; }catch(e){}
+  function allHe(){ try{ return (speechSynthesis.getVoices()||[]).filter(function(v){ return /^(he|iw)([-_]|$)/i.test(v.lang||''); }); }catch(e){ return []; } }
   function draw(){
+    if(!window.Say||!Say.voices){ list.innerHTML='<div class="none">הדף לא נטען עד הסוף. לרענן את הדף.</div>'; return; }
+    if(!hasSynth){ list.innerHTML='<div class="none">הדפדפן הזה לא יודע להקריא. לפתוח את הקישור בכרום (בשלוש הנקודות: ״פתיחה בכרום״).</div>'; note.textContent=''; return; }
     var vs=Say.voices(), cur=Say.current();
     if(!vs.length){
-      list.innerHTML='<div class="none">בטלפון הזה לא נמצא קול בעברית. בטלפון כזה הסרט לא מקריא את השם, והשם עדיין מופיע על המסך.</div>';
+      tries++;
+      list.innerHTML= tries<4 ? '<div class="none">מחפש את הקולות בטלפון…</div>'
+        : '<div class="none">בטלפון הזה לא נמצא קול בעברית. בטלפון כזה הסרט לא מקריא את השם, והשם עדיין מופיע על המסך.<br><br>באנדרואיד מוסיפים קול: בהגדרות מחפשים ״המרת טקסט לדיבור״, בוחרים במנוע של Google ומתקינים את נתוני הקול בעברית.</div>';
       note.textContent=''; return;
     }
     var h='<ul>';
@@ -67,7 +74,7 @@ a.back{display:inline-block;margin-bottom:10px;color:var(--brass);text-decoratio
   });
   draw();
   try{ speechSynthesis.addEventListener('voiceschanged',draw); }catch(e){}
-  setTimeout(draw,700); setTimeout(draw,2000);
+  setTimeout(draw,700); setTimeout(draw,1600); setTimeout(draw,3000); setTimeout(draw,5000);
 })();
 </script>
 </body>
