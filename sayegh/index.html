@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>הבית של משפחת בן משה</title>
 <meta name="description" content="הסרט האישי מסאיג ובניו: ערב הגאלה, שבו כל אחד מוצא את האריח שלו, ואחריו הצעת המחיר האישית עם אישור הזמנה בוואטסאפ.">
+<!-- the picture and the two lines a message app shows with the link. One picture for the business: no family name is known before the page opens -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="סאיג ובניו">
+<meta property="og:title" content="הסרט שלכם מוכן · סאיג ובניו">
+<meta property="og:description" content="סרט אישי מסאיג ובניו, ואחריו הצעת המחיר שלכם. לחצו לצפייה, עם סאונד.">
+<meta property="og:image" content="https://avilevi08111979-netizen.github.io/verse/sayegh/m/share.jpg?v=gala2">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="הסרט שלכם מוכן">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Secular+One&family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -58,6 +69,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 #skip.on{opacity:1;pointer-events:auto}
 #prog{position:absolute;bottom:0;inset-inline:0;height:4px;background:rgba(255,255,255,.18);z-index:3}
 #prog i{display:block;height:100%;width:0;background:var(--brass)}
+/* a short link that is still loading: the entry keeps its logo and picture, and shows no name until it is the right one */
+body.wait #entry .bot>*{visibility:hidden}
+body.wait #entry .bot>#lnk{visibility:visible}
+#lnk{display:grid;gap:10px;justify-items:center;text-align:center;color:var(--light)}
+#lnk[hidden]{display:none}
+#lnk p{margin:0;font-size:17px;line-height:1.5}
+/* the drone show (drones.js): eight seconds after the film, the family's name in the night sky over the hall */
+#sky{position:absolute;inset:0;z-index:1;overflow:hidden;background:#000;opacity:0;pointer-events:none;transition:opacity .45s ease}
+#sky.on{opacity:1}
+#film.show #prog{opacity:0}
 #tap{position:absolute;inset:0;z-index:4;display:grid;place-items:center;background:rgba(0,0,0,.35)}
 #tap span{font-family:var(--la);font-size:22px;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:12px 26px;background:rgba(15,17,20,.6)}
 #ded{position:absolute;inset:0;z-index:2;display:grid;place-items:center;align-content:center;text-align:center;pointer-events:none;opacity:0;transition:opacity 1.1s ease;padding:0 24px;background:radial-gradient(ellipse at center,rgba(0,0,0,.42) 0%,rgba(0,0,0,.72) 100%)}
@@ -153,7 +174,7 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
 .hs-stage{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:end}
 .hs-arch{width:132px;height:176px;border-radius:66px 66px 12px 12px;border:1px solid var(--brass);overflow:hidden;position:relative;background:#1b1f24;box-shadow:0 14px 30px rgba(0,0,0,.45);transition:box-shadow .5s}
 .hs-arch.lit{box-shadow:0 0 0 3px rgba(226,168,102,.35),0 0 44px rgba(226,168,102,.5)}
-.hs-fig{position:absolute;inset:0;background:url(m/queen.jpg?v=gala) 0 0/100% 1600% no-repeat}
+.hs-fig{position:absolute;inset:0;background:url(m/queen.jpg?v=gala2) 0 0/100% 1600% no-repeat}
 .hs-arch.bow .hs-fig{animation:hsbow 1.6s steps(15) forwards}
 @keyframes hsbow{to{background-position:0 100%}}
 .hs-talk{display:grid;gap:6px;min-width:0}
@@ -288,6 +309,34 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
   #entry .top .zl{--zlw:clamp(64px,16vh,112px);--zlf:clamp(.95rem,3.4vh,1.35rem);--zlm:8px}
   #entry h1{font-size:clamp(24px,min(8.5vw,6.4vh),40px)}
 }
+/* HOUSE · the customer's home at night: what the quote holds is lit, what is missing stays dark. Keep identical in the owners' room and on the customer's page */
+.hm{width:min(100%,360px);margin:4px auto 0;display:grid;filter:drop-shadow(0 14px 24px rgba(0,0,0,.45))}
+.hm-roof{display:block;width:100%;height:auto}
+.hm-body{margin:0 12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px;background:linear-gradient(180deg,#1a1f27,#12161c);border:1px solid rgba(226,168,102,.55);border-top:0;border-radius:0 0 10px 10px}
+.hm-r{position:relative;display:grid;justify-items:center;align-content:center;gap:3px;min-height:88px;padding:8px 3px;border-radius:9px 9px 4px 4px;border:1px solid rgba(226,168,102,.22);background:#0a0c10;color:#8f8a82;font:inherit;line-height:1.2;text-align:center;cursor:pointer;transition:background .5s,color .5s,box-shadow .5s;-webkit-tap-highlight-color:transparent}
+.hm-r svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.hm-r b{font-weight:500;font-size:13px}
+.hm-r small{font-size:11px;opacity:.85}
+.hm-r.on{background:radial-gradient(120% 110% at 50% 30%,#fff0cf,#f3c57c 62%,#d99a4e);color:#2a1b08;border-color:#ffe2b0;box-shadow:0 0 22px rgba(255,200,120,.5),inset 0 0 0 1px rgba(255,255,255,.3)}
+.hm-r.na{background:repeating-linear-gradient(180deg,#151920 0 7px,#0e1116 7px 9px);color:rgba(173,168,159,.55)}
+.hm-r.sel{border:2px dashed #FFDDA8;color:#FFDDA8;background:#15120c}
+.hm-r.cur{outline:2px solid #FFDDA8;outline-offset:2px}
+.hm-r:focus-visible{outline:2px solid #FFDDA8;outline-offset:2px}
+.hm-r.flick{animation:hmOn .95s ease-out both}
+@keyframes hmOn{0%{filter:brightness(.22)}18%{filter:brightness(1.25)}30%{filter:brightness(.45)}48%{filter:brightness(1.18)}100%{filter:none}}
+@media (prefers-reduced-motion:reduce){.hm-r{transition:none}.hm-r.flick{animation:none}}
+.hm-ground{height:5px;border-radius:999px;background:linear-gradient(90deg,transparent,rgba(226,168,102,.45),transparent)}
+/* END HOUSE */
+.lw{margin-top:14px;border:1px dashed var(--brass);border-radius:16px;padding:4px 14px;display:grid;justify-items:center}
+.lw .hs-link{color:var(--light);font-size:15.5px;min-height:48px}
+.lw-box{display:grid;gap:10px;width:100%;padding:4px 0 12px;text-align:center}
+.lw-box label{font-size:14px;color:var(--mist)}
+.lw-box input{width:100%;min-height:56px;text-align:center;font:inherit;font-family:var(--la);font-size:28px;line-height:1;color:var(--stone);background:#0c0e11;border:1px solid var(--line);border-radius:12px;padding:0 6px;direction:ltr}
+.hmx{margin-top:22px;padding:18px 14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--panel);display:grid;gap:10px}
+.hmx .th{font-family:var(--la);font-weight:400;font-size:20px;color:var(--light);margin:0;text-align:center}
+.hmx-say{text-align:center;color:var(--stone);font-size:15.5px;line-height:1.5}
+.hmx .fine{color:var(--mist);font-size:13px;text-align:center}
+#hmxWa{min-height:54px;padding:8px 18px;text-align:center;line-height:1.25}
 </style>
 </head>
 <body>
@@ -306,6 +355,7 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
     </svg><p class="en-wm" lang="en" aria-hidden="true">SAYEGH &amp; SONS</p></div></div>
   <div class="mid"></div>
   <div class="bot">
+    <div id="lnk" hidden><p>לא הצלחנו לפתוח את ההצעה שלכם.<br>בדקו שיש אינטרנט ונסו שוב.</p><button class="big" id="lnkRetry" type="button">לנסות שוב</button></div>
     <p class="eyebrow">סאיג ובניו מגישים</p>
     <h1 id="h1">הבית של משפחת בן משה</h1>
     <p class="sub">הסרט שלכם, 41 שניות, ואחריו הצעת המחיר שלכם.</p>
@@ -318,6 +368,7 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
 <section id="film" aria-label="הסרט" hidden>
   <video id="v" playsinline webkit-playsinline preload="metadata" poster="m/poster_v2.jpg"></video>
   <div id="ded" aria-live="polite"><div class="l">לכבוד</div><div class="n" id="dedn">משפחת בן משה</div><div class="r"></div></div>
+  <div id="sky" aria-hidden="true"></div>
   <div id="tap" hidden><span>לחצו להפעלה</span></div>
   <div class="bar">
     <button class="pill" id="back" type="button">אחורה</button>
@@ -374,7 +425,7 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
         </div>
       </div>
       <button type="button" class="hs-btn go" id="hsBidBtn">להציע <span class="num" id="hsBidV"></span></button>
-      <button type="button" class="hs-btn" id="hsTake" hidden>לקחת את המחיר שלה · <span class="num" id="hsTakeV"></span></button>
+      <button type="button" class="hs-btn" id="hsTake" hidden>לקחת את המחיר שלו · <span class="num" id="hsTakeV"></span></button>
     </div>
 
     <div class="hs-shake" id="hsShake" hidden>
@@ -422,6 +473,17 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
     </div>
   </section>
 
+  <section class="lw" id="lw" hidden>
+    <button type="button" class="hs-link" id="lwOpen" aria-expanded="false" aria-controls="lwBox">קיבלתם מחיר טוב יותר במקום אחר?</button>
+    <div class="lw-box" id="lwBox" hidden>
+      <label for="lwIn">כמה הציעו לכם על אותה הצעה? בשקלים, כולל מע״מ</label>
+      <input id="lwIn" type="text" inputmode="numeric" autocomplete="off" maxlength="9">
+      <button type="button" class="hs-btn go" id="lwGo">להראות לבעל האולם</button>
+      <a class="hs-btn" id="lwWa" href="https://wa.me/" target="_blank" rel="noopener" hidden>לשלוח לבעלים של האולם</a>
+      <p class="hs-note" id="lwNote"></p>
+    </div>
+  </section>
+
   <div class="acts">
     <a class="btn go" id="approve" href="#" target="_blank" rel="noopener">לאשר את ההזמנה <small>בוואטסאפ</small></a>
     <a class="btn" id="viz" href="#" target="_blank" rel="noopener" style="display:none">ההדמיה שלכם <small>Design Pro Max</small></a>
@@ -431,6 +493,13 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
     </div>
     <a class="btn wa" id="share" href="#" target="_blank" rel="noopener">לשלוח למשפחה ולחבר שמשפץ</a>
   </div>
+
+  <section class="hmx" id="hmx" hidden aria-labelledby="hmxT">
+    <h3 class="th" id="hmxT">הבית שלכם</h3>
+    <p class="hmx-say" id="hmxSay"></p>
+    <div class="hm" id="hm"></div>
+    <a class="btn go" id="hmxWa" href="#" target="_blank" rel="noopener" hidden></a>
+  </section>
 
   <section class="terms">
     <p><b>תוקף:</b> ההצעה בתוקף 14 יום. המחירים לפי מלאי קיים באולם.</p>
@@ -464,14 +533,32 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
       {t:'טרצו בהיר',s:'120/60',k:'ריצוף פורצלן · גימור מט',q:160,p:68,room:'m/r_cement.jpg',tile:'m/t_cement.jpg'}
     ]};
   function b64u8(s){ s=s.replace(/-/g,'+').replace(/_/g,'/'); while(s.length%4) s+='='; var b=atob(s); var u=new Uint8Array(b.length); for(var i=0;i<b.length;i++) u[i]=b.charCodeAt(i); return u; }
+  /* a short link: the link carries only a short name (#i=...), and the quote itself waits in the business's photo drawer.
+     The long link (#q=...) carries the whole quote inside it and keeps working */
+  var DRAWER='https://res.cloudinary.com/gtqmsqvz/raw/upload/verse/sayegh/q/', LOADED=null;
+  function shortFromLink(){ var m=(location.hash||'').match(/[#&]i=([a-z0-9]{6,20})(?:&|$)/); return m?m[1]:null; }
   function codeFromLink(){
     var h=location.hash||''; var m=h.match(/[#&]q=([A-Za-z0-9_\-]+)/);
     if(!m){ var q=location.search||''; m=q.match(/[?&]q=([A-Za-z0-9_\-]+)/); }
-    return m?m[1]:null;
+    return m?m[1]:LOADED;
+  }
+  function linkKey(){ var s=shortFromLink(), c=codeFromLink(); return s&&LOADED?'i='+s:(c?'q='+c:''); }      /* what another page of ours needs to find the same quote */
+  async function fetchShort(id){
+    for(var n=0;n<3;n++){
+      try{
+        var ac=window.AbortController?new AbortController():null, t=setTimeout(function(){ if(ac) ac.abort(); },8000);
+        var r=await fetch(DRAWER+id+'.json',ac?{signal:ac.signal}:undefined); clearTimeout(t);
+        if(r.ok){ var j=await r.json(); if(j&&typeof j.q==='string'&&/^[A-Za-z0-9_\-]+$/.test(j.q)) return j.q; return null; }
+        if(r.status===404) return null;
+      }catch(e){}
+      await new Promise(function(res){ setTimeout(res,700*(n+1)); });
+    }
+    return null;
   }
   async function fromLink(){
     try{
-      var c=codeFromLink(); if(!c) return null;
+      var c=codeFromLink();
+      if(!c){ var sid=shortFromLink(); if(!sid) return null; c=await fetchShort(sid); if(!c) return null; LOADED=c; }
       var json;
       if(c.charAt(0)==='z'){
         if(!window.DecompressionStream) return null;
@@ -498,6 +585,8 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
     document.title='הבית של '+fam;
     $('#h1').textContent='הבית של '+fam;
     $('#dedn').textContent=fam;
+    /* our narrator opens every film: m/opening.mp3, the same for every family */
+    $('#ded').setAttribute('data-voice','m/opening.mp3?v=gala2');
     $('#qt').textContent='הצעת מחיר · '+fam;
     $('#meta').innerHTML='מספר <b class="num">'+esc(D.no||'')+'</b> · <b>'+esc(D.date||'')+'</b>'+(D.until?' · בתוקף עד <b>'+esc(D.until)+'</b>':'');
     function fmt(n){ n=+n||0; return n.toLocaleString('he-IL',{maximumFractionDigits:2}); }
@@ -542,8 +631,8 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
     if(PV&&D.total) total=+D.total;
     $('#total').innerHTML='<h3 class="th">פירוט ההצעה</h3>'+lines+sumBox+'<div class="grand"><b>סה״כ לתשלום</b><span class="num">'+(PV?money2(total):money(total))+'</span></div><p class="fine">'+esc(D.note||(PV?'המחירים בשורות לפני מע״מ ואחרי ההנחה, כמו בהצעה המודפסת'+(D.no?' מספר '+D.no:'')+'. הסכום לתשלום כולל מע״מ.':'המחירים כוללים מע״מ. הובלה, פחת חיתוך ואביזרים נקבעים מול נציג האולם.'))+'</p>';
     var msg='שלום, '+(D.name||fam)+'. ראיתי את הסרט ואת הצעת המחיר'+(D.no?' מספר '+D.no:'')+' ('+money(total)+') ואני רוצה לאשר את ההזמנה.';
-    $('#approve').href='https://wa.me/'+WA_BIZ+'?text='+encodeURIComponent(msg); var qg=$('#qgift'); if(qg){ if(D.gift){ $('#qgiftT').textContent=D.gift; var cc=codeFromLink(); qg.href='gift/index.html'+(cc?'#q='+cc:''); if(SHARE) qg.onclick=function(e){ e.preventDefault(); location.assign(qg.getAttribute('href')); }; qg.hidden=false; } else qg.hidden=true; } var vz=$('#viz'); if(vz){ if(D.viz){ vz.href='design/#'+D.viz; vz.style.display=''; } else vz.style.display='none'; }
-    hsInit(total);
+    $('#approve').href='https://wa.me/'+WA_BIZ+'?text='+encodeURIComponent(msg); var qg=$('#qgift'); if(qg){ if(D.gift){ $('#qgiftT').textContent=D.gift; var cc=linkKey(); qg.href='gift/index.html'+(cc?'#'+cc:''); if(SHARE) qg.onclick=function(e){ e.preventDefault(); location.assign(qg.getAttribute('href')); }; qg.hidden=false; } else qg.hidden=true; } var vz=$('#viz'); if(vz){ if(D.viz){ vz.href='https://avilevi08111979-netizen.github.io/verse/design/#'+D.viz; vz.style.display=''; } else vz.style.display='none'; }
+    hsInit(total); lwBox(); hmxDraw();
   }
 
   /* ---- the handshake: the Queen bargains for the showroom at night, and the customer shakes on a price.
@@ -597,6 +686,10 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
     take:function(A){ return hsM(A)+'. מחיר טוב לשני הצדדים. יד?'; },
     fixed:function(g){ return 'המחיר הזה לא זז, ואני אומר את זה ישר. מה שכן: '+esc(g)+', עליי, למי שלוחץ יד.'; },
     stand:function(A,left){ return hsM(A)+'. זה המחיר שלי כרגע. '+(left===1?'נשארה לכם הצעה אחת.':'אפשר להציע שוב.'); },
+    lwHigh:function(A){ return 'המחיר שלי, '+hsM(A)+', כבר לא גבוה מזה. ואצלי אתם יודעים בדיוק מה אתם מקבלים.'; },
+    lwBeat:function(C,P){ return P<C?hsM(C)+' במקום אחר? אצלי '+hsM(P)+'. יד?':'אני משווה: '+hsM(P)+'. יד?'; },
+    lwLow:function(C,L){ return 'ל־'+hsM(C)+' אני לא יכול לרדת לבד. המילה האחרונה שלי היא '+hsM(L)+'. אפשר ללחוץ עליה יד, או לשאול את הבעלים, למטה.'; },
+    lwFixed:function(g){ return 'המחיר שלי לא זז'+(g?'. מה שכן: '+esc(g)+', עליי, למי שלוחץ יד':'')+'. את המחיר שקיבלתם אפשר לשלוח לבעלים, למטה.'; },
     again:'בבקשה. אני כאן.',
     half:'יד אחת יש. חסרה היד של מי שלא היה באולם.',
     halfYou:'היד הראשונה כבר לחצה. חסרה רק היד שלך.',
@@ -618,7 +711,7 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
   function hsSave(){
     if(!hs||hs.mode==='gone') return;
     var m=hs.mode==='take'?'talk':hs.mode;
-    try{ localStorage.setItem(hsKey(),JSON.stringify({k:hs.k,ask:hs.ask,mode:m,price:m==='talk'?null:hs.price,deadline:hs.deadline,hands:hs.hands,offers:hs.offers,via:hs.via})); }catch(e){}
+    try{ localStorage.setItem(hsKey(),JSON.stringify({k:hs.k,ask:hs.ask,mode:m,price:m==='talk'?null:hs.price,deadline:hs.deadline,hands:hs.hands,offers:hs.offers,via:hs.via,comp:hs.comp||0})); }catch(e){}
   }
   function hsValid(s){
     var n=hs.asks.length;
@@ -670,7 +763,7 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
   function hsSecondDo(){ if(!hs||hs.mode!=='half') return; hs.hands=2; hs.mode='sealed'; hsSay(HSL.sealed(hs.gift)); hsSave(); hsDraw(); }
   function hsMsg(){
     return 'שלום, '+(D.name||'משפחת '+D.fam)+'. ראיתי את הסרט, ו'+(hs.two?'שנינו לחצנו יד':'לחצנו יד')+' עם בעל האולם על '+money(hs.price)+' להצעת מחיר'+(D.no?' מספר '+D.no:'')+
-      (hs.price<hs.T?' (במקום '+money(hs.T)+')':'')+(hs.gift?', כולל '+hs.gift:'')+'. לחיצת היד שמורה עד '+hsWhen(hs.deadline)+'. אני רוצה לאשר את ההזמנה.';
+      (hs.price<hs.T?' (במקום '+money(hs.T)+')':'')+(hs.gift?', כולל '+hs.gift:'')+'. לחיצת היד שמורה עד '+hsWhen(hs.deadline)+'.'+(hs.comp>0?' לפני כן הראינו לו מחיר של '+money(hs.comp)+' ממקום אחר.':'')+' אני רוצה לאשר את ההזמנה.';
   }
   /* the hold: a ring that closes while the finger stays, and two halves of a seal that meet */
   function hsMakeHold(btn,cb){
@@ -734,7 +827,7 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
       $('#hsKept').textContent='שמור עד '+hsWhen(hs.deadline);
       $('#hsSend').hidden=!self; $('#hsTogether').hidden=!self||hs.together;
       if(self){
-        var link=pageLink((code?'q='+code+'&':'')+'k='+hsCode());
+        var lk=linkKey(), link=pageLink((lk?lk+'&':'')+'k='+hsCode());
         $('#hsSend').href='https://wa.me/?text='+encodeURIComponent('לחצתי יד עם בעל האולם של סאיג ובניו על '+money(hs.price)+(hs.price<hs.T?' במקום '+money(hs.T):'')+(hs.gift?', כולל '+hs.gift:'')+
           '. המחיר שמור לנו עד '+hsWhen(hs.deadline)+'. הסרט וההצעה כאן, וחסרה רק היד שלך:\n'+link);
       }
@@ -753,9 +846,10 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
     if(m==='sealed') ap.hidden=true;
     else if(m==='gone'){ ap.hidden=false; ap.innerHTML=hsApprove; ap.classList.add('go'); }
     else { ap.hidden=false; ap.innerHTML='לאשר במחיר הרשמי <small>בלי להתמקח</small>'; ap.classList.remove('go'); }
+    lwBox();
   }
   function hsInit(T){
-    var c=D.hs, code=codeFromLink(), ap=$('#approve');
+    var c=D.hs, code=codeFromLink(), ap=$('#approve'); lwT=T;
     hsGID++; hsBusy=false; hs=null; hsLock(false);
     ap.hidden=false; ap.innerHTML=hsApprove; ap.classList.add('go');
     hsBox.hidden=true; hsTease.hidden=true;
@@ -764,10 +858,10 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
     var p=Math.max(0,Math.min(30,+c.p||0)), n=Math.max(2,Math.min(4,Math.round(+c.n)||3)), h=(+c.h===24||+c.h===72)?+c.h:48;
     var pl=HS.plan(T,p,n), gift=String(c.g||'').slice(0,80);
     if(pl.fixed&&!gift) return;
-    hs={id:hsGID,T:T,h:h,two:!!c.two,gift:gift,step:pl.step,L:pl.L,asks:pl.asks,fixed:pl.fixed,k:0,ask:T,mode:'talk',price:null,deadline:null,hands:0,offers:[],via:'self',together:false,offer:0,
+    hs={id:hsGID,T:T,h:h,two:!!c.two,gift:gift,step:pl.step,L:pl.L,asks:pl.asks,fixed:pl.fixed,k:0,ask:T,mode:'talk',price:null,deadline:null,hands:0,offers:[],via:'self',together:false,offer:0,comp:0,
         lo:Math.floor(T*0.7/pl.step)*pl.step,demo:!code};
     var s=null; try{ s=JSON.parse(localStorage.getItem(hsKey())||'null'); }catch(e){}
-    if(s&&typeof s==='object'&&hsValid(s)){ hs.k=s.k; hs.ask=s.ask; hs.mode=s.mode; hs.price=s.price; hs.deadline=s.deadline||null; hs.hands=s.hands||0; hs.offers=Array.isArray(s.offers)?s.offers.slice(0,8):[]; hs.via=s.via==='partner'?'partner':'self'; }
+    if(s&&typeof s==='object'&&hsValid(s)){ hs.k=s.k; hs.ask=s.ask; hs.mode=s.mode; hs.price=s.price; hs.deadline=s.deadline||null; hs.hands=s.hands||0; hs.offers=Array.isArray(s.offers)?s.offers.slice(0,8):[]; hs.via=s.via==='partner'?'partner':'self'; hs.comp=+s.comp>0?+s.comp:0; }
     var k=hs.two?hsFromLink():null;
     if(k&&hs.mode!=='sealed'&&k.price>=hs.L-0.5&&k.price<=hs.T+0.5&&k.deadline<Date.now()+73*3600e3){ hs.mode='half'; hs.price=hs.fixed?hs.T:k.price; hs.deadline=k.deadline; hs.hands=1; hs.via='partner'; hs.k=hs.asks.length; }
     if(hs.deadline&&Date.now()>hs.deadline&&(hs.mode==='half'||hs.mode==='sealed')) hs.mode='gone';
@@ -778,6 +872,82 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
     var m=hs.mode;
     hsSay(m==='talk'?(hs.k?HSL.stand(hs.ask,hs.asks.length-hs.k):HSL.open):m==='deal'?HSL.deal(hs.price,0):m==='final'?(hs.fixed?HSL.fixed(hs.gift):HSL.final(hs.price)):m==='half'?(hs.via==='partner'?HSL.halfYou:HSL.half):m==='sealed'?HSL.sealed(hs.gift):HSL.gone);
   }
+  /*HOUSE · keep identical in the owners' room and on the customer's page*/
+  var HM={
+    n:['סלון וחדרים','חיפוי קירות','חדר רחצה','מטבח','מרפסת וחוץ','דבק והשלמות'],
+    s:['ריצוף','אמבטיות ומטבח','כלים וברזים','כיור וברז','ריצוף חוץ','רובה ופנלים'],
+    order:[2,1,4,0,3,5],   /* upstairs: bathroom, walls, balcony. Downstairs: living room, kitchen, storage */
+    icon:['<path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3M3 12.5a1.5 1.5 0 0 1 3 0V15h12v-2.5a1.5 1.5 0 0 1 3 0V18H3zM6 18v2M18 18v2"/>',
+      '<path d="M3 5h18v14H3zM3 9.7h18M3 14.3h18M9 5v4.7M15 5v4.7M6 9.7v4.6M12 9.7v4.6M18 9.7v4.6M9 14.3V19M15 14.3V19"/>',
+      '<path d="M3 12h18v2a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4zM6 18l-1 2M18 18l1 2M6 12V6.5a1.5 1.5 0 0 1 3 0"/>',
+      '<path d="M5 20h14M8 20v-3h8v3M12 17V8a3 3 0 0 1 6 0v1M10 11h4"/>',
+      '<circle cx="17" cy="6.5" r="2.5"/><path d="M3 20h18M4 13.5h16M6 13.5V20M10 13.5V20M14 13.5V20M18 13.5V20"/>',
+      '<path d="M6 9h12l-1.3 10.1a1 1 0 0 1-1 .9H8.3a1 1 0 0 1-1-.9zM6.5 9a5.5 5.5 0 0 1 11 0M9 13h6"/>'],
+    roof:'<svg class="hm-roof" viewBox="0 0 360 66" aria-hidden="true"><path d="M56 7.5a9 9 0 1 0 6.4 14.6 7 7 0 0 1-6.4-14.6z" fill="#ffe9bf" opacity=".9"/><circle cx="112" cy="12" r="1.2" fill="#ffe9bf" opacity=".7"/><circle cx="304" cy="13" r="1.4" fill="#ffe9bf" opacity=".7"/><circle cx="332" cy="36" r="1" fill="#ffe9bf" opacity=".6"/><rect x="248" y="18" width="22" height="34" fill="#141922" stroke="rgba(226,168,102,.6)" stroke-width="1.2"/><path d="M2 64 180 5 358 64Z" fill="#141922" stroke="rgba(226,168,102,.8)" stroke-width="1.5" stroke-linejoin="round"/></svg>',
+    html:function(st,sel){ var h=HM.roof+'<div class="hm-body">';
+      HM.order.forEach(function(i){ var c=st.charAt(i), k=c==='1'?'on':c==='x'?'na':'off';
+        h+='<button type="button" class="hm-r '+k+(sel&&sel[i]?' sel':'')+'" data-hm="'+i+'" aria-label="'+HM.n[i]+': '+(c==='1'?'דולק':c==='x'?'לא צריך':sel&&sel[i]?'נבחר':'חשוך')+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+HM.icon[i]+'</svg><b>'+HM.n[i]+'</b><small>'+(c==='x'?'לא צריך':HM.s[i])+'</small></button>'; });
+      return h+'</div><div class="hm-ground"></div>'; }
+  };
+  /*END HOUSE*/
+  /* ---- the last word: a customer who got a better price somewhere else writes it here. With the handshake on, the hall
+     owner answers at once and never goes under the owner's last word; without it, the number goes to the showroom.
+     The seller turns it on in the owners' room; the link then carries lw:1. A link without it looks exactly as before. ---- */
+  var lwT=0;
+  function lwAct(){ return !!hs&&['talk','take','deal','final'].indexOf(hs.mode)>=0; }
+  function lwFloor(){ return hs.fixed?hs.T:hs.L; }
+  function lwHref(){ var C=hsDigits($('#lwIn').value)||(hs&&hs.comp)||0, T=hs?hs.T:lwT;
+    $('#lwWa').href='https://wa.me/'+((hs&&hs.demo)?'':WA_BIZ)+'?text='+encodeURIComponent('שלום, '+(D.name||'משפחת '+D.fam)+'. ראינו את הסרט ואת הצעת המחיר'+(D.no?' מספר '+D.no:'')+' ('+money(T)+'). '+(C>0?'קיבלנו ממקום אחר מחיר של '+money(C)+'.':'קיבלנו ממקום אחר מחיר טוב יותר.')
+      +(hs&&!hs.fixed&&hs.comp>0&&hs.comp<hs.L?' בעל האולם הציע לנו '+money(hs.L)+'.':'')+' לפני שאנחנו סוגרים, יש לכם מילה אחרונה בשבילנו?'); }
+  function lwBox(){ var el=$('#lw'); if(!el) return;
+    el.hidden=!D.lw||!codeFromLink()||!(lwT>0)||(!!hs&&!lwAct()); if(el.hidden) return;
+    var act=lwAct(), low=act&&hs.comp>0&&hs.comp<lwFloor();
+    $('#lwGo').hidden=!act; $('#lwWa').hidden=act&&!low; $('#lwGo').classList.toggle('go',!low); $('#lwWa').classList.toggle('go',!act||low);
+    $('#lwWa').textContent=act?'לשאול את הבעלים בוואטסאפ':'לשלוח לבעלים של האולם';
+    $('#lwNote').textContent=act?(low?'בעל האולם לא יורד לשם לבד. הבעלים של האולם יכולים להחליט אחרת.':'לפני שסוגרים במקום אחר, תנו לבעל האולם את המילה האחרונה.'):'לפני שסוגרים במקום אחר, תנו לנו את המילה האחרונה. ההודעה נפתחת בוואטסאפ של האולם, ונשאר רק לשלוח אותה.';
+    lwHref(); }
+  function lwDo(){ var C=hsDigits($('#lwIn').value); if(!(C>0)){ $('#lwIn').focus(); return; }
+    if(!lwAct()||hsBusy) return;
+    var cur=hs.mode==='talk'?hs.ask:hs.price, id=hs.id, n=hs.asks.length;
+    hs.comp=C; hsBusy=true; hsLock(true); $('#lwGo').disabled=true; hsThink(true);
+    try{ hsBox.scrollIntoView({behavior:hsStill()?'auto':'smooth',block:'start'}); }catch(e){}
+    setTimeout(function(){
+      if(!hs||hs.id!==id) return;
+      hsBusy=false; hsLock(false); $('#lwGo').disabled=false;
+      if(C>=cur) hsSay(HSL.lwHigh(cur));
+      else if(hs.fixed) hsSay(HSL.lwFixed(hs.gift));
+      else { var P=C>=hs.L?Math.max(hs.L,Math.floor((C-1)/hs.step)*hs.step):hs.L;       /* just under the other price, in the showroom's own steps, and never under the last word */
+        if(P<=hs.L){ hs.k=n; hs.mode='final'; hs.ask=hs.L; hs.price=hs.L; hsSay(C<hs.L?HSL.lwLow(C,hs.L):HSL.lwBeat(C,hs.L)); }
+        else { hs.mode='deal'; hs.ask=P; hs.price=P; hsSay(HSL.lwBeat(C,P)); } }
+      var low=C<lwFloor()&&C<cur;
+      $('#lwBox').hidden=!low; $('#lwOpen').setAttribute('aria-expanded',String(low));
+      hsSave(); hsDraw();
+    }, hsStill()?200:1900);
+  }
+  $('#lwOpen').addEventListener('click',function(){ var b=$('#lwBox'), on=b.hidden; b.hidden=!on; this.setAttribute('aria-expanded',String(on)); if(on){ try{ $('#lwIn').focus(); }catch(e){} } });
+  $('#lwIn').addEventListener('input',function(){ var n=hsDigits(this.value); this.value=n?hsFmt(n):''; lwHref(); });
+  $('#lwIn').addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); if(lwAct()) lwDo(); else $('#lwWa').click(); } });
+  $('#lwGo').addEventListener('click',lwDo);
+  $('#lwWa').addEventListener('click',function(e){ if(!lwAct()&&!(hsDigits($('#lwIn').value)>0)){ e.preventDefault(); $('#lwIn').focus(); } });
+
+  /* ---- the house: what the quote already holds is lit. A dark room can be chosen and asked for. The link carries hm,
+     six marks: 1 lit, 0 dark, x not needed. A link without it shows no house ---- */
+  var hmSel={}, hmSeen=false;
+  function hmxDraw(){ var box=$('#hmx'); if(!box) return; var st=String(D.hm||'');
+    if(!/^[01x]{6}$/.test(st)||st.indexOf('1')<0||!codeFromLink()){ box.hidden=true; return; }
+    st=st.replace(/x/g,'0'); var lit=(st.match(/1/g)||[]).length, pick=[];
+    for(var i=0;i<6;i++) if(hmSel[i]&&st.charAt(i)==='0') pick.push(i);
+    $('#hm').innerHTML=HM.html(st,hmSel);
+    $('#hmxSay').textContent=lit<6?(lit===1?'חדר אחד כבר דולק בבית שלכם.':lit+' חדרים כבר דולקים בבית שלכם.')+' נוגעים בחדר חשוך, ומקבלים הצעה גם עליו.':'כל הבית שלכם דולק.';
+    var wa=$('#hmxWa'); wa.hidden=!pick.length;
+    if(pick.length){ var names=pick.map(function(i){ return HM.n[i]; }), last=names.pop();
+      wa.textContent='לבקש הצעה על '+(names.length?names.join(', ')+' ו'+last:last);
+      wa.href='https://wa.me/'+WA_BIZ+'?text='+encodeURIComponent('שלום, '+(D.name||'משפחת '+D.fam)+'. ראינו את הבית שלנו בהצעת מחיר'+(D.no?' מספר '+D.no:'')+'. נשמח לקבל הצעה גם על: '+pick.map(function(i){ return HM.n[i]+' ('+HM.s[i]+')'; }).join(', ')+'.'); }
+    box.hidden=false; hmxSee(); }
+  /* the first time the house comes into view, its lit rooms come on one after the other */
+  function hmxSee(){ if(hmSeen) return; var go=function(){ if(hmSeen) return; hmSeen=true; [].forEach.call(document.querySelectorAll('#hm .hm-r.on'),function(el,j){ el.style.animationDelay=(j*0.18)+'s'; el.classList.add('flick'); }); };
+    try{ var io=new IntersectionObserver(function(en){ if(en[0].isIntersecting){ io.disconnect(); go(); } },{threshold:0.4}); io.observe($('#hm')); }catch(e){ go(); } }
+  $('#hm').addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('[data-hm]'); if(!b||b.classList.contains('on')) return; var i=+b.dataset.hm; hmSel[i]=!hmSel[i]; hmxDraw(); });
   hsSlide.addEventListener('input',function(){ if(hs) hsSetOffer(+hsSlide.value); });
   hsIn.addEventListener('input',function(){ var n=hsDigits(hsIn.value); hsIn.value=n?hsFmt(n):''; });
   hsIn.addEventListener('change',function(){ if(hs) hsSetOffer(hsDigits(hsIn.value)||hs.offer,true); });
@@ -803,7 +973,17 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
   setInterval(hsClock,1000);
 
   render();
-  fromLink().then(function(d){ if(d){ D=d; render(); } });
+  var lnk=$('#lnk');
+  function openLink(){
+    var waiting=!!shortFromLink()&&!/[#&]q=/.test(location.hash||'');
+    document.body.classList.toggle('wait',waiting); if(lnk) lnk.hidden=true;
+    fromLink().then(function(d){
+      if(d){ D=d; render(); document.body.classList.remove('wait'); }
+      else if(waiting&&lnk){ lnk.hidden=false; }
+    });
+  }
+  if(lnk) $('#lnkRetry').addEventListener('click',openLink);
+  openLink();
 
   /* ---- the screens ---- */
   var entry=$('#entry'), film=$('#film'), quote=$('#quote'), v=$('#v'), tap=$('#tap');
@@ -846,7 +1026,18 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
     document.body.style.overflow = which==='quote' ? '' : 'hidden';
     if(which==='quote') window.scrollTo(0,0);
   }
+  /* ---- the drone show ---- */
+  var skyBox=$('#sky'), skyOk=null, skyOn=false;
+  function skyInit(){ if(skyOk===null && window.Sky){ try{ skyOk=!!Sky.init(skyBox,{base:'m/',bust:'?v=gala2'}); }catch(e){ skyOk=false; } } return skyOk===true; }
+  function skyOff(){ if(skyOn){ skyOn=false; try{ Sky.stop(); }catch(e){} } skyBox.classList.remove('on'); film.classList.remove('show'); }
+  function afterFilm(){
+    var fam=(D&&D.fam)?String(D.fam):'', started=false;
+    ded.classList.remove('on');     /* a short film can end with the dedication still up: the sky is clear for the show */
+    if(fam && skyInit()){ try{ started=Sky.play(fam,function(){ skyOn=false; skyBox.classList.remove('on'); film.classList.remove('show'); show('quote'); }); }catch(e){ started=false; } }
+    if(started){ skyOn=true; skyBox.classList.add('on'); film.classList.add('show'); } else show('quote');
+  }
   function playFilm(){
+    skyOff(); if(skyInit()){ try{ Sky.prepare(); }catch(e){} }
     v2hide(); show('film'); setSrc(false); tap.hidden=true; ded.classList.remove('on');
     try{ v.currentTime=0; }catch(e){}
     tryPlay();
@@ -854,12 +1045,13 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
     skipTimer=setTimeout(function(){ skip.classList.add('on'); },8000);
   }
 
-  start.addEventListener('click',function(){ goFull(); openEntry(); playFilm(); });
+  function skyUnlock(){ if(skyInit()){ try{ Sky.unlock(); }catch(e){} } }     /* the tap that starts the film also lets the show's music play later */
+  start.addEventListener('click',function(){ skyUnlock(); goFull(); openEntry(); playFilm(); });
   tap.addEventListener('click',function(){ tap.hidden=true; tryPlay(); });
-  back.addEventListener('click',function(){ v.pause(); show('entry'); });
-  skip.addEventListener('click',function(){ v.pause(); show('quote'); });
-  again.addEventListener('click',function(){ goFull(); playFilm(); });
-  v.addEventListener('ended',function(){ show('quote'); });
+  back.addEventListener('click',function(){ v.pause(); skyOff(); show('entry'); });
+  skip.addEventListener('click',function(){ v.pause(); skyOff(); show('quote'); });
+  again.addEventListener('click',function(){ skyUnlock(); goFull(); playFilm(); });
+  v.addEventListener('ended',afterFilm);
   v.addEventListener('timeupdate',function(){
     if(v.duration) prog.style.width=(100*v.currentTime/v.duration)+'%';
     var t=v.currentTime, on=t>0.35 && t<4.6;
@@ -900,7 +1092,7 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
     if(v2.readyState>=1) go2(); else v2.addEventListener('loadedmetadata',go2,{once:true});
     if(!v2raf) v2raf=requestAnimationFrame(v2sync);
   }
-  var onOrient=function(){ if(film.hidden) setSrc(false); else liveSwap(); };
+  var onOrient=function(){ if(film.hidden) setSrc(false); else liveSwap(); if(skyOk===true && !skyOn){ try{ Sky.prepare(); }catch(e){} } };
   v.addEventListener('play',function(){ if(v2 && want()===v2k && !v2raf) v2raf=requestAnimationFrame(v2sync); });
   if(mq.addEventListener) mq.addEventListener('change',onOrient); else if(mq.addListener) mq.addListener(onOrient);
 
@@ -917,5 +1109,8 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
   document.body.style.overflow='hidden';
 })();
 </script>
+<script src="say.js?v=gala2"></script>
+<script src="drones.js?v=gala2"></script>
+<script>Say.dedicate(document.getElementById('v'),document.getElementById("ded"));</script>
 </body>
 </html>
