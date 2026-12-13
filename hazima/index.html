@@ -533,8 +533,8 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
     }catch(e){ return null; }
   }
   var D=DEFAULT;
-  /* the owner hears about it: when a family opens its quote, or comes back to it, a note jumps on the business's phone
-     (the free ntfy app, on the business's own secret channel). Never from the owner's own phone, and once in 20 minutes at most */
+  /* the owner hears about it: when a family opens its quote, or comes back to it, a short note goes to the business's free mailbox
+     (ntfy, its secret channel, no sign-up), and the owners' room shows it at the top. Never from the owner's own phone, once in 20 minutes at most */
   var BELL='zibo-hazima-kymc65z383qb';
   function tell(d){
     try{
@@ -546,7 +546,7 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
       s.n=(+s.n||0)+1; s.t=now; localStorage.setItem(k,JSON.stringify(s));
       var who='משפחת '+d.fam, ORD=['','','שנייה','שלישית','רביעית','חמישית'];
       var title=s.n===1 ? who+' פתחה את ההצעה' : who+' חזרה להצעה (פעם '+(ORD[s.n]||s.n)+')';
-      var body=JSON.stringify({topic:BELL,title:title,message:'עכשיו זה הזמן להתקשר'+(d.no?' · הצעה '+d.no:''),tags:['house'],priority:4});
+      var body=JSON.stringify({topic:BELL,title:title,message:'עכשיו זה הזמן להתקשר'+(d.no?' · הצעה '+d.no:''),tags:['house','zibo-open','n-'+s.n].concat(d.no?['q-'+String(d.no).replace(/[^\w.-]/g,'')]:[]),priority:4});
       fetch('https://ntfy.sh/',{method:'POST',body:body,mode:'no-cors',keepalive:true}).catch(function(){});
     }catch(e){}
   }
