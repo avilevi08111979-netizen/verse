@@ -289,6 +289,13 @@ span.num,b.num{white-space:nowrap}
 .hm-panel{display:grid;gap:8px;border-radius:12px;background:rgba(0,0,0,.28);padding:12px;font-size:14.5px;line-height:1.5}
 .hm-panel b{font-weight:500;color:var(--light)}
 .talk{display:grid;gap:12px;border-color:var(--brass);background:linear-gradient(180deg,rgba(226,168,102,.11),var(--panel) 62%)}
+.bell{display:grid;gap:12px}
+.bell ol{margin:0;padding-inline-start:22px;display:grid;gap:12px;color:var(--stone);font-size:15px;line-height:1.55}
+.bell ol a{color:var(--brass)}
+.bell .topic{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.bell code{direction:ltr;font-family:ui-monospace,Menlo,monospace;font-size:14px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--light);user-select:all;word-break:break-all}
+.bell .btn{width:auto;padding:0 18px}
+.bell .ok{color:var(--brass)}
 .talk h2{margin-bottom:2px}
 .tk-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .tk-b{display:flex;align-items:center;justify-content:center;gap:8px;min-height:64px;padding:8px 10px;border-radius:16px;border:1px solid var(--brass);background:transparent;color:var(--light);font:inherit;font-family:var(--la);font-size:17px;line-height:1.15;cursor:pointer}
@@ -536,6 +543,16 @@ span.num,b.num{white-space:nowrap}
         <p class="hint">לעדכן, עם שם המשפחה: ״נסגר עם לוי ב־24 אלף״ · ״משפחת דהן ירדו״ · ״תזכיר לי את כהן ביום חמישי״ · ״מה עם משפחת כהן?״</p>
       </div>
     </details>
+  </section>
+  <section class="card bell" id="bell" aria-labelledby="blh">
+    <div><h2 id="blh">התראה כשהלקוח פותח</h2><p class="hint">ברגע שמשפחה פותחת את ההצעה שלה, או חוזרת אליה, קופצת אצלכם בטלפון הודעה: ״משפחת לוי פתחה את ההצעה״. זה הרגע להתקשר.</p></div>
+    <ol>
+      <li>מתקינים פעם אחת את האפליקציה החינמית <b dir="ltr">ntfy</b>: <a href="https://apps.apple.com/app/id1625396347" target="_blank" rel="noopener">לאייפון</a> · <a href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noopener">לאנדרואיד</a></li>
+      <li>באפליקציה נוגעים ב־<b dir="ltr">+</b> ומדביקים את שם הערוץ הסודי של העסק:
+        <div class="topic"><code id="blTopic">zibo-hazima-kymc65z383qb</code><button type="button" class="btn sm" id="blCopy">להעתיק</button><a class="btn sm" id="blOpen" href="ntfy://ntfy.sh/zibo-hazima-kymc65z383qb">לפתוח באנדרואיד</a></div></li>
+      <li>שולחים לעצמכם בדיקה: <button type="button" class="btn sm" id="blTest">התראת בדיקה</button></li>
+    </ol>
+    <p class="hint" id="blOut" aria-live="polite"></p>
   </section>
   <nav class="bsnav" role="tablist" aria-label="החדרים שמאחורי הקלעים">
     <button type="button" role="tab" data-go="board" aria-controls="board">הכסף והיעד</button><button type="button" role="tab" data-go="grow" aria-controls="grow">מביאים לקוחות</button><button type="button" role="tab" data-go="back" aria-controls="back">מי לא חזר</button><button type="button" role="tab" data-go="after" aria-controls="after">אחרי שסגרו</button><button type="button" role="tab" data-go="all" aria-controls="all">כל ההצעות</button>
@@ -2936,6 +2953,25 @@ span.num,b.num{white-space:nowrap}
   (function(){ var el=f.elements.addr, say=$('#addrSay'); if(!el||!say) return; el.addEventListener('input',function(){ var k=bkey(el.value), nb=k?bldOf(hLoad(),k):null, bd=dkG('bd_t').trim();
     say.hidden=!nb; if(nb) say.textContent='שכנים של משפחת '+nb.fam+' מהבניין ב'+bldName(nb)+'.'+(bd?' יש להם מחיר בניין: '+bd+'.':''); }); })();
   setTab(tab); render(); fromAddress(); itemsFill(); upsRender(); hmDraw(); tkUi();
+})();
+
+/* the bell: this phone is the owner's (so the customer's page never rings for the owner's own look), the channel name, a test */
+(function(){
+  var T='zibo-hazima-kymc65z383qb', ok=/^[a-z0-9-]{16,64}$/.test(T), out=document.getElementById('blOut');
+  try{ localStorage.setItem('hazima:owner','1'); }catch(e){}
+  var bt=document.getElementById('blTest'), bc=document.getElementById('blCopy'), bo=document.getElementById('blOpen');
+  if(!bt) return;
+  if(!ok){ bt.disabled=true; bc.disabled=true; bo.hidden=true; out.textContent='בתבנית אין ערוץ: לכל עסק נבנה ערוץ סודי משלו.'; return; }
+  if(!/android/i.test(navigator.userAgent)) bo.hidden=true;
+  bc.addEventListener('click',function(){
+    var done=function(){ out.textContent='הועתק. עכשיו מדביקים באפליקציה.'; };
+    try{ navigator.clipboard.writeText(T).then(done,function(){ out.textContent='אפשר לסמן את השם בלחיצה ארוכה ולהעתיק.'; }); }catch(e){ out.textContent='אפשר לסמן את השם בלחיצה ארוכה ולהעתיק.'; }
+  });
+  bt.addEventListener('click',function(){
+    out.textContent='שולחים…';
+    var body=JSON.stringify({topic:T,title:'משפחת לוי פתחה את ההצעה',message:'זו רק בדיקה מחדר הבעלים. ככה תיראה ההתראה.',tags:['house'],priority:4});
+    fetch('https://ntfy.sh/',{method:'POST',body:body,mode:'no-cors'}).then(function(){ out.innerHTML='<span class="ok">נשלחה.</span> אם לא קפצה התראה תוך כמה שניות, בודקים שהערוץ באפליקציה זהה לשם שלמעלה.'; },function(){ out.textContent='לא הצלחנו לשלוח. בודקים שיש אינטרנט ומנסים שוב.'; });
+  });
 })();
 </script>
 </body>
