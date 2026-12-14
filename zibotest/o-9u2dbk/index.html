@@ -7,8 +7,8 @@
 <title>חדר בדיקה · חדר הבעלים</title>
 <meta name="claude:search" content="חדר הבעלים של אולם תצוגה: נכנסים עם שם משתמש וסיסמה בסטודיו לבן עם כדור תלת־ממדי שבנוי מאריחים. בפנים רואים מה החדר הביא החודש, את מד היעד ומה קורה עכשיו, מכינים הצעת מחיר שהופכת לסרט אישי, ועוקבים אחרי הלקוחות.">
 <script>window.ZROOM={slug:"zibotest",biz:"חדר בדיקה",cloud:{"apiKey": "AIzaSyDqDXtVSaYLbJNtNIsnsH8XQH1hJSebHk0", "authDomain": "fx45381q.firebaseapp.com", "projectId": "fx45381q", "appId": "1:1034793272385:web:16bff030b3c0e35ea0f2c0"}};</script>
-<link rel="stylesheet" href="sys/zsys.css?v=5a32f42a75">
-<script src="sys/zui.js?v=1b0c9d5584"></script>
+<link rel="stylesheet" href="sys/zsys.css?v=86d9a1402f">
+<script src="sys/zui.js?v=eb4e235b47"></script>
 <script src="sys/zsys.js?v=851656742c"></script>
 <script src="sys/zshort.js?v=1611966a45"></script>
 <script>
@@ -579,8 +579,15 @@ span.num,b.num{white-space:nowrap}
     </details>
   </section>
   <nav class="bsnav" role="tablist" aria-label="החדרים שמאחורי הקלעים">
-    <button type="button" role="tab" data-go="board" aria-controls="board">הכסף והיעד</button><button type="button" role="tab" data-go="grow" aria-controls="grow">מביאים לקוחות</button><button type="button" role="tab" data-go="back" aria-controls="back">מי לא חזר</button><button type="button" role="tab" data-go="after" aria-controls="after">אחרי שסגרו</button><button type="button" role="tab" data-go="all" aria-controls="all">כל ההצעות</button>
+    <button type="button" role="tab" data-go="today" aria-controls="today">הכסף של היום</button><button type="button" role="tab" data-go="board" aria-controls="board">הכסף והיעד</button><button type="button" role="tab" data-go="grow" aria-controls="grow">מביאים לקוחות</button><button type="button" role="tab" data-go="back" aria-controls="back">מי לא חזר</button><button type="button" role="tab" data-go="after" aria-controls="after">אחרי שסגרו</button><button type="button" role="tab" data-go="all" aria-controls="all">כל ההצעות</button>
   </nav>
+
+  <section class="card" id="today" role="tabpanel" aria-labelledby="tdh">
+    <div class="bhead"><h2 id="tdh">הכסף של היום</h2></div>
+    <div id="tdTop"></div>
+    <div class="qs" id="tdIn"></div>
+    <div class="gl" id="tdLeft"></div>
+  </section>
 
   <section class="card" id="board" role="tabpanel" aria-labelledby="bh">
     <div class="bhead"><h2 id="bh">לוח הכסף</h2>
@@ -2432,7 +2439,7 @@ span.num,b.num{white-space:nowrap}
     [].forEach.call(document.querySelectorAll('[data-act="per"]'),function(b){ b.setAttribute('aria-pressed',String(b.dataset.v===per)); });
     $('#boardIn').innerHTML=boardHtml(h)+topHtml(h); $('#goal').innerHTML=goalHtml(h); $('#compIn').innerHTML=compHtml(h);
     var dt=dayText(h), ow=[1,2].map(function(i){ return {n:dkG('o'+i+'_n').trim(),p:dkG('o'+i+'_p').replace(/\D/g,'')}; }).filter(function(o){ return o.p.length>=9; });
-    weekDraw(h,ow); $('#dayBtns').className=ow.length>1?'grid2':'grid'; $('#dayBtns').innerHTML=ow.length?ow.map(function(o){ return '<a class="btn wa" href="'+esc(wa(o.p,dt))+'" target="_blank" rel="noopener">לשלוח ל'+esc(o.n||'בעלים')+'</a>'; }).join(''):'<a class="btn wa" href="'+esc(wa('',dt))+'" target="_blank" rel="noopener">לשלוח את סיכום היום</a>'; var wbl=wbList(h);
+    weekDraw(h,ow); tdDraw(h); $('#dayBtns').className=ow.length>1?'grid2':'grid'; $('#dayBtns').innerHTML=ow.length?ow.map(function(o){ return '<a class="btn wa" href="'+esc(wa(o.p,dt))+'" target="_blank" rel="noopener">לשלוח ל'+esc(o.n||'בעלים')+'</a>'; }).join(''):'<a class="btn wa" href="'+esc(wa('',dt))+'" target="_blank" rel="noopener">לשלוח את סיכום היום</a>'; var wbl=wbList(h);
     $('#wbIn').innerHTML=wbl.length?wbl.slice(0,5).map(function(x){ return wbItem(x,h); }).join(''):'<p class="empty">כרגע אין. לקוח שסומן ״ירד״ יופיע כאן אחרי חודש וחצי.</p>'; bkSay();
     var op=h.filter(function(x){ return stOf(x)==='open'; }), key=function(x){ var L=leftOf(x); return L==null?1e9:L<0?5e8-L:L; };
     op.sort(function(a,b){ var ha=isHot(a), hb=isHot(b); if(ha!==hb) return ha?-1:1; if(ha) return b.ol-a.ol; var da=isDue(a), db=isDue(b); if(da!==db) return da?-1:1; return key(a)-key(b)||totOf(b)-totOf(a); });   /* the hot ones first, then the ones waiting today, then the soonest to run out */
@@ -2450,7 +2457,8 @@ span.num,b.num{white-space:nowrap}
     $('#allq').innerHTML=h.length?h.slice(0,SHOW.hist?h.length:8).map(function(x){ return histItem(x,h); }).join('')+more('hist',h.length,8):'<p class="empty">כל הצעה שיוצאת מהחדר מופיעה כאן.</p>';
     /* the door at the top of the room: what is waiting behind the curtain today */
     var band=$('#band'), ov=op.filter(valid), mW=sum(h.filter(function(x){ return stOf(x)==='won'&&(x.sa||x.ts||0)>=sinceOf('m'); }),amtOf), sub;
-    if(dueN) sub=(dueN===1?'לקוח אחד מחכה':dueN+' לקוחות מחכים')+' לתזכורת היום'+(ov.length?' · <span class="num">'+money(sum(ov,totOf))+'</span> בדרך':'');
+    var tdl=tdList(h); if(tdl.length) sub='היום אפשר לסגור <span class="num">'+money(sum(tdl,function(o){ return totOf(o.x); }))+'</span> · '+nOf(tdl.length,'שיחה אחת','שתי שיחות','שיחות');
+    else if(dueN) sub=(dueN===1?'לקוח אחד מחכה':dueN+' לקוחות מחכים')+' לתזכורת היום'+(ov.length?' · <span class="num">'+money(sum(ov,totOf))+'</span> בדרך':'');
     else if(ov.length) sub=(ov.length===1?'הצעה פתוחה אחת':ov.length+' הצעות פתוחות')+' · <span class="num">'+money(sum(ov,totOf))+'</span> בדרך';
     else if(h.length) sub='נסגרו החודש <span class="num">'+money(mW)+'</span>';
     else sub='לוח הכסף, תזכורות, ביקורות וחבר מביא חבר';
@@ -2484,10 +2492,19 @@ span.num,b.num{white-space:nowrap}
     if(act==='bkf'){ BKF=b.dataset.v; render(); refocus('[data-act="bkf"][data-v="'+BKF+'"]',kb); return; }
     if(act==='lrx'){ LRASK=null; render(); return; }
     if(act==='lr'){ LRASK=null; setSt(b.dataset.id,'lost',0,b.dataset.v); return; }
+    if(act==='tdp'){ TDP=b.dataset.v; render(); refocus('[data-act="tdp"][data-v="'+TDP+'"]',kb); return; }
+    if(act==='tdx'){ TDX=TDW=LRASK=null; render(); return; }
     var h=hLoad(), x=null, i=-1; for(var k=0;k<h.length;k++) if(h[k].id===b.dataset.id){ x=h[k]; i=k; break; } if(!x) return;
     if(act==='send'){ var v=b.dataset.v, now=Date.now();   /* the link itself opens WhatsApp; here the room only remembers that it was sent */
       if(v==='nudge'){ x.nn=(x.nn||0)+1; x.nl=now; delete x.cb; } else if(v==='rv') x.rv=now; else if(v==='rf') x.rf=now; else if(v==='of'){ x.of=dkG('of_t').trim(); x.ofa=now; } else if(v==='rw') x.rwn=(x.rwn||0)+rewardDue(x,h); else if(v==='wb') x.wb=now;
       hSave(h); setTimeout(render,500); return; }
+    if(act==='tdwon'){ TDX=x.id; TDW=null; render(); var ta=$('#tdAmt'); if(ta){ ta.focus(); try{ ta.select(); }catch(x5){} } return; }
+    if(act==='tdwonok'){ var am=num(($('#tdAmt')||{}).value); TDX=null; x.ct=Date.now(); hSave(h); setSt(x.id,'won',am>0?am:totOf(x)); return; }
+    if(act==='tdcb'){ TDW=TDW===x.id?null:x.id; TDX=null; render(); refocus('[data-act="tdcbv"][data-id="'+x.id+'"]',kb); return; }
+    if(act==='tdcbv'){ var was={cb:x.cb,cba:x.cba,ct:x.ct}, w=new Date(day0(Date.now())+12*3600e3); w.setDate(w.getDate()+(+b.dataset.v||1)); x.cb=w.getTime(); x.cba=Date.now(); x.ct=Date.now(); hSave(h); TDW=null; render();
+      toast('נחזור למשפחת '+x.fam+' ב'+DAYN[w.getDay()]+', '+dShow(w.getTime())+'.',function(){ var h2=hLoad(); h2.forEach(function(y){ if(y.id===x.id) ['cb','cba','ct'].forEach(function(q){ if(was[q]===undefined) delete y[q]; else y[q]=was[q]; }); }); hSave(h2); render(); }); return; }
+    if(act==='tdna'){ var wct=x.ct; x.ct=Date.now(); x.ca='na'; hSave(h); render(); toast('משפחת '+x.fam+' לא ענו. מחר הם יחזרו לרשימה.',function(){ var h2=hLoad(); h2.forEach(function(y){ if(y.id===x.id){ if(wct) y.ct=wct; else delete y.ct; delete y.ca; } }); hSave(h2); render(); }); return; }
+    if(act==='tdlost'){ x.ct=Date.now(); hSave(h); LRASK=x.id; TDX=TDW=null; render(); refocus('[data-act="lr"][data-id="'+x.id+'"]',kb); return; }
     if(act==='lrset'){ x.lr=b.dataset.v; hSave(h); render(); toast('משפחת '+x.fam+': '+LR[x.lr]+'.'); return; }
     if(act==='st'){ var to=b.dataset.v; if(stOf(x)===to) return; if(to==='lost'&&b.closest('#backIn')){ LRASK=x.id; render(); refocus('[data-act="lr"][data-id="'+x.id+'"]',kb); return; } setSt(x.id,to); refocus('[data-act="st"][data-id="'+x.id+'"][data-v="'+to+'"]',kb); return; }
     if(act==='cbx'){ delete x.cb; x.cba=Date.now(); hSave(h); render(); return; }
@@ -2593,7 +2610,7 @@ span.num,b.num{white-space:nowrap}
   /* the inner room. The page switches rooms by itself, and the address only follows along where the viewer allows it, so
      every button works the same inside Claude's viewer, in a browser, and with the phone's own back gesture. Inside, one
      room at a time, chosen from the menu: nothing depends on scrolling the page */
-  var pushed=false, mainY=0, TABS=['board','grow','back','after','all'], tab=dkG('vq_tab'); if(TABS.indexOf(tab)<0) tab='board';
+  var pushed=false, mainY=0, TABS=['today','board','grow','back','after','all'], tab=dkG('vq_tab'); if(TABS.indexOf(tab)<0||dkG('vq_wz')!=='1'){ tab='today'; dkS('vq_wz','1'); }
   function inBehind(){ return !$('#behind').hidden; }
   function setTab(t,focus){ tab=t; dkS('vq_tab',t); var tko=$('#tkOut'); if(tko&&!pend){ tko.hidden=true; tko.innerHTML=''; }
     TABS.forEach(function(k){ var sec=document.getElementById(k), b=document.querySelector('.bsnav [data-go="'+k+'"]'); if(sec) sec.hidden=k!==t; if(b){ b.setAttribute('aria-selected',String(k===t)); b.tabIndex=k===t?0:-1; } });
@@ -2607,7 +2624,7 @@ span.num,b.num{white-space:nowrap}
   window.addEventListener('hashchange',fromAddress); window.addEventListener('popstate',fromAddress);
   function enter(){ show('behind'); if(location.hash!=='#behind'){ try{ history.pushState(null,'','#behind'); pushed=true; }catch(e){ pushed=false; } } }
   function leave(){ show('main'); if(location.hash==='#behind'){ if(pushed){ pushed=false; try{ history.back(); }catch(e){} } else { try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} } } }
-  $('#band').addEventListener('click',function(e){ e.preventDefault(); enter(); });
+  $('#band').addEventListener('click',function(e){ e.preventDefault(); if(tdList(hLoad()).length) tab='today'; enter(); });
   ['#bsBack','#bsBack2'].forEach(function(id){ $(id).addEventListener('click',function(e){ e.preventDefault(); leave(); }); });
   [].forEach.call(document.querySelectorAll('.bsnav [data-go]'),function(b){ b.addEventListener('click',function(){ setTab(b.dataset.go); }); });
   $('.bsnav').addEventListener('keydown',function(e){ if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight') return; e.preventDefault(); var i=TABS.indexOf(tab), d=e.key==='ArrowLeft'?1:-1; setTab(TABS[(i+d+TABS.length)%TABS.length],true); });
@@ -2639,6 +2656,55 @@ span.num,b.num{white-space:nowrap}
     var tmr=vLoad().filter(function(v){ return v.st==='set'&&days(Date.now(),v.t)===1; }).sort(function(a,b){ return a.t-b.t; }); if(tmr.length) L.push('מחר באולם: '+tmr.map(function(v){ return famOf(v)+' ב־'+hm(v.t); }).join(', '));
     var wb=wbList(h); if(wb.length) L.push('שווה לנסות שוב: '+nOf(wb.length,'לקוח אחד שירד','שני לקוחות שירדו','לקוחות שירדו'));
     return L.join('\n'); }
+
+  /* the money Waze: who to call today, in what order, what to say to each one, and one tap for what happened */
+  var TDX=null, TDW=null, TDP='m';
+  function calledToday(x){ return x.ct>0&&x.ct>=day0(Date.now()); }
+  function sawPrice(x){ return (x.ev||[]).some(function(e){ return e.k==='quote'||e.k==='bid'||e.k==='shake'; }); }
+  function tdWhy(x){ var L=leftOf(x), now=Date.now(), aft=function(t){ return t&&t>(x.nl||0)&&t>(x.ct||0); };
+    if(x.id===LRASK&&calledToday(x)) return {w:2,c:'zcold',k:'',say:'למה ירדו?'};
+    if(isLive(x)) return {w:1,c:'zhot',say:'<i class="zdot" aria-hidden="true"></i>בהצעה עכשיו'};
+    if(x.cb&&day0(x.cb)>day0(now)) return null;
+    if(aft(x.bidT)) return {w:.9,c:'zsaid',k:'bid',say:x.bidK==='shake'?'לחצו יד על מחיר':'הציעו מחיר'};
+    if(x.ask&&aft(x.askT)) return {w:.8,c:'zsaid',k:'ask',say:'אמרו: '+ASKL[x.ask]};
+    if(x.cb) return {w:.75,c:'zwarm',k:'cb',say:'ביקשתם לחזור אליהם היום'};
+    if(isHot(x)&&aft(x.ol)) return {w:.7,c:'zhot',k:'hot',say:(x.op>1?'חזרו להצעה ':'פתחו את ההצעה ')+agoT(x.ol)};
+    if(L!=null&&L>=0&&L<=3) return {w:.6,c:'zwarm',k:'exp',say:L===0?'ההצעה פגה היום':L===1?'ההצעה פגה מחר':'ההצעה פגה בעוד '+L+' ימים'};
+    if(x.ct&&days(x.ct,now)<2) return null;
+    if(sawPrice(x)) return {w:.5,c:'zwarm',k:'saw',say:'ראו את המחיר'+(x.ol?' '+ago(x.ol):'')};
+    if(isDue(x)) return {w:.4,c:'zcold',k:'due',say:x.op?'פתחו, ועוד לא ענו':'עוד לא פתחו את ההצעה'};
+    if(!x.op&&!x.nn&&days(x.ts,now)>=1) return {w:.3,c:'zcold',k:'cold',say:'עוד לא פתחו את ההצעה'};
+    return null; }
+  function tdSay(x,k){ var A={price:'חשבתי עליכם. בדקתי איך אפשר להוריד את המחיר בלי לוותר על האיכות, ויש לי שתי אפשרויות להראות לכם.',consult:'רציתי לשאול אם עלו שאלות בהתייעצות. אשמח לענות, או שתבואו שוב לאולם ביחד.',wait:'איך מתקדם עם הקבלן? אם תרצו, אני יכול לדבר איתו ישירות על הכמויות.',pick:'אם קשה לבחור, תבואו לאולם ואראה לכם את שני הדגמים אחד ליד השני.',q:'קיבלתי שיש לכם שאלה. אני כאן, מה רציתם לדעת?'};
+    var S={bid:'קיבלתי את ההצעה שלכם למחיר. בואו נסגור את זה עכשיו בטלפון.',ask:A[x.ask]||A.q,cb:'קבענו שאחזור אליכם היום. איפה אתם עומדים עם השיפוץ?',hot:'רציתי לוודא שההצעה ברורה, ולשאול אם יש משהו שאפשר לשפר בה בשבילכם.',exp:'ההצעה שלכם בתוקף עד '+dShow(untilOf(x))+'. רציתי לוודא שלא תפספסו את המחיר.',saw:'רציתי לשמוע מה חשבתם על ההצעה, ואם יש משהו שעוצר אתכם.',due:'רציתי לשמוע איפה אתם עומדים עם השיפוץ, ואם אפשר לעזור במשהו.',cold:'שלחנו לכם הצעת מחיר, ורציתי לוודא שהיא הגיעה ושהכול ברור.'};
+    return 'שלום משפחת '+x.fam+'. '+(S[k]||'רציתי לוודא שההצעה ברורה, ולשאול אם יש שאלות. אני כאן.'); }
+  function tdList(h){ return h.filter(function(x){ return stOf(x)==='open'&&valid(x)&&x.phone&&(!calledToday(x)||isLive(x)||x.id===LRASK); }).map(function(x){ return {x:x,r:tdWhy(x)}; }).filter(function(o){ return o.r; })
+      .sort(function(a,b){ var la=a.r.w===1, lb=b.r.w===1; if(la!==lb) return la?-1:1; return b.r.w*totOf(b.x)-a.r.w*totOf(a.x); }).slice(0,10); }
+  function tdItem(o,n,h){ var x=o.x, id=esc(x.id), f=esc(x.fam);
+    return '<div class="q tdq'+(n===1?' first':'')+'"><div class="t"><span class="tdn" aria-hidden="true">'+n+'</span><b>משפחת '+f+'</b><span class="num">'+money(totOf(x))+'</span></div>'
+      +'<div class="m"><span class="chip '+o.r.c+'">'+o.r.say+'</span>'+(x.nn?'<span>'+nOf(x.nn,'תזכורת אחת','שתי תזכורות','תזכורות')+'</span>':'')+(x.ct?'<span>שיחה אחרונה '+ago(x.ct)+'</span>':'')+'</div>'
+      +'<p class="tdsay"><span>מה להגיד</span>'+esc(tdSay(x,o.r.k))+'</p>'
+      +'<div class="a">'+telA(x,'zcall')+sendA('nudge',x,h,'וואטסאפ')+'</div>'
+      +(TDX===x.id?'<div class="tdw"><label>בכמה נסגר?<input class="num" id="tdAmt" inputmode="numeric" value="'+Math.round(totOf(x))+'"></label><button type="button" class="btn sm" data-act="tdwonok" data-id="'+id+'">לשמור</button><button type="button" class="lnk" data-act="tdx" data-id="'+id+'">ביטול</button></div>'
+       :TDW===x.id?'<div class="zlr" role="group" aria-label="מתי לחזור למשפחת '+f+'"><span>מתי לחזור?</span>'+[[1,'מחר'],[((4-new Date().getDay()+7)%7)||7,'ביום חמישי'],[7,'בעוד שבוע']].map(function(d){ return '<button type="button" class="chipb" data-act="tdcbv" data-v="'+d[0]+'" data-id="'+id+'">'+d[1]+'</button>'; }).join('')+'<button type="button" class="lnk" data-act="tdx" data-id="'+id+'">ביטול</button></div>'
+       :LRASK===x.id?lrAsk(x)
+       :'<div class="tdr" role="group" aria-label="מה קרה בשיחה עם משפחת '+f+'"><button type="button" data-act="tdwon" data-id="'+id+'">סגרנו</button><button type="button" data-act="tdcb" data-id="'+id+'">לחזור</button><button type="button" data-act="tdna" data-id="'+id+'">לא ענו</button><button type="button" data-act="tdlost" data-id="'+id+'">ירד</button></div>')
+      +'</div>'; }
+  function tdLeftOf(h,p){ var S=p==='m'?Date.now()-30*DAY:0, now=Date.now();
+    return h.filter(function(x){ if(x.ct||(x.nn||0)>=2||x.wb) return false; if(stOf(x)==='lost') return (x.sa||0)>=S&&x.lr!=='comp'; if(stOf(x)!=='open') return false; var u=untilOf(x); return u&&u<now&&u>=S; })
+      .sort(function(a,b){ return totOf(b)-totOf(a); }); }
+  function tdDraw(h){ var L=tdList(h), T=sum(L,function(o){ return totOf(o.x); }), t0=day0(Date.now());
+    var cd=h.filter(calledToday).length, won=h.filter(function(x){ return stOf(x)==='won'&&(x.sa||0)>=t0; }), wS=sum(won,amtOf);
+    $('#tdTop').innerHTML=!h.length?'<p class="empty">כשיש הצעות מחיר, כאן מופיע כל בוקר כמה כסף אפשר לסגור היום, ולמי להתקשר קודם.</p>'
+      :'<div class="big"><span class="k">היום אפשר לסגור</span><span class="v num">'+money(T)+'</span><span class="s">'+(L.length?nOf(L.length,'שיחה אחת','שתי שיחות','שיחות')+'. הראשונה ברשימה היא זו שהכי סביר שתביא כסף.':'אין היום למי להתקשר. כל הלקוחות טופלו.')+'</span></div>'
+      +(cd||won.length?'<p class="tdgo">היום: '+nOf(cd,'שיחה אחת','שתי שיחות','שיחות')+(won.length?' · נסגר '+money(wS):'')+'</p>':'');
+    $('#tdIn').innerHTML=L.map(function(o,i){ return tdItem(o,i+1,h); }).join('');
+    var F=tdLeftOf(h,TDP), fS=sum(F,totOf), ex=F.filter(function(x){ return stOf(x)==='open'; }), ls=F.filter(function(x){ return stOf(x)==='lost'; });
+    $('#tdLeft').innerHTML='<div class="bhead"><h3>כסף שנשאר על השולחן</h3><div class="seg" role="group" aria-label="איזו תקופה"><button type="button" data-act="tdp" data-v="m" aria-pressed="'+(TDP==='m')+'">30 יום</button><button type="button" data-act="tdp" data-v="a" aria-pressed="'+(TDP==='a')+'">הכול</button></div></div>'
+      +(F.length?'<div class="big tdbig"><span class="v num">'+money(fS)+'</span><span class="s">'+quotesN(F.length)+' נגמרו בלי שחזרו אליהן מספיק'+(ex.length?' · פגו בלי תשובה: '+money(sum(ex,totOf)):'')+(ls.length?' · ירדו אחרי פחות משתי תזכורות: '+money(sum(ls,totOf)):'')+'</span></div>'
+        +'<p class="hint">לא כל הצעה הייתה נסגרת. אבל זה הכסף שלא קיבל הזדמנות שנייה.</p>'
+        +'<div class="qs">'+F.slice(0,3).map(function(x){ return '<div class="q"><div class="t"><b>משפחת '+esc(x.fam)+'</b><span class="num">'+money(totOf(x))+'</span></div><div class="m"><span>'+(stOf(x)==='lost'?'ירד '+ago(x.sa)+(x.lr?', '+LR[x.lr]:''):'פג '+ago(untilOf(x)))+'</span>'+(x.nn?'':'<span>בלי אף תזכורת</span>')+'</div>'+(x.phone?'<div class="a one">'+sendA('wb',x,h,'לנסות שוב בוואטסאפ')+'</div>':'')+'</div>'; }).join('')+'</div>'
+       :'<p class="empty">'+(TDP==='m'?'בחודש האחרון':'עד היום')+' לא נשארה הצעה בלי מעקב. כל הכבוד.</p>'); }
 
   /* the week that ended (Sunday to Saturday): what went out, what closed, and where the customers fall */
   function wkRange(back){ var d=new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate()-d.getDay()-7*(back||0)); var e=d.getTime(); d.setDate(d.getDate()-7); return [d.getTime(),e]; }
@@ -3144,7 +3210,7 @@ span.num,b.num{white-space:nowrap}
     if(ch){ hSave(h); render(); } }
   window.addEventListener('zopen',function(e){ syncOpens(e.detail||[]); });
   try{ syncOpens(JSON.parse(localStorage.getItem(BQ+'opened')||'[]')); }catch(e){}
-  try{ window.ZROOM=window.ZROOM||{}; window.ZROOM.api={h:hLoad,vis:vLoad,due:isDue,origin:originOf,amt:amtOf,st:stOf,since:sinceOf,render:render,sets:setsLoad,setTab:setTab,inBehind:inBehind,fam:famOf,hm:hm,ago:ago,money:money}; }catch(e){}   /* the system (sys/) reads the room through these */
+  try{ window.ZROOM=window.ZROOM||{}; window.ZROOM.api={td:function(){ var L=tdList(hLoad()); return {n:L.length,sum:sum(L,function(o){ return totOf(o.x); })}; },h:hLoad,vis:vLoad,due:isDue,origin:originOf,amt:amtOf,st:stOf,since:sinceOf,render:render,sets:setsLoad,setTab:setTab,inBehind:inBehind,fam:famOf,hm:hm,ago:ago,money:money}; }catch(e){}   /* the system (sys/) reads the room through these */
 })();
 
 /* the notifications tab: the customer's page leaves a short note in the business's free mailbox (ntfy, no sign-up) when a family opens

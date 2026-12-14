@@ -520,3 +520,26 @@ html.zs-on .wkn{text-align:end;font-size:15px;color:var(--zi)}
 html.zs-on .wkfall{margin:18px 0 0;font-size:16px;line-height:1.55;color:var(--zi);font-weight:500;max-width:62ch}
 html.zs-on .wkm{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:14px;color:var(--zm)}
 html.zs-on .wkcall{margin:14px 0 18px;font-size:15px;line-height:1.55;color:var(--zi)}
+/* the money Waze */
+html.zs-on #tdTop .big{margin-top:6px}
+html.zs-on .tdgo{margin:14px 0 0;font-size:15px;color:var(--zi);font-weight:500}
+html.zs-on #tdIn{margin-top:22px}
+html.zs-on .tdq .t{align-items:center}
+html.zs-on .tdn{flex:none;width:30px;height:30px;border-radius:50%;display:inline-grid;place-items:center;font-size:14px;font-weight:600;border:1.5px solid var(--zi);color:var(--zi);margin-inline-end:10px}
+html.zs-on .tdq.first .tdn{background:var(--za);border-color:var(--za);color:#fff}
+html.zs-on .tdq .t b{flex:1}
+html.zs-on .tdsay{margin:12px 0 4px;padding:12px 14px;border-radius:12px;background:rgba(16,24,32,.05);font-size:15px;line-height:1.55;color:var(--zi);max-width:64ch}
+html.zs-on .tdsay span{display:block;font-size:12.5px;color:var(--zm);margin-bottom:3px}
+html.zs-on .tdr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
+html.zs-on .tdr button{min-height:44px;border-radius:12px;border:1px solid var(--zl);background:#fff;font:inherit;font-size:14.5px;color:var(--zi);cursor:pointer}
+html.zs-on .tdr button:first-child{border-color:var(--zi);font-weight:600}
+html.zs-on .tdr button:hover{background:rgba(16,24,32,.05)}
+html.zs-on .tdw{display:flex;flex-wrap:wrap;align-items:end;gap:10px;margin-top:10px}
+html.zs-on .tdw label{display:grid;gap:4px;font-size:14px;color:var(--zi)}
+html.zs-on .tdw input{min-height:44px;width:11em;font-size:16px}
+html.zs-on .tdw .lnk{background:none;border:0;font:inherit;min-height:44px;cursor:pointer}
+html.zs-on #tdLeft{margin-top:34px}
+html.zs-on .tdbig .v{color:var(--za)}
+@media (min-width:1180px){html.zs-on #tdIn .tdq{grid-template-columns:none}}
+html.zs-on .tdr{max-width:640px}
+html.zs-on .ztd{color:inherit;text-decoration:underline;text-decoration-color:var(--za);text-decoration-thickness:3px;text-underline-offset:.18em}

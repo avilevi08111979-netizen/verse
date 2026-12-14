@@ -14,10 +14,10 @@
   var SYS = function () { return window.ZSYS; };
   var me = null, A = null, orb = null, trail = null, view = '', last = null, shown = -1;
   var ROLE = { owner: 'בעלים', seller: 'מכירות', admin: 'מנהל המערכת' };
-  var VIEWS = [['home', 'הבית'], ['new', 'הצעה חדשה'], ['board', 'הכסף והיעד'], ['grow', 'מביאים לקוחות'], ['back', 'מי לא חזר'], ['after', 'אחרי שסגרו'], ['all', 'כל ההצעות']];
+  var VIEWS = [['home', 'הבית'], ['new', 'הצעה חדשה'], ['today', 'הכסף של היום'], ['board', 'הכסף והיעד'], ['grow', 'מביאים לקוחות'], ['back', 'מי לא חזר'], ['after', 'אחרי שסגרו'], ['all', 'כל ההצעות']];
   var KIND = { nudge: ['אחרי תזכורת', '#1f4fb5'], pro: ['בעלי מקצוע', '#117a5b'], bld: ['שכנים מהבניין', '#f2b21c'], friend: ['חבר מביא חבר', '#2f6fd6'], invite: ['הזמנה לאולם', '#0c5a44'], back: ['חזרו אחרי שירדו', '#153a8a'] };
 
-  var HEAD = { 'new': ['הצעה חדשה.', 'דקה אחת, והיא הופכת לסרט אישי.'], board: ['הכסף והיעד.', ''], grow: ['מביאים לקוחות.', ''], back: ['מי לא חזר.', ''], after: ['אחרי שסגרו.', 'מי שכבר קנה הוא הלקוח הכי קל.'], all: ['כל ההצעות.', ''] };
+  var HEAD = { 'new': ['הצעה חדשה.', 'דקה אחת, והיא הופכת לסרט אישי.'], today: ['הכסף של היום.', 'למי להתקשר, באיזה סדר, ומה להגיד.'], board: ['הכסף והיעד.', ''], grow: ['מביאים לקוחות.', ''], back: ['מי לא חזר.', ''], after: ['אחרי שסגרו.', 'מי שכבר קנה הוא הלקוח הכי קל.'], all: ['כל ההצעות.', ''] };
   var headV = '', NAMES = {};
   function views() { return me && me.role === 'seller' ? VIEWS.slice(0, 2) : VIEWS; }
   function navHtml(cls) { return '<nav class="' + cls + '" aria-label="החדרים של המערכת">' + views().map(function (v) { return '<a href="#" data-go="' + v[0] + '">' + v[1] + (cls === 'znav' && v[0] === 'back' ? '<em class="num" id="zhDue" hidden></em>' : '') + '</a>'; }).join('') + '</nav>'; }
@@ -383,6 +383,7 @@
     var todo = (c.opened.length ? 1 : 0) + (c.due.length ? 1 : 0) + (c.vis.length ? 1 : 0), dueSay = many(c.due.length, 'לקוח אחד מחכה', 'שני לקוחות מחכים', 'לקוחות מחכים') + ' לתזכורת.';
     $('#zhNow').textContent = seller ? (c.due.length ? dueSay : c.open ? 'ההצעות הפתוחות שלך, מהגדולה לקטנה.' : 'שקט כרגע. זמן טוב להצעה חדשה.')
       : todo ? (c.due.length ? dueSay : c.vis.length ? many(c.vis.length, 'ביקור אחד', 'שני ביקורים', 'ביקורים') + ' באולם היום.' : 'מישהו פתח את ההצעה שלו.') : 'שקט כרגע. זמן טוב להצעה חדשה.';
+    var td = !seller && A.td ? A.td() : null; if (td && td.n) $('#zhNow').innerHTML = '<a class="ztd" href="#" data-go="today">היום אפשר לסגור\u00a0' + nis(td.sum) + '\u00a0' + (td.n === 1 ? 'בשיחה אחת' : td.n === 2 ? 'בשתי שיחות' : 'ב־' + td.n + ' שיחות') + '. למי להתקשר קודם?</a>';
     $('#zhC1').innerHTML = rowsOpened(c); $('#zhC2').innerHTML = seller ? rowsMine(c) : rowsDue(c); var c3 = $('#zhC3'), n3 = $('#zhN3'); if (c3) c3.innerHTML = rowsVis(c);
     $('#zhN1').textContent = c.opened.length || ''; $('#zhN2').textContent = (seller ? c.openL.length : c.due.length) || ''; if (n3) n3.textContent = c.vis.length || '';
     var dn = $('#zhDue'); if (dn) { dn.textContent = c.due.length; dn.hidden = !c.due.length; }
