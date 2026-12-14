@@ -453,3 +453,93 @@ html.zs-on #ztp #talk>div:first-child h2{display:none}
 @media (min-width:860px){#ztp{right:auto;left:28px;bottom:28px;width:min(480px,calc(100vw - 56px));border-radius:30px;max-height:calc(100vh - 140px)}}
 @media (prefers-reduced-motion:reduce){#ztp,.ztb,#ztbg{transition:none}.ztb.on::after{animation:none}}
 @media (max-width:859px){html.zs-on:not(.zs-seller) .wrap{margin-bottom:100px}}
+
+/* ---------- the road back (מי לא חזר): the money that can come back, who is hot, the next message, why they went ---------- */
+html.zs-on #bkTop .big{margin-top:0}
+html.zs-on .seg.bkf{display:inline-grid;grid-auto-columns:auto;margin:30px 0 4px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+html.zs-on .seg.bkf::-webkit-scrollbar{display:none}
+html.zs-on .seg.bkf button{min-width:0;padding:0 16px;white-space:nowrap;display:inline-flex;align-items:center;gap:7px}
+html.zs-on .seg.bkf button:disabled{opacity:.38;cursor:default}
+html.zs-on .seg.bkf button .num{font-family:var(--zd);font-size:12px;letter-spacing:-.02em;opacity:.72}
+html.zs-on .chip.zhot{background:var(--za);color:#fff;font-weight:400}
+html.zs-on .chip.zwarm{background:rgba(255,90,31,.09);color:#a6380e}
+html.zs-on .chip.zcold{background:none;box-shadow:inset 0 0 0 1px var(--zl);color:var(--zm)}
+html.zs-on .q.zq-hot::before{content:"";position:absolute;inset-inline-start:-15px;top:28px;width:7px;height:7px;border-radius:50%;background:var(--za);box-shadow:0 0 0 0 rgba(255,90,31,.5);animation:zhot 1.6s var(--ze) infinite}
+@keyframes zhot{70%{box-shadow:0 0 0 9px rgba(255,90,31,0)}100%{box-shadow:0 0 0 0 rgba(255,90,31,0)}}
+@media (prefers-reduced-motion:reduce){html.zs-on .q.zq-hot::before{animation:none}}
+html.zs-on .btn.zcall{background:var(--za);border-color:var(--za);color:#fff}
+html.zs-on .zlr{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+html.zs-on .zlr>span{flex-basis:100%;font-size:15px;color:var(--zi)}
+html.zs-on .zlr .chipb{min-height:42px;padding:0 16px;border-radius:999px;font:inherit;font-size:14.5px;cursor:pointer}
+html.zs-on .zlr .lnk{background:none;border:0;font:inherit;font-size:14px;min-height:42px;padding:0 6px;cursor:pointer}
+html.zs-on .zstory{font-size:14.5px;color:var(--zm)}
+html.zs-on .zstory summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:9px;min-height:40px;color:var(--zi)}
+html.zs-on .zstory summary::-webkit-details-marker{display:none}
+html.zs-on .zstory summary::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .25s var(--ze)}
+html.zs-on .zstory[open] summary::after{transform:translateY(1px) rotate(-135deg)}
+html.zs-on .zstory ol{list-style:none;margin:6px 0 0;padding:0}
+html.zs-on .zstory li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--zl)}
+html.zs-on .zstory li .num{font-family:var(--zd);font-size:13px;color:var(--zi);letter-spacing:-.02em}
+html.zs-on .znext{margin:12px 0 4px;padding:16px 18px;background:var(--field);border-radius:16px;white-space:pre-line;color:var(--zi);line-height:1.6;overflow-wrap:anywhere}
+html.zs-on .znext b{display:block;font-weight:400;font-size:13px;color:var(--zm);margin-bottom:6px}
+html.zs-on #lrBox .tops{margin-top:10px}
+@media (min-width:1180px){
+  html.zs-on #behind .qs>.q>.zstory{grid-column:1/3}
+  html.zs-on #behind .qs>.q>.zlr{grid-column:1/-1}
+  html.zs-on #lrBox .qs>.q{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+  html.zs-on #lrBox .qs>.q>.zlr{grid-column:2;justify-content:flex-end}
+  html.zs-on .zlr>span{flex-basis:auto;margin-inline-end:6px}
+}
+html.zs-on #back .qs>.q:last-child{border-bottom:0}
+@media (min-width:1180px){html.zs-on #behind .qs>.q>.st{align-self:start}}
+@media (max-width:1179px){.ztb{transition:transform .4s var(--ze),opacity .3s}.ztb.away{transform:translateY(calc(100% + 40px));opacity:0;pointer-events:none}}
+/* right now on the page */
+html.zs-on .zdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;margin-inline-end:7px;vertical-align:1px;animation:zblink 1.4s ease-in-out infinite}
+@keyframes zblink{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){html.zs-on .zdot{animation:none}}
+html.zs-on .chip.zsaid{background:var(--zi);color:#fff}
+html.zs-on .zlive{margin:0 0 30px;padding:clamp(18px,2.4vw,28px) clamp(18px,2.6vw,32px);border-radius:26px;background:var(--zi);color:#fff;display:grid;gap:4px;box-shadow:0 30px 60px -34px rgba(16,24,32,.8)}
+html.zs-on .zlive-h{color:var(--za);font-size:15px;margin-bottom:6px}
+html.zs-on .zlive-r{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;padding:12px 0;border-top:1px solid rgba(255,255,255,.14)}
+html.zs-on .zlive-r b{display:block;font-weight:300;font-size:clamp(1.2rem,1.6vw,1.5rem);line-height:1.25}
+html.zs-on .zlive-r small{display:block;color:rgba(255,255,255,.68);font-size:14px;margin-top:3px}
+html.zs-on .zlive-r .num{font-family:var(--zd);letter-spacing:-.02em}
+html.zs-on .zlive .btn.zcall{min-height:46px;padding:0 22px}
+/* weekly summary */
+html.zs-on #week{margin-top:28px}
+html.zs-on #week.fresh{margin:4px 0 32px;padding-bottom:28px;border-bottom:2px solid var(--zi)}
+html.zs-on .wkh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+html.zs-on .wkh h3{margin:0}
+html.zs-on .wkf{display:grid;gap:10px;margin:26px 0 6px}
+html.zs-on .wkr{display:grid;grid-template-columns:minmax(96px,8.5em) 1fr 3em;align-items:center;gap:12px}
+html.zs-on .wkl{font-size:14.5px;color:var(--zi)}
+html.zs-on .wkb{height:12px;background:rgba(16,24,32,.07);border-radius:6px;overflow:hidden}
+html.zs-on .wkb i{display:block;height:100%;background:var(--zi);border-radius:6px}
+html.zs-on .wkr:last-child .wkb i{background:var(--za)}
+html.zs-on .wkn{text-align:end;font-size:15px;color:var(--zi)}
+html.zs-on .wkfall{margin:18px 0 0;font-size:16px;line-height:1.55;color:var(--zi);font-weight:500;max-width:62ch}
+html.zs-on .wkm{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:14px;color:var(--zm)}
+html.zs-on .wkcall{margin:14px 0 18px;font-size:15px;line-height:1.55;color:var(--zi)}
+/* the money Waze */
+html.zs-on #tdTop .big{margin-top:6px}
+html.zs-on .tdgo{margin:14px 0 0;font-size:15px;color:var(--zi);font-weight:500}
+html.zs-on #tdIn{margin-top:22px}
+html.zs-on .tdq .t{align-items:center}
+html.zs-on .tdn{flex:none;width:30px;height:30px;border-radius:50%;display:inline-grid;place-items:center;font-size:14px;font-weight:600;border:1.5px solid var(--zi);color:var(--zi);margin-inline-end:10px}
+html.zs-on .tdq.first .tdn{background:var(--za);border-color:var(--za);color:#fff}
+html.zs-on .tdq .t b{flex:1}
+html.zs-on .tdsay{margin:12px 0 4px;padding:12px 14px;border-radius:12px;background:rgba(16,24,32,.05);font-size:15px;line-height:1.55;color:var(--zi);max-width:64ch}
+html.zs-on .tdsay span{display:block;font-size:12.5px;color:var(--zm);margin-bottom:3px}
+html.zs-on .tdr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
+html.zs-on .tdr button{min-height:44px;border-radius:12px;border:1px solid var(--zl);background:#fff;font:inherit;font-size:14.5px;color:var(--zi);cursor:pointer}
+html.zs-on .tdr button:first-child{border-color:var(--zi);font-weight:600}
+html.zs-on .tdr button:hover{background:rgba(16,24,32,.05)}
+html.zs-on .tdw{display:flex;flex-wrap:wrap;align-items:end;gap:10px;margin-top:10px}
+html.zs-on .tdw label{display:grid;gap:4px;font-size:14px;color:var(--zi)}
+html.zs-on .tdw input{min-height:44px;width:11em;font-size:16px}
+html.zs-on .tdw .lnk{background:none;border:0;font:inherit;min-height:44px;cursor:pointer}
+html.zs-on #tdLeft{margin-top:34px}
+html.zs-on .tdbig .v{color:var(--za)}
+@media (min-width:1180px){html.zs-on #tdIn .tdq{grid-template-columns:none}}
+html.zs-on .tdr{max-width:640px}
+html.zs-on .ztd{color:inherit;text-decoration:underline;text-decoration-color:var(--za);text-decoration-thickness:3px;text-underline-offset:.18em}

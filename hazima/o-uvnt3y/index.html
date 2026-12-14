@@ -579,8 +579,15 @@ span.num,b.num{white-space:nowrap}
     </details>
   </section>
   <nav class="bsnav" role="tablist" aria-label="החדרים שמאחורי הקלעים">
-    <button type="button" role="tab" data-go="board" aria-controls="board">הכסף והיעד</button><button type="button" role="tab" data-go="grow" aria-controls="grow">מביאים לקוחות</button><button type="button" role="tab" data-go="back" aria-controls="back">מי לא חזר</button><button type="button" role="tab" data-go="after" aria-controls="after">אחרי שסגרו</button><button type="button" role="tab" data-go="all" aria-controls="all">כל ההצעות</button>
+    <button type="button" role="tab" data-go="today" aria-controls="today">הכסף של היום</button><button type="button" role="tab" data-go="board" aria-controls="board">הכסף והיעד</button><button type="button" role="tab" data-go="grow" aria-controls="grow">מביאים לקוחות</button><button type="button" role="tab" data-go="back" aria-controls="back">מי לא חזר</button><button type="button" role="tab" data-go="after" aria-controls="after">אחרי שסגרו</button><button type="button" role="tab" data-go="all" aria-controls="all">כל ההצעות</button>
   </nav>
+
+  <section class="card" id="today" role="tabpanel" aria-labelledby="tdh">
+    <div class="bhead"><h2 id="tdh">הכסף של היום</h2></div>
+    <div id="tdTop"></div>
+    <div class="qs" id="tdIn"></div>
+    <div class="gl" id="tdLeft"></div>
+  </section>
 
   <section class="card" id="board" role="tabpanel" aria-labelledby="bh">
     <div class="bhead"><h2 id="bh">לוח הכסף</h2>
@@ -599,6 +606,12 @@ span.num,b.num{white-space:nowrap}
       <div class="grid2"><label>שם<input id="o1n" maxlength="20" autocomplete="off" placeholder="בעלים ראשון"></label><label>וואטסאפ<input id="o1p" inputmode="tel" autocomplete="off" placeholder="05X-XXXXXXX"></label></div>
       <div class="grid2"><label>שם<input id="o2n" maxlength="20" autocomplete="off" placeholder="בעלים שני"></label><label>וואטסאפ<input id="o2p" inputmode="tel" autocomplete="off" placeholder="05X-XXXXXXX"></label></div>
       <div class="grid2" id="dayBtns"></div>
+    </div>
+    <div class="gl wk" id="week">
+      <div class="wkh"><h3 id="wkh">סיכום השבוע</h3><span class="chip hot" id="wkNew" hidden>חדש היום</span></div>
+      <p class="hint" id="wkSub"></p>
+      <div id="weekIn"></div>
+      <div class="grid2" id="weekBtns"></div>
     </div>
   </section>
 
@@ -658,8 +671,11 @@ span.num,b.num{white-space:nowrap}
 
   <section class="card" id="back" role="tabpanel" aria-labelledby="bk">
     <div class="bhead"><h2 id="bk">מי לא חזר</h2><span class="chip hot" id="bkn" hidden></span></div>
-    <p class="hint" style="margin-bottom:10px">לקוחות שקיבלו הצעה ועוד לא סגרו. מי שמסומן ״היום״ מחכה לתזכורת. אחרי שלוש תזכורות החדר מפסיק להציע.</p>
+    <div id="bkLive" aria-live="polite"></div>
+    <div id="bkTop"></div>
+    <div class="seg bkf" role="group" aria-label="אילו לקוחות להציג" id="bkF"></div>
     <div class="qs" id="backIn"></div>
+    <div class="gl" id="lrBox"></div>
     <div class="gl" id="wb">
       <h3>שווה לנסות שוב</h3>
       <p class="hint">לקוחות שסומנו ״ירד״ לפני חודש וחצי ויותר. הרבה פעמים השיפוץ רק נדחה, וההצעה שלכם עדיין אצלם בטלפון.</p>
@@ -2181,7 +2197,7 @@ span.num,b.num{white-space:nowrap}
     var hmS=items.length?hmState():''; if(hmS&&hmS.indexOf('1')>=0&&$('#hmShow').checked) D.hm=hmS;
     $('#go').disabled=true;
     var code=await encode(D), sid=await saveShort(code);
-    var full=sid?BASE+'#i='+sid:custLink(code), link=(window.ZShort?await ZShort.shorten(full):await tinyLink(full))||full;   /* Ziv's rule: only a short link goes out */
+    var full=sid?BASE+'#i='+sid:custLink(code), link=(window.ZShort?await ZShort.shorten(full):await tinyLink(full))||full;   /* Ziv's rule: the guard shortens again before anything is sent */
     $('#go').disabled=false;
     var total=D.total||calc();
     /* one tiny link at the end, under the business's picture: the gift waits inside the customer's page */
@@ -2196,6 +2212,7 @@ span.num,b.num{white-space:nowrap}
         +(D.pv?'\n'+(D.pv.disc?'הנחה '+money2(D.pv.disc)+' · ':'')+'לפני מע״מ '+money2(D.pv.before)+' · מע״מ '+D.pv.vp+'% '+money2(D.pv.vat):'')
         +'\n*סה״כ לתשלום '+money2(total)+'*'+(D.pv?'':' (כולל מע״מ)')+(D.gift?'\n\nויש לכם גם מתנה מאיתנו 🎁 '+D.gift:''); }
     $('#msg').textContent=msg; $('#link').textContent=link; $('#open').href=link;
+    if(window.ZShort&&link) ZShort.shorten(link).then(function(u){ if(u&&u!==link){ $('#link').textContent=u; $('#msg').textContent=$('#msg').textContent.split(link).join(u); } });   /* the film's address too: only short */
     /* inside Claude the customer's page opens on this same screen, with a way back; a link sent from here would only reach
        the room, because Claude's address cannot carry a whole quote. So here the film is shown, not sent */
     if(SHARE){ var op=$('#open'); op.href=insideLink(code); op.removeAttribute('target'); op.textContent='להציג את הסרט וההצעה';
@@ -2211,7 +2228,7 @@ span.num,b.num{white-space:nowrap}
       if(visCur){ e0.vis=visCur.id; e0.vsrc=visCur.src||'lead'; if(visCur.pro&&!e0.pro) e0.pro=visCur.pro; var VV=vLoad(); VV.forEach(function(v){ if(v.id===visCur.id){ v.st='came'; v.qid=e0.id; } }); vSave(VV); visCur=null; } if(D.work) e0.work=D.work; e0.items=items.map(slim); if(hmS) e0.hm=hmS; if(D.lw) e0.lwo=1; pxLearn(items,true); h.unshift(e0); hSave(h.slice(0,300)); }catch(x){}
     render();
   });
-  $('#copy').addEventListener('click',function(){ var t=$('#link').textContent, b=$('#copy'); try{ navigator.clipboard.writeText(t).then(function(){ b.textContent='הועתק'; setTimeout(function(){ b.textContent='להעתיק קישור'; },1500); }); }catch(e){} });
+  $('#copy').addEventListener('click',function(){ var t0=$('#link').textContent, b=$('#copy'); (window.ZShort?ZShort.shorten(t0):Promise.resolve(t0)).then(function(t){ if(!t){ b.textContent='הקישור המקוצר עוד לא מוכן, לנסות שוב'; return; } $('#link').textContent=t; try{ navigator.clipboard.writeText(t).then(function(){ b.textContent='הועתק'; setTimeout(function(){ b.textContent='להעתיק קישור'; },1500); }); }catch(e){} }); });
   /* ---- 5 · the owner's desk. Everything stays on this phone, in the same list as before: the money of the week and the
      month, the month's goal, who has not come back yet, what closed and for how much, and what to send after closing ---- */
   var DAY=864e5, VALID=14, MAXN=3, per='m', editGoal=false, undo=null, toastT=0, SHOW={hist:false,back:false,after:false};
@@ -2241,18 +2258,42 @@ span.num,b.num{white-space:nowrap}
   function nOf(n,one,two,many){ return n===1?one:n===2&&two?two:n+' '+many; }
   function quotesN(n){ return nOf(n,'הצעה אחת','שתי הצעות','הצעות'); }
   function dealsN(n){ return nOf(n,'עסקה אחת','שתי עסקאות','עסקאות'); }
-  /* a customer is waiting for a reminder two days after the quote, then every three days, two days before it runs out, at most three times */
+  /* the road back: four reminders, on day 1, 3, 7 and 14 after the quote. A family that has just opened its quote comes first: now is the time to call */
+  var STEPS=[1,3,7,14], ORDN=['ראשונה','שנייה','שלישית','אחרונה'], HOT=48*3600e3, BKF='all', LRASK=null, OPN=/^[a-z0-9-]{16,64}$/.test('zibo-hazima-kymc65z383qb');
+  var LR={price:'המחיר',later:'השיפוץ נדחה',comp:'הלכו למתחרה',quiet:'לא ענו',other:'אחר'};
+  function isHot(x){ return stOf(x)==='open'&&x.ol>0&&Date.now()-x.ol<HOT&&x.ol>(x.nl||0); }
+  function heatOf(x){ return isHot(x)?2:(x.op>=2||(x.ol&&Date.now()-x.ol<7*DAY))?1:0; }
+  function nextAt(x){ var n=x.nn||0; if(n>=STEPS.length) return 0; var t=(x.ts||0)+STEPS[n]*DAY; if(x.nl) t=Math.max(t,x.nl+DAY); if(x.ask==='wait'&&x.askT>(x.nl||0)) t=Math.max(t,x.askT+14*DAY); return t; }
   function isDue(x){ if(stOf(x)!=='open'||!x.ts) return false; if(x.cb) return day0(x.cb)<=day0(Date.now());   /* a date the owner set comes before the room's own rhythm */
-    if((x.nn||0)>=MAXN) return false; var L=leftOf(x); if(L!=null&&L<-14) return false;
-    var gap=(L!=null&&L>=0&&L<=2)?2:3; return x.nl?days(x.nl,Date.now())>=gap:days(x.ts,Date.now())>=2; }
+    if(isHot(x)) return true; var L=leftOf(x); if(L!=null&&L<-14) return false; var t=nextAt(x); if(!t) return false;
+    if(L!=null&&L>=0&&L<=1&&(!x.nl||days(x.nl,Date.now())>=1)) return true;
+    return day0(t)<=day0(Date.now()); }
+  var ASKL={price:'המחיר',consult:'צריך להתייעץ',wait:'מחכים לקבלן',pick:'עוד בוחרים דגם',q:'יש להם שאלה'}, LIVE=15*60000;
+  var EVS={film:'התחילו לצפות בסרט',end:'צפו בסרט עד הסוף',quote:'הגיעו לטבלת המחירים',bid:'הציעו מחיר',shake:'לחצו יד על מחיר',ask:'ענו מה עוצר'};
+  function evSay(e){ return e.k==='bid'?'הציעו מחיר בסוף הסרט':e.k==='shake'?'לחצו יד על מחיר':e.k==='ask'?'ענו מה עוצר: '+(ASKL[e.v]||''):EVS[e.k]||''; }
+  /* the family's latest move on the page: an action, or else the open itself */
+  function lastAct(x){ var e=(x.ev||[]).slice(-1)[0]; return e&&e.t>=(x.ol||0)-1000?{t:e.t,say:evSay(e)}:x.ol?{t:x.ol,say:x.op>1?'חזרו להצעה':'פתחו את ההצעה'}:null; }
+  function isLive(x){ return stOf(x)==='open'&&x.ol>0&&Date.now()-x.ol<LIVE; }
+  function agoT(t){ var m=Math.round((Date.now()-t)/6e4); return m<2?'עכשיו':m<60?'לפני '+m+' דקות':m<120?'לפני שעה':m<1440?'לפני '+Math.round(m/60)+' שעות':ago(t); }
   function chipLeft(x){ var L=leftOf(x); if(L==null) return '';
     return L>1?'<span class="chip">בתוקף עוד '+L+' ימים</span>':L===1?'<span class="chip hot">בתוקף עד מחר</span>':L===0?'<span class="chip hot">בתוקף עד היום</span>':'<span class="chip bad">פג תוקף</span>'; }
   function wa(phone,text){ return 'https://wa.me/'+(phone?intl(phone):'')+'?text='+encodeURIComponent(text); }
   function hi(x){ return 'שלום משפחת '+x.fam+', כאן שריף הזימה קרמיקה.'; }
-  function nudgeText(x){ var L=leftOf(x), u=untilOf(x), ln=x.link?'\n'+x.link:'';
+  function nudgeText(x){ var L=leftOf(x), u=untilOf(x), ln=x.link?'\n'+x.link:'', n=x.nn||0, keep=u?' ההצעה שמורה לכם עד '+dShow(u)+'.':'';
     if(L!=null&&L<0) return hi(x)+' ההצעה שהכנו לכם'+(x.ts?' ב־'+dShow(x.ts):'')+' כבר לא בתוקף, אבל נשמח לחדש אותה בשבילכם. מתי נוח לדבר?'+ln;
-    if(L!=null&&L<=3) return hi(x)+' רק להזכיר שהצעת המחיר שלכם שמורה עד '+dShow(u)+(L===0?', היום':L===1?', מחר':', עוד '+L+' ימים')+'. רוצים שנשמור לכם את המחיר?'+ln;
-    return hi(x)+' רצינו לוודא שהסרט והצעת המחיר הגיעו אליכם'+(u?'. ההצעה שמורה לכם עד '+dShow(u):'')+'. יש שאלה? אנחנו כאן.'+ln; }
+    if(L!=null&&L<=2) return hi(x)+' רק להזכיר שהצעת המחיר שלכם שמורה עד '+dShow(u)+(L===0?', היום':L===1?', מחר':', עוד '+L+' ימים')+'. רוצים שנשמור לכם את המחיר?'+ln;
+    if(x.bidK&&x.bidT>(x.nl||0)) return hi(x)+(x.bidK==='shake'?' ראינו שלחצתם יד בסוף הסרט. נשמח לסגור את זה איתכם, מתי נוח לדבר?':' ראינו שדיברתם איתנו על המחיר בסוף הסרט. בואו נדבר ונראה איך סוגרים את זה.')+ln;
+    if(x.ask&&x.askT>(x.nl||0)){
+      if(x.ask==='price') return hi(x)+' תודה שסיפרתם לנו שהמחיר מעכב. בואו נשב על ההצעה יחד ונראה איפה אפשר לעזור. מתי נוח לדבר?'+ln;
+      if(x.ask==='consult') return hi(x)+' אם נוח, אפשר להגיע לאולם עם מי שאתם מתייעצים איתו, ונעבור על הכול ביחד. רוצים שנשמור לכם שעה?'+ln;
+      if(x.ask==='wait') return hi(x)+' רק בודקים מה עם הקבלן. כשהוא מוכן, נשמח לשלוח לו את הרשימה המלאה של ההצעה.'+ln;
+      if(x.ask==='pick') return hi(x)+' הכי קל לבחור דגם מקרוב. נשמח לשמור לכם שעה באולם, בלי תור ועם קפה.'+ln;
+      if(x.ask==='q') return hi(x)+' ראינו שיש לכם שאלה על ההצעה. אנחנו כאן, מה רציתם לשאול?'+ln; }
+    if(isHot(x)) return hi(x)+' רצינו לבדוק אם עלו שאלות על ההצעה, או משהו שאפשר לעזור בו. אנחנו כאן.'+ln;
+    if(n===0) return hi(x)+' רצינו לוודא שהסרט והצעת המחיר הגיעו אליכם.'+keep+' יש שאלה? אנחנו כאן.'+ln;
+    if(n===1) return hi(x)+' אחרי שרואים הצעה תמיד עולות שאלות: כמויות, גוונים, מועד אספקה. נשמח לענות, או לשמור לכם שעה באולם לראות הכול מקרוב.'+ln;
+    if(n===2) return hi(x)+keep+' אם משהו לא מסתדר, במחיר או בבחירות, ספרו לנו ונראה מה אפשר לעשות.'+ln;
+    return hi(x)+' רק שאלה קטנה: השיפוץ עדיין על הפרק? אם כן, נשמח לחדש לכם את ההצעה. ואם לא, פשוט כתבו לנו ולא נטריד.'+ln; }
   /* the referral code: three letters and digits from the customer's own id, said on the phone or typed in the room */
   function rcode(x){ var s=7, id=String(x.id||''); for(var i=0;i<id.length;i++) s=(s*31+id.charCodeAt(i))>>>0; var c=(s%46656).toString(36).toUpperCase(); while(c.length<3) c='0'+c; return c; }
   function inviteLink(kind,x){ var g=kind==='f'?dkG('rf_f').trim():dkG('of_t').trim(), u=kind==='o'?dkG('of_u').trim():'';
@@ -2269,7 +2310,7 @@ span.num,b.num{white-space:nowrap}
     return ''; }
   function rewardDue(x,h){ if(!dkG('rf_m').trim()) return 0; var w=friendsOf(x,h).filter(function(y){ return stOf(y)==='won'; }).length; return Math.max(0,w-(x.rwn||0)); }
   function sendA(kind,x,h,label,cls){ return '<a class="btn sm '+(cls||'wa')+'" data-act="send" data-v="'+kind+'" data-id="'+esc(x.id)+'" href="'+esc(wa(x.phone,sendText(kind,x,h)))+'" target="_blank" rel="noopener">'+label+'</a>'; }
-  function telA(x){ return x.phone?'<a class="btn sm" href="tel:+'+intl(x.phone)+'">להתקשר</a>':''; }
+  function telA(x,c){ return x.phone?'<a class="btn sm'+(c?' '+c:'')+'" href="tel:+'+intl(x.phone)+'">להתקשר</a>':''; }
   function noPhone(x){ return x.phone?'':'<p class="hint">אין כאן טלפון שמור, כי ההצעה נשלחה לפני העדכון. בוואטסאפ בוחרים את הלקוח מאנשי הקשר.</p>'; }
   function openA(x){ if(!x.link&&!x.code) return ''; return '<a href="'+esc(SHARE&&x.code?insideLink(x.code):x.link)+'"'+(SHARE&&x.code?'':' target="_blank" rel="noopener"')+'>לפתוח את ההצעה</a>'; }
   function stSeg(x){ var s=stOf(x); return '<div class="st" role="group" aria-label="מה קרה עם ההצעה של משפחת '+esc(x.fam)+'">'+[['open','מחכה'],['won','נסגר'],['lost','ירד']].map(function(o){ return '<button type="button" data-act="st" data-id="'+esc(x.id)+'" data-v="'+o[0]+'" aria-pressed="'+(s===o[0])+'">'+o[1]+'</button>'; }).join('')+'</div>'; }
@@ -2314,12 +2355,61 @@ span.num,b.num{white-space:nowrap}
       +'<div class="a'+(x.phone?'':' one')+'">'+telA(x)+sendA('nudge',x,h,'וואטסאפ')+'</div>'+noPhone(x)+'</div>'; }
 
   /* who has not come back: the open quotes, the ones waiting for a reminder today first */
-  function backItem(x,h){ var due=isDue(x);
-    return '<div class="q'+(due?' due':'')+'"><div class="t"><b>משפחת '+esc(x.fam)+'</b><span class="num">'+money(totOf(x))+'</span></div>'
-      +'<div class="m">'+(x.cb?(due?'<span class="chip hot">קבעתם לחזור היום</span>':'<span class="chip">לחזור ב'+DAYN[new Date(x.cb).getDay()]+', '+dShow(x.cb)+'</span>'):(due?'<span class="chip hot">היום</span>':''))+'<span>'+(x.ts?'קיבלו הצעה '+ago(x.ts):'קיבלו הצעה ב־'+esc(x.at))+'</span>'+chipLeft(x)+nudges(x)+'</div>'
-      +'<div class="a'+(x.phone?'':' one')+'">'+sendA('nudge',x,h,x.nn?'עוד תזכורת':'תזכורת בוואטסאפ',due?'wa':'')+telA(x)+'</div>'+noPhone(x)
+  function stepSay(x){ var n=x.nn||0, now=Date.now();
+    if(n>=STEPS.length) return '<span>נשלחו כל ארבע התזכורות</span>';
+    if(isDue(x)) return '<span class="chip hot">'+(isHot(x)&&day0(nextAt(x))>day0(now)?'עכשיו הזמן':'היום')+': תזכורת '+ORDN[n]+'</span>';
+    var t=nextAt(x); return '<span>תזכורת '+ORDN[n]+' '+(days(now,t)===1?'מחר':'ב'+DAYN[new Date(t).getDay()]+', '+dShow(t))+'</span>'; }
+  function heatChip(x){ var k=heatOf(x); if(!x.ol) return OPN?'<span class="chip zcold">עוד לא פתחו</span>':'';
+    var L=lastAct(x), s=k===2?L.say+' '+agoT(L.t):x.op>1?'פתחו '+x.op+' פעמים':'פתחו '+ago(x.ol);
+    return '<span class="chip '+(k===2?'zhot':'zwarm')+'">'+(isLive(x)?'<i class="zdot" aria-hidden="true"></i>':'')+s+'</span>'
+      +(x.ask?'<span class="chip zsaid">אמרו: '+ASKL[x.ask]+'</span>':'')+(x.bidK?'<span class="chip zsaid">'+(x.bidK==='shake'?'לחצו יד על מחיר':'הציעו מחיר')+'</span>':''); }
+  function story(x){ var L=[], li=function(t,w){ return {t:t||0,h:'<li><span class="num">'+(t?(days(t,Date.now())===0?hm(t):dShow(t)):'')+'</span><span>'+w+'</span></li>'}; };
+    L.push(li(x.ts,'קיבלו הצעה'+(x.no?' מספר <span class="num">'+esc(x.no)+'</span>':'')+(x.at&&!x.ts?' ב־'+esc(x.at):'')));
+    if(x.ol) L.push(li(x.ol,x.op>1?'פתחו את ההצעה '+x.op+' פעמים, האחרונה '+agoT(x.ol):'פתחו את ההצעה '+agoT(x.ol)));
+    var lastK={}; (x.ev||[]).forEach(function(e){ lastK[e.k]=e; });
+    Object.keys(lastK).forEach(function(k){ L.push(li(lastK[k].t,evSay(lastK[k]))); });
+    if(x.nn) L.push(li(x.nl,x.nn===1?'נשלחה תזכורת אחת':'נשלחו '+x.nn+' תזכורות'));
+    if(x.vi) L.push(li(x.vi,'הוזמנו לאולם'));
+    if(x.cb) L.push(li(x.cb,'קבעתם לחזור אליהם'));
+    L.sort(function(a,b){ return a.t-b.t; });
+    var nx=(x.nn||0)>=STEPS.length?'':nudgeText(x);
+    return '<details class="zstory"><summary>'+(nx?'הסיפור וההודעה הבאה':'הסיפור')+'</summary><ol>'+L.map(function(o){ return o.h; }).join('')+'</ol>'+(nx?'<p class="znext"><b>זו ההודעה שתצא בוואטסאפ</b>'+esc(nx)+'</p>':'')+'</details>'; }
+  function lrBtns(x,act){ return Object.keys(LR).map(function(k){ return '<button type="button" class="chipb" data-act="'+act+'" data-v="'+k+'" data-id="'+esc(x.id)+'">'+LR[k]+'</button>'; }).join(''); }
+  function lrAsk(x){ return '<div class="zlr" role="group" aria-label="למה משפחת '+esc(x.fam)+' ירדו"><span>למה ירדו?</span>'+lrBtns(x,'lr')+'<button type="button" class="lnk" data-act="lr" data-v="" data-id="'+esc(x.id)+'">בלי סיבה</button><button type="button" class="lnk" data-act="lrx">ביטול</button></div>'; }
+  function backItem(x,h){ var due=isDue(x), hot=isHot(x), n=x.nn||0, lab=n>=STEPS.length?'עוד הודעה':'תזכורת '+ORDN[n];
+    return '<div class="q'+(due?' due':'')+(hot?' zq-hot':'')+'"><div class="t"><b>משפחת '+esc(x.fam)+'</b><span class="num">'+money(totOf(x))+'</span></div>'
+      +'<div class="m">'+heatChip(x)+(x.cb?(due?'<span class="chip hot">קבעתם לחזור היום</span>':'<span class="chip">לחזור ב'+DAYN[new Date(x.cb).getDay()]+', '+dShow(x.cb)+'</span>'):stepSay(x))+'<span>'+(x.ts?'קיבלו הצעה '+ago(x.ts):'קיבלו הצעה ב־'+esc(x.at))+'</span>'+chipLeft(x)+'</div>'
+      +'<div class="a'+(x.phone?'':' one')+'">'+(hot&&x.phone?telA(x,'zcall')+sendA('nudge',x,h,'וואטסאפ',''):sendA('nudge',x,h,lab,due?'wa':'')+telA(x))+'</div>'+noPhone(x)
       +(x.lwo||x.comp>0?'<label class="amt">מחיר של מתחרה<input class="num" inputmode="decimal" data-act="comp" data-id="'+esc(x.id)+'" value="'+(x.comp>0?Math.round(x.comp):'')+'" placeholder="מה שהלקוח כתב"> ₪</label>'+(x.comp>0?'<p class="hint">'+compSay(x)+'</p>':''):'')
-      +stSeg(x)+'<div class="lk">'+openA(x)+(x.phone?'<a href="'+esc(wa(x.phone,invText(x.fam,true,vLoad())))+'" target="_blank" rel="noopener" data-g="inv" data-id="'+esc(x.id)+'">הזמנה לאולם</a>':'')+(x.cb?'<button type="button" class="lnk" data-act="cbx" data-id="'+esc(x.id)+'">לבטל את התאריך</button>':'')+'</div></div>'; }
+      
+      +(LRASK===x.id?lrAsk(x):stSeg(x))+story(x)+'<div class="lk">'+openA(x)+(x.phone?'<a href="'+esc(wa(x.phone,invText(x.fam,true,vLoad())))+'" target="_blank" rel="noopener" data-g="inv" data-id="'+esc(x.id)+'">הזמנה לאולם</a>':'')+(x.cb?'<button type="button" class="lnk" data-act="cbx" data-id="'+esc(x.id)+'">לבטל את התאריך</button>':'')+'</div></div>'; }
+
+  /* why they went: the reason picked when a customer is marked as gone, summed by the money it cost */
+  function lrHtml(h){ var S=Date.now()-90*DAY, L=h.filter(function(x){ return stOf(x)==='lost'&&(x.sa||0)>=S; });
+    if(!L.length) return '<h3>למה ירדו</h3><p class="hint">כשמסמנים לקוח ״ירד״ ובוחרים למה, כאן רואים מה מפסיד לכם עסקאות.</p>';
+    var cnt={}, sm={}; L.forEach(function(x){ var k=x.lr&&LR[x.lr]?x.lr:'none'; cnt[k]=(cnt[k]||0)+1; sm[k]=(sm[k]||0)+totOf(x); });
+    var keys=Object.keys(cnt).sort(function(a,b){ return sm[b]-sm[a]||cnt[b]-cnt[a]; }), mx=Math.max.apply(null,keys.map(function(k){ return sm[k]; }))||1, top=keys.filter(function(k){ return k!=='none'; })[0];
+    var s='<h3>למה ירדו</h3><p class="hint">בשלושת החודשים האחרונים ירדו '+quotesN(L.length)+' בשווי <span class="num">'+money(sum(L,totOf))+'</span>.'+(top?' הסיבה שעולה לכם הכי הרבה כסף: '+LR[top]+'.':'')+'</p>'
+      +'<div class="tops">'+keys.map(function(k){ return '<div class="ti"><span class="tn">'+(k==='none'?'בלי סיבה':LR[k])+'</span><span class="tb" aria-hidden="true"><i class="'+(k==='none'?'':'w')+'" style="width:'+Math.max(3,Math.round(sm[k]/mx*100))+'%"></i></span><small><span class="num">'+money(sm[k])+'</span> · '+quotesN(cnt[k])+'</small></div>'; }).join('')+'</div>';
+    var nr=L.filter(function(x){ return !x.lr; }).sort(function(a,b){ return (b.sa||0)-(a.sa||0); }).slice(0,4);
+    if(nr.length) s+='<p class="hint" style="margin-top:18px">'+(nr.length===1?'לקוח אחד ירד בלי סיבה':'הלקוחות האחרונים שירדו בלי סיבה')+'. נגיעה אחת, והתמונה מתבהרת:</p><div class="qs">'+nr.map(function(x){ return '<div class="q"><div class="t"><b>משפחת '+esc(x.fam)+'</b><span class="num">'+money(totOf(x))+'</span></div><div class="zlr">'+lrBtns(x,'lrset')+'</div></div>'; }).join('')+'</div>';
+    return s; }
+  /* right now on the page: the families who did something in the last quarter of an hour, the latest first */
+  function liveHtml(h){ var L=h.filter(isLive).sort(function(a,b){ return b.ol-a.ol; }); if(!L.length) return '';
+    return '<div class="zlive"><div class="zlive-h"><i class="zdot" aria-hidden="true"></i>עכשיו בהצעה</div>'+L.slice(0,5).map(function(x){ var A=lastAct(x);
+      return '<div class="zlive-r"><div><b>משפחת '+esc(x.fam)+'</b><small>'+A.say+' · '+agoT(A.t)+' · <span class="num">'+money(totOf(x))+'</span></small></div>'+(x.phone?'<a class="btn sm zcall" href="tel:+'+intl(x.phone)+'">להתקשר</a>':'')+'</div>'; }).join('')+'</div>'; }
+  function liveDraw(){ var b=$('#bkLive'); if(b) b.innerHTML=liveHtml(hLoad()); }
+  setInterval(function(){ if(!document.hidden) liveDraw(); },30000);
+  /* the top of the page: the money that can still come back */
+  function bkTopHtml(h,op){ var ov=op.filter(valid), hot=op.filter(isHot), due=op.filter(isDue), exp=op.filter(function(x){ return !valid(x); }), S=sinceOf('m');
+    var back=h.filter(function(x){ return stOf(x)==='won'&&(x.sa||0)>=S&&x.nn>0; });
+    return '<div class="big"><span class="k">מחכה לחזור</span><span class="v num">'+money(sum(ov,totOf))+'</span><span class="s">'+(ov.length?quotesN(ov.length)+' בתוקף':'אין כרגע הצעות בתוקף')+(exp.length?(exp.length===1?' · ועוד אחת שפג תוקפה':' · ועוד '+exp.length+' שפג תוקפן'):'')+'</span></div>'
+      +'<div class="tiles">'
+      +'<div class="tile"><span class="k">חמים עכשיו</span><span class="v num">'+hot.length+'</span><span class="s">'+(hot.length?'פתחו את ההצעה ביומיים האחרונים':(OPN?'כשמשפחה פותחת את ההצעה, היא עולה לכאן':'אין עדיין התראות'))+'</span></div>'
+      +'<div class="tile"><span class="k">לשלוח היום</span><span class="v num">'+due.length+'</span><span class="s">'+(due.length?(due.length===1?'לקוח אחד מחכה':'לקוחות מחכים')+' להודעה':'אין תזכורות להיום')+'</span></div>'
+      +'<div class="tile"><span class="k">חזרו החודש</span><span class="v num">'+money(sum(back,amtOf))+'</span><span class="s">'+(back.length?dealsN(back.length)+' שנסגרו אחרי תזכורת':'עוד אין')+'</span></div>'
+      +'<div class="tile"><span class="k">פג תוקף</span><span class="v num">'+money(sum(exp,totOf))+'</span><span class="s">'+(exp.length?quotesN(exp.length)+', שווה לחדש':'אף אחת')+'</span></div>'
+      +'</div>'; }
 
   /* after closing: a review on Google, the customers' own offer, and a friend */
   function afterItem(x,h){ var of=dkG('of_t').trim(), fr=friendsOf(x,h), fw=fr.filter(function(y){ return stOf(y)==='won'; }), rd=rewardDue(x,h), rm=dkG('rf_m').trim();
@@ -2349,12 +2439,16 @@ span.num,b.num{white-space:nowrap}
     [].forEach.call(document.querySelectorAll('[data-act="per"]'),function(b){ b.setAttribute('aria-pressed',String(b.dataset.v===per)); });
     $('#boardIn').innerHTML=boardHtml(h)+topHtml(h); $('#goal').innerHTML=goalHtml(h); $('#compIn').innerHTML=compHtml(h);
     var dt=dayText(h), ow=[1,2].map(function(i){ return {n:dkG('o'+i+'_n').trim(),p:dkG('o'+i+'_p').replace(/\D/g,'')}; }).filter(function(o){ return o.p.length>=9; });
-    $('#dayBtns').className=ow.length>1?'grid2':'grid'; $('#dayBtns').innerHTML=ow.length?ow.map(function(o){ return '<a class="btn wa" href="'+esc(wa(o.p,dt))+'" target="_blank" rel="noopener">לשלוח ל'+esc(o.n||'בעלים')+'</a>'; }).join(''):'<a class="btn wa" href="'+esc(wa('',dt))+'" target="_blank" rel="noopener">לשלוח את סיכום היום</a>'; var wbl=wbList(h);
+    weekDraw(h,ow); tdDraw(h); $('#dayBtns').className=ow.length>1?'grid2':'grid'; $('#dayBtns').innerHTML=ow.length?ow.map(function(o){ return '<a class="btn wa" href="'+esc(wa(o.p,dt))+'" target="_blank" rel="noopener">לשלוח ל'+esc(o.n||'בעלים')+'</a>'; }).join(''):'<a class="btn wa" href="'+esc(wa('',dt))+'" target="_blank" rel="noopener">לשלוח את סיכום היום</a>'; var wbl=wbList(h);
     $('#wbIn').innerHTML=wbl.length?wbl.slice(0,5).map(function(x){ return wbItem(x,h); }).join(''):'<p class="empty">כרגע אין. לקוח שסומן ״ירד״ יופיע כאן אחרי חודש וחצי.</p>'; bkSay();
     var op=h.filter(function(x){ return stOf(x)==='open'; }), key=function(x){ var L=leftOf(x); return L==null?1e9:L<0?5e8-L:L; };
-    op.sort(function(a,b){ var da=isDue(a), db=isDue(b); if(da!==db) return da?-1:1; return key(a)-key(b)||totOf(b)-totOf(a); });   /* the most urgent first: the soonest to run out, then the ones that already ran out */
-    var dueN=op.filter(isDue).length, bk=$('#bkn'); bk.hidden=!dueN; bk.textContent=dueN?(dueN===1?'אחד מחכה היום':dueN+' מחכים היום'):'';
-    $('#backIn').innerHTML=op.length?op.slice(0,SHOW.back?op.length:5).map(function(x){ return backItem(x,h); }).join('')+more('back',op.length,5):'<p class="empty">'+(h.length?'אין כרגע לקוחות שמחכים. יפה מאוד.':'כל הצעה שיוצאת מופיעה כאן, עד שמסמנים נסגר או ירד.')+'</p>';
+    op.sort(function(a,b){ var ha=isHot(a), hb=isHot(b); if(ha!==hb) return ha?-1:1; if(ha) return b.ol-a.ol; var da=isDue(a), db=isDue(b); if(da!==db) return da?-1:1; return key(a)-key(b)||totOf(b)-totOf(a); });   /* the hot ones first, then the ones waiting today, then the soonest to run out */
+    var dueN=op.filter(isDue).length, hotN=op.filter(isHot).length, expN=op.filter(function(x){ return !valid(x); }).length, bk=$('#bkn'); bk.hidden=!dueN; bk.textContent=dueN?(dueN===1?'אחד מחכה היום':dueN+' מחכים היום'):'';
+    if(BKF==='hot'&&!hotN||BKF==='due'&&!dueN||BKF==='exp'&&!expN) BKF='all';
+    var fl=op.filter(function(x){ return BKF==='hot'?isHot(x):BKF==='due'?isDue(x):BKF==='exp'?!valid(x):true; });
+    $('#bkTop').innerHTML=bkTopHtml(h,op); $('#bkLive').innerHTML=liveHtml(h); $('#lrBox').innerHTML=lrHtml(h);
+    var bf=$('#bkF'); bf.hidden=!op.length; bf.innerHTML=[['all','כולם',op.length],['hot','חמים',hotN],['due','היום',dueN],['exp','פג תוקף',expN]].map(function(f){ return '<button type="button" data-act="bkf" data-v="'+f[0]+'" aria-pressed="'+(BKF===f[0])+'"'+(f[2]||f[0]==='all'?'':' disabled')+'>'+f[1]+(f[2]?'<span class="num">'+f[2]+'</span>':'')+'</button>'; }).join('');
+    $('#backIn').innerHTML=fl.length?fl.slice(0,SHOW.back?fl.length:8).map(function(x){ return backItem(x,h); }).join('')+more('back',fl.length,8):'<p class="empty">'+(h.length?'אין כרגע לקוחות שמחכים. יפה מאוד.':'כל הצעה שיוצאת מופיעה כאן, עד שמסמנים נסגר או ירד.')+'</p>';
     var won=h.filter(function(x){ return stOf(x)==='won'; }).sort(function(a,b){ return (rewardDue(b,h)>0)-(rewardDue(a,h)>0)||(b.sa||b.ts||0)-(a.sa||a.ts||0); });
     $('#afterIn').innerHTML=won.length?won.slice(0,SHOW.after?won.length:4).map(function(x){ return afterItem(x,h); }).join('')+more('after',won.length,4):'<p class="empty">כשמסמנים לקוח ״נסגר״, הוא מופיע כאן.</p>';
     $('#refsIn').innerHTML=refsHtml(h);
@@ -2363,7 +2457,8 @@ span.num,b.num{white-space:nowrap}
     $('#allq').innerHTML=h.length?h.slice(0,SHOW.hist?h.length:8).map(function(x){ return histItem(x,h); }).join('')+more('hist',h.length,8):'<p class="empty">כל הצעה שיוצאת מהחדר מופיעה כאן.</p>';
     /* the door at the top of the room: what is waiting behind the curtain today */
     var band=$('#band'), ov=op.filter(valid), mW=sum(h.filter(function(x){ return stOf(x)==='won'&&(x.sa||x.ts||0)>=sinceOf('m'); }),amtOf), sub;
-    if(dueN) sub=(dueN===1?'לקוח אחד מחכה':dueN+' לקוחות מחכים')+' לתזכורת היום'+(ov.length?' · <span class="num">'+money(sum(ov,totOf))+'</span> בדרך':'');
+    var tdl=tdList(h); if(tdl.length) sub='היום אפשר לסגור <span class="num">'+money(sum(tdl,function(o){ return totOf(o.x); }))+'</span> · '+nOf(tdl.length,'שיחה אחת','שתי שיחות','שיחות');
+    else if(dueN) sub=(dueN===1?'לקוח אחד מחכה':dueN+' לקוחות מחכים')+' לתזכורת היום'+(ov.length?' · <span class="num">'+money(sum(ov,totOf))+'</span> בדרך':'');
     else if(ov.length) sub=(ov.length===1?'הצעה פתוחה אחת':ov.length+' הצעות פתוחות')+' · <span class="num">'+money(sum(ov,totOf))+'</span> בדרך';
     else if(h.length) sub='נסגרו החודש <span class="num">'+money(mW)+'</span>';
     else sub='לוח הכסף, תזכורות, ביקורות וחבר מביא חבר';
@@ -2376,10 +2471,10 @@ span.num,b.num{white-space:nowrap}
   function refocus(sel,kb){ if(!kb) return; try{ var el=document.querySelector(sel); if(el) el.focus({preventScroll:true}); }catch(e){} }
 
   /* a quote changes state, by a button or by voice: one place, one message, one way back */
-  function setSt(id,to,amt){ var h=hLoad(), x=null; h.forEach(function(y){ if(y.id===id) x=y; }); if(!x) return; var was={st:x.st,sa:x.sa,amt:x.amt};
-    if(to==='open'){ delete x.st; delete x.sa; } else { x.st=to; x.sa=Date.now(); if(to==='won'){ if(amt>0) x.amt=amt; else if(!(+x.amt>0)) x.amt=totOf(x); } }
+  function setSt(id,to,amt,lr){ var h=hLoad(), x=null; h.forEach(function(y){ if(y.id===id) x=y; }); if(!x) return; var was={st:x.st,sa:x.sa,amt:x.amt,lr:x.lr};
+    if(to==='open'){ delete x.st; delete x.sa; delete x.lr; } else { x.st=to; x.sa=Date.now(); if(to==='lost'&&lr) x.lr=lr; if(to==='won'){ if(amt>0) x.amt=amt; else if(!(+x.amt>0)) x.amt=totOf(x); } }
     hSave(h); render();
-    toast(to==='won'?'משפחת '+x.fam+': נסגר. הם מחכים עכשיו ב״אחרי שסגרו״.':to==='lost'?'משפחת '+x.fam+': ירד.':'משפחת '+x.fam+' חזרו לרשימת המחכים.',function(){ var h2=hLoad(); h2.forEach(function(y){ if(y.id!==id) return; ['st','sa','amt'].forEach(function(q){ if(was[q]===undefined) delete y[q]; else y[q]=was[q]; }); }); hSave(h2); render(); }); }
+    toast(to==='won'?'משפחת '+x.fam+': נסגר. הם מחכים עכשיו ב״אחרי שסגרו״.':to==='lost'?'משפחת '+x.fam+': ירד'+(x.lr?', '+LR[x.lr]:'')+'.':'משפחת '+x.fam+' חזרו לרשימת המחכים.',function(){ var h2=hLoad(); h2.forEach(function(y){ if(y.id!==id) return; ['st','sa','amt','lr'].forEach(function(q){ if(was[q]===undefined) delete y[q]; else y[q]=was[q]; }); }); hSave(h2); render(); }); }
   document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('[data-act]'); if(!b||b.tagName==='INPUT') return; var act=b.dataset.act, kb=e.detail===0;
     if(act==='tab'){ setTab(b.dataset.v); try{ $('.bsnav').scrollIntoView({behavior:'smooth',block:'start'}); }catch(x3){} return; }
     if(act==='tkclose'){ pend=null; var tko=$('#tkOut'); tko.hidden=true; tko.innerHTML=''; try{ $('#tkIn').focus({preventScroll:true}); }catch(x4){} return; }
@@ -2394,11 +2489,24 @@ span.num,b.num{white-space:nowrap}
     if(act==='goal'){ var g=num(($('#gIn')||{}).value); if(g>0){ dkS('vq_goal',String(Math.round(g))); editGoal=false; render(); refocus('[data-act="goaledit"]',kb); } else { var gi2=$('#gIn'); if(gi2) gi2.focus(); } return; }
     if(act==='need'){ var inp=$(b.dataset.v==='of'?'#ofT':'#rfF'); if(inp){ try{ inp.scrollIntoView({behavior:'smooth',block:'center'}); }catch(x1){} inp.focus({preventScroll:true}); toast(b.dataset.v==='of'?'קודם כותבים כאן מה ההטבה ללקוחות.':'קודם כותבים כאן מה מקבל החבר.'); } return; }
     if(act==='again'){ again(b.dataset.id); return; }
+    if(act==='bkf'){ BKF=b.dataset.v; render(); refocus('[data-act="bkf"][data-v="'+BKF+'"]',kb); return; }
+    if(act==='lrx'){ LRASK=null; render(); return; }
+    if(act==='lr'){ LRASK=null; setSt(b.dataset.id,'lost',0,b.dataset.v); return; }
+    if(act==='tdp'){ TDP=b.dataset.v; render(); refocus('[data-act="tdp"][data-v="'+TDP+'"]',kb); return; }
+    if(act==='tdx'){ TDX=TDW=LRASK=null; render(); return; }
     var h=hLoad(), x=null, i=-1; for(var k=0;k<h.length;k++) if(h[k].id===b.dataset.id){ x=h[k]; i=k; break; } if(!x) return;
     if(act==='send'){ var v=b.dataset.v, now=Date.now();   /* the link itself opens WhatsApp; here the room only remembers that it was sent */
       if(v==='nudge'){ x.nn=(x.nn||0)+1; x.nl=now; delete x.cb; } else if(v==='rv') x.rv=now; else if(v==='rf') x.rf=now; else if(v==='of'){ x.of=dkG('of_t').trim(); x.ofa=now; } else if(v==='rw') x.rwn=(x.rwn||0)+rewardDue(x,h); else if(v==='wb') x.wb=now;
       hSave(h); setTimeout(render,500); return; }
-    if(act==='st'){ var to=b.dataset.v; if(stOf(x)===to) return; setSt(x.id,to); refocus('[data-act="st"][data-id="'+x.id+'"][data-v="'+to+'"]',kb); return; }
+    if(act==='tdwon'){ TDX=x.id; TDW=null; render(); var ta=$('#tdAmt'); if(ta){ ta.focus(); try{ ta.select(); }catch(x5){} } return; }
+    if(act==='tdwonok'){ var am=num(($('#tdAmt')||{}).value); TDX=null; x.ct=Date.now(); hSave(h); setSt(x.id,'won',am>0?am:totOf(x)); return; }
+    if(act==='tdcb'){ TDW=TDW===x.id?null:x.id; TDX=null; render(); refocus('[data-act="tdcbv"][data-id="'+x.id+'"]',kb); return; }
+    if(act==='tdcbv'){ var was={cb:x.cb,cba:x.cba,ct:x.ct}, w=new Date(day0(Date.now())+12*3600e3); w.setDate(w.getDate()+(+b.dataset.v||1)); x.cb=w.getTime(); x.cba=Date.now(); x.ct=Date.now(); hSave(h); TDW=null; render();
+      toast('נחזור למשפחת '+x.fam+' ב'+DAYN[w.getDay()]+', '+dShow(w.getTime())+'.',function(){ var h2=hLoad(); h2.forEach(function(y){ if(y.id===x.id) ['cb','cba','ct'].forEach(function(q){ if(was[q]===undefined) delete y[q]; else y[q]=was[q]; }); }); hSave(h2); render(); }); return; }
+    if(act==='tdna'){ var wct=x.ct; x.ct=Date.now(); x.ca='na'; hSave(h); render(); toast('משפחת '+x.fam+' לא ענו. מחר הם יחזרו לרשימה.',function(){ var h2=hLoad(); h2.forEach(function(y){ if(y.id===x.id){ if(wct) y.ct=wct; else delete y.ct; delete y.ca; } }); hSave(h2); render(); }); return; }
+    if(act==='tdlost'){ x.ct=Date.now(); hSave(h); LRASK=x.id; TDX=TDW=null; render(); refocus('[data-act="lr"][data-id="'+x.id+'"]',kb); return; }
+    if(act==='lrset'){ x.lr=b.dataset.v; hSave(h); render(); toast('משפחת '+x.fam+': '+LR[x.lr]+'.'); return; }
+    if(act==='st'){ var to=b.dataset.v; if(stOf(x)===to) return; if(to==='lost'&&b.closest('#backIn')){ LRASK=x.id; render(); refocus('[data-act="lr"][data-id="'+x.id+'"]',kb); return; } setSt(x.id,to); refocus('[data-act="st"][data-id="'+x.id+'"][data-v="'+to+'"]',kb); return; }
     if(act==='cbx'){ delete x.cb; x.cba=Date.now(); hSave(h); render(); return; }
     if(act==='del'){ if(b.dataset.sure!=='1'){ b.dataset.sure='1'; b.textContent='בטוח? לחצו שוב'; setTimeout(function(){ if(b.isConnected){ b.dataset.sure=''; b.textContent='מחיקה'; } },3000); return; }
       h.splice(i,1); hSave(h); render(); }
@@ -2502,7 +2610,7 @@ span.num,b.num{white-space:nowrap}
   /* the inner room. The page switches rooms by itself, and the address only follows along where the viewer allows it, so
      every button works the same inside Claude's viewer, in a browser, and with the phone's own back gesture. Inside, one
      room at a time, chosen from the menu: nothing depends on scrolling the page */
-  var pushed=false, mainY=0, TABS=['board','grow','back','after','all'], tab=dkG('vq_tab'); if(TABS.indexOf(tab)<0) tab='board';
+  var pushed=false, mainY=0, TABS=['today','board','grow','back','after','all'], tab=dkG('vq_tab'); if(TABS.indexOf(tab)<0||dkG('vq_wz')!=='1'){ tab='today'; dkS('vq_wz','1'); }
   function inBehind(){ return !$('#behind').hidden; }
   function setTab(t,focus){ tab=t; dkS('vq_tab',t); var tko=$('#tkOut'); if(tko&&!pend){ tko.hidden=true; tko.innerHTML=''; }
     TABS.forEach(function(k){ var sec=document.getElementById(k), b=document.querySelector('.bsnav [data-go="'+k+'"]'); if(sec) sec.hidden=k!==t; if(b){ b.setAttribute('aria-selected',String(k===t)); b.tabIndex=k===t?0:-1; } });
@@ -2516,7 +2624,7 @@ span.num,b.num{white-space:nowrap}
   window.addEventListener('hashchange',fromAddress); window.addEventListener('popstate',fromAddress);
   function enter(){ show('behind'); if(location.hash!=='#behind'){ try{ history.pushState(null,'','#behind'); pushed=true; }catch(e){ pushed=false; } } }
   function leave(){ show('main'); if(location.hash==='#behind'){ if(pushed){ pushed=false; try{ history.back(); }catch(e){} } else { try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} } } }
-  $('#band').addEventListener('click',function(e){ e.preventDefault(); enter(); });
+  $('#band').addEventListener('click',function(e){ e.preventDefault(); if(tdList(hLoad()).length) tab='today'; enter(); });
   ['#bsBack','#bsBack2'].forEach(function(id){ $(id).addEventListener('click',function(e){ e.preventDefault(); leave(); }); });
   [].forEach.call(document.querySelectorAll('.bsnav [data-go]'),function(b){ b.addEventListener('click',function(){ setTab(b.dataset.go); }); });
   $('.bsnav').addEventListener('keydown',function(e){ if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight') return; e.preventDefault(); var i=TABS.indexOf(tab), d=e.key==='ArrowLeft'?1:-1; setTab(TABS[(i+d+TABS.length)%TABS.length],true); });
@@ -2548,6 +2656,105 @@ span.num,b.num{white-space:nowrap}
     var tmr=vLoad().filter(function(v){ return v.st==='set'&&days(Date.now(),v.t)===1; }).sort(function(a,b){ return a.t-b.t; }); if(tmr.length) L.push('מחר באולם: '+tmr.map(function(v){ return famOf(v)+' ב־'+hm(v.t); }).join(', '));
     var wb=wbList(h); if(wb.length) L.push('שווה לנסות שוב: '+nOf(wb.length,'לקוח אחד שירד','שני לקוחות שירדו','לקוחות שירדו'));
     return L.join('\n'); }
+
+  /* the money Waze: who to call today, in what order, what to say to each one, and one tap for what happened */
+  var TDX=null, TDW=null, TDP='m';
+  function calledToday(x){ return x.ct>0&&x.ct>=day0(Date.now()); }
+  function sawPrice(x){ return (x.ev||[]).some(function(e){ return e.k==='quote'||e.k==='bid'||e.k==='shake'; }); }
+  function tdWhy(x){ var L=leftOf(x), now=Date.now(), aft=function(t){ return t&&t>(x.nl||0)&&t>(x.ct||0); };
+    if(x.id===LRASK&&calledToday(x)) return {w:2,c:'zcold',k:'',say:'למה ירדו?'};
+    if(isLive(x)) return {w:1,c:'zhot',say:'<i class="zdot" aria-hidden="true"></i>בהצעה עכשיו'};
+    if(x.cb&&day0(x.cb)>day0(now)) return null;
+    if(aft(x.bidT)) return {w:.9,c:'zsaid',k:'bid',say:x.bidK==='shake'?'לחצו יד על מחיר':'הציעו מחיר'};
+    if(x.ask&&aft(x.askT)) return {w:.8,c:'zsaid',k:'ask',say:'אמרו: '+ASKL[x.ask]};
+    if(x.cb) return {w:.75,c:'zwarm',k:'cb',say:'ביקשתם לחזור אליהם היום'};
+    if(isHot(x)&&aft(x.ol)) return {w:.7,c:'zhot',k:'hot',say:(x.op>1?'חזרו להצעה ':'פתחו את ההצעה ')+agoT(x.ol)};
+    if(L!=null&&L>=0&&L<=3) return {w:.6,c:'zwarm',k:'exp',say:L===0?'ההצעה פגה היום':L===1?'ההצעה פגה מחר':'ההצעה פגה בעוד '+L+' ימים'};
+    if(x.ct&&days(x.ct,now)<2) return null;
+    if(sawPrice(x)) return {w:.5,c:'zwarm',k:'saw',say:'ראו את המחיר'+(x.ol?' '+ago(x.ol):'')};
+    if(isDue(x)) return {w:.4,c:'zcold',k:'due',say:x.op?'פתחו, ועוד לא ענו':'עוד לא פתחו את ההצעה'};
+    if(!x.op&&!x.nn&&days(x.ts,now)>=1) return {w:.3,c:'zcold',k:'cold',say:'עוד לא פתחו את ההצעה'};
+    return null; }
+  function tdSay(x,k){ var A={price:'חשבתי עליכם. בדקתי איך אפשר להוריד את המחיר בלי לוותר על האיכות, ויש לי שתי אפשרויות להראות לכם.',consult:'רציתי לשאול אם עלו שאלות בהתייעצות. אשמח לענות, או שתבואו שוב לאולם ביחד.',wait:'איך מתקדם עם הקבלן? אם תרצו, אני יכול לדבר איתו ישירות על הכמויות.',pick:'אם קשה לבחור, תבואו לאולם ואראה לכם את שני הדגמים אחד ליד השני.',q:'קיבלתי שיש לכם שאלה. אני כאן, מה רציתם לדעת?'};
+    var S={bid:'קיבלתי את ההצעה שלכם למחיר. בואו נסגור את זה עכשיו בטלפון.',ask:A[x.ask]||A.q,cb:'קבענו שאחזור אליכם היום. איפה אתם עומדים עם השיפוץ?',hot:'רציתי לוודא שההצעה ברורה, ולשאול אם יש משהו שאפשר לשפר בה בשבילכם.',exp:'ההצעה שלכם בתוקף עד '+dShow(untilOf(x))+'. רציתי לוודא שלא תפספסו את המחיר.',saw:'רציתי לשמוע מה חשבתם על ההצעה, ואם יש משהו שעוצר אתכם.',due:'רציתי לשמוע איפה אתם עומדים עם השיפוץ, ואם אפשר לעזור במשהו.',cold:'שלחנו לכם הצעת מחיר, ורציתי לוודא שהיא הגיעה ושהכול ברור.'};
+    return 'שלום משפחת '+x.fam+'. '+(S[k]||'רציתי לוודא שההצעה ברורה, ולשאול אם יש שאלות. אני כאן.'); }
+  function tdList(h){ return h.filter(function(x){ return stOf(x)==='open'&&valid(x)&&x.phone&&(!calledToday(x)||isLive(x)||x.id===LRASK); }).map(function(x){ return {x:x,r:tdWhy(x)}; }).filter(function(o){ return o.r; })
+      .sort(function(a,b){ var la=a.r.w===1, lb=b.r.w===1; if(la!==lb) return la?-1:1; return b.r.w*totOf(b.x)-a.r.w*totOf(a.x); }).slice(0,10); }
+  function tdItem(o,n,h){ var x=o.x, id=esc(x.id), f=esc(x.fam);
+    return '<div class="q tdq'+(n===1?' first':'')+'"><div class="t"><span class="tdn" aria-hidden="true">'+n+'</span><b>משפחת '+f+'</b><span class="num">'+money(totOf(x))+'</span></div>'
+      +'<div class="m"><span class="chip '+o.r.c+'">'+o.r.say+'</span>'+(x.nn?'<span>'+nOf(x.nn,'תזכורת אחת','שתי תזכורות','תזכורות')+'</span>':'')+(x.ct?'<span>שיחה אחרונה '+ago(x.ct)+'</span>':'')+'</div>'
+      +'<p class="tdsay"><span>מה להגיד</span>'+esc(tdSay(x,o.r.k))+'</p>'
+      +'<div class="a">'+telA(x,'zcall')+sendA('nudge',x,h,'וואטסאפ')+'</div>'
+      +(TDX===x.id?'<div class="tdw"><label>בכמה נסגר?<input class="num" id="tdAmt" inputmode="numeric" value="'+Math.round(totOf(x))+'"></label><button type="button" class="btn sm" data-act="tdwonok" data-id="'+id+'">לשמור</button><button type="button" class="lnk" data-act="tdx" data-id="'+id+'">ביטול</button></div>'
+       :TDW===x.id?'<div class="zlr" role="group" aria-label="מתי לחזור למשפחת '+f+'"><span>מתי לחזור?</span>'+[[1,'מחר'],[((4-new Date().getDay()+7)%7)||7,'ביום חמישי'],[7,'בעוד שבוע']].map(function(d){ return '<button type="button" class="chipb" data-act="tdcbv" data-v="'+d[0]+'" data-id="'+id+'">'+d[1]+'</button>'; }).join('')+'<button type="button" class="lnk" data-act="tdx" data-id="'+id+'">ביטול</button></div>'
+       :LRASK===x.id?lrAsk(x)
+       :'<div class="tdr" role="group" aria-label="מה קרה בשיחה עם משפחת '+f+'"><button type="button" data-act="tdwon" data-id="'+id+'">סגרנו</button><button type="button" data-act="tdcb" data-id="'+id+'">לחזור</button><button type="button" data-act="tdna" data-id="'+id+'">לא ענו</button><button type="button" data-act="tdlost" data-id="'+id+'">ירד</button></div>')
+      +'</div>'; }
+  function tdLeftOf(h,p){ var S=p==='m'?Date.now()-30*DAY:0, now=Date.now();
+    return h.filter(function(x){ if(x.ct||(x.nn||0)>=2||x.wb) return false; if(stOf(x)==='lost') return (x.sa||0)>=S&&x.lr!=='comp'; if(stOf(x)!=='open') return false; var u=untilOf(x); return u&&u<now&&u>=S; })
+      .sort(function(a,b){ return totOf(b)-totOf(a); }); }
+  function tdDraw(h){ var L=tdList(h), T=sum(L,function(o){ return totOf(o.x); }), t0=day0(Date.now());
+    var cd=h.filter(calledToday).length, won=h.filter(function(x){ return stOf(x)==='won'&&(x.sa||0)>=t0; }), wS=sum(won,amtOf);
+    $('#tdTop').innerHTML=!h.length?'<p class="empty">כשיש הצעות מחיר, כאן מופיע כל בוקר כמה כסף אפשר לסגור היום, ולמי להתקשר קודם.</p>'
+      :'<div class="big"><span class="k">היום אפשר לסגור</span><span class="v num">'+money(T)+'</span><span class="s">'+(L.length?nOf(L.length,'שיחה אחת','שתי שיחות','שיחות')+'. הראשונה ברשימה היא זו שהכי סביר שתביא כסף.':'אין היום למי להתקשר. כל הלקוחות טופלו.')+'</span></div>'
+      +(cd||won.length?'<p class="tdgo">היום: '+nOf(cd,'שיחה אחת','שתי שיחות','שיחות')+(won.length?' · נסגר '+money(wS):'')+'</p>':'');
+    $('#tdIn').innerHTML=L.map(function(o,i){ return tdItem(o,i+1,h); }).join('');
+    var F=tdLeftOf(h,TDP), fS=sum(F,totOf), ex=F.filter(function(x){ return stOf(x)==='open'; }), ls=F.filter(function(x){ return stOf(x)==='lost'; });
+    $('#tdLeft').innerHTML='<div class="bhead"><h3>כסף שנשאר על השולחן</h3><div class="seg" role="group" aria-label="איזו תקופה"><button type="button" data-act="tdp" data-v="m" aria-pressed="'+(TDP==='m')+'">30 יום</button><button type="button" data-act="tdp" data-v="a" aria-pressed="'+(TDP==='a')+'">הכול</button></div></div>'
+      +(F.length?'<div class="big tdbig"><span class="v num">'+money(fS)+'</span><span class="s">'+quotesN(F.length)+' נגמרו בלי שחזרו אליהן מספיק'+(ex.length?' · פגו בלי תשובה: '+money(sum(ex,totOf)):'')+(ls.length?' · ירדו אחרי פחות משתי תזכורות: '+money(sum(ls,totOf)):'')+'</span></div>'
+        +'<p class="hint">לא כל הצעה הייתה נסגרת. אבל זה הכסף שלא קיבל הזדמנות שנייה.</p>'
+        +'<div class="qs">'+F.slice(0,3).map(function(x){ return '<div class="q"><div class="t"><b>משפחת '+esc(x.fam)+'</b><span class="num">'+money(totOf(x))+'</span></div><div class="m"><span>'+(stOf(x)==='lost'?'ירד '+ago(x.sa)+(x.lr?', '+LR[x.lr]:''):'פג '+ago(untilOf(x)))+'</span>'+(x.nn?'':'<span>בלי אף תזכורת</span>')+'</div>'+(x.phone?'<div class="a one">'+sendA('wb',x,h,'לנסות שוב בוואטסאפ')+'</div>':'')+'</div>'; }).join('')+'</div>'
+       :'<p class="empty">'+(TDP==='m'?'בחודש האחרון':'עד היום')+' לא נשארה הצעה בלי מעקב. כל הכבוד.</p>'); }
+
+  /* the week that ended (Sunday to Saturday): what went out, what closed, and where the customers fall */
+  function wkRange(back){ var d=new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate()-d.getDay()-7*(back||0)); var e=d.getTime(); d.setDate(d.getDate()-7); return [d.getTime(),e]; }
+  function wkStat(h,R){ var inR=function(t){ return t&&t>=R[0]&&t<R[1]; }, evs=function(x){ return x.ev||[]; };
+    var sent=h.filter(function(x){ return inR(x.ts); });
+    var sawQ=sent.filter(function(x){ return stOf(x)==='won'||x.ask||evs(x).some(function(e){ return e.k==='quote'||e.k==='bid'||e.k==='shake'||e.k==='ask'; }); });
+    var seen=sent.filter(function(x){ return (+x.op||0)>0||evs(x).length||sawQ.indexOf(x)>=0; });
+    return {sent:sent,seen:seen,sawQ:sawQ,track:sent.some(function(x){ return evs(x).length; }),sw:sent.filter(function(x){ return stOf(x)==='won'; }),
+      won:h.filter(function(x){ return stOf(x)==='won'&&inR(x.sa||x.ts); }),lost:h.filter(function(x){ return stOf(x)==='lost'&&inR(x.sa); }),
+      asks:h.filter(function(x){ return x.ask&&inR(x.askT||x.ol); })}; }
+  function wkTop(a,f,L){ var c={},k,best='',n=0; a.forEach(function(x){ k=f(x); if(k&&L[k]) c[k]=(c[k]||0)+1; }); for(k in c) if(c[k]>n){ n=c[k]; best=k; } return n?{t:L[best],n:n}:null; }
+  function wkFall(A){ if(A.sent.length<3) return 'מעט מדי הצעות כדי לדעת איפה נופלים.';
+    var d1=A.sent.length-A.seen.length, d2=A.track?A.seen.length-A.sawQ.length:0, d3=A.sawQ.filter(function(x){ return stOf(x)==='lost'; }).length, m=Math.max(d1,d2,d3);
+    if(!m) return 'אף לקוח לא נפל בדרך. כל מי שקיבל הצעה פתח אותה.';
+    if(m===d1) return 'הכי הרבה נופלים עוד לפני שפותחים את הקישור ('+d1+' מתוך '+A.sent.length+'). שווה להתקשר ביום שההצעה יוצאת ולוודא שהיא הגיעה.';
+    if(m===d2) return 'הכי הרבה פותחים את הסרט ולא מגיעים למחיר ('+d2+'). שווה להתקשר למי שצפה ולהציג את ההצעה בטלפון.';
+    return 'הכי הרבה רואים את המחיר ויורדים ('+d3+'). כאן שיחה אישית שווה הכי הרבה, לפני שהם הולכים למתחרה.'; }
+  function wkCall(h){ return h.filter(function(x){ return stOf(x)==='open'&&valid(x); }).sort(function(a,b){ var ha=isHot(a), hb=isHot(b); if(ha!==hb) return ha?-1:1; return totOf(b)-totOf(a); }).slice(0,3); }
+  function wkDelta(d,had){ return !had?'':d>0?'עלייה של '+money(d)+' מהשבוע שלפני':d<0?'ירידה של '+money(-d)+' מהשבוע שלפני':'כמו השבוע שלפני'; }
+  function weekHtml(h){ var R=wkRange(0), A=wkStat(h,R), B=wkStat(h,wkRange(1));
+    $('#wkSub').textContent='השבוע שעבר, '+dShow(R[0])+' עד '+dShow(R[1]-1)+'. מה יצא, מה נסגר, ואיפה הלקוחות נופלים.';
+    if(!A.sent.length&&!A.won.length&&!A.lost.length) return '<p class="empty">בשבוע שעבר לא יצאו הצעות. כשיוצאות, כאן רואים כל יום ראשון מה קרה בשבוע.</p>';
+    var sS=sum(A.sent,totOf), wS=sum(A.won,amtOf), bS=sum(B.sent,totOf), bW=sum(B.won,amtOf), op=h.filter(function(x){ return stOf(x)==='open'&&valid(x); });
+    var steps=[['יצאו',A.sent],['פתחו את הקישור',A.seen]].concat(A.track?[['ראו את המחיר',A.sawQ]]:[]).concat([['סגרו',A.sw]]), N=A.sent.length||1;
+    var lr=wkTop(A.lost,function(x){ return x.lr; },LR), ak=wkTop(A.asks,function(x){ return x.ask; },ASKL), cl=wkCall(h);
+    return '<div class="big"><span class="k">נסגר בשבוע שעבר</span><span class="v num">'+money(wS)+'</span><span class="s">'+(A.won.length?dealsN(A.won.length):'לא נסגרו עסקאות')+(B.sent.length||B.won.length?' · '+wkDelta(wS-bW,true):'')+'</span></div>'
+      +'<div class="tiles">'
+      +'<div class="tile"><span class="k">יצאו</span><span class="v num">'+money(sS)+'</span><span class="s">'+(A.sent.length?quotesN(A.sent.length):'אין הצעות')+'</span></div>'
+      +'<div class="tile"><span class="k">אחוז סגירה</span><span class="v num">'+(A.sent.length?Math.round(A.sw.length/A.sent.length*100):0)+'%</span><span class="s">מההצעות של השבוע, עד עכשיו</span></div>'
+      +'<div class="tile"><span class="k">ירדו</span><span class="v num">'+money(sum(A.lost,totOf))+'</span><span class="s">'+(A.lost.length?quotesN(A.lost.length):'אף אחת')+'</span></div>'
+      +'<div class="tile"><span class="k">מחכים עכשיו</span><span class="v num">'+money(sum(op,totOf))+'</span><span class="s">'+(op.length?quotesN(op.length):'אין פתוחות')+'</span></div>'
+      +'</div>'
+      +(A.sent.length?'<div class="wkf" role="list" aria-label="הדרך של ההצעות מהשבוע">'+steps.map(function(s){ var n=s[1].length; return '<div class="wkr" role="listitem"><span class="wkl">'+s[0]+'</span><span class="wkb" aria-hidden="true"><i style="width:'+Math.max(n?3:0,Math.round(n/N*100))+'%"></i></span><span class="wkn num">'+n+'</span></div>'; }).join('')+'</div>':'')
+      +'<p class="wkfall">'+esc(wkFall(A))+'</p>'
+      +(lr||ak?'<div class="m wkm">'+(lr?'<span>למה ירדו: '+lr.t+' ('+lr.n+')</span>':'')+(ak?'<span>מה עוצר אותם: '+ak.t+' ('+ak.n+')</span>':'')+'</div>':'')
+      +(cl.length?'<p class="wkcall"><b>השבוע להתקשר:</b> '+cl.map(function(x){ return 'משפחת '+esc(x.fam)+' ('+money(totOf(x))+')'; }).join(', ')+'</p>':''); }
+  function weekText(h){ var R=wkRange(0), A=wkStat(h,R), B=wkStat(h,wkRange(1)), op=h.filter(function(x){ return stOf(x)==='open'&&valid(x); });
+    var sS=sum(A.sent,totOf), wS=sum(A.won,amtOf), had=B.sent.length||B.won.length, d1=wkDelta(sS-sum(B.sent,totOf),had), d2=wkDelta(wS-sum(B.won,amtOf),had);
+    var L=['*סיכום השבוע בשריף הזימה קרמיקה · '+dShow(R[0])+' עד '+dShow(R[1]-1)+'*','יצאו: '+(A.sent.length?quotesN(A.sent.length)+', '+money(sS)+(d1?' ('+d1+')':''):'אין הצעות'),'נסגרו: '+(A.won.length?dealsN(A.won.length)+', '+money(wS)+(d2?' ('+d2+')':''):'אין עסקאות')];
+    if(A.sent.length) L.push('אחוז סגירה מההצעות של השבוע: '+Math.round(A.sw.length/A.sent.length*100)+'%');
+    var lr=wkTop(A.lost,function(x){ return x.lr; },LR), ak=wkTop(A.asks,function(x){ return x.ask; },ASKL), cl=wkCall(h);
+    if(A.lost.length) L.push('ירדו: '+quotesN(A.lost.length)+(lr?', בעיקר בגלל '+lr.t:''));
+    L.push('איפה נופלים: '+wkFall(A)); if(ak) L.push('מה עוצר אותם: '+ak.t);
+    if(op.length) L.push('מחכים עכשיו: '+quotesN(op.length)+', '+money(sum(op,totOf)));
+    if(cl.length) L.push('השבוע להתקשר: '+cl.map(function(x){ return 'משפחת '+x.fam; }).join(', '));
+    return L.join('\n'); }
+  function weekDraw(h,ow){ var wt=weekText(h), sun=new Date().getDay()===0, wk=$('#week'), bd=$('#board');
+    $('#weekIn').innerHTML=weekHtml(h); $('#wkNew').hidden=!sun; wk.classList.toggle('fresh',sun);
+    if(sun&&wk.previousElementSibling!==bd.querySelector('.bhead')) bd.insertBefore(wk,$('#boardIn')); else if(!sun&&wk.previousElementSibling!==$('#day')) $('#day').after(wk);
+    var R=wkRange(0), A=wkStat(h,R); if(!A.sent.length&&!A.won.length&&!A.lost.length){ $('#weekBtns').innerHTML=''; return; } $('#weekBtns').className=ow.length>1?'grid2':'grid'; $('#weekBtns').innerHTML=ow.length?ow.map(function(o){ return '<a class="btn wa" href="'+esc(wa(o.p,wt))+'" target="_blank" rel="noopener">לשלוח ל'+esc(o.n||'בעלים')+'</a>'; }).join(''):'<a class="btn wa" href="'+esc(wa('',wt))+'" target="_blank" rel="noopener">לשלוח את סיכום השבוע</a>'; }
 
   /* backup: one file with every quote and every setting of this business, to keep or to open on another phone */
   function bkSay(){ var t=+dkG('vq_bk')||0; $('#bkSay').textContent=t?'גיבוי אחרון: '+ago(t)+'.':(hLoad().length?'עוד לא נשמר גיבוי מהטלפון הזה.':''); }
@@ -2989,7 +3196,21 @@ span.num,b.num{white-space:nowrap}
   (function(){ var el=f.elements.addr, say=$('#addrSay'); if(!el||!say) return; el.addEventListener('input',function(){ var k=bkey(el.value), nb=k?bldOf(hLoad(),k):null, bd=dkG('bd_t').trim();
     say.hidden=!nb; if(nb) say.textContent='שכנים של משפחת '+nb.fam+' מהבניין ב'+bldName(nb)+'.'+(bd?' יש להם מחיר בניין: '+bd+'.':''); }); })();
   setTab(tab); render(); fromAddress(); itemsFill(); upsRender(); hmDraw(); tkUi();
-  try{ window.ZROOM=window.ZROOM||{}; window.ZROOM.api={h:hLoad,vis:vLoad,due:isDue,origin:originOf,amt:amtOf,st:stOf,since:sinceOf,render:render,sets:setsLoad,setTab:setTab,inBehind:inBehind,fam:famOf,hm:hm,ago:ago,money:money}; }catch(e){}   /* the system (sys/) reads the room through these */
+  /* the opens that the customer's page reports (the bell, at the end) are written onto the quote itself: every phone and the computer see who is hot */
+  function syncOpens(L){ if(!L||!L.length) return; var h=hLoad(), ch=false;
+    L.forEach(function(o){ if(!o||!o.t) return; var x=null, i;
+      for(i=h.length-1;i>=0;i--) if(o.no&&String(h[i].no)===String(o.no)){ x=h[i]; break; }
+      if(!x&&!o.no) for(i=h.length-1;i>=0;i--) if(h[i].fam===o.fam){ x=h[i]; break; }
+      if(!x) return;
+      if(o.k){ x.ev=x.ev||[]; if(x.ev.some(function(e){ return e.i===o.id; })) return; x.ev.push({i:o.id,k:o.k,t:o.t,v:o.v}); x.ev.sort(function(a,b){ return a.t-b.t; }); x.ev=x.ev.slice(-30); ch=true;
+        if(o.k==='ask'&&o.t>=(x.askT||0)){ x.ask=o.v; x.askT=o.t; }
+        if((o.k==='bid'||o.k==='shake')&&o.t>=(x.bidT||0)){ x.bidT=o.t; x.bidK=o.k; }
+        if(o.t>(x.ol||0)) x.ol=o.t; return; }
+      var n=Math.max(x.op||0,+o.n||1), t=Math.max(x.ol||0,o.t); if(n!==x.op||t!==x.ol){ x.op=n; x.ol=t; ch=true; } });
+    if(ch){ hSave(h); render(); } }
+  window.addEventListener('zopen',function(e){ syncOpens(e.detail||[]); });
+  try{ syncOpens(JSON.parse(localStorage.getItem(BQ+'opened')||'[]')); }catch(e){}
+  try{ window.ZROOM=window.ZROOM||{}; window.ZROOM.api={td:function(){ var L=tdList(hLoad()); return {n:L.length,sum:sum(L,function(o){ return totOf(o.x); })}; },h:hLoad,vis:vLoad,due:isDue,origin:originOf,amt:amtOf,st:stOf,since:sinceOf,render:render,sets:setsLoad,setTab:setTab,inBehind:inBehind,fam:famOf,hm:hm,ago:ago,money:money}; }catch(e){}   /* the system (sys/) reads the room through these */
 })();
 
 /* the notifications tab: the customer's page leaves a short note in the business's free mailbox (ntfy, no sign-up) when a family opens
@@ -3000,7 +3221,7 @@ span.num,b.num{white-space:nowrap}
   try{ localStorage.setItem('hazima:owner','1'); }catch(e){}
   var K='hazima:opened', KS='hazima:opened_seen', WEEK=7*864e5, last=null, busy=false, openSeen=null, live=/^[a-z0-9-]{16,64}$/.test(T);
   function load(){ try{ var a=JSON.parse(localStorage.getItem(K)||'[]'); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
-  function keep(a){ var now=Date.now(); a=a.filter(function(x){ return now-x.t<WEEK; }).slice(-60); try{ localStorage.setItem(K,JSON.stringify(a)); }catch(e){} return a; }
+  function keep(a){ var now=Date.now(); a=a.filter(function(x){ return now-x.t<WEEK; }).slice(-240); try{ localStorage.setItem(K,JSON.stringify(a)); }catch(e){} return a; }
   function seenAt(){ return +(localStorage.getItem(KS)||0); }
   function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function intl(p){ var d=String(p||'').replace(/\D/g,''); if(!d) return ''; if(d.indexOf('972')===0) return d; return '972'+d.replace(/^0/,''); }
@@ -3015,11 +3236,13 @@ span.num,b.num{white-space:nowrap}
   function row(x,isNew){
     var q=who(x), ph=q&&q.phone, now=Date.now()-x.t<30*6e4;
     var txt='שלום, '+(q&&q.name?q.name:'משפחת '+x.fam)+'. רציתי לבדוק אם יש שאלות על ההצעה'+(x.no?' מספר '+x.no:'')+', או משהו שאפשר לעזור בו.';
-    return '<div class="op'+(isNew?' new':'')+(now?' now':'')+'"><div><b>משפחת '+esc(x.fam)+(x.n>1?' חזרה להצעה':' פתחה את ההצעה')+'</b><small>'+esc(ago(x.t))+(x.n>1?' · פעם '+x.n:'')+(x.no?' · הצעה '+esc(x.no):'')+'</small></div>'+
+    var nis=function(n){ return Math.round(+n||0).toLocaleString('en-US')+' ₪'; }, AK={price:'המחיר',consult:'צריך להתייעץ',wait:'מחכים לקבלן',pick:'עוד בוחרים דגם',q:'יש להם שאלה'};
+    var said=x.k==='bid'?' הציעה מחיר':x.k==='shake'?' לחצה יד על מחיר':x.k==='ask'?' ענתה מה עוצר: '+(AK[x.v]||''):(x.n>1?' חזרה להצעה':' פתחה את ההצעה');
+    return '<div class="op'+(isNew?' new':'')+(now?' now':'')+'"><div><b>משפחת '+esc(x.fam)+said+'</b><small>'+esc(ago(x.t))+(x.n>1?' · פעם '+x.n:'')+(x.no?' · הצעה '+esc(x.no):'')+'</small></div>'+
       (ph?'<div class="acts"><a href="tel:'+esc(String(ph).replace(/[^\d+]/g,''))+'">להתקשר</a><a class="w" href="https://wa.me/'+intl(ph)+'?text='+encodeURIComponent(txt)+'" target="_blank" rel="noopener">וואטסאפ</a></div>':'<div></div>')+'</div>';
   }
   function draw(fresh){
-    var a=load().slice().sort(function(p,q){ return q.t-p.t; }), s=seenAt(), cut=openSeen!==null?openSeen:s;
+    var a=load().filter(function(x){ return !x.k||/^(bid|shake|ask)$/.test(x.k); }).sort(function(p,q){ return q.t-p.t; }), s=seenAt(), cut=openSeen!==null?openSeen:s;
     var nw=a.filter(function(x){ return x.t>s; }), shown=a.filter(function(x){ return x.t>cut; });
     var em=document.getElementById('ntfN'); em.hidden=!nw.length; em.textContent=nw.length>99?'99+':String(nw.length);
     document.getElementById('ntfSub').textContent=nw.length?(nw.length===1?'משפחה אחת פתחה את ההצעה':nw.length+' משפחות פתחו את ההצעה'):(a.length?'אין התראות חדשות · '+(a.length===1?'אחת':a.length)+' השבוע':'כשמשפחה פותחת את ההצעה שלה, זה מופיע כאן');
@@ -3040,22 +3263,23 @@ span.num,b.num{white-space:nowrap}
   function poll(){
     if(!live||busy||document.hidden) return; busy=true;
     fetch('https://ntfy.sh/'+T+'/json?poll=1&since='+(last||'24h'),{cache:'no-store'}).then(function(r){ return r.ok?r.text():''; }).then(function(txt){
-      var a=load(), have={}, added=0; a.forEach(function(x){ have[x.id]=1; });
+      var a=load(), have={}, added=0, fresh=[]; a.forEach(function(x){ have[x.id]=1; });
       String(txt||'').split('\n').forEach(function(l){
         if(!l.trim()) return; var m; try{ m=JSON.parse(l); }catch(e){ return; }
         if(!m||m.event!=='message') return; last=m.id;
-        var tags=m.tags||[]; if(tags.indexOf('zibo-open')<0||have[m.id]) return;
-        var no='', n=1; tags.forEach(function(g){ if(/^q-/.test(g)) no=g.slice(2); if(/^n-\d+$/.test(g)) n=+g.slice(2); });
-        var fam=String(m.title||'').replace(/^משפחת /,'').replace(/ (פתחה|חזרה).*$/,'');
+        var tags=m.tags||[], isEv=tags.indexOf('zibo-ev')>=0; if((tags.indexOf('zibo-open')<0&&!isEv)||have[m.id]) return;
+        var no='', n=1, k='', v=''; tags.forEach(function(g){ if(/^q-/.test(g)) no=g.slice(2); if(/^n-\d+$/.test(g)) n=+g.slice(2); if(/^e-/.test(g)) k=g.slice(2); if(/^v-/.test(g)) v=g.slice(2); });
+        var fam=isEv?String(m.title||'').replace(/^משפחת /,'').split(' · ')[0]:String(m.title||'').replace(/^משפחת /,'').replace(/ (פתחה|חזרה).*$/,'');
         if(!fam) return;
-        a.push({id:m.id,t:(+m.time||0)*1000,fam:fam,no:no,n:n}); have[m.id]=1; added++;
+        var it={id:m.id,t:(+m.time||0)*1000,fam:fam,no:no,n:isEv?0:n}; if(isEv){ it.k=k; it.v=v; } a.push(it); fresh.push(it); have[m.id]=1; added++;
       });
       keep(a);
+      if(fresh.length){ try{ window.dispatchEvent(new CustomEvent('zopen',{detail:fresh})); }catch(e){} }
       if(added&&!box.hidden){ markSeen(); }   /* the tab is open: the owner is looking at them */
       draw(added>0);
     }).catch(function(){}).then(function(){ busy=false; });
   }
-  draw(false); poll(); setInterval(poll,30000); setInterval(function(){ draw(false); },60000);
+  draw(false); poll(); setInterval(poll,15000); setInterval(function(){ draw(false); },60000);
   document.addEventListener('visibilitychange',function(){ if(!document.hidden) poll(); });
 })();
 </script>

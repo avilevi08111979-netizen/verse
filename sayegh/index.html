@@ -332,6 +332,9 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
 .lw-box{display:grid;gap:10px;width:100%;padding:4px 0 12px;text-align:center}
 .lw-box label{font-size:14px;color:var(--mist)}
 .lw-box input{width:100%;min-height:56px;text-align:center;font:inherit;font-family:var(--la);font-size:28px;line-height:1;color:var(--stone);background:#0c0e11;border:1px solid var(--line);border-radius:12px;padding:0 6px;direction:ltr}
+.ask{margin-top:26px;display:grid;gap:10px}.ask .th{font-family:var(--la);font-weight:400;font-size:20px;color:var(--light);margin:0}.ask-say{margin:0;color:var(--mist);font-size:15px}
+.ask-c{display:flex;flex-wrap:wrap;gap:8px}.ask-c>*{font:inherit;font-size:16px;min-height:46px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--stone);cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.ask-c>[aria-pressed="true"]{background:var(--brass);border-color:var(--brass);color:var(--night)}.ask-ok{margin:0;color:var(--stone);font-size:15.5px}
 .hmx{margin-top:22px;padding:18px 14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--panel);display:grid;gap:10px}
 .hmx .th{font-family:var(--la);font-weight:400;font-size:20px;color:var(--light);margin:0;text-align:center}
 .hmx-say{text-align:center;color:var(--stone);font-size:15.5px;line-height:1.5}
@@ -496,6 +499,19 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
     <a class="btn wa" id="share" href="#" target="_blank" rel="noopener">לשלוח למשפחה ולחבר שמשפץ</a>
   </div>
 
+  <section class="ask" id="ask" aria-labelledby="askT">
+    <h3 class="th" id="askT">עוד לא סגרתם? ספרו לנו מה עוצר</h3>
+    <p class="ask-say">נגיעה אחת, ואנחנו נדע איך לעזור. רק סאיג ובניו רואים את זה.</p>
+    <div class="ask-c" role="group" aria-labelledby="askT">
+      <button type="button" data-ask="price" aria-pressed="false">המחיר</button>
+      <button type="button" data-ask="consult" aria-pressed="false">צריך להתייעץ</button>
+      <button type="button" data-ask="wait" aria-pressed="false">מחכים לקבלן</button>
+      <button type="button" data-ask="pick" aria-pressed="false">עוד בוחרים דגם</button>
+      <a href="#" data-ask="q" target="_blank" rel="noopener" aria-pressed="false">יש לי שאלה</a>
+    </div>
+    <p class="ask-ok" id="askOk" role="status" hidden></p>
+  </section>
+
   <section class="hmx" id="hmx" hidden aria-labelledby="hmxT">
     <h3 class="th" id="hmxT">הבית שלכם</h3>
     <p class="hmx-say" id="hmxSay"></p>
@@ -579,7 +595,22 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
   /* the owner hears about it: when a family opens its quote, or comes back to it, a short note goes to the business's free mailbox
      (ntfy, its secret channel, no sign-up), and the owners' room shows it at the top. Never from the owner's own phone, once in 20 minutes at most */
   var BELL='zibo-sayegh-x5bluen1emt8';
+  var EVON=false, EVD={};
+  var EVL={film:'צופה בסרט',end:'צפתה בסרט עד הסוף',quote:'הגיעה לטבלת המחירים',bid:'הציעה מחיר',shake:'לחצה יד על מחיר',ask:'ענתה מה עוצר'};
+  /* what the family does on the page goes to the same mailbox: the owner sees who is with the quote right now, and what holds them */
+  function ev(k,val){
+    try{
+      if(!EVON||!/^[a-z0-9-]{16,64}$/.test(BELL)||!D||!D.fam) return;
+      if(localStorage.getItem('sayegh:owner')==='1') return;
+      var key=k+(val==null?'':':'+val); if(EVD[key]) return; EVD[key]=1;
+      var big=k==='bid'||k==='shake'||k==='ask';
+      var title='משפחת '+D.fam+' · '+EVL[k];
+      var tags=['zibo-ev','e-'+k].concat(D.no?['q-'+String(D.no).replace(/[^\w.-]/g,'')]:[]).concat(val!=null?['v-'+String(val).replace(/[^\w.-]/g,'')]:[]);
+      fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic:BELL,title:title,message:D.no?'הצעה '+D.no:'ההצעה',tags:tags,priority:big?4:2}),mode:'no-cors',keepalive:true}).catch(function(){});
+    }catch(e){}
+  }
   function tell(d){
+    EVON=true;
     try{
       if(!/^[a-z0-9-]{16,64}$/.test(BELL) || !d || !d.fam) return;
       if(localStorage.getItem('sayegh:owner')==='1') return;
@@ -760,7 +791,7 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
   function hsBidDo(){
     if(!hs||hs.mode!=='talk'||hsBusy) return;
     hsSetOffer(hsDigits(hsIn.value)||hs.offer,true);
-    var O=hs.offer, r=HS.respond(hs,O), id=hs.id, deep=r.type==='counter'&&r.k===2&&hs.asks.length>=3;
+    var O=hs.offer, r=HS.respond(hs,O), id=hs.id, deep=r.type==='counter'&&r.k===2&&hs.asks.length>=3; ev('bid');   /* no sum in the mailbox: anyone who finds its name in the code can read it */
     hs.offers.push(O); hs.k=r.k; hsBusy=true; hsLock(true); hsTickMark(O); hsToks(); hsThink(deep);
     setTimeout(function(){
       if(!hs||hs.id!==id) return;
@@ -775,7 +806,7 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
   function hsBackDo(){ if(!hs||hs.mode!=='take') return; hs.mode='talk'; hs.price=null; hsSay(HSL.again); hsDraw(); }
   function hsFirst(){
     if(!hs||!(hs.mode==='deal'||hs.mode==='final'||hs.mode==='take')) return;
-    hs.deadline=Math.floor((Date.now()+hs.h*3600e3)/60000)*60000; hs.hands=1;
+    hs.deadline=Math.floor((Date.now()+hs.h*3600e3)/60000)*60000; hs.hands=1; ev('shake');
     if(hs.two){ hs.mode='half'; hs.via='self'; hsSay(HSL.half); } else { hs.mode='sealed'; hsSay(HSL.sealed(hs.gift)); }
     hsSave(); hsDraw();
   }
@@ -991,13 +1022,22 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
   });
   setInterval(hsClock,1000);
 
-  render();
+  /* what holds them: one tap, remembered on this phone, and the owner hears it */
+  var ASKOK={price:'תודה שסיפרתם. סאיג ובניו יחזרו אליכם עם הצעה.',consult:'בשמחה. אפשר לשלוח את ההצעה למי שאתם מתייעצים איתו, בכפתור למעלה.',wait:'מצוין. נחזור אליכם בעוד שבועיים, בלי לחץ.',pick:'הכי קל לבחור מקרוב. נשמח לשמור לכם שעה באולם, בלי תור.',q:'נפתח לכם וואטסאפ אלינו. כתבו את השאלה, ונענה.'};
+  function askKey(){ return 'sayegh:ask_'+String((D&&D.no)||(D&&D.fam)||''); }
+  function askDraw(){ var k=''; try{ k=localStorage.getItem(askKey())||''; }catch(e){}
+    [].forEach.call(document.querySelectorAll('[data-ask]'),function(b){ b.setAttribute('aria-pressed',String(b.dataset.ask===k)); });
+    var qa=document.querySelector('[data-ask="q"]'); if(qa) qa.href='https://wa.me/'+WA_BIZ+'?text='+encodeURIComponent('שלום, יש לי שאלה על ההצעה'+(D&&D.no?' מספר '+D.no:'')+': ');
+    var ok=$('#askOk'); ok.hidden=!k; ok.textContent=k?ASKOK[k]:''; }
+  document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('[data-ask]'); if(!b) return; var k=b.dataset.ask;
+    try{ localStorage.setItem(askKey(),k); }catch(x){} ev('ask',k); askDraw(); });
+  render(); askDraw();
   var lnk=$('#lnk');
   function openLink(){
     var waiting=!!shortFromLink()&&!/[#&]q=/.test(location.hash||'');
     document.body.classList.toggle('wait',waiting); if(lnk) lnk.hidden=true;
     fromLink().then(function(d){
-      if(d){ D=d; render(); document.body.classList.remove('wait'); tell(d); shareSet(); }
+      if(d){ D=d; render(); askDraw(); document.body.classList.remove('wait'); tell(d); shareSet(); }
       else if(waiting&&lnk){ lnk.hidden=false; }
     });
   }
@@ -1040,6 +1080,7 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
     clearTimeout(openT); openT=setTimeout(function(){ keepEntry=false; entry.style.pointerEvents=''; if(!film.hidden) entry.hidden=true; },1250);
   }
   function show(which){
+    if(which==='quote') ev('quote');
     if(which==='entry'){ clearTimeout(openT); keepEntry=false; entry.style.pointerEvents=''; entry.classList.remove('leaving'); if(zl){ zl.classList.remove('zl-open','zl-go'); zl.classList.add('zl-done'); } }
     entry.hidden = which!=='entry' && !(which==='film' && keepEntry); film.hidden = which!=='film'; quote.hidden = which!=='quote';
     document.body.style.overflow = which==='quote' ? '' : 'hidden';
@@ -1050,6 +1091,7 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
   function skyInit(){ if(skyOk===null && window.Sky){ try{ skyOk=!!Sky.init(skyBox,{base:'m/',bust:'?v=gala2'}); }catch(e){ skyOk=false; } } return skyOk===true; }
   function skyOff(){ if(skyOn){ skyOn=false; try{ Sky.stop(); }catch(e){} } skyBox.classList.remove('on'); film.classList.remove('show'); }
   function afterFilm(){
+    ev('end');
     var fam=(D&&D.fam)?String(D.fam):'', started=false;
     ded.classList.remove('on');     /* a short film can end with the dedication still up: the sky is clear for the show */
     if(fam && skyInit()){ try{ started=Sky.play(fam,function(){ skyOn=false; skyBox.classList.remove('on'); film.classList.remove('show'); show('quote'); }); }catch(e){ started=false; } }
@@ -1065,7 +1107,7 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
   }
 
   function skyUnlock(){ if(skyInit()){ try{ Sky.unlock(); }catch(e){} } }     /* the tap that starts the film also lets the show's music play later */
-  start.addEventListener('click',function(){ skyUnlock(); goFull(); openEntry(); playFilm(); });
+  start.addEventListener('click',function(){ ev('film'); skyUnlock(); goFull(); openEntry(); playFilm(); });
   tap.addEventListener('click',function(){ tap.hidden=true; tryPlay(); });
   back.addEventListener('click',function(){ v.pause(); skyOff(); show('entry'); });
   skip.addEventListener('click',function(){ v.pause(); skyOff(); show('quote'); });
@@ -1121,6 +1163,7 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
     else if(wasPlaying){ wasPlaying=false; tryPlay(); }
   });
 
+  /* the share button is ready before the tap, so the short-link guard can shorten it in time (Ziv's rule: only short links) */
   function shareSet(){ try{ share.href='https://wa.me/?text='+encodeURIComponent('תראו מה קיבלנו מסאיג ובניו, הבית שלנו בסרט: '+pageLink(String(location.hash||'').replace(/^#/,''))); }catch(e){} }
   shareSet(); window.addEventListener('hashchange',shareSet); setTimeout(shareSet,1500);
 
