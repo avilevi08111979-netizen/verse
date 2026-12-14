@@ -1,0 +1,154 @@
+/* The customer's pages · the look (from 14.12.2026), the same hand as the owners' room and Olam's own site.
+   Ziv: "everything, every page, every word, only in the design of the new owners' room".
+   The film and its screens stay black, as Olam's black bands; the quote is a white sheet in a pale studio.
+   Ink #101820, one orange #ff5a1f, Heebo light for words, Lexend Exa light for numbers, black pills with the orange arrow.
+   Loaded after each page's own styles, so it only overrides: the pages' behaviour is untouched. */
+@import url('https://fonts.googleapis.com/css2?family=Lexend+Exa:wght@200;300;400&family=Heebo:wght@200;300;400;500;700&display=swap');
+:root{--zi:#101820;--zm:#6f7675;--zs:#9aa0a6;--za:#ff5a1f;--zl:rgba(16,24,32,.14);--zd:'Lexend Exa','Heebo',system-ui,sans-serif;--zb:'Heebo','Assistant',Arial,sans-serif;--ze:cubic-bezier(.22,1,.36,1);
+  --la:'Heebo','Assistant',Arial,sans-serif;--display:'Heebo','Assistant',Arial,sans-serif;--body:'Heebo','Assistant',Arial,sans-serif}
+html,body{-webkit-font-smoothing:antialiased}
+:focus-visible{outline:2px solid var(--za)!important;outline-offset:3px}
+.num{font-family:var(--zd);font-weight:300;letter-spacing:-.02em}
+
+/* ---------- the quote's page: the entry, over the film's cast ---------- */
+body:has(#quote){background:linear-gradient(180deg,#d3d9db 0,#e6eaeb 40%,#eef0f1 100%) fixed;color:var(--zi)}
+html:has(#quote){background:#e6eaeb}
+#entry{background:#000}
+#entry .bg::after{background:linear-gradient(to top,rgba(0,0,0,.94) 0%,rgba(0,0,0,.7) 30%,rgba(0,0,0,.08) 62%,rgba(0,0,0,.3) 100%)}
+#entry .eyebrow{font-family:var(--zb);font-weight:400;font-size:14px;letter-spacing:.02em;color:#c9cdd0}
+#entry h1{font-family:var(--zb);font-weight:300;font-size:clamp(2.1rem,9vw,3.4rem);line-height:1.1;color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.6)}
+#entry .sub{color:#d6dadc;font-weight:300;font-size:16px}
+#entry .hint{color:#9aa0a6}
+.big{gap:12px;min-height:58px;padding:0 32px;background:#fff;color:var(--zi);font-family:var(--zb);font-weight:400;font-size:18px;box-shadow:0 18px 50px -14px rgba(0,0,0,.7);transition:transform .4s var(--ze)}
+.big::after{content:"↗";color:var(--za);display:inline-block;transform:scaleX(-1)}
+#lnk{color:#fff}
+
+/* the film: black, with quiet glass pills */
+.pill{border:1px solid rgba(255,255,255,.28);background:rgba(0,0,0,.42);font-family:var(--zb);font-weight:400;font-size:14.5px;min-height:40px;padding:0 16px}
+.pill.gold{border-color:rgba(255,255,255,.28);color:#fff}
+#prog i{background:var(--za)}
+#tap span{font-family:var(--zb);font-weight:300;font-size:20px;border-color:rgba(255,255,255,.4);background:rgba(0,0,0,.45)}
+#ded .l{font-family:var(--zb);font-weight:300;letter-spacing:.04em;color:#c9cdd0}
+#ded .n{font-family:var(--zb);font-weight:300;font-size:clamp(30px,7vmin,62px);color:#fff}
+#ded .r{background:var(--za);box-shadow:none;width:44px}
+
+/* ---------- the quote: a white sheet ---------- */
+#quote{--night:#fff;--deep:#f5f6f6;--panel:#fff;--stone:#101820;--mist:#6f7675;--brass:#101820;--light:#101820;--line:rgba(16,24,32,.14);--ok:#127a4e;color:var(--zi);font-family:var(--zb)}
+#quote .wrap{max-width:720px;background:#fff;border-radius:clamp(26px,5vw,40px);padding:clamp(18px,5vw,52px);margin:clamp(10px,3vw,36px) auto clamp(24px,4vw,56px);box-shadow:inset 0 1px 0 #fff,0 60px 120px -80px rgba(16,24,32,.5)}
+.qbar{padding-top:0}
+.qbar .t{color:var(--zm);font-size:14px}
+.qbar .pill,.qbar .pill.gold{background:none;border-color:rgba(16,24,32,.24);color:var(--zi);backdrop-filter:none;-webkit-backdrop-filter:none}
+header.q{padding:18px 0 22px;border-bottom:1px solid var(--zl);gap:14px}
+header.q .lg{height:64px;padding:8px 14px;border-radius:16px;background:#0d1114;box-sizing:content-box}
+header.q h2{font-family:var(--zb);font-weight:300;font-size:clamp(2.5rem,9vw,4.2rem);line-height:1;color:var(--zi);letter-spacing:-.01em}
+.meta{color:var(--zm);font-size:15px}.meta b{color:var(--zi);font-weight:400}
+.demo{color:#b3360a;border-color:var(--za)}
+.qgift{border:0;border-radius:18px;background:#f5f6f6;color:var(--zi);box-shadow:none}
+.qgift svg{filter:none}
+.qgift small{color:#b3360a;letter-spacing:0;font-size:12.5px}
+.qgift b{font-weight:400;font-size:15px}
+.hs-tease{margin-top:18px;padding:16px 20px;border:0;border-radius:20px;background:var(--zi);color:#fff;font-family:var(--zb);font-weight:300;font-size:18px;box-shadow:0 22px 50px -26px rgba(16,24,32,.8)}
+.hs-tease::after{content:" ↗";color:var(--za);display:inline-block;transform:scaleX(-1);margin-inline-start:6px}
+.who{padding:22px 0;border-bottom:1px solid var(--zl);gap:18px}
+.who h3{font-family:var(--zb);font-weight:400;font-size:13.5px;color:var(--zm);letter-spacing:0}
+.who p{font-size:16px;line-height:1.6}
+.who a{color:var(--zi);border-bottom:1px solid var(--zl)}
+
+/* the lines of the quote */
+.items{gap:0;padding:8px 0 0}
+.item{background:none;border:0;border-radius:0;border-bottom:1px solid var(--zl);padding:18px 0}
+.item .pic{border-radius:22px;overflow:hidden;background:#eef0f1}
+.item .pic .tile{border:3px solid #fff;border-radius:12px;box-shadow:0 20px 40px -14px rgba(16,24,32,.55)}
+.item .pic .k{font-family:var(--zb);font-weight:400;background:var(--zi);color:#fff}
+.item .pic.none{background:#f5f6f6;border-radius:22px}
+.item .pic.none .mono{font-family:var(--zb);font-weight:300;color:var(--zi)}
+.item .body{padding:14px 0 0}
+.item h3{font-family:var(--zb);font-weight:300;font-size:clamp(1.4rem,4.6vw,1.8rem);color:var(--zi)}
+.item .calc{border-top:1px solid var(--zl)}
+.item .calc .sum{font-family:var(--zd);font-weight:300;letter-spacing:-.03em;color:var(--zi)}
+
+/* the total */
+.total{margin-top:26px;padding:clamp(20px,4vw,34px);border:0;border-radius:28px;background:#f5f6f6}
+.total .th{font-family:var(--zb);font-weight:300;font-size:clamp(1.5rem,4.6vw,2rem);color:var(--zi);margin-bottom:14px}
+.total .line{color:var(--zm);border-bottom:1px solid var(--zl)}
+.total .grand{border-top:1px solid var(--zi);margin-top:14px;padding-top:16px}
+.total .grand b{font-family:var(--zb);font-weight:300;font-size:clamp(1.25rem,4vw,1.6rem);color:var(--zi)}
+.total .grand .num{font-family:var(--zd);font-weight:300;font-size:clamp(2.2rem,9vw,3.6rem);letter-spacing:-.045em;color:var(--zi);line-height:1}
+.qt .h{color:var(--zm);border-bottom:1px solid var(--zl);font-size:13px}
+.qt .c{color:var(--zi);border-bottom:1px solid var(--zl)}
+.qt .c.n{color:var(--zi);font-weight:400;font-size:16.5px}
+.qt .c.s{color:var(--zi);font-weight:400}
+.qsum{color:var(--zm)}.qsum .num{color:var(--zi)}
+.total .fine{color:var(--zm)}
+
+/* buttons: black pills, the orange only on the arrow; WhatsApp keeps its green */
+.btn{min-height:56px;border:1px solid rgba(16,24,32,.26);color:var(--zi);font-family:var(--zb);font-weight:400;font-size:17px;transition:background .25s,border-color .25s,transform .4s var(--ze)}
+.btn:active,.hs-btn:active{transform:scale(.98)}
+.btn.go{background:var(--zi);border-color:var(--zi);color:#fff;box-shadow:0 18px 44px -20px rgba(16,24,32,.7)}
+.btn.go::after{content:"↗";color:var(--za);display:inline-block;transform:scaleX(-1)}
+.btn.wa{background:#17784a;border-color:#17784a;color:#fff}
+.btn small{font-family:var(--zb)}
+.terms{color:var(--zm)}.terms b{color:var(--zi);font-weight:400}
+footer{border-top:1px solid var(--zl);color:var(--zm)}
+footer span[dir=ltr]{font-family:var(--zd);font-weight:300;color:var(--zi)}
+
+/* the handshake, and the last word */
+.hs{border:0;border-radius:30px;background:#f5f6f6;padding:clamp(18px,4vw,30px);gap:18px}
+.hs-arch{border:0;background:#dfe3e5;box-shadow:0 26px 50px -22px rgba(16,24,32,.55)}
+.hs-arch.lit{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--za),0 26px 50px -22px rgba(16,24,32,.55)}
+.hs-who{font-family:var(--zb);font-weight:400;color:var(--zm);font-size:15px}
+.hs-bubble{background:#fff;color:var(--zi);border-radius:20px 20px 6px 20px;font-weight:300;font-size:17.5px;box-shadow:0 12px 30px -18px rgba(16,24,32,.5)}
+.hs-think{color:var(--zm)}.hs-dots i{background:var(--zm)}
+.hs-tok{color:var(--zm)}.hs-tok i{background:var(--zi)}.hs-tok i.used{background:rgba(16,24,32,.15)}
+.hs-link{color:var(--zm)}
+.hs-flag b{font-family:var(--zd);font-weight:300;color:#fff;background:var(--zi);border-radius:999px;padding:1px 11px}
+.hs-stem{background:var(--zi)}
+.hs-rail{background:rgba(16,24,32,.1)}
+.hs-fill{background:rgba(16,24,32,.22)}
+.hs-zone{background:repeating-linear-gradient(135deg,rgba(255,90,31,.35) 0 3px,transparent 3px 7px)}
+.hs-tick{background:rgba(16,24,32,.35)}
+#hsSlide::-webkit-slider-thumb{background:#fff;border:3px solid var(--zi);box-shadow:0 4px 14px rgba(16,24,32,.35)}
+#hsSlide::-moz-range-thumb{background:#fff;border:3px solid var(--zi)}
+.hs-offer label{color:var(--zm)}
+.hs-amount input,.lw-box input{font-family:var(--zd);font-weight:300;letter-spacing:-.03em;color:var(--zi);background:#fff;border:1px solid transparent;border-radius:16px;box-shadow:inset 0 0 0 1px var(--zl)}
+.hs-amount input:focus,.lw-box input:focus{outline:0;box-shadow:inset 0 0 0 1px var(--zi),0 0 0 4px rgba(16,24,32,.08)}
+.hs-step{border:1px solid var(--zl);background:#fff;color:var(--zi);border-radius:16px}
+.hs-btn{border:1px solid rgba(16,24,32,.26);color:var(--zi);font-family:var(--zb);font-weight:400;font-size:17px}
+.hs-btn.go{background:var(--zi);border-color:var(--zi);color:#fff}
+.hs-price,.hs-cprice{font-family:var(--zd);font-weight:300;letter-spacing:-.045em;color:var(--zi)}
+.hs-gift{color:#b3360a}
+.hs-note,.hs-parties,.hs-was,.hs-fine{color:var(--zm)}.hs-was b{color:var(--zi);font-weight:400}
+.hs-hold{background:radial-gradient(circle at 50% 42%,#fff,#eef0f1 72%);box-shadow:0 22px 44px -22px rgba(16,24,32,.6)}
+.hs-hold .hs-trk{stroke:rgba(16,24,32,.12)}
+.hs-hold .hs-prg{stroke:var(--za)}
+.hs-hold .hs-hl{fill:var(--zi)}.hs-hold .hs-hr{fill:var(--za)}
+.hs-hold.done .hs-hl{fill:var(--za)}
+.hs-ht{font-family:var(--zb);font-weight:400;color:var(--zi)}
+.hs-cert{border:0;border-radius:26px;background:#fff;box-shadow:0 30px 60px -36px rgba(16,24,32,.55)}
+.hs-cert h3{font-family:var(--zb);font-weight:300;font-size:clamp(1.7rem,6vw,2.3rem);color:var(--zi)}
+.hs-seal{background:var(--zi)}.hs-seal::before{background:#fff}.hs-seal.on::before{background:var(--zi)}.hs-seal svg{stroke:#fff}
+.hs-kept{border-top:1px solid var(--zl);color:var(--zm)}.hs-kept b{font-family:var(--zd);font-weight:300;color:var(--zi)}
+.hs-second,.hs-gone{background:#fff;border:0;border-radius:22px}
+.lw{border:1px dashed rgba(16,24,32,.28);border-radius:22px}
+.lw .hs-link{color:var(--zi)}
+.lw-box label{color:var(--zm)}
+.hmx{border:0;border-radius:28px;background:#f5f6f6;padding:clamp(18px,4vw,30px)}
+.hmx .th{font-family:var(--zb);font-weight:300;font-size:clamp(1.4rem,4.6vw,1.9rem);color:var(--zi)}
+.hmx-say{color:var(--zi)}.hmx .fine{color:var(--zm)}
+.hm{filter:drop-shadow(0 22px 34px rgba(16,24,32,.35))}
+
+/* ---------- the gift and the invitation: a film page, black, with the same type ---------- */
+#stage #ded{font-family:var(--zb);font-weight:300;color:#fff}
+#gift small{font-family:var(--zb);font-weight:400;letter-spacing:.02em;color:#ffb199}
+#gift b{font-family:var(--zb);font-weight:300;color:#fff;text-shadow:0 2px 30px rgba(0,0,0,.65)}
+#gift span{font-weight:300}
+#gift .code{border-color:rgba(255,255,255,.4);background:rgba(0,0,0,.45)}
+#gift .code bdi{font-family:var(--zd);font-weight:300;letter-spacing:.12em;color:#fff}
+#acts .btn,.row .btn,.slots .btn{font-family:var(--zb);font-weight:400;border-color:rgba(255,255,255,.4);color:#fff;background:rgba(0,0,0,.42)}
+#acts .btn.p{background:#fff;border-color:#fff;color:var(--zi)}
+#acts .btn.p::after{content:"↗";color:var(--za);display:inline-block;transform:scaleX(-1)}
+#start{font-family:var(--zb);font-weight:300}
+#start span{border:1px solid rgba(255,255,255,.7);box-shadow:none;background:rgba(0,0,0,.25);color:var(--za)}
+#start small{color:#c9cdd0}
+#top a,#top button{font-family:var(--zb);border-color:rgba(255,255,255,.28);background:rgba(0,0,0,.42);color:#fff}
+@media (prefers-reduced-motion:reduce){.big,.btn,.hs-btn{transition:none}}

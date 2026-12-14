@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>שריף הזימה קרמיקה · חדר הבעלים</title>
+<meta name="claude:search" content="חדר הבעלים של אולם תצוגה: נכנסים עם שם משתמש וסיסמה בסטודיו לבן עם כדור תלת־ממדי שבנוי מאריחים. בפנים רואים מה החדר הביא החודש, את מד היעד ומה קורה עכשיו, מכינים הצעת מחיר שהופכת לסרט אישי, ועוקבים אחרי הלקוחות.">
+<script>window.ZROOM={slug:"hazima",biz:"שריף הזימה קרמיקה",cloud:{"kind":"open"}};</script>
+<link rel="stylesheet" href="sys/zsys.css?v=9cda9c1760">
+<script src="sys/zui.js?v=f781bc4ade"></script>
+<script src="sys/zsys.js?v=851656742c"></script>
 <script>
 /* Inside Claude this one address serves the owners' room and every customer's page. A link that carries a customer's film
    (#x-…) or gift (#y-…) goes straight on to that page, and never shows the room. The page's own inner address rides in the
@@ -317,7 +322,9 @@ span.num,b.num{white-space:nowrap}
 .tk-b.tkm{background:var(--brass);color:var(--night)}
 .tk-b.on{background:var(--light);color:var(--night);animation:vpulse 1.4s ease-out infinite}
 @media (prefers-reduced-motion:reduce){.tk-b.on{animation:none;outline:3px solid var(--light);outline-offset:3px}}
-.tk-out{display:grid;gap:10px;border-radius:12px;background:rgba(0,0,0,.28);padding:12px}
+.tk-out{position:relative;display:grid;gap:10px;border-radius:12px;background:rgba(0,0,0,.28);padding:12px;padding-inline-end:52px}
+.tk-x{position:absolute;top:6px;inset-inline-end:6px;width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:var(--mist);font:300 26px/1 var(--he);cursor:pointer}
+.tk-x:hover{color:var(--stone)}
 .tk-heard{color:var(--mist);font-size:14px}
 .tk-ans{display:grid;gap:6px;font-size:16px;line-height:1.5}
 .tk-ans b{font-weight:500;color:var(--light)}
@@ -698,7 +705,7 @@ span.num,b.num{white-space:nowrap}
 <div class="curtain" id="curtain" aria-hidden="true"><i class="cl"></i><i class="cr"></i><b>מאחורי הקלעים</b></div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden><span id="toastT"></span><button type="button" data-act="undo" id="toastU">ביטול</button></div>
 
-<script>
+<script type="text/zibo-room" id="zroom">
 (function(){ var z=document.getElementById('zl'), still=false; try{ still=window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
   if(z){ void z.offsetWidth; z.classList.add(still?'zl-done':'zl-go'); setTimeout(function(){ z.classList.add('zl-done'); z.classList.remove('zl-go'); },3600); } })();
 (function(){
@@ -756,7 +763,7 @@ span.num,b.num{white-space:nowrap}
   function num(s){ s=String(s==null?'':s).replace(/[^\d.,-]/g,'').replace(/,/g,''); var n=parseFloat(s); return isFinite(n)?n:0; }
   function today(){ var d=new Date(); return d.getDate()+'.'+(d.getMonth()+1)+'.'+d.getFullYear(); }
   function plus14(){ var d=new Date(); d.setDate(d.getDate()+14); return d.getDate()+'.'+(d.getMonth()+1)+'.'+d.getFullYear(); }
-  function quoteNo(){ var d=new Date(), k=BQ+'bq_no_'+d.getFullYear()+(d.getMonth()+1)+d.getDate(), n=1; try{ n=(+localStorage.getItem(k)||0)+1; localStorage.setItem(k,n); }catch(e){} return (d.getMonth()+1<10?'0':'')+(d.getMonth()+1)+(d.getDate()<10?'0':'')+d.getDate()+'-'+(n<10?'0':'')+n; }
+  function quoteNo(){ var d=new Date(), k=BQ+'bq_no_'+d.getFullYear()+(d.getMonth()+1)+d.getDate(), n=1; try{ n=(+localStorage.getItem(k)||0)+1; localStorage.setItem(k,n); }catch(e){} return (d.getMonth()+1<10?'0':'')+(d.getMonth()+1)+(d.getDate()<10?'0':'')+d.getDate()+'-'+(n<10?'0':'')+n+((window.ZROOM&&window.ZROOM.tag)||''); }
   function intl(p){ var d=String(p||'').replace(/\D/g,''); if(d.indexOf('972')===0) return d; if(d.charAt(0)==='0') d=d.slice(1); return '972'+d; }
 
   /* ---- link encoding: deflate when the browser can, plain otherwise ---- */
@@ -2374,6 +2381,7 @@ span.num,b.num{white-space:nowrap}
     toast(to==='won'?'משפחת '+x.fam+': נסגר. הם מחכים עכשיו ב״אחרי שסגרו״.':to==='lost'?'משפחת '+x.fam+': ירד.':'משפחת '+x.fam+' חזרו לרשימת המחכים.',function(){ var h2=hLoad(); h2.forEach(function(y){ if(y.id!==id) return; ['st','sa','amt'].forEach(function(q){ if(was[q]===undefined) delete y[q]; else y[q]=was[q]; }); }); hSave(h2); render(); }); }
   document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('[data-act]'); if(!b||b.tagName==='INPUT') return; var act=b.dataset.act, kb=e.detail===0;
     if(act==='tab'){ setTab(b.dataset.v); try{ $('.bsnav').scrollIntoView({behavior:'smooth',block:'start'}); }catch(x3){} return; }
+    if(act==='tkclose'){ pend=null; var tko=$('#tkOut'); tko.hidden=true; tko.innerHTML=''; try{ $('#tkIn').focus({preventScroll:true}); }catch(x4){} return; }
     if(act==='tkyes'){ tkApply(); return; }
     if(act==='tkno'){ var ph=pend; pend=null; tkShow(ph?ph.heard:'','<p>בסדר, לא שיניתי כלום.</p>'); return; }
     if(act==='tkdate'){ if(pend){ var dd=new Date(day0(Date.now())+12*3600e3); dd.setDate(dd.getDate()+(+b.dataset.v||1)); pend.when=dd.getTime(); pend.spoken=false; tkConfirm(); } return; }
@@ -2495,7 +2503,7 @@ span.num,b.num{white-space:nowrap}
      room at a time, chosen from the menu: nothing depends on scrolling the page */
   var pushed=false, mainY=0, TABS=['board','grow','back','after','all'], tab=dkG('vq_tab'); if(TABS.indexOf(tab)<0) tab='board';
   function inBehind(){ return !$('#behind').hidden; }
-  function setTab(t,focus){ tab=t; dkS('vq_tab',t);
+  function setTab(t,focus){ tab=t; dkS('vq_tab',t); var tko=$('#tkOut'); if(tko&&!pend){ tko.hidden=true; tko.innerHTML=''; }
     TABS.forEach(function(k){ var sec=document.getElementById(k), b=document.querySelector('.bsnav [data-go="'+k+'"]'); if(sec) sec.hidden=k!==t; if(b){ b.setAttribute('aria-selected',String(k===t)); b.tabIndex=k===t?0:-1; } });
     if(focus){ var nb=document.querySelector('.bsnav [data-go="'+t+'"]'); if(nb) try{ nb.focus({preventScroll:true}); }catch(e){} } }
   function show(where){ var want=where==='behind'; if(want===inBehind()) return; var c=$('#curtain'), still=false; try{ still=window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
@@ -2651,7 +2659,10 @@ span.num,b.num{white-space:nowrap}
   var TK_STOP=' כמה מה מי למי עם את של לי לנו היום מחר מחרתיים אתמול החודש השבוע חודש שבוע יום ביום נסגר נסגרה סגרנו סגרו סגר ירד ירדו ירדה תזכיר תזכורת להזכיר אלף אלפים שקל שקלים הצעות הצעה פתוח פתוחות יעד היעד מחכה מחכים בעוד עוד ימים שבועיים הבא לחזור אל על כן לא קורה המצב ';
   var synth=null; try{ synth=window.speechSynthesis||null; }catch(e){}
   var heVoice=null, voicesSeen=false, speaking=false, curU=null, crec=null, cOn=false, pend=null, sayW=0;
-  function pickVoice(){ try{ var vs=synth.getVoices()||[]; if(vs.length) voicesSeen=true; for(var i=0;i<vs.length;i++) if(/^(he|iw)([-_]|$)/i.test(vs[i].lang||'')) return vs[i]; }catch(e){} return null; }
+  function pickVoice(){ try{ var vs=synth.getVoices()||[]; if(vs.length) voicesSeen=true; var he=vs.filter(function(v){ return /^(he|iw)([-_]|$)/i.test(v.lang||''); }); if(!he.length) return null;
+    var want=''; try{ want=localStorage.getItem(BQ+'zs_voice')||''; }catch(e){} var mine=he.filter(function(v){ return v.voiceURI===want||v.name===want; })[0]; if(mine) return mine;
+    var score=function(v){ var n=v.name||''; return (/natural|neural|online|premium|enhanced|wavenet/i.test(n)?4:0)+(/google/i.test(n)?2:0)+(v.localService?0:1); };
+    return he.sort(function(a,b){ return score(b)-score(a); })[0]; }catch(e){} return null; }
   if(synth){ heVoice=pickVoice(); try{ synth.addEventListener('voiceschanged',function(){ heVoice=pickVoice(); }); }catch(e){} }
   function sayMoney(n){ n=Math.round(+n||0); if(n>=1e6) return String(Math.round(n/1e5)/10)+' מיליון שקלים'; if(n>=10000) return Math.round(n/1000)+' אלף שקלים'; if(n>=1000) return Math.round(n/100)*100+' שקלים'; return n+' שקלים'; }
   /* the same sentence, the way it should be heard: round sums, months by name, no marks */
@@ -2660,15 +2671,21 @@ span.num,b.num{white-space:nowrap}
   function tkUi(){ var p=$('#tkPlay'), m=$('#tkMic'); p.classList.toggle('on',speaking); $('#tkPlayT').textContent=speaking?'לעצור':'תדריך היום';
     m.classList.toggle('on',cOn); m.setAttribute('aria-pressed',String(cOn)); $('#tkMicT').textContent=cOn?'מקשיב. לסיים':'לדבר עם העסק'; }
   function hush(){ speaking=false; try{ if(synth) synth.cancel(); }catch(e){} tkUi(); }
-  function say(parts){ if(!synth) return false; try{ synth.cancel(); }catch(e){}
-    var list=[].concat(parts).map(speakable).filter(Boolean), i=0, idle=0; if(!list.length) return false; speaking=true; tkUi();
+  /* a phone lets a page speak only after a tap: the first tap on the talk buttons opens the voice with a silent word */
+  var voiceOpen=false;
+  function openVoice(){ if(voiceOpen||!synth) return; voiceOpen=true; try{ var u=new SpeechSynthesisUtterance(' '); u.volume=0; u.lang='he-IL'; if(heVoice) u.voice=heVoice; synth.speak(u); }catch(e){} }
+  function say(parts){ if(!synth) return false; var wasBusy=false; try{ wasBusy=synth.speaking||synth.pending; if(wasBusy) synth.cancel(); synth.resume(); }catch(e){}
+    var list=[].concat(parts).map(speakable).filter(Boolean), i=0, idle=-4; if(!list.length) return false; speaking=true; tkUi();
+    heVoice=pickVoice()||heVoice;
     /* a phone that says nothing and reports nothing: the button goes back by itself */
     clearInterval(sayW); sayW=setInterval(function(){ var busy=false; try{ busy=synth.speaking||synth.pending; }catch(e){} idle=busy?0:idle+1; if(!speaking||idle>=4){ clearInterval(sayW); if(speaking){ speaking=false; tkUi(); } } },500);
-    (function next(){ if(!speaking) return; if(i>=list.length){ speaking=false; tkUi(); return; }
-      try{ curU=new SpeechSynthesisUtterance(list[i++]); curU.lang='he-IL'; if(heVoice) curU.voice=heVoice; curU.rate=1; curU.onend=next; curU.onerror=function(){ speaking=false; tkUi(); }; synth.speak(curU); }catch(e){ speaking=false; tkUi(); } })();
+    setTimeout(function next(){ if(!speaking) return; if(i>=list.length){ speaking=false; tkUi(); return; }
+      try{ curU=new SpeechSynthesisUtterance(list[i++]); curU.lang='he-IL'; if(heVoice) curU.voice=heVoice; curU.rate=0.96; curU.pitch=1; curU.onend=next; curU.onerror=function(){ speaking=false; tkUi(); }; synth.speak(curU); }catch(e){ speaking=false; tkUi(); } },wasBusy?300:60);
     return true; }
-  function tkShow(heard,html,extra){ var o=$('#tkOut'); o.hidden=false; o.innerHTML=(heard?'<p class="tk-heard">״'+esc(heard)+'״</p>':'')+'<div class="tk-ans">'+html+'</div>'+(extra||''); try{ o.scrollIntoView({behavior:'smooth',block:'nearest'}); }catch(e){} }
+  function tkShow(heard,html,extra){ var o=$('#tkOut'); o.hidden=false; o.innerHTML='<button type="button" class="tk-x" data-act="tkclose" aria-label="לסגור את התשובה">×</button>'+(heard?'<p class="tk-heard">״'+esc(heard)+'״</p>':'')+'<div class="tk-ans">'+html+'</div>'+(extra||''); try{ o.scrollIntoView({behavior:'smooth',block:'nearest'}); }catch(e){} }
   function strip(t){ return String(t).replace(/<[^>]+>/g,''); }
+  function noVoice(){ if(!synth||heVoice||!voicesSeen) return; var o=$('#tkOut'); if(!o||o.querySelector('.tk-nv')) return; var p=document.createElement('p'); p.className='hint tk-nv';
+    p.textContent='הטלפון הזה עוד לא יודע לדבר עברית. מוסיפים פעם אחת: הגדרות, ״המרת טקסט לדיבור״, מנוע של Google, ומורידים את השפה עברית.'; o.appendChild(p); }
 
   function greet(){ var h=new Date().getHours(); return h>=5&&h<12?'בוקר טוב':h>=12&&h<17?'צהריים טובים':'ערב טוב'; }
   function famL(a){ a=a.map(function(x){ return 'משפחת '+x.fam; }); return a.length<=1?a.join(''):a.slice(0,-1).join(', ')+' ו'+a[a.length-1]; }
@@ -2732,6 +2749,8 @@ span.num,b.num{white-space:nowrap}
       if(/כמה/.test(s)&&/הצעות|יצאו|שלחנו|הוצאנו/.test(s)) return {k:'sent',per:per||'w'};
       if(/מי מחכה|למי (להתקשר|לתזכר|לחזור)|מה יש (לי |לנו )?היום|מה עושים היום|מה על הפרק|משימות|מה היום/.test(s)) return {k:'today'};
       if(fams.length) return {k:'who',f:fams};
+      if(/מה היה|מה קורה|מה המצב|מה נשמע|איך הולך|איך אנחנו|איך היה|תסכם|תסכמי|סכם|מצב העסק|מה חדש/.test(s)) return per&&per!=='d'?{k:'closed',per:per}:{k:'brief'};
+      if(per) return {k:'closed',per:per};
       return {k:'none'};
     }
     if(/ (ירד|ירדו|ירדה) |לא רלוונטי|ביטל|ויתרו|ויתר |לא סוגרים|לא מעוניינ|הלכו ל/.test(s)) return {k:'lost',f:fams};
@@ -2757,8 +2776,8 @@ span.num,b.num{white-space:nowrap}
     else { var h=hLoad(); h.forEach(function(y){ if(y.id===p.id){ y.cb=p.when; y.cba=Date.now(); } }); hSave(h); render(); t='אזכיר לכם את '+fam+' ב'+DAYN[new Date(p.when).getDay()]+', '+dShow(p.when)+'.'; }
     tkShow(p.heard,'<p>'+t+'</p>'); if(p.spoken) say(strip(t)); }
   function tkRun(text,spoken){ hush(); pend=null; text=String(text||'').trim(); if(!text) return; var h=hLoad(), r=tkParse(text,h), P;
-    function ans(t,extra){ tkShow(text,'<p>'+t+'</p>',extra); if(spoken) say(strip(t)); }
-    if(r.k==='none') return ans('לא הבנתי. אפשר לנסות שוב, או לפתוח את ״מה אפשר להגיד״.');
+    function ans(t,extra){ tkShow(text,'<p>'+t+'</p>',extra); if(spoken) say(strip(t)); noVoice(); }
+    if(r.k==='none'){ $('#tkHelp').open=true; return ans('לא הבנתי. אפשר לנסות במילים אחרות, או לגעת באחת השאלות כאן למטה.'); }
     if(r.k==='help'){ $('#tkHelp').open=true; return ans('הדוגמאות כאן למטה.'); }
     if(r.k==='brief') return tkBrief(text);
     if(r.k==='won'||r.k==='lost'||r.k==='cb'){ var L=r.f.filter(function(x){ return stOf(x)==='open'; }).sort(function(a,b){ return (b.ts||0)-(a.ts||0); });
@@ -2788,8 +2807,8 @@ span.num,b.num{white-space:nowrap}
       crec.onend=function(){ cOn=false; tkUi(); if(got){ $('#tkIn').value=''; tkRun(got,true); } else tkShow('','<p>'+(err==='not-allowed'||err==='service-not-allowed'||err==='audio-capture'?TK_KEYB:'לא שמעתי. אפשר לנסות שוב, או לכתוב.')+'</p>'); };
       crec.start(); cOn=true; tkUi();
     }catch(e){ cOn=false; tkUi(); tkShow('','<p>'+TK_KEYB+'</p>'); } }
-  $('#tkPlay').addEventListener('click',function(){ if(speaking){ hush(); return; } tkBrief(''); });
-  $('#tkMic').addEventListener('click',tkListen);
+  $('#tkPlay').addEventListener('click',function(){ openVoice(); if(speaking){ hush(); return; } tkBrief(''); });
+  $('#tkMic').addEventListener('click',function(){ openVoice(); tkListen(); });
   $('#tkForm').addEventListener('submit',function(e){ e.preventDefault(); var v=$('#tkIn').value; $('#tkIn').value=''; tkRun(v,false); });
   $('#tkEx').addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('[data-say]'); if(b) tkRun(b.dataset.say,false); });
   /* ---- wave 4 · bringing customers into the showroom: the visits diary that fills the quiet hours, the building price,
@@ -2969,6 +2988,7 @@ span.num,b.num{white-space:nowrap}
   (function(){ var el=f.elements.addr, say=$('#addrSay'); if(!el||!say) return; el.addEventListener('input',function(){ var k=bkey(el.value), nb=k?bldOf(hLoad(),k):null, bd=dkG('bd_t').trim();
     say.hidden=!nb; if(nb) say.textContent='שכנים של משפחת '+nb.fam+' מהבניין ב'+bldName(nb)+'.'+(bd?' יש להם מחיר בניין: '+bd+'.':''); }); })();
   setTab(tab); render(); fromAddress(); itemsFill(); upsRender(); hmDraw(); tkUi();
+  try{ window.ZROOM=window.ZROOM||{}; window.ZROOM.api={h:hLoad,vis:vLoad,due:isDue,origin:originOf,amt:amtOf,st:stOf,since:sinceOf,render:render,sets:setsLoad,setTab:setTab,inBehind:inBehind,fam:famOf,hm:hm,ago:ago,money:money}; }catch(e){}   /* the system (sys/) reads the room through these */
 })();
 
 /* the notifications tab: the customer's page leaves a short note in the business's free mailbox (ntfy, no sign-up) when a family opens
