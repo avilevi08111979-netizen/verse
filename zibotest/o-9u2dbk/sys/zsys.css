@@ -275,6 +275,10 @@ html.zs-on .lnk,html.zs-on .q .lk a,html.zs-on .hist a{color:var(--zi);text-deco
 html.zs-on #hist .del,html.zs-on .q .del{color:#b3261e}
 html.zs-on #whichcancel{border-color:rgba(16,24,32,.25)!important}
 
+/* the "which line is this" chooser: a white card over the pale studio */
+html.zs-on #which{background:rgba(226,231,232,.9)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+html.zs-on #which .card{background:#fff;border:0;border-radius:28px;padding:24px;box-shadow:0 40px 90px -40px rgba(16,24,32,.6)}
+html.zs-on #which .card .btn{border-color:rgba(16,24,32,.26)!important}
 /* notes in the room's voice */
 html.zs-on .pcheck{border-radius:14px;padding:11px 14px;font-size:14.5px}
 html.zs-on .pcheck.ok{background:rgba(18,122,78,.09)}
