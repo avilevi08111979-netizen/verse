@@ -2668,15 +2668,21 @@ span.num,b.num{white-space:nowrap}
   function tkUi(){ var p=$('#tkPlay'), m=$('#tkMic'); p.classList.toggle('on',speaking); $('#tkPlayT').textContent=speaking?'לעצור':'תדריך היום';
     m.classList.toggle('on',cOn); m.setAttribute('aria-pressed',String(cOn)); $('#tkMicT').textContent=cOn?'מקשיב. לסיים':'לדבר עם העסק'; }
   function hush(){ speaking=false; try{ if(synth) synth.cancel(); }catch(e){} tkUi(); }
-  function say(parts){ if(!synth) return false; try{ synth.cancel(); }catch(e){}
-    var list=[].concat(parts).map(speakable).filter(Boolean), i=0, idle=0; if(!list.length) return false; speaking=true; tkUi();
+  /* a phone lets a page speak only after a tap: the first tap on the talk buttons opens the voice with a silent word */
+  var voiceOpen=false;
+  function openVoice(){ if(voiceOpen||!synth) return; voiceOpen=true; try{ var u=new SpeechSynthesisUtterance(' '); u.volume=0; u.lang='he-IL'; if(heVoice) u.voice=heVoice; synth.speak(u); }catch(e){} }
+  function say(parts){ if(!synth) return false; var wasBusy=false; try{ wasBusy=synth.speaking||synth.pending; if(wasBusy) synth.cancel(); synth.resume(); }catch(e){}
+    var list=[].concat(parts).map(speakable).filter(Boolean), i=0, idle=-4; if(!list.length) return false; speaking=true; tkUi();
+    if(!heVoice) heVoice=pickVoice();
     /* a phone that says nothing and reports nothing: the button goes back by itself */
     clearInterval(sayW); sayW=setInterval(function(){ var busy=false; try{ busy=synth.speaking||synth.pending; }catch(e){} idle=busy?0:idle+1; if(!speaking||idle>=4){ clearInterval(sayW); if(speaking){ speaking=false; tkUi(); } } },500);
-    (function next(){ if(!speaking) return; if(i>=list.length){ speaking=false; tkUi(); return; }
-      try{ curU=new SpeechSynthesisUtterance(list[i++]); curU.lang='he-IL'; if(heVoice) curU.voice=heVoice; curU.rate=1; curU.onend=next; curU.onerror=function(){ speaking=false; tkUi(); }; synth.speak(curU); }catch(e){ speaking=false; tkUi(); } })();
+    setTimeout(function next(){ if(!speaking) return; if(i>=list.length){ speaking=false; tkUi(); return; }
+      try{ curU=new SpeechSynthesisUtterance(list[i++]); curU.lang='he-IL'; if(heVoice) curU.voice=heVoice; curU.rate=1; curU.onend=next; curU.onerror=function(){ speaking=false; tkUi(); }; synth.speak(curU); }catch(e){ speaking=false; tkUi(); } },wasBusy?300:60);
     return true; }
   function tkShow(heard,html,extra){ var o=$('#tkOut'); o.hidden=false; o.innerHTML='<button type="button" class="tk-x" data-act="tkclose" aria-label="לסגור את התשובה">×</button>'+(heard?'<p class="tk-heard">״'+esc(heard)+'״</p>':'')+'<div class="tk-ans">'+html+'</div>'+(extra||''); try{ o.scrollIntoView({behavior:'smooth',block:'nearest'}); }catch(e){} }
   function strip(t){ return String(t).replace(/<[^>]+>/g,''); }
+  function noVoice(){ if(!synth||heVoice||!voicesSeen) return; var o=$('#tkOut'); if(!o||o.querySelector('.tk-nv')) return; var p=document.createElement('p'); p.className='hint tk-nv';
+    p.textContent='הטלפון הזה עוד לא יודע לדבר עברית. מוסיפים פעם אחת: הגדרות, ״המרת טקסט לדיבור״, מנוע של Google, ומורידים את השפה עברית.'; o.appendChild(p); }
 
   function greet(){ var h=new Date().getHours(); return h>=5&&h<12?'בוקר טוב':h>=12&&h<17?'צהריים טובים':'ערב טוב'; }
   function famL(a){ a=a.map(function(x){ return 'משפחת '+x.fam; }); return a.length<=1?a.join(''):a.slice(0,-1).join(', ')+' ו'+a[a.length-1]; }
@@ -2767,7 +2773,7 @@ span.num,b.num{white-space:nowrap}
     else { var h=hLoad(); h.forEach(function(y){ if(y.id===p.id){ y.cb=p.when; y.cba=Date.now(); } }); hSave(h); render(); t='אזכיר לכם את '+fam+' ב'+DAYN[new Date(p.when).getDay()]+', '+dShow(p.when)+'.'; }
     tkShow(p.heard,'<p>'+t+'</p>'); if(p.spoken) say(strip(t)); }
   function tkRun(text,spoken){ hush(); pend=null; text=String(text||'').trim(); if(!text) return; var h=hLoad(), r=tkParse(text,h), P;
-    function ans(t,extra){ tkShow(text,'<p>'+t+'</p>',extra); if(spoken) say(strip(t)); }
+    function ans(t,extra){ tkShow(text,'<p>'+t+'</p>',extra); if(spoken) say(strip(t)); noVoice(); }
     if(r.k==='none'){ $('#tkHelp').open=true; return ans('לא הבנתי. אפשר לנסות במילים אחרות, או לגעת באחת השאלות כאן למטה.'); }
     if(r.k==='help'){ $('#tkHelp').open=true; return ans('הדוגמאות כאן למטה.'); }
     if(r.k==='brief') return tkBrief(text);
@@ -2798,8 +2804,8 @@ span.num,b.num{white-space:nowrap}
       crec.onend=function(){ cOn=false; tkUi(); if(got){ $('#tkIn').value=''; tkRun(got,true); } else tkShow('','<p>'+(err==='not-allowed'||err==='service-not-allowed'||err==='audio-capture'?TK_KEYB:'לא שמעתי. אפשר לנסות שוב, או לכתוב.')+'</p>'); };
       crec.start(); cOn=true; tkUi();
     }catch(e){ cOn=false; tkUi(); tkShow('','<p>'+TK_KEYB+'</p>'); } }
-  $('#tkPlay').addEventListener('click',function(){ if(speaking){ hush(); return; } tkBrief(''); });
-  $('#tkMic').addEventListener('click',tkListen);
+  $('#tkPlay').addEventListener('click',function(){ openVoice(); if(speaking){ hush(); return; } tkBrief(''); });
+  $('#tkMic').addEventListener('click',function(){ openVoice(); tkListen(); });
   $('#tkForm').addEventListener('submit',function(e){ e.preventDefault(); var v=$('#tkIn').value; $('#tkIn').value=''; tkRun(v,false); });
   $('#tkEx').addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('[data-say]'); if(b) tkRun(b.dataset.say,false); });
   /* ---- wave 4 · bringing customers into the showroom: the visits diary that fills the quiet hours, the building price,
