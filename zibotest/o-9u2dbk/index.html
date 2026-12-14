@@ -322,7 +322,9 @@ span.num,b.num{white-space:nowrap}
 .tk-b.tkm{background:var(--brass);color:var(--night)}
 .tk-b.on{background:var(--light);color:var(--night);animation:vpulse 1.4s ease-out infinite}
 @media (prefers-reduced-motion:reduce){.tk-b.on{animation:none;outline:3px solid var(--light);outline-offset:3px}}
-.tk-out{display:grid;gap:10px;border-radius:12px;background:rgba(0,0,0,.28);padding:12px}
+.tk-out{position:relative;display:grid;gap:10px;border-radius:12px;background:rgba(0,0,0,.28);padding:12px;padding-inline-end:52px}
+.tk-x{position:absolute;top:6px;inset-inline-end:6px;width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:var(--mist);font:300 26px/1 var(--he);cursor:pointer}
+.tk-x:hover{color:var(--stone)}
 .tk-heard{color:var(--mist);font-size:14px}
 .tk-ans{display:grid;gap:6px;font-size:16px;line-height:1.5}
 .tk-ans b{font-weight:500;color:var(--light)}
@@ -2379,6 +2381,7 @@ span.num,b.num{white-space:nowrap}
     toast(to==='won'?'משפחת '+x.fam+': נסגר. הם מחכים עכשיו ב״אחרי שסגרו״.':to==='lost'?'משפחת '+x.fam+': ירד.':'משפחת '+x.fam+' חזרו לרשימת המחכים.',function(){ var h2=hLoad(); h2.forEach(function(y){ if(y.id!==id) return; ['st','sa','amt'].forEach(function(q){ if(was[q]===undefined) delete y[q]; else y[q]=was[q]; }); }); hSave(h2); render(); }); }
   document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('[data-act]'); if(!b||b.tagName==='INPUT') return; var act=b.dataset.act, kb=e.detail===0;
     if(act==='tab'){ setTab(b.dataset.v); try{ $('.bsnav').scrollIntoView({behavior:'smooth',block:'start'}); }catch(x3){} return; }
+    if(act==='tkclose'){ pend=null; var tko=$('#tkOut'); tko.hidden=true; tko.innerHTML=''; try{ $('#tkIn').focus({preventScroll:true}); }catch(x4){} return; }
     if(act==='tkyes'){ tkApply(); return; }
     if(act==='tkno'){ var ph=pend; pend=null; tkShow(ph?ph.heard:'','<p>בסדר, לא שיניתי כלום.</p>'); return; }
     if(act==='tkdate'){ if(pend){ var dd=new Date(day0(Date.now())+12*3600e3); dd.setDate(dd.getDate()+(+b.dataset.v||1)); pend.when=dd.getTime(); pend.spoken=false; tkConfirm(); } return; }
@@ -2500,7 +2503,7 @@ span.num,b.num{white-space:nowrap}
      room at a time, chosen from the menu: nothing depends on scrolling the page */
   var pushed=false, mainY=0, TABS=['board','grow','back','after','all'], tab=dkG('vq_tab'); if(TABS.indexOf(tab)<0) tab='board';
   function inBehind(){ return !$('#behind').hidden; }
-  function setTab(t,focus){ tab=t; dkS('vq_tab',t);
+  function setTab(t,focus){ tab=t; dkS('vq_tab',t); var tko=$('#tkOut'); if(tko&&!pend){ tko.hidden=true; tko.innerHTML=''; }
     TABS.forEach(function(k){ var sec=document.getElementById(k), b=document.querySelector('.bsnav [data-go="'+k+'"]'); if(sec) sec.hidden=k!==t; if(b){ b.setAttribute('aria-selected',String(k===t)); b.tabIndex=k===t?0:-1; } });
     if(focus){ var nb=document.querySelector('.bsnav [data-go="'+t+'"]'); if(nb) try{ nb.focus({preventScroll:true}); }catch(e){} } }
   function show(where){ var want=where==='behind'; if(want===inBehind()) return; var c=$('#curtain'), still=false; try{ still=window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
@@ -2672,7 +2675,7 @@ span.num,b.num{white-space:nowrap}
     (function next(){ if(!speaking) return; if(i>=list.length){ speaking=false; tkUi(); return; }
       try{ curU=new SpeechSynthesisUtterance(list[i++]); curU.lang='he-IL'; if(heVoice) curU.voice=heVoice; curU.rate=1; curU.onend=next; curU.onerror=function(){ speaking=false; tkUi(); }; synth.speak(curU); }catch(e){ speaking=false; tkUi(); } })();
     return true; }
-  function tkShow(heard,html,extra){ var o=$('#tkOut'); o.hidden=false; o.innerHTML=(heard?'<p class="tk-heard">״'+esc(heard)+'״</p>':'')+'<div class="tk-ans">'+html+'</div>'+(extra||''); try{ o.scrollIntoView({behavior:'smooth',block:'nearest'}); }catch(e){} }
+  function tkShow(heard,html,extra){ var o=$('#tkOut'); o.hidden=false; o.innerHTML='<button type="button" class="tk-x" data-act="tkclose" aria-label="לסגור את התשובה">×</button>'+(heard?'<p class="tk-heard">״'+esc(heard)+'״</p>':'')+'<div class="tk-ans">'+html+'</div>'+(extra||''); try{ o.scrollIntoView({behavior:'smooth',block:'nearest'}); }catch(e){} }
   function strip(t){ return String(t).replace(/<[^>]+>/g,''); }
 
   function greet(){ var h=new Date().getHours(); return h>=5&&h<12?'בוקר טוב':h>=12&&h<17?'צהריים טובים':'ערב טוב'; }
@@ -2737,6 +2740,8 @@ span.num,b.num{white-space:nowrap}
       if(/כמה/.test(s)&&/הצעות|יצאו|שלחנו|הוצאנו/.test(s)) return {k:'sent',per:per||'w'};
       if(/מי מחכה|למי (להתקשר|לתזכר|לחזור)|מה יש (לי |לנו )?היום|מה עושים היום|מה על הפרק|משימות|מה היום/.test(s)) return {k:'today'};
       if(fams.length) return {k:'who',f:fams};
+      if(/מה היה|מה קורה|מה המצב|מה נשמע|איך הולך|איך אנחנו|איך היה|תסכם|תסכמי|סכם|מצב העסק|מה חדש/.test(s)) return per&&per!=='d'?{k:'closed',per:per}:{k:'brief'};
+      if(per) return {k:'closed',per:per};
       return {k:'none'};
     }
     if(/ (ירד|ירדו|ירדה) |לא רלוונטי|ביטל|ויתרו|ויתר |לא סוגרים|לא מעוניינ|הלכו ל/.test(s)) return {k:'lost',f:fams};
@@ -2763,7 +2768,7 @@ span.num,b.num{white-space:nowrap}
     tkShow(p.heard,'<p>'+t+'</p>'); if(p.spoken) say(strip(t)); }
   function tkRun(text,spoken){ hush(); pend=null; text=String(text||'').trim(); if(!text) return; var h=hLoad(), r=tkParse(text,h), P;
     function ans(t,extra){ tkShow(text,'<p>'+t+'</p>',extra); if(spoken) say(strip(t)); }
-    if(r.k==='none') return ans('לא הבנתי. אפשר לנסות שוב, או לפתוח את ״מה אפשר להגיד״.');
+    if(r.k==='none'){ $('#tkHelp').open=true; return ans('לא הבנתי. אפשר לנסות במילים אחרות, או לגעת באחת השאלות כאן למטה.'); }
     if(r.k==='help'){ $('#tkHelp').open=true; return ans('הדוגמאות כאן למטה.'); }
     if(r.k==='brief') return tkBrief(text);
     if(r.k==='won'||r.k==='lost'||r.k==='cb'){ var L=r.f.filter(function(x){ return stOf(x)==='open'; }).sort(function(a,b){ return (b.ts||0)-(a.ts||0); });
