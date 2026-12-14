@@ -400,7 +400,18 @@
     retry: function () { location.reload(); }, signOutOnly: function () { return cloud.signOut(); }, get cloud() { return cloud; } };
 
   /* ---------- start ---------- */
+  /* "open": the new room and its look, with no sign-in and no cloud: a plain link, each phone keeps its own memory, as before (Ziv, 14.12.2026) */
+  var OPEN = !!(CLOUD && CLOUD.kind === 'open');
+  function openBoot() {
+    me = API.me = { uid: '', role: 'owner', name: '', sid: '', n: 1, user: '', open: true };
+    Z.tag = '';
+    document.documentElement.classList.add('zs-on', 'zs-owner', 'zs-open');
+    runRoom();
+    S.booted = true;
+    if (UI().boot) UI().boot({ me: me, api: Z.api || null });
+  }
   function start() {
+    if (OPEN && SLUG) { openBoot(); return; }
     if (!CLOUD || !SLUG) { runRoom(); if (UI().plain) UI().plain(); return; }
     var G = UI().gate || {};
     G.open && G.open(); G.step && G.step('wait', 'פותחים את החדר…');
@@ -412,6 +423,6 @@
       });
     }).catch(function () { G.step && G.step('no', 'לא הצלחנו לפתוח את החדר. בודקים את החיבור לאינטרנט ומנסים שוב.', true); });
   }
-  if (CLOUD && SLUG) document.documentElement.classList.add('zs-gated');
+  if (CLOUD && SLUG && !OPEN) document.documentElement.classList.add('zs-gated');
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
