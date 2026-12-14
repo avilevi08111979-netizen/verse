@@ -309,6 +309,7 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
 #hmxWa{min-height:54px;padding:8px 18px;text-align:center;line-height:1.25}
 </style>
 <link rel="stylesheet" href="zlook.css?v=a0dabfedbe">
+<script src="short.js?v=1611966a45" defer></script>
 </head>
 <body>
 
@@ -996,7 +997,7 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
     var waiting=!!shortFromLink()&&!/[#&]q=/.test(location.hash||'');
     document.body.classList.toggle('wait',waiting); if(lnk) lnk.hidden=true;
     fromLink().then(function(d){
-      if(d){ D=d; render(); askDraw(); document.body.classList.remove('wait'); tell(d); }
+      if(d){ D=d; render(); askDraw(); document.body.classList.remove('wait'); tell(d); shareSet(); }
       else if(waiting&&lnk){ lnk.hidden=false; }
     });
   }
@@ -1122,9 +1123,9 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
     else if(wasPlaying){ wasPlaying=false; tryPlay(); }
   });
 
-  share.addEventListener('click',function(){
-    try{ share.href='https://wa.me/?text='+encodeURIComponent('תראו מה קיבלנו מחדר בדיקה, הבית שלנו בסרט: '+pageLink(String(location.hash||'').replace(/^#/,''))); }catch(e){}
-  });
+  /* the share button is ready before the tap, so the short-link guard can shorten it in time (Ziv's rule: only short links) */
+  function shareSet(){ try{ share.href='https://wa.me/?text='+encodeURIComponent('תראו מה קיבלנו מחדר בדיקה, הבית שלנו בסרט: '+pageLink(String(location.hash||'').replace(/^#/,''))); }catch(e){} }
+  shareSet(); window.addEventListener('hashchange',shareSet); setTimeout(shareSet,1500);
 
   document.body.style.overflow='hidden';
 })();

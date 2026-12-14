@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="sys/zsys.css?v=7b2541b349">
 <script src="sys/zui.js?v=1b0c9d5584"></script>
 <script src="sys/zsys.js?v=851656742c"></script>
+<script src="sys/zshort.js?v=1611966a45"></script>
 <script>
 /* Inside Claude this one address serves the owners' room and every customer's page. A link that carries a customer's film
    (#x-…) or gift (#y-…) goes straight on to that page, and never shows the room. The page's own inner address rides in the
@@ -2183,7 +2184,7 @@ span.num,b.num{white-space:nowrap}
     var hmS=items.length?hmState():''; if(hmS&&hmS.indexOf('1')>=0&&$('#hmShow').checked) D.hm=hmS;
     $('#go').disabled=true;
     var code=await encode(D), sid=await saveShort(code);
-    var full=sid?BASE+'#i='+sid:custLink(code), link=(await tinyLink(full))||full;
+    var full=sid?BASE+'#i='+sid:custLink(code), link=(window.ZShort?await ZShort.shorten(full):await tinyLink(full))||full;   /* Ziv's rule: the guard shortens again before anything is sent */
     $('#go').disabled=false;
     var total=D.total||calc();
     /* one tiny link at the end, under the business's picture: the gift waits inside the customer's page */
@@ -2198,6 +2199,7 @@ span.num,b.num{white-space:nowrap}
         +(D.pv?'\n'+(D.pv.disc?'הנחה '+money2(D.pv.disc)+' · ':'')+'לפני מע״מ '+money2(D.pv.before)+' · מע״מ '+D.pv.vp+'% '+money2(D.pv.vat):'')
         +'\n*סה״כ לתשלום '+money2(total)+'*'+(D.pv?'':' (כולל מע״מ)')+(D.gift?'\n\nויש לכם גם מתנה מאיתנו 🎁 '+D.gift:''); }
     $('#msg').textContent=msg; $('#link').textContent=link; $('#open').href=link;
+    if(window.ZShort&&link) ZShort.shorten(link).then(function(u){ if(u&&u!==link){ $('#link').textContent=u; $('#msg').textContent=$('#msg').textContent.split(link).join(u); } });   /* the film's address too: only short */
     /* inside Claude the customer's page opens on this same screen, with a way back; a link sent from here would only reach
        the room, because Claude's address cannot carry a whole quote. So here the film is shown, not sent */
     if(SHARE){ var op=$('#open'); op.href=insideLink(code); op.removeAttribute('target'); op.textContent='להציג את הסרט וההצעה';
@@ -2213,7 +2215,7 @@ span.num,b.num{white-space:nowrap}
       if(visCur){ e0.vis=visCur.id; e0.vsrc=visCur.src||'lead'; if(visCur.pro&&!e0.pro) e0.pro=visCur.pro; var VV=vLoad(); VV.forEach(function(v){ if(v.id===visCur.id){ v.st='came'; v.qid=e0.id; } }); vSave(VV); visCur=null; } if(D.work) e0.work=D.work; e0.items=items.map(slim); if(hmS) e0.hm=hmS; if(D.lw) e0.lwo=1; pxLearn(items,true); h.unshift(e0); hSave(h.slice(0,300)); }catch(x){}
     render();
   });
-  $('#copy').addEventListener('click',function(){ var t=$('#link').textContent, b=$('#copy'); try{ navigator.clipboard.writeText(t).then(function(){ b.textContent='הועתק'; setTimeout(function(){ b.textContent='להעתיק קישור'; },1500); }); }catch(e){} });
+  $('#copy').addEventListener('click',function(){ var t0=$('#link').textContent, b=$('#copy'); (window.ZShort?ZShort.shorten(t0):Promise.resolve(t0)).then(function(t){ if(!t){ b.textContent='הקישור המקוצר עוד לא מוכן, לנסות שוב'; return; } $('#link').textContent=t; try{ navigator.clipboard.writeText(t).then(function(){ b.textContent='הועתק'; setTimeout(function(){ b.textContent='להעתיק קישור'; },1500); }); }catch(e){} }); });
   /* ---- 5 · the owner's desk. Everything stays on this phone, in the same list as before: the money of the week and the
      month, the month's goal, who has not come back yet, what closed and for how much, and what to send after closing ---- */
   var DAY=864e5, VALID=14, MAXN=3, per='m', editGoal=false, undo=null, toastT=0, SHOW={hist:false,back:false,after:false};

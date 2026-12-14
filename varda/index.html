@@ -306,6 +306,7 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
 #hmxWa{min-height:54px;padding:8px 18px;text-align:center;line-height:1.25}
 </style>
 <link rel="stylesheet" href="zlook.css?v=c99d410351">
+<script src="short.js?v=1611966a45" defer></script>
 </head>
 <body>
 
@@ -956,7 +957,7 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
     var waiting=!!shortFromLink()&&!/[#&]q=/.test(location.hash||'');
     document.body.classList.toggle('wait',waiting); if(lnk) lnk.hidden=true;
     fromLink().then(function(d){
-      if(d){ D=d; render(); document.body.classList.remove('wait'); tell(d); }
+      if(d){ D=d; render(); document.body.classList.remove('wait'); tell(d); shareSet(); }
       else if(waiting&&lnk){ lnk.hidden=false; }
     });
   }
@@ -1080,9 +1081,8 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
     else if(wasPlaying){ wasPlaying=false; tryPlay(); }
   });
 
-  share.addEventListener('click',function(){
-    try{ share.href='https://wa.me/?text='+encodeURIComponent('תראו מה קיבלנו מאקספו קרמיקה, הבית שלנו בסרט: '+pageLink(String(location.hash||'').replace(/^#/,''))); }catch(e){}
-  });
+  function shareSet(){ try{ share.href='https://wa.me/?text='+encodeURIComponent('תראו מה קיבלנו מאקספו קרמיקה, הבית שלנו בסרט: '+pageLink(String(location.hash||'').replace(/^#/,''))); }catch(e){} }
+  shareSet(); window.addEventListener('hashchange',shareSet); setTimeout(shareSet,1500);
 
   document.body.style.overflow='hidden';
 })();

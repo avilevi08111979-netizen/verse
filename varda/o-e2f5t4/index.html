@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="sys/zsys.css?v=9cda9c1760">
 <script src="sys/zui.js?v=f781bc4ade"></script>
 <script src="sys/zsys.js?v=851656742c"></script>
+<script src="sys/zshort.js?v=1611966a45"></script>
 <script>
 /* Inside Claude this one address serves the owners' room and every customer's page. A link that carries a customer's film
    (#x-…) or gift (#y-…) goes straight on to that page, and never shows the room. The page's own inner address rides in the
@@ -2181,7 +2182,7 @@ span.num,b.num{white-space:nowrap}
     var hmS=items.length?hmState():''; if(hmS&&hmS.indexOf('1')>=0&&$('#hmShow').checked) D.hm=hmS;
     $('#go').disabled=true;
     var code=await encode(D), sid=await saveShort(code);
-    var full=sid?BASE+'#i='+sid:custLink(code), link=(await tinyLink(full))||full;
+    var full=sid?BASE+'#i='+sid:custLink(code), link=(window.ZShort?await ZShort.shorten(full):await tinyLink(full))||full;   /* Ziv's rule: only a short link goes out */
     $('#go').disabled=false;
     var total=D.total||calc();
     /* one tiny link at the end, under the business's picture: the gift waits inside the customer's page */
