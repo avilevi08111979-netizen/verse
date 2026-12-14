@@ -493,3 +493,15 @@ html.zs-on #lrBox .tops{margin-top:10px}
 html.zs-on #back .qs>.q:last-child{border-bottom:0}
 @media (min-width:1180px){html.zs-on #behind .qs>.q>.st{align-self:start}}
 @media (max-width:1179px){.ztb{transition:transform .4s var(--ze),opacity .3s}.ztb.away{transform:translateY(calc(100% + 40px));opacity:0;pointer-events:none}}
+/* right now on the page */
+html.zs-on .zdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;margin-inline-end:7px;vertical-align:1px;animation:zblink 1.4s ease-in-out infinite}
+@keyframes zblink{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){html.zs-on .zdot{animation:none}}
+html.zs-on .chip.zsaid{background:var(--zi);color:#fff}
+html.zs-on .zlive{margin:0 0 30px;padding:clamp(18px,2.4vw,28px) clamp(18px,2.6vw,32px);border-radius:26px;background:var(--zi);color:#fff;display:grid;gap:4px;box-shadow:0 30px 60px -34px rgba(16,24,32,.8)}
+html.zs-on .zlive-h{color:var(--za);font-size:15px;margin-bottom:6px}
+html.zs-on .zlive-r{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;padding:12px 0;border-top:1px solid rgba(255,255,255,.14)}
+html.zs-on .zlive-r b{display:block;font-weight:300;font-size:clamp(1.2rem,1.6vw,1.5rem);line-height:1.25}
+html.zs-on .zlive-r small{display:block;color:rgba(255,255,255,.68);font-size:14px;margin-top:3px}
+html.zs-on .zlive-r .num{font-family:var(--zd);letter-spacing:-.02em}
+html.zs-on .zlive .btn.zcall{min-height:46px;padding:0 22px}
