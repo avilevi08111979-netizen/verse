@@ -505,3 +505,18 @@ html.zs-on .zlive-r b{display:block;font-weight:300;font-size:clamp(1.2rem,1.6vw
 html.zs-on .zlive-r small{display:block;color:rgba(255,255,255,.68);font-size:14px;margin-top:3px}
 html.zs-on .zlive-r .num{font-family:var(--zd);letter-spacing:-.02em}
 html.zs-on .zlive .btn.zcall{min-height:46px;padding:0 22px}
+/* weekly summary */
+html.zs-on #week{margin-top:28px}
+html.zs-on #week.fresh{margin:4px 0 32px;padding-bottom:28px;border-bottom:2px solid var(--zi)}
+html.zs-on .wkh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+html.zs-on .wkh h3{margin:0}
+html.zs-on .wkf{display:grid;gap:10px;margin:26px 0 6px}
+html.zs-on .wkr{display:grid;grid-template-columns:minmax(96px,8.5em) 1fr 3em;align-items:center;gap:12px}
+html.zs-on .wkl{font-size:14.5px;color:var(--zi)}
+html.zs-on .wkb{height:12px;background:rgba(16,24,32,.07);border-radius:6px;overflow:hidden}
+html.zs-on .wkb i{display:block;height:100%;background:var(--zi);border-radius:6px}
+html.zs-on .wkr:last-child .wkb i{background:var(--za)}
+html.zs-on .wkn{text-align:end;font-size:15px;color:var(--zi)}
+html.zs-on .wkfall{margin:18px 0 0;font-size:16px;line-height:1.55;color:var(--zi);font-weight:500;max-width:62ch}
+html.zs-on .wkm{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:14px;color:var(--zm)}
+html.zs-on .wkcall{margin:14px 0 18px;font-size:15px;line-height:1.55;color:var(--zi)}

@@ -7,7 +7,7 @@
 <title>חדר בדיקה · חדר הבעלים</title>
 <meta name="claude:search" content="חדר הבעלים של אולם תצוגה: נכנסים עם שם משתמש וסיסמה בסטודיו לבן עם כדור תלת־ממדי שבנוי מאריחים. בפנים רואים מה החדר הביא החודש, את מד היעד ומה קורה עכשיו, מכינים הצעת מחיר שהופכת לסרט אישי, ועוקבים אחרי הלקוחות.">
 <script>window.ZROOM={slug:"zibotest",biz:"חדר בדיקה",cloud:{"apiKey": "AIzaSyDqDXtVSaYLbJNtNIsnsH8XQH1hJSebHk0", "authDomain": "fx45381q.firebaseapp.com", "projectId": "fx45381q", "appId": "1:1034793272385:web:16bff030b3c0e35ea0f2c0"}};</script>
-<link rel="stylesheet" href="sys/zsys.css?v=7b2541b349">
+<link rel="stylesheet" href="sys/zsys.css?v=5a32f42a75">
 <script src="sys/zui.js?v=1b0c9d5584"></script>
 <script src="sys/zsys.js?v=851656742c"></script>
 <script src="sys/zshort.js?v=1611966a45"></script>
@@ -599,6 +599,12 @@ span.num,b.num{white-space:nowrap}
       <div class="grid2"><label>שם<input id="o1n" maxlength="20" autocomplete="off" placeholder="בעלים ראשון"></label><label>וואטסאפ<input id="o1p" inputmode="tel" autocomplete="off" placeholder="05X-XXXXXXX"></label></div>
       <div class="grid2"><label>שם<input id="o2n" maxlength="20" autocomplete="off" placeholder="בעלים שני"></label><label>וואטסאפ<input id="o2p" inputmode="tel" autocomplete="off" placeholder="05X-XXXXXXX"></label></div>
       <div class="grid2" id="dayBtns"></div>
+    </div>
+    <div class="gl wk" id="week">
+      <div class="wkh"><h3 id="wkh">סיכום השבוע</h3><span class="chip hot" id="wkNew" hidden>חדש היום</span></div>
+      <p class="hint" id="wkSub"></p>
+      <div id="weekIn"></div>
+      <div class="grid2" id="weekBtns"></div>
     </div>
   </section>
 
@@ -2426,7 +2432,7 @@ span.num,b.num{white-space:nowrap}
     [].forEach.call(document.querySelectorAll('[data-act="per"]'),function(b){ b.setAttribute('aria-pressed',String(b.dataset.v===per)); });
     $('#boardIn').innerHTML=boardHtml(h)+topHtml(h); $('#goal').innerHTML=goalHtml(h); $('#compIn').innerHTML=compHtml(h);
     var dt=dayText(h), ow=[1,2].map(function(i){ return {n:dkG('o'+i+'_n').trim(),p:dkG('o'+i+'_p').replace(/\D/g,'')}; }).filter(function(o){ return o.p.length>=9; });
-    $('#dayBtns').className=ow.length>1?'grid2':'grid'; $('#dayBtns').innerHTML=ow.length?ow.map(function(o){ return '<a class="btn wa" href="'+esc(wa(o.p,dt))+'" target="_blank" rel="noopener">לשלוח ל'+esc(o.n||'בעלים')+'</a>'; }).join(''):'<a class="btn wa" href="'+esc(wa('',dt))+'" target="_blank" rel="noopener">לשלוח את סיכום היום</a>'; var wbl=wbList(h);
+    weekDraw(h,ow); $('#dayBtns').className=ow.length>1?'grid2':'grid'; $('#dayBtns').innerHTML=ow.length?ow.map(function(o){ return '<a class="btn wa" href="'+esc(wa(o.p,dt))+'" target="_blank" rel="noopener">לשלוח ל'+esc(o.n||'בעלים')+'</a>'; }).join(''):'<a class="btn wa" href="'+esc(wa('',dt))+'" target="_blank" rel="noopener">לשלוח את סיכום היום</a>'; var wbl=wbList(h);
     $('#wbIn').innerHTML=wbl.length?wbl.slice(0,5).map(function(x){ return wbItem(x,h); }).join(''):'<p class="empty">כרגע אין. לקוח שסומן ״ירד״ יופיע כאן אחרי חודש וחצי.</p>'; bkSay();
     var op=h.filter(function(x){ return stOf(x)==='open'; }), key=function(x){ var L=leftOf(x); return L==null?1e9:L<0?5e8-L:L; };
     op.sort(function(a,b){ var ha=isHot(a), hb=isHot(b); if(ha!==hb) return ha?-1:1; if(ha) return b.ol-a.ol; var da=isDue(a), db=isDue(b); if(da!==db) return da?-1:1; return key(a)-key(b)||totOf(b)-totOf(a); });   /* the hot ones first, then the ones waiting today, then the soonest to run out */
@@ -2633,6 +2639,56 @@ span.num,b.num{white-space:nowrap}
     var tmr=vLoad().filter(function(v){ return v.st==='set'&&days(Date.now(),v.t)===1; }).sort(function(a,b){ return a.t-b.t; }); if(tmr.length) L.push('מחר באולם: '+tmr.map(function(v){ return famOf(v)+' ב־'+hm(v.t); }).join(', '));
     var wb=wbList(h); if(wb.length) L.push('שווה לנסות שוב: '+nOf(wb.length,'לקוח אחד שירד','שני לקוחות שירדו','לקוחות שירדו'));
     return L.join('\n'); }
+
+  /* the week that ended (Sunday to Saturday): what went out, what closed, and where the customers fall */
+  function wkRange(back){ var d=new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate()-d.getDay()-7*(back||0)); var e=d.getTime(); d.setDate(d.getDate()-7); return [d.getTime(),e]; }
+  function wkStat(h,R){ var inR=function(t){ return t&&t>=R[0]&&t<R[1]; }, evs=function(x){ return x.ev||[]; };
+    var sent=h.filter(function(x){ return inR(x.ts); });
+    var sawQ=sent.filter(function(x){ return stOf(x)==='won'||x.ask||evs(x).some(function(e){ return e.k==='quote'||e.k==='bid'||e.k==='shake'||e.k==='ask'; }); });
+    var seen=sent.filter(function(x){ return (+x.op||0)>0||evs(x).length||sawQ.indexOf(x)>=0; });
+    return {sent:sent,seen:seen,sawQ:sawQ,track:sent.some(function(x){ return evs(x).length; }),sw:sent.filter(function(x){ return stOf(x)==='won'; }),
+      won:h.filter(function(x){ return stOf(x)==='won'&&inR(x.sa||x.ts); }),lost:h.filter(function(x){ return stOf(x)==='lost'&&inR(x.sa); }),
+      asks:h.filter(function(x){ return x.ask&&inR(x.askT||x.ol); })}; }
+  function wkTop(a,f,L){ var c={},k,best='',n=0; a.forEach(function(x){ k=f(x); if(k&&L[k]) c[k]=(c[k]||0)+1; }); for(k in c) if(c[k]>n){ n=c[k]; best=k; } return n?{t:L[best],n:n}:null; }
+  function wkFall(A){ if(A.sent.length<3) return 'מעט מדי הצעות כדי לדעת איפה נופלים.';
+    var d1=A.sent.length-A.seen.length, d2=A.track?A.seen.length-A.sawQ.length:0, d3=A.sawQ.filter(function(x){ return stOf(x)==='lost'; }).length, m=Math.max(d1,d2,d3);
+    if(!m) return 'אף לקוח לא נפל בדרך. כל מי שקיבל הצעה פתח אותה.';
+    if(m===d1) return 'הכי הרבה נופלים עוד לפני שפותחים את הקישור ('+d1+' מתוך '+A.sent.length+'). שווה להתקשר ביום שההצעה יוצאת ולוודא שהיא הגיעה.';
+    if(m===d2) return 'הכי הרבה פותחים את הסרט ולא מגיעים למחיר ('+d2+'). שווה להתקשר למי שצפה ולהציג את ההצעה בטלפון.';
+    return 'הכי הרבה רואים את המחיר ויורדים ('+d3+'). כאן שיחה אישית שווה הכי הרבה, לפני שהם הולכים למתחרה.'; }
+  function wkCall(h){ return h.filter(function(x){ return stOf(x)==='open'&&valid(x); }).sort(function(a,b){ var ha=isHot(a), hb=isHot(b); if(ha!==hb) return ha?-1:1; return totOf(b)-totOf(a); }).slice(0,3); }
+  function wkDelta(d,had){ return !had?'':d>0?'עלייה של '+money(d)+' מהשבוע שלפני':d<0?'ירידה של '+money(-d)+' מהשבוע שלפני':'כמו השבוע שלפני'; }
+  function weekHtml(h){ var R=wkRange(0), A=wkStat(h,R), B=wkStat(h,wkRange(1));
+    $('#wkSub').textContent='השבוע שעבר, '+dShow(R[0])+' עד '+dShow(R[1]-1)+'. מה יצא, מה נסגר, ואיפה הלקוחות נופלים.';
+    if(!A.sent.length&&!A.won.length&&!A.lost.length) return '<p class="empty">בשבוע שעבר לא יצאו הצעות. כשיוצאות, כאן רואים כל יום ראשון מה קרה בשבוע.</p>';
+    var sS=sum(A.sent,totOf), wS=sum(A.won,amtOf), bS=sum(B.sent,totOf), bW=sum(B.won,amtOf), op=h.filter(function(x){ return stOf(x)==='open'&&valid(x); });
+    var steps=[['יצאו',A.sent],['פתחו את הקישור',A.seen]].concat(A.track?[['ראו את המחיר',A.sawQ]]:[]).concat([['סגרו',A.sw]]), N=A.sent.length||1;
+    var lr=wkTop(A.lost,function(x){ return x.lr; },LR), ak=wkTop(A.asks,function(x){ return x.ask; },ASKL), cl=wkCall(h);
+    return '<div class="big"><span class="k">נסגר בשבוע שעבר</span><span class="v num">'+money(wS)+'</span><span class="s">'+(A.won.length?dealsN(A.won.length):'לא נסגרו עסקאות')+(B.sent.length||B.won.length?' · '+wkDelta(wS-bW,true):'')+'</span></div>'
+      +'<div class="tiles">'
+      +'<div class="tile"><span class="k">יצאו</span><span class="v num">'+money(sS)+'</span><span class="s">'+(A.sent.length?quotesN(A.sent.length):'אין הצעות')+'</span></div>'
+      +'<div class="tile"><span class="k">אחוז סגירה</span><span class="v num">'+(A.sent.length?Math.round(A.sw.length/A.sent.length*100):0)+'%</span><span class="s">מההצעות של השבוע, עד עכשיו</span></div>'
+      +'<div class="tile"><span class="k">ירדו</span><span class="v num">'+money(sum(A.lost,totOf))+'</span><span class="s">'+(A.lost.length?quotesN(A.lost.length):'אף אחת')+'</span></div>'
+      +'<div class="tile"><span class="k">מחכים עכשיו</span><span class="v num">'+money(sum(op,totOf))+'</span><span class="s">'+(op.length?quotesN(op.length):'אין פתוחות')+'</span></div>'
+      +'</div>'
+      +(A.sent.length?'<div class="wkf" role="list" aria-label="הדרך של ההצעות מהשבוע">'+steps.map(function(s){ var n=s[1].length; return '<div class="wkr" role="listitem"><span class="wkl">'+s[0]+'</span><span class="wkb" aria-hidden="true"><i style="width:'+Math.max(n?3:0,Math.round(n/N*100))+'%"></i></span><span class="wkn num">'+n+'</span></div>'; }).join('')+'</div>':'')
+      +'<p class="wkfall">'+esc(wkFall(A))+'</p>'
+      +(lr||ak?'<div class="m wkm">'+(lr?'<span>למה ירדו: '+lr.t+' ('+lr.n+')</span>':'')+(ak?'<span>מה עוצר אותם: '+ak.t+' ('+ak.n+')</span>':'')+'</div>':'')
+      +(cl.length?'<p class="wkcall"><b>השבוע להתקשר:</b> '+cl.map(function(x){ return 'משפחת '+esc(x.fam)+' ('+money(totOf(x))+')'; }).join(', ')+'</p>':''); }
+  function weekText(h){ var R=wkRange(0), A=wkStat(h,R), B=wkStat(h,wkRange(1)), op=h.filter(function(x){ return stOf(x)==='open'&&valid(x); });
+    var sS=sum(A.sent,totOf), wS=sum(A.won,amtOf), had=B.sent.length||B.won.length, d1=wkDelta(sS-sum(B.sent,totOf),had), d2=wkDelta(wS-sum(B.won,amtOf),had);
+    var L=['*סיכום השבוע בחדר בדיקה · '+dShow(R[0])+' עד '+dShow(R[1]-1)+'*','יצאו: '+(A.sent.length?quotesN(A.sent.length)+', '+money(sS)+(d1?' ('+d1+')':''):'אין הצעות'),'נסגרו: '+(A.won.length?dealsN(A.won.length)+', '+money(wS)+(d2?' ('+d2+')':''):'אין עסקאות')];
+    if(A.sent.length) L.push('אחוז סגירה מההצעות של השבוע: '+Math.round(A.sw.length/A.sent.length*100)+'%');
+    var lr=wkTop(A.lost,function(x){ return x.lr; },LR), ak=wkTop(A.asks,function(x){ return x.ask; },ASKL), cl=wkCall(h);
+    if(A.lost.length) L.push('ירדו: '+quotesN(A.lost.length)+(lr?', בעיקר בגלל '+lr.t:''));
+    L.push('איפה נופלים: '+wkFall(A)); if(ak) L.push('מה עוצר אותם: '+ak.t);
+    if(op.length) L.push('מחכים עכשיו: '+quotesN(op.length)+', '+money(sum(op,totOf)));
+    if(cl.length) L.push('השבוע להתקשר: '+cl.map(function(x){ return 'משפחת '+x.fam; }).join(', '));
+    return L.join('\n'); }
+  function weekDraw(h,ow){ var wt=weekText(h), sun=new Date().getDay()===0, wk=$('#week'), bd=$('#board');
+    $('#weekIn').innerHTML=weekHtml(h); $('#wkNew').hidden=!sun; wk.classList.toggle('fresh',sun);
+    if(sun&&wk.previousElementSibling!==bd.querySelector('.bhead')) bd.insertBefore(wk,$('#boardIn')); else if(!sun&&wk.previousElementSibling!==$('#day')) $('#day').after(wk);
+    var R=wkRange(0), A=wkStat(h,R); if(!A.sent.length&&!A.won.length&&!A.lost.length){ $('#weekBtns').innerHTML=''; return; } $('#weekBtns').className=ow.length>1?'grid2':'grid'; $('#weekBtns').innerHTML=ow.length?ow.map(function(o){ return '<a class="btn wa" href="'+esc(wa(o.p,wt))+'" target="_blank" rel="noopener">לשלוח ל'+esc(o.n||'בעלים')+'</a>'; }).join(''):'<a class="btn wa" href="'+esc(wa('',wt))+'" target="_blank" rel="noopener">לשלוח את סיכום השבוע</a>'; }
 
   /* backup: one file with every quote and every setting of this business, to keep or to open on another phone */
   function bkSay(){ var t=+dkG('vq_bk')||0; $('#bkSay').textContent=t?'גיבוי אחרון: '+ago(t)+'.':(hLoad().length?'עוד לא נשמר גיבוי מהטלפון הזה.':''); }
