@@ -43,7 +43,7 @@
   function rnd(n, abc) { abc = abc || 'abcdefghjkmnpqrstuvwxyz23456789'; var a = new Uint8Array(n), s = ''; crypto.getRandomValues(a); for (var i = 0; i < n; i++) s += abc.charAt(a[i] % abc.length); return s; }
   function docId(id) { return encodeURIComponent(String(id)).replace(/\./g, '%2E'); }
   function idOf(d) { try { return decodeURIComponent(d); } catch (e) { return d; } }
-  function err(code) { var e = new Error(code); e.code = code; return e; }
+  function err(code, raw) { var e = new Error(code); e.code = code; if (raw) e.raw = String(raw).slice(0, 80); return e; }
   function codeOf(e) { return String((e && (e.code || e.message)) || e || ''); }
   function netErr(c) { return /network|unavailable|offline|Failed to fetch|fetch/i.test(c); }
   function sid() { return me && me.sid || ''; }
@@ -317,7 +317,7 @@
     var k = ukey(u);
     return cloud.get(BASE + 'login/' + k).then(function (m) {
       if (m && m.email) return m.email;
-      return cloud.get('zibo/login/' + k).then(function (a) { return a && a.email; });
+      return cloud.get('zlogin/' + k).then(function (a) { return a && a.email; });
     }).then(function (email) {
       if (!email) throw err('no-user');
       return cloud.signIn(email, p);
@@ -330,11 +330,11 @@
   function setupAdmin(name, user, pass) {
     user = normName(user);
     var email = 'ziv-' + rnd(10) + '@admin.' + MAILDOM;
-    return cloud.get('zibo/login/' + ukey(user)).then(function (x) { if (x) throw err('taken'); return cloud.createUser(email, pass); })
+    return cloud.get('zlogin/' + ukey(user)).then(function (x) { if (x) throw err('taken'); return cloud.createUser(email, pass); })
       .then(function () { return cloud.signIn(email, pass); })
       .then(function (u) { return cloud.batch([{ path: 'admins/' + u.uid, data: { name: name, user: user, t: '__now' } }, { path: 'zibo/config', data: { admin: u.uid, t: '__now' } }]); })
-      .then(function () { return cloud.set('zibo/login/' + ukey(user), { email: email, t: '__now' }, false); })
-      .catch(function (e) { Promise.resolve(cloud.signOut()).catch(function () {}); var c = codeOf(e); throw err(/permission/i.test(c) || c === 'taken' ? 'done' : netErr(c) ? 'net' : 'other'); });
+      .then(function () { return cloud.set('zlogin/' + ukey(user), { email: email, t: '__now' }, false); })
+      .catch(function (e) { Promise.resolve(cloud.signOut()).catch(function () {}); var c = codeOf(e); throw err(/permission/i.test(c) || c === 'taken' ? 'done' : netErr(c) ? 'net' : 'other', c); });
   }
   function resolve(user) {
     return Promise.all([cloud.get('admins/' + user.uid), cloud.get(BASE + 'members/' + user.uid)]).then(function (r) {
@@ -377,7 +377,7 @@
     list: function () { return cloud.list(BASE + 'members').then(function (ds) { return ds.map(function (d) { var o = d.data; o.uid = d.id; return o; }).filter(function (m) { return !m.replacedBy; }).sort(function (a, b) { return (a.role === 'owner' ? 0 : 1) - (b.role === 'owner' ? 0 : 1) || (a.n || 0) - (b.n || 0); }); }); },
     create: function (o, all) {
       var user = normName(o.user), k = ukey(user), email = SLUG + '-' + rnd(10) + '@' + MAILDOM;
-      return Promise.all([cloud.get(BASE + 'login/' + k), cloud.get('zibo/login/' + k).catch(function () { return null; })]).then(function (r) { if (r[0] || r[1]) throw err('taken'); return cloud.createUser(email, o.pass); })
+      return Promise.all([cloud.get(BASE + 'login/' + k), cloud.get('zlogin/' + k).catch(function () { return null; })]).then(function (r) { if (r[0] || r[1]) throw err('taken'); return cloud.createUser(email, o.pass); })
         .then(function (uid) { var n = (all || []).reduce(function (a, m) { return Math.max(a, +m.n || 0); }, 0) + 1, s = 's' + rnd(8); S.names[s] = o.name;
           return cloud.set(BASE + 'members/' + uid, { name: o.name, user: user, role: o.role === 'owner' ? 'owner' : 'seller', sid: s, n: n, active: true, phone: o.phone || '', t: '__now', by: sid() }, false).then(function () { return cloud.set(BASE + 'login/' + k, { email: email, t: '__now' }, false); }); })
         .then(function () { return user; });

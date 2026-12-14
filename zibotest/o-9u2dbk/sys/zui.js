@@ -197,7 +197,7 @@
     if (p1.length < 10) return bad('הסיסמה קצרה מדי: לפחות 10 תווים, כי היא פותחת את כל החדרים.');
     if (p1 !== p2) return bad('שתי הסיסמאות לא זהות.');
     E.hidden = true; go.disabled = true;
-    SYS().setupAdmin(name, user, p1).then(function () { history.replaceState(null, '', location.pathname + location.search); location.reload(); }, function (e) { go.disabled = false; bad(e.code === 'done' ? 'המערכת כבר הוגדרה. נכנסים עם המשתמש של זיו.' : e.code === 'net' ? 'אין חיבור לאינטרנט.' : 'זה לא הצליח. מנסים שוב בעוד רגע.'); });
+    SYS().setupAdmin(name, user, p1).then(function () { history.replaceState(null, '', location.pathname + location.search); location.reload(); }, function (e) { go.disabled = false; bad(e.code === 'done' ? 'המערכת כבר הוגדרה. נכנסים עם המשתמש של זיו.' : e.code === 'net' ? 'אין חיבור לאינטרנט.' : 'זה לא הצליח. מנסים שוב בעוד רגע.' + (e.raw ? ' (' + e.raw.replace(/^Firebase(Error)?:?\s*/i, '').replace(/^auth\//, '') + ')' : '')); });
   }
 
   /* ---------- inside: the header ---------- */
