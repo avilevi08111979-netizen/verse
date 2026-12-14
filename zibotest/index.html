@@ -564,7 +564,7 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
       if(localStorage.getItem('zibotest:owner')==='1') return;
       var key=k+(val==null?'':':'+val); if(EVD[key]) return; EVD[key]=1;
       var big=k==='bid'||k==='shake'||k==='ask';
-      var title='משפחת '+D.fam+' · '+EVL[k]+(k==='bid'||k==='shake'?' '+money(val):'');
+      var title='משפחת '+D.fam+' · '+EVL[k];
       var tags=['zibo-ev','e-'+k].concat(D.no?['q-'+String(D.no).replace(/[^\w.-]/g,'')]:[]).concat(val!=null?['v-'+String(val).replace(/[^\w.-]/g,'')]:[]);
       fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic:BELL,title:title,message:D.no?'הצעה '+D.no:'ההצעה',tags:tags,priority:big?4:2}),mode:'no-cors',keepalive:true}).catch(function(){});
     }catch(e){}
@@ -751,7 +751,7 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
   function hsBidDo(){
     if(!hs||hs.mode!=='talk'||hsBusy) return;
     hsSetOffer(hsDigits(hsIn.value)||hs.offer,true);
-    var O=hs.offer, r=HS.respond(hs,O), id=hs.id, deep=r.type==='counter'&&r.k===2&&hs.asks.length>=3; ev('bid',Math.round(O));
+    var O=hs.offer, r=HS.respond(hs,O), id=hs.id, deep=r.type==='counter'&&r.k===2&&hs.asks.length>=3; ev('bid');   /* no sum in the mailbox: anyone who finds its name in the code can read it */
     hs.offers.push(O); hs.k=r.k; hsBusy=true; hsLock(true); hsTickMark(O); hsToks(); hsThink(deep);
     setTimeout(function(){
       if(!hs||hs.id!==id) return;
@@ -766,7 +766,7 @@ footer span[dir=ltr]{font-family:var(--la);color:var(--brass)}
   function hsBackDo(){ if(!hs||hs.mode!=='take') return; hs.mode='talk'; hs.price=null; hsSay(HSL.again); hsDraw(); }
   function hsFirst(){
     if(!hs||!(hs.mode==='deal'||hs.mode==='final'||hs.mode==='take')) return;
-    hs.deadline=Math.floor((Date.now()+hs.h*3600e3)/60000)*60000; hs.hands=1; ev('shake',Math.round(hs.price||0));
+    hs.deadline=Math.floor((Date.now()+hs.h*3600e3)/60000)*60000; hs.hands=1; ev('shake');
     if(hs.two){ hs.mode='half'; hs.via='self'; hsSay(HSL.half); } else { hs.mode='sealed'; hsSay(HSL.sealed(hs.gift)); }
     hsSave(); hsDraw();
   }

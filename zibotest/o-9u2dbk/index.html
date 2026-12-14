@@ -2257,7 +2257,7 @@ span.num,b.num{white-space:nowrap}
     return day0(t)<=day0(Date.now()); }
   var ASKL={price:'המחיר',consult:'צריך להתייעץ',wait:'מחכים לקבלן',pick:'עוד בוחרים דגם',q:'יש להם שאלה'}, LIVE=15*60000;
   var EVS={film:'התחילו לצפות בסרט',end:'צפו בסרט עד הסוף',quote:'הגיעו לטבלת המחירים',bid:'הציעו מחיר',shake:'לחצו יד על מחיר',ask:'ענו מה עוצר'};
-  function evSay(e){ return e.k==='bid'?'הציעו '+money(e.v):e.k==='shake'?'לחצו יד על '+money(e.v):e.k==='ask'?'ענו מה עוצר: '+(ASKL[e.v]||''):EVS[e.k]||''; }
+  function evSay(e){ return e.k==='bid'?'הציעו מחיר בסוף הסרט':e.k==='shake'?'לחצו יד על מחיר':e.k==='ask'?'ענו מה עוצר: '+(ASKL[e.v]||''):EVS[e.k]||''; }
   /* the family's latest move on the page: an action, or else the open itself */
   function lastAct(x){ var e=(x.ev||[]).slice(-1)[0]; return e&&e.t>=(x.ol||0)-1000?{t:e.t,say:evSay(e)}:x.ol?{t:x.ol,say:x.op>1?'חזרו להצעה':'פתחו את ההצעה'}:null; }
   function isLive(x){ return stOf(x)==='open'&&x.ol>0&&Date.now()-x.ol<LIVE; }
@@ -2269,7 +2269,7 @@ span.num,b.num{white-space:nowrap}
   function nudgeText(x){ var L=leftOf(x), u=untilOf(x), ln=x.link?'\n'+x.link:'', n=x.nn||0, keep=u?' ההצעה שמורה לכם עד '+dShow(u)+'.':'';
     if(L!=null&&L<0) return hi(x)+' ההצעה שהכנו לכם'+(x.ts?' ב־'+dShow(x.ts):'')+' כבר לא בתוקף, אבל נשמח לחדש אותה בשבילכם. מתי נוח לדבר?'+ln;
     if(L!=null&&L<=2) return hi(x)+' רק להזכיר שהצעת המחיר שלכם שמורה עד '+dShow(u)+(L===0?', היום':L===1?', מחר':', עוד '+L+' ימים')+'. רוצים שנשמור לכם את המחיר?'+ln;
-    if(x.bid>0&&x.bidT>(x.nl||0)) return hi(x)+(x.bidK==='shake'?' ראינו שלחצתם יד על '+money(x.bid)+'. נשמח לסגור את זה איתכם, מתי נוח לדבר?':' ראינו את המחיר שהצעתם, '+money(x.bid)+'. בואו נדבר ונראה איך סוגרים את זה.')+ln;
+    if(x.bidK&&x.bidT>(x.nl||0)) return hi(x)+(x.bidK==='shake'?' ראינו שלחצתם יד בסוף הסרט. נשמח לסגור את זה איתכם, מתי נוח לדבר?':' ראינו שדיברתם איתנו על המחיר בסוף הסרט. בואו נדבר ונראה איך סוגרים את זה.')+ln;
     if(x.ask&&x.askT>(x.nl||0)){
       if(x.ask==='price') return hi(x)+' תודה שסיפרתם לנו שהמחיר מעכב. בואו נשב על ההצעה יחד ונראה איפה אפשר לעזור. מתי נוח לדבר?'+ln;
       if(x.ask==='consult') return hi(x)+' אם נוח, אפשר להגיע לאולם עם מי שאתם מתייעצים איתו, ונעבור על הכול ביחד. רוצים שנשמור לכם שעה?'+ln;
@@ -2349,11 +2349,11 @@ span.num,b.num{white-space:nowrap}
   function heatChip(x){ var k=heatOf(x); if(!x.ol) return OPN?'<span class="chip zcold">עוד לא פתחו</span>':'';
     var L=lastAct(x), s=k===2?L.say+' '+agoT(L.t):x.op>1?'פתחו '+x.op+' פעמים':'פתחו '+ago(x.ol);
     return '<span class="chip '+(k===2?'zhot':'zwarm')+'">'+(isLive(x)?'<i class="zdot" aria-hidden="true"></i>':'')+s+'</span>'
-      +(x.ask?'<span class="chip zsaid">אמרו: '+ASKL[x.ask]+'</span>':'')+(x.bid>0?'<span class="chip zsaid">'+(x.bidK==='shake'?'לחצו יד על ':'הציעו ')+'<span class="num">'+money(x.bid)+'</span></span>':''); }
+      +(x.ask?'<span class="chip zsaid">אמרו: '+ASKL[x.ask]+'</span>':'')+(x.bidK?'<span class="chip zsaid">'+(x.bidK==='shake'?'לחצו יד על מחיר':'הציעו מחיר')+'</span>':''); }
   function story(x){ var L=[], li=function(t,w){ return {t:t||0,h:'<li><span class="num">'+(t?(days(t,Date.now())===0?hm(t):dShow(t)):'')+'</span><span>'+w+'</span></li>'}; };
     L.push(li(x.ts,'קיבלו הצעה'+(x.no?' מספר <span class="num">'+esc(x.no)+'</span>':'')+(x.at&&!x.ts?' ב־'+esc(x.at):'')));
     if(x.ol) L.push(li(x.ol,x.op>1?'פתחו את ההצעה '+x.op+' פעמים, האחרונה '+agoT(x.ol):'פתחו את ההצעה '+agoT(x.ol)));
-    var lastK={}; (x.ev||[]).forEach(function(e){ if(e.k==='bid') L.push(li(e.t,evSay(e))); else lastK[e.k]=e; });
+    var lastK={}; (x.ev||[]).forEach(function(e){ lastK[e.k]=e; });
     Object.keys(lastK).forEach(function(k){ L.push(li(lastK[k].t,evSay(lastK[k]))); });
     if(x.nn) L.push(li(x.nl,x.nn===1?'נשלחה תזכורת אחת':'נשלחו '+x.nn+' תזכורות'));
     if(x.vi) L.push(li(x.vi,'הוזמנו לאולם'));
@@ -3082,7 +3082,7 @@ span.num,b.num{white-space:nowrap}
       if(!x) return;
       if(o.k){ x.ev=x.ev||[]; if(x.ev.some(function(e){ return e.i===o.id; })) return; x.ev.push({i:o.id,k:o.k,t:o.t,v:o.v}); x.ev.sort(function(a,b){ return a.t-b.t; }); x.ev=x.ev.slice(-30); ch=true;
         if(o.k==='ask'&&o.t>=(x.askT||0)){ x.ask=o.v; x.askT=o.t; }
-        if((o.k==='bid'||o.k==='shake')&&o.t>=(x.bidT||0)){ x.bid=+o.v||0; x.bidT=o.t; x.bidK=o.k; }
+        if((o.k==='bid'||o.k==='shake')&&o.t>=(x.bidT||0)){ x.bidT=o.t; x.bidK=o.k; }
         if(o.t>(x.ol||0)) x.ol=o.t; return; }
       var n=Math.max(x.op||0,+o.n||1), t=Math.max(x.ol||0,o.t); if(n!==x.op||t!==x.ol){ x.op=n; x.ol=t; ch=true; } });
     if(ch){ hSave(h); render(); } }
@@ -3115,7 +3115,7 @@ span.num,b.num{white-space:nowrap}
     var q=who(x), ph=q&&q.phone, now=Date.now()-x.t<30*6e4;
     var txt='שלום, '+(q&&q.name?q.name:'משפחת '+x.fam)+'. רציתי לבדוק אם יש שאלות על ההצעה'+(x.no?' מספר '+x.no:'')+', או משהו שאפשר לעזור בו.';
     var nis=function(n){ return Math.round(+n||0).toLocaleString('en-US')+' ₪'; }, AK={price:'המחיר',consult:'צריך להתייעץ',wait:'מחכים לקבלן',pick:'עוד בוחרים דגם',q:'יש להם שאלה'};
-    var said=x.k==='bid'?' הציעה '+nis(x.v):x.k==='shake'?' לחצה יד על '+nis(x.v):x.k==='ask'?' ענתה מה עוצר: '+(AK[x.v]||''):(x.n>1?' חזרה להצעה':' פתחה את ההצעה');
+    var said=x.k==='bid'?' הציעה מחיר':x.k==='shake'?' לחצה יד על מחיר':x.k==='ask'?' ענתה מה עוצר: '+(AK[x.v]||''):(x.n>1?' חזרה להצעה':' פתחה את ההצעה');
     return '<div class="op'+(isNew?' new':'')+(now?' now':'')+'"><div><b>משפחת '+esc(x.fam)+said+'</b><small>'+esc(ago(x.t))+(x.n>1?' · פעם '+x.n:'')+(x.no?' · הצעה '+esc(x.no):'')+'</small></div>'+
       (ph?'<div class="acts"><a href="tel:'+esc(String(ph).replace(/[^\d+]/g,''))+'">להתקשר</a><a class="w" href="https://wa.me/'+intl(ph)+'?text='+encodeURIComponent(txt)+'" target="_blank" rel="noopener">וואטסאפ</a></div>':'<div></div>')+'</div>';
   }
