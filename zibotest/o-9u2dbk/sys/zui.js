@@ -410,13 +410,34 @@
       '<div class="zs-who">' + coin(me.name) + '<div><b>' + esc(me.name || '') + '</b><small>' + esc(ROLE[me.role] || '') + (me.user ? ', ' + esc(me.user) : '') + '</small></div></div>' +
       '<p class="zs-line" id="zsLine"></p>' +
       (can ? '<button type="button" class="zs-btn" id="zsUsers">משתמשים</button>' : '') + (me.role === 'admin' ? '<button type="button" class="zs-btn" id="zsBiz">כל העסקים</button>' : '') +
-      '<button type="button" class="zs-btn" id="zsPw">להחליף סיסמה</button><button type="button" class="zs-btn ghost" id="zsOut">לצאת מהחדר</button>' +
+      ('speechSynthesis' in window ? '<button type="button" class="zs-btn" id="zsVoice">הקול של החדר</button>' : '') + '<button type="button" class="zs-btn" id="zsPw">להחליף סיסמה</button><button type="button" class="zs-btn ghost" id="zsOut">לצאת מהחדר</button>' +
       '<p class="zs-small">יציאה מוחקת את ההצעות מהטלפון הזה בלבד. בענן הכול נשאר.</p>');
     status(stNow);
     if (can) $('#zsUsers').addEventListener('click', function () { s.close(); sheetUsers(); });
     if (me.role === 'admin') $('#zsBiz').addEventListener('click', function () { s.close(); sheetBiz(); });
     $('#zsPw').addEventListener('click', function () { s.close(); sheetPw(); });
+    var vb = $('#zsVoice'); if (vb) vb.addEventListener('click', function () { s.close(); sheetVoice(); });
     $('#zsOut').addEventListener('click', function () { var b = this; if (SYS().state.pending && !b.dataset.sure) { b.dataset.sure = '1'; b.textContent = 'יש שינויים שעוד לא עלו לענן. לצאת בכל זאת'; return; } b.disabled = true; b.textContent = 'יוצאים…'; SYS().signOut(); });
+  }
+  /* the room's voice: every Hebrew voice this device has, free. Natural ones (Edge on a computer: Hila, Avri) first */
+  function sheetVoice() {
+    var syn = window.speechSynthesis, key = BQ + 'zs_voice';
+    var s = sheet('zsVoiceS', 'הקול של החדר', '<p class="zs-small">כל הקולות בעברית שיש במכשיר הזה, בחינם. נוגעים כדי לשמוע, ובוחרים. הבחירה נשמרת במכשיר הזה.</p><div class="zs-list" id="zsVl"></div><p class="zs-small" id="zsVh"></p>');
+    var say = 'שלום, אני הקול של החדר. החודש נסגרו מאה שמונים ושישה אלף שקל, ושלושה לקוחות מחכים לתזכורת.';
+    function nice(n) { var t = String(n || ''), nat = /natural/i.test(t); t = t.replace(/^(Microsoft|Google|Samsung)\s+/i, '').replace(/\s*[-–]\s*Hebrew.*$/i, '').replace(/\(.*?\)/g, '').replace(/\s+Online/i, '').trim(); return (t || 'קול') + (nat ? ' · טבעי' : ''); }
+    function score(v) { var n = v.name || ''; return (/natural|neural|online|premium|enhanced|wavenet/i.test(n) ? 4 : 0) + (/google/i.test(n) ? 2 : 0) + (v.localService ? 0 : 1); }
+    function play(v) { try { syn.cancel(); } catch (e) {} setTimeout(function () { try { var u = new SpeechSynthesisUtterance(say); u.lang = 'he-IL'; u.voice = v; u.rate = 0.96; syn.speak(u); } catch (e) {} }, 120); }
+    function draw() {
+      var vs = (syn.getVoices() || []).filter(function (v) { return /^(he|iw)([-_]|$)/i.test(v.lang || ''); }).sort(function (a, b) { return score(b) - score(a); });
+      var cur = ''; try { cur = localStorage.getItem(key) || ''; } catch (e) {}
+      if (!cur && vs[0]) cur = vs[0].voiceURI;
+      var L = $('#zsVl'); if (!L) return;
+      L.innerHTML = vs.length ? vs.map(function (v, i) { var on = v.voiceURI === cur; return '<div class="zs-m zs-v"><span class="zs-vn"><b>' + esc(nice(v.name)) + '</b><small>' + (on ? 'הקול של החדר' : score(v) >= 4 ? 'קול טבעי' : 'קול רגיל') + '</small></span><span class="zs-va"><button type="button" class="zs-mini" data-play="' + i + '">לשמוע</button>' + (on ? '' : '<button type="button" class="zs-mini dark" data-pick="' + i + '">לבחור</button>') + '</span></div>'; }).join('') : '<p class="zs-small">במכשיר הזה אין עדיין קול בעברית.</p>';
+      $('#zsVh').textContent = vs.some(function (v) { return score(v) >= 4; }) ? '' : 'רוצים קול טבעי יותר? במחשב, בדפדפן Edge של מיקרוסופט יש בחינם את הקולות הטבעיים הילה ואברי. בטלפון אנדרואיד: הגדרות, ״המרת טקסט לדיבור״, מנוע של Google, ושם לבחור קול עברי אחר.';
+      L.onclick = function (e) { var b = e.target.closest('button'); if (!b) return; var v = vs[+(b.getAttribute('data-play') || b.getAttribute('data-pick'))]; if (!v) return;
+        if (b.hasAttribute('data-play')) play(v); else { try { localStorage.setItem(key, v.voiceURI); } catch (x) {} play(v); draw(); } };
+    }
+    draw(); try { syn.addEventListener('voiceschanged', draw); } catch (e) {}
   }
   function sheetPw() {
     var s = sheet('zsPwS', 'להחליף סיסמה', '<form id="zsPwF" class="zs-form"><label>הסיסמה הנוכחית<input type="password" id="zsPo" autocomplete="current-password" required></label><label>סיסמה חדשה (לפחות 6 תווים)<input type="password" id="zsPn" autocomplete="new-password" minlength="6" required></label><button class="zs-btn solid" type="submit">לשמור את הסיסמה החדשה</button><p class="zs-err" id="zsPwE" role="alert" hidden></p></form>');

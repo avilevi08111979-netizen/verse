@@ -8,7 +8,7 @@
 <meta name="claude:search" content="חדר הבעלים של אולם תצוגה: נכנסים עם שם משתמש וסיסמה בסטודיו לבן עם כדור תלת־ממדי שבנוי מאריחים. בפנים רואים מה החדר הביא החודש, את מד היעד ומה קורה עכשיו, מכינים הצעת מחיר שהופכת לסרט אישי, ועוקבים אחרי הלקוחות.">
 <script>window.ZROOM={slug:"zibotest",biz:"חדר בדיקה",cloud:{"apiKey": "AIzaSyDqDXtVSaYLbJNtNIsnsH8XQH1hJSebHk0", "authDomain": "fx45381q.firebaseapp.com", "projectId": "fx45381q", "appId": "1:1034793272385:web:16bff030b3c0e35ea0f2c0"}};</script>
 <link rel="stylesheet" href="sys/zsys.css?v=ae9abe36ba">
-<script src="sys/zui.js?v=641bdf0fc5"></script>
+<script src="sys/zui.js?v=18c27c2c75"></script>
 <script src="sys/zsys.js?v=25e6f963d5"></script>
 <script>
 /* Inside Claude this one address serves the owners' room and every customer's page. A link that carries a customer's film
@@ -2659,7 +2659,10 @@ span.num,b.num{white-space:nowrap}
   var TK_STOP=' כמה מה מי למי עם את של לי לנו היום מחר מחרתיים אתמול החודש השבוע חודש שבוע יום ביום נסגר נסגרה סגרנו סגרו סגר ירד ירדו ירדה תזכיר תזכורת להזכיר אלף אלפים שקל שקלים הצעות הצעה פתוח פתוחות יעד היעד מחכה מחכים בעוד עוד ימים שבועיים הבא לחזור אל על כן לא קורה המצב ';
   var synth=null; try{ synth=window.speechSynthesis||null; }catch(e){}
   var heVoice=null, voicesSeen=false, speaking=false, curU=null, crec=null, cOn=false, pend=null, sayW=0;
-  function pickVoice(){ try{ var vs=synth.getVoices()||[]; if(vs.length) voicesSeen=true; for(var i=0;i<vs.length;i++) if(/^(he|iw)([-_]|$)/i.test(vs[i].lang||'')) return vs[i]; }catch(e){} return null; }
+  function pickVoice(){ try{ var vs=synth.getVoices()||[]; if(vs.length) voicesSeen=true; var he=vs.filter(function(v){ return /^(he|iw)([-_]|$)/i.test(v.lang||''); }); if(!he.length) return null;
+    var want=''; try{ want=localStorage.getItem(BQ+'zs_voice')||''; }catch(e){} var mine=he.filter(function(v){ return v.voiceURI===want||v.name===want; })[0]; if(mine) return mine;
+    var score=function(v){ var n=v.name||''; return (/natural|neural|online|premium|enhanced|wavenet/i.test(n)?4:0)+(/google/i.test(n)?2:0)+(v.localService?0:1); };
+    return he.sort(function(a,b){ return score(b)-score(a); })[0]; }catch(e){} return null; }
   if(synth){ heVoice=pickVoice(); try{ synth.addEventListener('voiceschanged',function(){ heVoice=pickVoice(); }); }catch(e){} }
   function sayMoney(n){ n=Math.round(+n||0); if(n>=1e6) return String(Math.round(n/1e5)/10)+' מיליון שקלים'; if(n>=10000) return Math.round(n/1000)+' אלף שקלים'; if(n>=1000) return Math.round(n/100)*100+' שקלים'; return n+' שקלים'; }
   /* the same sentence, the way it should be heard: round sums, months by name, no marks */
@@ -2673,11 +2676,11 @@ span.num,b.num{white-space:nowrap}
   function openVoice(){ if(voiceOpen||!synth) return; voiceOpen=true; try{ var u=new SpeechSynthesisUtterance(' '); u.volume=0; u.lang='he-IL'; if(heVoice) u.voice=heVoice; synth.speak(u); }catch(e){} }
   function say(parts){ if(!synth) return false; var wasBusy=false; try{ wasBusy=synth.speaking||synth.pending; if(wasBusy) synth.cancel(); synth.resume(); }catch(e){}
     var list=[].concat(parts).map(speakable).filter(Boolean), i=0, idle=-4; if(!list.length) return false; speaking=true; tkUi();
-    if(!heVoice) heVoice=pickVoice();
+    heVoice=pickVoice()||heVoice;
     /* a phone that says nothing and reports nothing: the button goes back by itself */
     clearInterval(sayW); sayW=setInterval(function(){ var busy=false; try{ busy=synth.speaking||synth.pending; }catch(e){} idle=busy?0:idle+1; if(!speaking||idle>=4){ clearInterval(sayW); if(speaking){ speaking=false; tkUi(); } } },500);
     setTimeout(function next(){ if(!speaking) return; if(i>=list.length){ speaking=false; tkUi(); return; }
-      try{ curU=new SpeechSynthesisUtterance(list[i++]); curU.lang='he-IL'; if(heVoice) curU.voice=heVoice; curU.rate=1; curU.onend=next; curU.onerror=function(){ speaking=false; tkUi(); }; synth.speak(curU); }catch(e){ speaking=false; tkUi(); } },wasBusy?300:60);
+      try{ curU=new SpeechSynthesisUtterance(list[i++]); curU.lang='he-IL'; if(heVoice) curU.voice=heVoice; curU.rate=0.96; curU.pitch=1; curU.onend=next; curU.onerror=function(){ speaking=false; tkUi(); }; synth.speak(curU); }catch(e){ speaking=false; tkUi(); } },wasBusy?300:60);
     return true; }
   function tkShow(heard,html,extra){ var o=$('#tkOut'); o.hidden=false; o.innerHTML='<button type="button" class="tk-x" data-act="tkclose" aria-label="לסגור את התשובה">×</button>'+(heard?'<p class="tk-heard">״'+esc(heard)+'״</p>':'')+'<div class="tk-ans">'+html+'</div>'+(extra||''); try{ o.scrollIntoView({behavior:'smooth',block:'nearest'}); }catch(e){} }
   function strip(t){ return String(t).replace(/<[^>]+>/g,''); }
