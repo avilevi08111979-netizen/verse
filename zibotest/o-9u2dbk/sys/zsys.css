@@ -492,3 +492,4 @@ html.zs-on #lrBox .tops{margin-top:10px}
 }
 html.zs-on #back .qs>.q:last-child{border-bottom:0}
 @media (min-width:1180px){html.zs-on #behind .qs>.q>.st{align-self:start}}
+@media (max-width:1179px){.ztb{transition:transform .4s var(--ze),opacity .3s}.ztb.away{transform:translateY(calc(100% + 40px));opacity:0;pointer-events:none}}

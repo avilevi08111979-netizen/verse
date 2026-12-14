@@ -442,6 +442,14 @@
     window.addEventListener('hashchange', close);
     if ('MutationObserver' in window) new MutationObserver(function () { var m = $('#tkMic'); b.classList.toggle('on', !!(m && m.classList.contains('on'))); }).observe($('#tkMic'), { attributes: true, attributeFilter: ['class'] });
     ZT.close = close;
+    /* on a phone the button steps aside while reading down the page, so it never sits on a name or a sum; it comes back when scrolling up, at the top and at the bottom */
+    var lastY = window.scrollY, tick = 0;
+    window.addEventListener('scroll', function () {
+      if (tick) return; tick = requestAnimationFrame(function () { tick = 0;
+        var y = window.scrollY, d = y - lastY, end = y + window.innerHeight >= document.documentElement.scrollHeight - 60;
+        if (y < 80 || end || d < -6) b.classList.remove('away'); else if (d > 6) b.classList.add('away');
+        if (Math.abs(d) > 6 || y < 80 || end) lastY = y; });
+    }, { passive: true });
   }
   function sheetVoice() {
     var syn = window.speechSynthesis, key = BQ + 'zs_voice';
