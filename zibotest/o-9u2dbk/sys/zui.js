@@ -225,6 +225,7 @@
   }
   function go(v) {
     var root = document.documentElement;
+    if (ZT.close) ZT.close();
     if (me.role === 'seller' && v !== 'home') v = 'new';
     if (v === 'home' && $('#zhome')) { root.classList.add('zs-home'); window.scrollTo(0, 0); draw(true); dock(true); }
     else {
@@ -420,6 +421,23 @@
     $('#zsOut').addEventListener('click', function () { var b = this; if (SYS().state.pending && !b.dataset.sure) { b.dataset.sure = '1'; b.textContent = 'יש שינויים שעוד לא עלו לענן. לצאת בכל זאת'; return; } b.disabled = true; b.textContent = 'יוצאים…'; SYS().signOut(); });
   }
   /* the room's voice: every Hebrew voice this device has, free. Natural ones (Edge on a computer: Hila, Avri) first */
+  /* talking with the business: a small black button on every page opens a panel; the panel closes, and nothing stays on the pages */
+  var ZT = {}, MIC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 0 0-7 0v6A3.5 3.5 0 0 0 12 15Z" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  function talkPanel() {
+    var t = $('#talk'); if (!t || me.role === 'seller' || $('#ztp')) return;
+    var bg = el('div', { id: 'ztbg' }), p = el('section', { id: 'ztp', role: 'dialog', 'aria-label': 'לדבר עם העסק', 'aria-modal': 'true' }), b = el('button', { type: 'button', 'class': 'ztb', id: 'ztb', 'aria-label': 'לדבר עם העסק' }, MIC);
+    p.innerHTML = '<div class="ztp-h"><b>לדבר עם העסק</b><button type="button" class="ztp-x" aria-label="לסגור">×</button></div>';
+    p.appendChild(t); document.body.appendChild(bg); document.body.appendChild(p); document.body.appendChild(b);
+    var root = document.documentElement, back = null;
+    function open() { back = document.activeElement; root.classList.add('zt-open'); var m = $('#tkMic'); if (m && !m.classList.contains('on')) m.click(); }
+    function close() { if (!root.classList.contains('zt-open')) return; root.classList.remove('zt-open'); var m = $('#tkMic'); if (m && m.classList.contains('on')) m.click(); var o = $('#tkOut'); if (o) { o.hidden = true; o.innerHTML = ''; } try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {} if (back && back.focus) try { back.focus({ preventScroll: true }); } catch (e) {} }
+    b.addEventListener('click', open);
+    bg.addEventListener('click', close); p.querySelector('.ztp-x').addEventListener('click', close);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    window.addEventListener('hashchange', close);
+    if ('MutationObserver' in window) new MutationObserver(function () { var m = $('#tkMic'); b.classList.toggle('on', !!(m && m.classList.contains('on'))); }).observe($('#tkMic'), { attributes: true, attributeFilter: ['class'] });
+    ZT.close = close;
+  }
   function sheetVoice() {
     var syn = window.speechSynthesis, key = BQ + 'zs_voice';
     var s = sheet('zsVoiceS', 'הקול של החדר', '<p class="zs-small">כל הקולות בעברית שיש במכשיר הזה, בחינם. נוגעים כדי לשמוע, ובוחרים. הבחירה נשמרת במכשיר הזה.</p><div class="zs-list" id="zsVl"></div><p class="zs-small" id="zsVh"></p>');
@@ -539,6 +557,7 @@
     gate: G, toast: toast, status: status,
     boot: function (ctx) {
       me = ctx.me; A = ctx.api; studio(); header(); fixCopy(); phead();
+      talkPanel();
       if (A) { ticket(); home(); document.documentElement.classList.add('zs-home'); view = 'home'; draw(true); names(); }
       loadOrb().then(function (o) { if (o) dock(document.documentElement.classList.contains('zs-home'), true); });
       mark();
