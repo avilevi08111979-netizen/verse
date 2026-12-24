@@ -308,11 +308,13 @@ float rnd(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 vec2 film(float x,float y){return vec2(x/3.5+.5,.055+(uGeo.w-y)/3.5*PA);}
 
 uniform vec4 uCi,uCj;                                               /* how far the film has climbed, its shape; the lens it was thrown through, its upper edge, its height */
-vec3 filmAt(vec3 p,float lod){float cb=cos(uYaw0),sb=sin(uYaw0);vec3 v=vec3(p.x*cb+p.z*sb,p.y-2.64,abs(p.z*cb-p.x*sb)+9.6);
-  vec2 q=vec2(uCj.x*v.x/v.z/(uCj.w*uCi.y)+.5,(uCj.y-uCj.x*v.y/v.z-uCj.z)/uCj.w);q=1.-abs(1.-mod(q,2.));return textureLod(uAll,clamp(q,vec2(.003),vec2(.997)),lod).rgb;}
+/* the ring holds a whole number of films, side by side round you, each as straight as the first. between two of them the hall itself is seen, in the light of the film. w: how much film there is here */
+vec4 filmAt(vec3 p){vec3 v=p-vec3(-sin(uYaw)*9.6,2.64,-cos(uYaw)*9.6);float a0=uCi.z,az=atan(v.x,v.z)+uYaw0,s0=uCi.y>1.?1.04719755:a0,n=floor(az/(2.*s0)+.5),l=az-n*2.*s0;
+  float u=tan(l)/tan(a0),y=(uCj.y-uCj.x*v.y/(length(v.xz)*cos(l))-uCj.z)/uCj.w,d=1.-abs(u);if(uCi.y<1.&&mod(n+64.,2.)>.5)u=-u;y=1.-abs(1.-mod(y,2.));
+  return vec4(textureLod(uAll,clamp(vec2(u*.5+.5,y),vec2(.003),vec2(.997)),0.).rgb,smoothstep(0.,uCi.w,d));}
 float rise(vec3 p){return smoothstep(0.,.22,uCi.x*1.28-p.y/11.6-.02);}
-vec3 thrown(vec3 c,vec3 p,float body){float k=rise(p);if(uCi.x<.002||k<.002)return c;vec3 F=filmAt(p,0.);float l=dot(c,vec3(.3,.5,.2));vec3 a=mix(vec3(l),c,.25);
-  vec3 o=F*mix(vec3(1.12),a*1.75+.10,body)+c*.05;float e=k*(1.-k)*4.;return mix(c,o,k)+vec3(1.,.86,.62)*e*.35*l;}
+vec3 thrown(vec3 c,vec3 p,float body){float k=rise(p);if(uCi.x<.002||k<.002)return c;vec4 F=filmAt(p);float l=dot(c,vec3(.3,.5,.2));vec3 a=mix(vec3(l),c,.25),g=textureLod(uAll,vec2(.5),6.).rgb;
+  vec3 o=mix(c*(g*1.15+.07),F.rgb*mix(vec3(1.12),a*1.75+.10,body)+c*.05,F.w);float e=k*(1.-k)*4.;return mix(c,o,k)+vec3(1.,.86,.62)*e*.35*l;}
 vec4 wallT(float th,float y,float fp,float graze,out float n){
   n=floor(th/SECT+.5);float u=th/SECT-n+.5;if(mod(n+uN0+24.,2.)>.5)u=1.-u;
   return textureGrad(uWall,vec2(clamp(u,.0012,.9988),1.-y/uGeo.y),vec2(fp*.72/graze/(uGeo.x*SECT),0.),vec2(0.,fp*.72/uGeo.y));
@@ -1485,7 +1487,7 @@ const dz = Math.max(.4, R + .13 - fz), tp = S.hy - S.f * (DH - S.y) / dz, bt = S
     gl.uniform4f(u.uHer, hf[0], hf[1], ha, C.her ? C.her.asp || 432 / 964 : .45);
     const pa = []; for (let i = 0; i < 12; i++) { const o = doorPos(doors[i % N]), q = i < N ? fr(o[0], o[1]) : [0, 0], dx = q[0] - hf[0], dz = q[1] - hf[1], l = Math.max(.01, Math.hypot(dx, dz)); pa.push(dx / l, dz / l, i < N ? l : 0); } gl.uniform3fv(u.uPa, pa); const co = []; for (let i = 0; i < 12; i++) { const b = (i + .5) * SECT; co.push(Math.sin(b) * (R - .50), Math.cos(b) * (R - .50)); } gl.uniform2fv(u.uCo, co);
     const st = []; for (let i = 0; i < 5; i++) { const q = S.steps[i]; if (q && S.t - q.t < 2.4) { const w = fr(q.x, q.z); st.push(w[0], w[1], S.t - q.t, 1); } else st.push(0, 0, -1, 0); } gl.uniform4fv(u.uStep, st);
-    bindTex(u.uWall, 0, T.wall); bindTex(u.uDome, 1, T.dome); bindTex(u.uOcu, 2, T.oculus); bindTex(u.uVein, 3, T.vein); bindTex(u.uSky, 4, T.sky); bindTex(u.uA, 5, ad.filmTex || T.blank); bindTex(u.uW, 6, wt); bindTex(u.uLamp, 10, lv && lv.seen ? lv.tex : T.lamp); bindTex(u.uLady, 11, T.her); bindTex(u.uCol, 12, T.col); bindTex(u.uAll, 13, S.cinema ? CI.tex : av && av.tex); gl.uniform1f(u.uAlive, S.cinema ? 0 : S.alive || 0); { const t0 = -.03, b0 = S.hz0 + S.f0 * 2.64 / 20 - .004; gl.uniform4f(u.uCi, S.cinema ? S.ci || 0 : 0, CI.a, 0, 0); gl.uniform4f(u.uCj, S.f0, S.hz0, t0, b0 - t0); } arr(u.uSto, 7, T.sto); arr(u.uAni, 8, T.ani); arr(u.uRoo, 9, T.roo); gl.activeTexture(gl.TEXTURE0); Q.full.draw();
+    bindTex(u.uWall, 0, T.wall); bindTex(u.uDome, 1, T.dome); bindTex(u.uOcu, 2, T.oculus); bindTex(u.uVein, 3, T.vein); bindTex(u.uSky, 4, T.sky); bindTex(u.uA, 5, ad.filmTex || T.blank); bindTex(u.uW, 6, wt); bindTex(u.uLamp, 10, lv && lv.seen ? lv.tex : T.lamp); bindTex(u.uLady, 11, T.her); bindTex(u.uCol, 12, T.col); bindTex(u.uAll, 13, S.cinema ? CI.tex : av && av.tex); gl.uniform1f(u.uAlive, S.cinema ? 0 : S.alive || 0); { const wide = CI.a > 1, a0 = Math.PI / (wide ? 4 : 12), b0 = S.hz0 + S.f0 * 2.64 / 20 - .004, h0 = 2 * S.f0 * Math.tan(a0) / CI.a * (wide ? .90 : .93), t0 = b0 - h0; gl.uniform4f(u.uCi, S.cinema ? S.ci || 0 : 0, CI.a, a0, wide ? .16 : .05); gl.uniform4f(u.uCj, S.f0, S.hz0, t0, b0 - t0); } arr(u.uSto, 7, T.sto); arr(u.uAni, 8, T.ani); arr(u.uRoo, 9, T.roo); gl.activeTexture(gl.TEXTURE0); Q.full.draw();
   }
   function draw() {
     if (!ok || lost) return; const ready = P.stage.ready() && S.plate >= 3;
