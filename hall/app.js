@@ -33,7 +33,7 @@ Object.assign(window.HALL, {
     a11y: { h: 'נגישות', motion: 'פחות תנועה', captions: 'כתוביות לדיבור', text: 'טקסט גדול', contrast: 'רקע כהה יותר', note: 'אפשר לטייל גם במקלדת: חצים כדי להסתובב, Enter כדי להיכנס, Esc כדי לחזור.', ai: 'הדמויות, הקולות והעולמות באתר נוצרו בבינה מלאכותית.' }
   },
   /* what each figure says, for captions */
-  says: ['אתם עומדים להיכנס לאודות. כאן תדעו מי אנחנו באמת.', 'אתם עומדים להיכנס לתמונות. אל תמצמצו, זה יפה מדי.', 'אתם עומדים להיכנס לסרט. תחזיקו חזק!', 'אתם עומדים לראות מה אנחנו עושים. אני לא מדבר הרבה. אני עובד.', 'אתם עומדים להיכנס לעבודות שלנו. רואים הכול.', 'אתם עומדים לפגוש את הצוות שלנו. אנחנו משפחה.', 'אתם עומדים לפגוש את הלקוחות שלנו. אני זוכרת את כולם.', 'אתם עומדים להיכנס למחירים. אל פחד, אני לא נושכת.', 'אתם עומדים לגלות את המבצעים שלנו. זה סוד. רק לכם.', 'אתם עומדים להיכנס לשאלות. יש לי תשובה לכל שאלה.', 'אתם עומדים לגלות איך מגיעים אלינו. בואו איתי!', 'אתם עומדים ליצור איתנו קשר. אני כבר בדרך.'],
+  says: ['כאן תדעו מי אנחנו באמת.', 'אל תמצמצו, זה יפה מדי.', 'תחזיקו חזק!', 'אני לא מדבר הרבה. אני עובד.', 'רואים הכול.', 'אנחנו משפחה.', 'אני זוכרת את כולם.', 'אל פחד, אני לא נושכת.', 'זה סוד. רק לכם.', 'יש לי תשובה לכל שאלה.', 'בואו איתי!', 'אני כבר בדרך.'],
   sound: { noteBase: 1140, files: { music: 'media/sound/music.mp3', note: 'media/sound/note.mp3', steps: 'media/sound/steps.mp3', spark: 'media/sound/spark.mp3', boom: 'media/sound/boom.mp3', crumble: 'media/sound/crumble.mp3', fall: 'media/sound/fall.mp3' } },
   slugs: ['about', 'pictures', 'film', 'what', 'works', 'team', 'clients', 'prices', 'offers', 'questions', 'way', 'contact'],
   rooms: [
@@ -53,7 +53,7 @@ Object.assign(window.HALL, {
 });
 
 window.HALL_BIZ={"demo": true, "name": "עולם המראות", "short": "", "line": "שתים־עשרה דלתות. מאחורי כל אחת, עולם.", "logo": "", "legalName": "", "phone": "", "whatsapp": "", "hello": "שלום, הגעתי מהאתר ואשמח לפרטים.", "address": "", "email": "", "accessPerson": "", "accessPhone": "", "accessEmail": "", "updated": "24.12.2026", "leads": {"url": "https://l.cinemacome.workers.dev", "id": "zibotest", "keepDays": 1}};
-HALL.films={"0": {"from": 2.95, "to": 7.45}, "2": {"from": 2.9, "to": 6.5}, "3": {"from": 3.0, "to": 7.7}, "4": {"from": 2.7, "to": 6.61}, "5": {"from": 2.65, "to": 7.15}, "6": {"from": 2.75, "to": 7.2}, "7": {"from": 2.95, "to": 7.05}, "8": {"from": 3.0, "to": 7.3}, "9": {"from": 2.75, "to": 7.42}, "10": {"from": 3.2, "to": 6.72}, "11": {"from": 3.1, "to": 6.45}, "1": {"from": 2.95, "to": 7.72}};Object.entries(HALL.films).forEach(([i,f])=>{HALL.doors[i].film=Object.assign({src:`media/film/${String(i).padStart(2,"0")}.mp4`},f)});HALL.worlds={"9": {}, "11": {}, "5": {}, "6": {}, "7": {}, "8": {}, "10": {}, "1": {}, "2": {}, "3": {}, "4": {}, "0": {}};Object.entries(HALL.worlds).forEach(([i,f])=>{Object.assign(HALL.doors[i].room,{film:`media/live/${String(i).padStart(2,"0")}.mp4`},f)});
+HALL.films={"0": {"hold": 0.88, "from": 0.93, "to": 3.33}, "2": {"hold": 1.3, "from": 1.35, "to": 2.74}, "3": {"hold": 0.92, "from": 0.97, "to": 3.42}, "4": {"hold": 1.22, "from": 1.27, "to": 2.04}, "5": {"hold": 1.17, "from": 1.22, "to": 2.4}, "6": {"hold": 1.22, "from": 1.27, "to": 2.7}, "7": {"hold": 1.3, "from": 1.35, "to": 3.29}, "8": {"hold": 1.3, "from": 1.35, "to": 3.28}, "9": {"hold": 1.22, "from": 1.27, "to": 3.22}, "10": {"hold": 1.47, "from": 1.52, "to": 2.39}, "11": {"hold": 1.38, "from": 1.43, "to": 2.56}, "1": {"hold": 1.05, "from": 1.1, "to": 3.29}};Object.entries(HALL.films).forEach(([i,f])=>{HALL.doors[i].film=Object.assign({src:`media/film/${String(i).padStart(2,"0")}.mp4`},f)});HALL.worlds={"9": {}, "11": {}, "5": {}, "6": {}, "7": {}, "8": {}, "10": {}, "1": {}, "2": {}, "3": {}, "4": {}, "0": {}};Object.entries(HALL.worlds).forEach(([i,f])=>{Object.assign(HALL.doors[i].room,{film:`media/live/${String(i).padStart(2,"0")}.mp4`},f)});
 HALL.crystals=[[0.3375, 0.2311], [0.6306, 0.2233], [0.7594, 0.27], [0.175, 0.3167], [0.2431, 0.3056], [0.1575, 0.3667], [0.3075, 0.2389], [0.4994, 0.44], [0.5394, 0.21], [0.4056, 0.2556], [0.2194, 0.3167], [0.5938, 0.2156], [0.1369, 0.3889], [0.3038, 0.72], [0.4494, 0.21], [0.3638, 0.2222], [0.7887, 0.2867], [0.1025, 0.4411], [0.24, 0.27], [0.3519, 0.4767], [0.43, 0.78], [0.3419, 0.7633], [0.1969, 0.6633], [0.8944, 0.5756], [0.6125, 0.4611], [0.1056, 0.5822], [0.4025, 0.2167], [0.6475, 0.7678], [0.6206, 0.74], [0.2831, 0.2489], [0.6631, 0.4889], [0.6762, 0.2344], [0.7106, 0.7478], [0.4112, 0.7789], [0.4406, 0.4444], [0.5681, 0.4478], [0.3306, 0.2711], [0.3088, 0.5178], [0.2606, 0.7011], [0.7919, 0.67], [0.6769, 0.76], [0.54, 0.66], [0.7356, 0.7033], [0.4956, 0.2478], [0.1781, 0.6822], [0.6056, 0.7767], [0.8469, 0.3733], [0.2006, 0.2933], [0.8138, 0.3033], [0.4131, 0.6511], [0.5012, 0.7867], [0.8825, 0.4567], [0.6931, 0.2433], [0.765, 0.6878], [0.5381, 0.7511], [0.4656, 0.7856], [0.3581, 0.6267], [0.8769, 0.6156], [0.5656, 0.6333], [0.27, 0.2933], [0.8275, 0.6767], [0.7288, 0.2533], [0.2206, 0.6789], [0.4456, 0.6589], [0.4931, 0.6633], [0.5925, 0.65], [0.1725, 0.64], [0.4069, 0.46], [0.6812, 0.5589], [0.8269, 0.6411], [0.3094, 0.5778], [0.5619, 0.2511], [0.3862, 0.7411], [0.3787, 0.47], [0.8069, 0.6944], [0.5712, 0.7822], [0.2806, 0.7433], [0.7881, 0.7078], [0.0988, 0.4944], [0.6625, 0.2711], [0.1231, 0.6178], [0.4781, 0.7522], [0.3356, 0.5844], [0.5188, 0.45], [0.1369, 0.6389], [0.6031, 0.2578], [0.4475, 0.75], [0.4638, 0.45], [0.6456, 0.6244], [0.9056, 0.4656], [0.88, 0.4156], [0.4275, 0.2533], [0.6119, 0.6433], [0.0938, 0.5389], [0.3831, 0.64], [0.5819, 0.7456], [0.8588, 0.6433], [0.4831, 0.42], [0.7612, 0.7256], [0.3369, 0.6622], [0.9062, 0.5222], [0.7744, 0.3167], [0.4181, 0.4322], [0.6312, 0.2633], [0.91, 0.6033], [0.6862, 0.3756], [0.5019, 0.5289], [0.3137, 0.4133], [0.2281, 0.7789], [0.7925, 0.43]];
 /* עולם המראות · hall12 · gl.js · v2
    WebGL2 helpers: programs, textures, matrices. No dependencies. */
@@ -976,7 +976,7 @@ window.Hall = (() => {
   function ahead(i) {
     const me = ++ahead0, L = [doors[i].d.film, doors[i].d.room.film, doors[(i + 1) % N].d.film, doors[(i + N - 1) % N].d.film].map(x => x && (x.src || x)).filter(Boolean);
     const wide = S.asp > .6 && doors[i].d.room.wide; if (wide) img(wide).catch(() => { });
-    (async () => { for (const s of L) { if (me !== ahead0) return; await film(s); } })();
+    (async () => { for (const s of L) { if (me !== ahead0) return; await film(s); } if (navigator.connection && navigator.connection.saveData) return; for (let k = 2; k <= N / 2; k++) for (const j of [i + k, i - k]) { if (me !== ahead0) return; const f = doors[((j % N) + N) % N].d.film; if (f) await film(f.src); } })();
   }
   function takeFilm(d) {
     if (!d.d.film || !pool.length) return null;
@@ -999,8 +999,8 @@ window.Hall = (() => {
     if (p) {
       const go = () => {
         if (d.want !== 1 || p.d !== d) return;
-        p.v.muted = false; const g = window.HallSound.voice(p.v, d.th); if (!g) p.v.muted = S.mute; p.v.playbackRate = 1; p.v.currentTime = d.first ? .18 : d.out < .5 ? 0 : Math.max(0, (F.hold || F.from - .3) - .55); p.g = g; p.vol = 1.35 * (F.level || 1); if (F.level && g) g.gain.value = p.vol; d.film = 1; d.wake = 1; d.phase = 'birth';
-        if (d.first) { p.shown = 0; d.filmK = 0; p.v.playbackRate = 3; if (g) g.gain.value = 0; else p.v.muted = true; } else { if (d.out < .5) d.filmK = 1; d.out = 1; }
+        p.v.muted = false; const g = window.HallSound.voice(p.v, d.th); if (!g) p.v.muted = S.mute; p.v.playbackRate = 1; p.v.currentTime = d.first || d.out < .5 ? 0 : Math.max(0, (F.hold || F.from - .3) - .12); p.g = g; p.vol = 1.35 * (F.level || 1); if (F.level && g) g.gain.value = p.vol; d.film = 1; d.wake = 1; d.phase = 'birth';
+        if (d.first) { p.shown = 0; d.filmK = 0; } else { if (d.out < .5) d.filmK = 1; d.out = 1; }
         const r = p.v.play(); if (r) r.catch(() => { p.v.muted = true; p.v.play().catch(() => { d.film = 0; to('wk' + d.i, d, 'wake', 1, dur, E.soft); }); });
       };
       stop('wk' + d.i);
@@ -1090,10 +1090,10 @@ window.Hall = (() => {
     if (!again && d.slot && !d.filmReady) { const p = d.slot; setTimeout(() => { if (alive() && p.d === d && !d.filmReady) { p.direct = d; p.v.src = d.d.film.src; p.v.onseeked = p.v.onloadeddata = () => { if (p.d === d) { d.filmReady = true; dirty(); } }; p.v.load(); } }, 700); } her.go = 1; her.back = 0; her.a = 1;
     if (a > .10 || Math.abs(S.pitch) > .06) { await wait(tm * .86); if (!alive()) return false; }
     const FD = d.d.film; let ms;
-    if (again) { ms = 1300; align(d, ms, E.inout); stride(d, walk.s, near, ms, E.inout); herTo(Math.max(close, her.s), ms, E.inout); await wait(1120); }
+    if (again) { ms = 940; align(d, ms, E.inout); stride(d, walk.s, near, ms, E.inout); herTo(Math.max(close, her.s), ms, E.inout); await wait(780); }
     else {
       /* she sets out at the touch; the animal opens its mouth while she is already on her way */
-      const t0 = performance.now(), len = FD ? (FD.to - FD.from) * 1000 : 1900, lead = FD ? 1250 : 500; ms = Math.max(2300, len + lead + 250);
+      const t0 = performance.now(), len = FD ? (FD.to - FD.from) * 1000 : 1900, lead = FD ? FD.from * 1000 + 300 : 500; ms = Math.max(2300, len + lead + 250);
       align(d, ms, E.soft); stride(d, walk.s, near, ms, E.soft); herTo(Math.max(close, her.s), ms, t => t * t * (1.6 - .6 * t));
       while (alive() && !d.hush && FD && !(d.film === 1 && d.slot && d.slot.v.currentTime > (FD.hold || FD.from - .3) - .25) && performance.now() - t0 < 9000) await wait(40);
       if (!FD) await wait(500);
@@ -1102,26 +1102,27 @@ window.Hall = (() => {
       if (d.first) { d.first = 0; d.out = 1; }
     }
     if (!alive()) return false;
-    /* the stone splits, from the floor up */
-    cb.crack && cb.crack(d); d.crack = .02; S.shake = .3; to('ck' + i, d, 'crack', 1, 420, t => t * t); to('sh', S, 'shake', .5, 420, E.lin);
-    await wait(400); if (!alive()) { d.crack = 0; return false; }
+    /* the stone splits, from the floor up. someone who has been here before gets the same door, quicker */
+    const Q = again ? .6 : 1;
+    cb.crack && cb.crack(d); d.crack = .02; S.shake = .3; to('ck' + i, d, 'crack', 1, 420 * Q, t => t * t); to('sh', S, 'shake', .5, 420, E.lin);
+    await wait(400 * Q); if (!alive()) { d.crack = 0; return false; }
     /* boom. she goes on into the light and becomes a shape in it */
     d.haze = 1; S.dust = [{ d, t: S.t }]; S.shake = 1;
     to('sh', S, 'shake', 0, 760, E.out);
-    to('op' + i, d, 'open', 1, 1250, E.out);
-    to('ck' + i, d, 'crack', 0, 700, E.out);
-    to('hz' + i, d, 'haze', .0, 2100, E.soft);
-    to('hb', her, 'back', 1, 460, E.out); herTo(Math.max(close, her.s) + 3.4, 1500, E.soft);
+    to('op' + i, d, 'open', 1, 1250 * Q, E.out);
+    to('ck' + i, d, 'crack', 0, 700 * Q, E.out);
+    to('hz' + i, d, 'haze', .0, 2100 * Q, E.soft);
+    to('hb', her, 'back', 1, 460, E.out); herTo(Math.max(close, her.s) + 3.4, 1500 * Q, E.soft);
     cb.boom && cb.boom(d);
-    await wait(300); if (!alive()) return false;
-    to('ha', her, 'a', 0, 820, E.soft);
-    await wait(220); if (!alive()) return false;
+    await wait(300 * Q); if (!alive()) return false;
+    to('ha', her, 'a', 0, 820 * Q, E.soft);
+    await wait(220 * Q); if (!alive()) return false;
     S.room = i; S.roomK = 0;
-    stride(d, walk.s, R - .9, 1750, E.inout);
-    await wait(430); if (!alive()) return false;
-    to('rk', S, 'roomK', 1, 1350, E.inout);
+    stride(d, walk.s, R - .9, 1750 * Q, E.inout);
+    await wait(430 * Q); if (!alive()) return false;
+    to('rk', S, 'roomK', 1, 1350 * Q, E.inout);
     d.visited = true;
-    await wait(1360); if (!alive()) return false;
+    await wait(1360 * Q); if (!alive()) return false;
     her.go = 0;
     return true;
   }
@@ -1284,7 +1285,7 @@ window.Hall = (() => {
       const p = d.slot; if (d.want === 1 && p && d.film === 1) {
         const F = d.d.film; if (d.phase === 'birth' && p.v.currentTime >= (F.hold || F.from - .3)) { p.v.pause(); d.phase = 'hold'; }
         if (d.filmReady && isNew(p)) { p.shown = 1; GLX.upload(gl, p.tex, p.v, { live: true }); d.filmTex = p.tex; }
-        if (d.first && p.shown) { d.filmK = 1; d.out = 1; stop('ou' + d.i); if (p.v.currentTime >= F.from - .14) { d.first = 0; p.v.playbackRate = 1; if (p.g) p.g.gain.value = p.vol; else p.v.muted = S.mute; } }
+        if (d.first && p.shown) { d.filmK = 1; d.out = 1; stop('ou' + d.i); if (p.v.currentTime >= F.from - .14) d.first = 0; }
       }
       if (d.world && wv.d === d && wv.ok && S.mode !== 'star' && isNew(wv)) { GLX.upload(gl, wv.tex, wv.v, { live: true }); d.world.ready = true; }
       d.live = lerp(d.live || 0, d.world && d.world.ready ? 1 : 0, .07);
