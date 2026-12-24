@@ -513,17 +513,17 @@ void main(){vec2 t=vT;if(uFl<0.)t.x+=sin(vH*60.+uT)*.004*vH;
   c=mix(c,uC*.5+vec3(.52,.48,.40),smoothstep(1.,.2,uA)*uBack*.55);
   a*=mix(uA,smoothstep(0.,.85,uA),uBack);o=vec4(c*a*uDim,a);}`,
   /* the last whole picture of the hall, seen from where the eye is now */
-  warpF: `in vec2 vS;out vec4 o;uniform sampler2D uT;uniform vec4 uE0,uE1,uGeo,uSz;uniform vec3 uL0,uL1;uniform float uSh;
+  warpV: `in vec3 aP;in vec2 aT;uniform vec4 uR1,uSz;uniform vec2 uL1;out vec2 vS;out vec3 vD;void main(){vS=vec2(aP.x,-aP.y)*.5+.5;vec2 s=vec2((vS.x-.5)*uSz.w/uL1.x,(uL1.y-vS.y)/uL1.x);float fw=uR1.z-s.y*uR1.w;
+  vD=vec3(s.x*uR1.x+uR1.y*fw,s.y*uR1.z+uR1.w,uR1.x*fw-s.x*uR1.y);gl_Position=vec4(aP.xy,0.,1.);}`,
+  warpF: `in vec2 vS;in vec3 vD;out vec4 o;uniform sampler2D uT;uniform vec4 uGeo,uSz,uR0;uniform vec3 uE0,uE1;uniform vec2 uL0,uUse;uniform float uSh,uSame;
 void main(){
-  vec2 v=vS;vec4 df=abs(uE1-uE0);vec3 dl=abs(uL1-uL0);
-  if(max(max(max(df.x,df.y),max(df.z,df.w)),max(max(dl.x,dl.y),dl.z))>1e-5){
-    vec2 s=vec2((vS.x-.5)*uSz.w/uL1.x,(uL1.y-vS.y)/uL1.x);float cy=cos(uE1.w),sy=sin(uE1.w),cp=cos(uL1.z),sp=sin(uL1.z),fw=cp-s.y*sp;vec3 d=vec3(s.x*cy+sy*fw,s.y*cp+sp,cy*fw-s.x*sy),e=uE1.xyz;
-    float A=max(dot(d.xz,d.xz),1e-6),B=dot(e.xz,d.xz),C=dot(e.xz,e.xz)-uGeo.x*uGeo.x,t=(-B+sqrt(max(B*B-A*C,0.)))/A;
-    if(e.y+d.y*t<0.)t=-e.y/d.y;else if(e.y+d.y*t>uGeo.y){float k=uGeo.x/uGeo.w;vec3 a=vec3(e.x,(e.y-uGeo.z)*k,e.z),b=vec3(d.x,d.y*k,d.z);A=dot(b,b);B=dot(a,b);C=dot(a,a)-uGeo.x*uGeo.x;t=(-B+sqrt(max(B*B-A*C,0.)))/A;}
-    vec3 q=e+d*t-uE0.xyz;float c0=cos(uE0.w),s0=sin(uE0.w),p0=cos(uL0.z),r0=sin(uL0.z),x=q.x*c0-q.z*s0,z=q.x*s0+q.z*c0,w=max(z*p0+q.y*r0,1e-3),y=q.y*p0-z*r0;
-    v=vec2(.5+x/w*uL0.x/uSz.w,uL0.y-y/w*uL0.x);
+  vec2 v=vS;
+  if(uSame<.5){
+    vec3 d=vD,e=uE1;float RR=uGeo.x*uGeo.x,A=max(dot(d.xz,d.xz),1e-6),B=dot(e.xz,d.xz),C=dot(e.xz,e.xz)-RR,t=(-B+sqrt(max(B*B-A*C,0.)))/A,y=e.y+d.y*t;
+    if(y<0.)t=-e.y/d.y;else if(y>uGeo.y){vec3 a=vec3(e.x,(e.y-uGeo.z)*uGeo.w,e.z),b=vec3(d.x,d.y*uGeo.w,d.z);A=dot(b,b);B=dot(a,b);C=dot(a,a)-RR;t=(-B+sqrt(max(B*B-A*C,0.)))/A;}
+    vec3 q=e+d*t-uE0;float x=q.x*uR0.x-q.z*uR0.y,z=q.x*uR0.y+q.z*uR0.x,w=max(z*uR0.z+q.y*uR0.w,1e-3);v=vec2(.5+x/w*uL0.x/uSz.w,uL0.y-(q.y*uR0.z-z*uR0.w)/w*uL0.x);
   }
-  vec2 u=(v-.5)/uSz.z+.5,px=1./uSz.xy;u.y=1.-u.y;
+  vec2 u=(v-.5)/uSz.z+.5,px=1./uSz.xy;u.y=1.-u.y;u=clamp(u*uUse,vec2(1.),uUse-1.)*px;
   vec3 c=texture(uT,u).rgb,n=texture(uT,u+vec2(0.,px.y)).rgb,m=texture(uT,u-vec2(0.,px.y)).rgb,l=texture(uT,u-vec2(px.x,0.)).rgb,r=texture(uT,u+vec2(px.x,0.)).rgb;
   /* along a hard edge the picture is smoothed, everywhere else it is made a little crisper */
   const vec3 Y=vec3(.3,.59,.11);float yn=dot(n,Y),ym=dot(m,Y),yl=dot(l,Y),yr=dot(r,Y),yc=dot(c,Y),lo=min(yc,min(min(yn,ym),min(yl,yr))),hi=max(yc,max(max(yn,ym),max(yl,yr)));
@@ -835,7 +835,7 @@ window.Hall = (() => {
     HB.tex = []; HB.key = ''; HB.k = 0; HB.front = -1; HB.sure = 0; HB.cost = C.fixedQ ? 0 : +(ls0('ms') || 0); HB.ex = +(ls0('lag') || 0);
     P = {
       stage: GLX.later(gl, SH.stageV, SH.stageF, 'stage'), her: GLX.prog(gl, SH.herV, SH.herF, 'her'), mote: GLX.prog(gl, SH.moteV, SH.moteF, 'mote'),
-      veil: GLX.prog(gl, SH.domeV, SH.veilF, 'veil'), dust: GLX.prog(gl, DUSTV, DUSTF, 'dust'), cover: GLX.prog(gl, SH.domeV, SH.coverF, 'cover'), plate: GLX.prog(gl, SH.domeV, SH.plateF, 'plate'), warp: GLX.prog(gl, SH.stageV, SH.warpF, 'warp')
+      veil: GLX.prog(gl, SH.domeV, SH.veilF, 'veil'), dust: GLX.prog(gl, DUSTV, DUSTF, 'dust'), cover: GLX.prog(gl, SH.domeV, SH.coverF, 'cover'), plate: GLX.prog(gl, SH.domeV, SH.plateF, 'plate'), warp: GLX.prog(gl, SH.warpV, SH.warpF, 'warp')
     };
     const q = (x0, y0, x1, y1, u0, v0, u1, v1) => [x0, y0, 0, u0, v0, x1, y0, 0, u1, v0, x1, y1, 0, u1, v1, x0, y1, 0, u0, v1], I = [0, 1, 2, 0, 2, 3];
     Q.full = GLX.mesh(gl, q(-1, -1, 1, 1, 0, 0, 1, 1), I); Q.unit = GLX.mesh(gl, q(-.5, 0, .5, 1, 0, 1, 1, 0), I);
@@ -879,14 +879,15 @@ window.Hall = (() => {
      the hall is the heavy picture. where the card cannot draw all of it sixty times a second, it is drawn in parts, a part in every frame,
      and in every frame the last whole picture is turned to where the eye is now: point by point on the wall, the floor and the dome.
      she, the films, the snow and the light are drawn on top of it, always new and always sharp */
-  const HB = { tex: [], key: '', k: 0, front: -1, cost: 0, rec: null, cam: [null, null], n: 1, q: 1, ex: 0 }, OV = 1.07;
-  const LV = [[1, 1], [2, 1], [3, 1], [3, .86], [4, .80], [4, .68], [5, .62]];
+  const HB = { tex: [], key: '', k: 0, front: -1, cost: 0, rec: null, cam: [null, null], use: [[1, 1], [1, 1]], N1: 1, w: 1, h: 1, n: 1, q: 1, ex: 0 }, OV = 1.07;
+  const LV = [[1, 1, 1, 1], [2, 1, 1, .8], [3, 1, 2, .8], [3, .90, 2, .72], [4, .86, 2, .66], [4, .76, 2, .60], [4, .66, 2, .54], [4, .56, 2, .48]];      /* parts and scale: standing, and on the way to a door, where the stone speaks and must not stutter */
   function level() {                               /* from what one whole hall costs on this card, in milliseconds */
-    const c = HB.cost * S.w * S.h / 1e6; let i = 0; if (c > 11) { i = 1; while (i < LV.length - 1 && c * LV[i][1] * LV[i][1] * OV * OV / LV[i][0] > 7.4) i++; } HB.base = i; settle();
+    const c = HB.cost * S.w * S.h / 1e6; let i = 0; if (c > 11) { i = 1; while (i < LV.length - 1 && c * LV[i][1] * LV[i][1] * OV * OV / LV[i][0] > 6.6) i++; } HB.base = i; settle();
   }
-  function settle() { const i = Math.min(LV.length - 1, HB.base + HB.ex); if (HB.lv === i) return; HB.lv = i; [HB.n, HB.q] = LV[i]; HB.k = 0; }
+  function settle() { const i = Math.min(LV.length - 1, HB.base + HB.ex); if (HB.lv === i) return; HB.lv = i; HB.k = 0; pace(); }
+  const pace = () => { const L = LV[HB.lv], go = S.mode === 'walk'; HB.n = L[go ? 2 : 0]; HB.q = L[go ? 3 : 1]; };
   function room4hall(q, ov) {
-    const w = Math.round(S.w * q * ov), h = Math.round(S.h * q * ov), key = w + 'x' + h; if (HB.key === key) return; HB.key = key; HB.k = 0; HB.front = -1; HB.w = w; HB.h = h; HB.ov = ov;
+    const w = Math.round(S.w * q * ov), h = Math.round(S.h * q * ov), key = w + 'x' + h; if (HB.key === key) return; HB.key = key; HB.k = 0; HB.front = -1; HB.mw = w; HB.mh = h; HB.ov = ov;
     HB.tex.forEach(x => { gl.deleteTexture(x.t); gl.deleteFramebuffer(x.f); });
     HB.tex = [0, 1].map(() => { const t = gl.createTexture(), f = gl.createFramebuffer(); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, t); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, w, h); for (const [p, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, p, v);
       gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); return { t, f }; }); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
@@ -894,8 +895,8 @@ window.Hall = (() => {
   /* once, before anyone comes in: how long does the whole hall take here? */
   function weigh() {
     HB.sure = 1; if (C.fixedQ) return; const px = new Uint8Array(4), keep = [S.pose, S.w, S.h]; let best = 1e9; const q = Math.min(1, Math.sqrt(5e5 / (S.w * S.h)));
-    room4hall(q, 1); for (let i = 0; i < 4; i++) { const t0 = performance.now(); HB.k = 0; hallPart(1); gl.bindFramebuffer(gl.FRAMEBUFFER, HB.tex[HB.front].f); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); const ms = performance.now() - t0; if (i) best = Math.min(best, ms); }
-    gl.bindFramebuffer(gl.FRAMEBUFFER, null); HB.cost = best / (HB.w * HB.h / 1e6); ls0('ms', HB.cost.toFixed(1)); HB.key = ''; HB.front = -1; HB.ex = +(ls0('lag') || 0); HB.lv = -1; level();
+    HB.q = q; room4hall(q, 1); for (let i = 0; i < 5; i++) { const t0 = performance.now(); HB.k = 0; hallPart(1); gl.bindFramebuffer(gl.FRAMEBUFFER, HB.tex[HB.front].f); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); const ms = performance.now() - t0; if (i) best = Math.min(best, ms); }
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); HB.cost = best / (HB.w * HB.h / 1e6); HB.q = 1; ls0('ms', HB.cost.toFixed(1)); HB.key = ''; HB.front = -1; HB.ex = +(ls0('lag') || 0); HB.lv = -1; level();
   }
   const ls0 = (k, v) => { try { const n = 'hall12.' + k + (k === 'lag' && S.w * S.h > 1.3e6 ? 'L' : ''); if (v === undefined) return localStorage.getItem(n); localStorage.setItem(n, v); } catch (e) { return null; } };
   function size() {
@@ -1373,15 +1374,20 @@ const dz = Math.max(.4, R + .13 - fz), tp = S.hy - S.f * (DH - S.y) / dz, bt = S
   }
   /* one part of the hall into the back picture. the first part decides where the eye is and what the hour is, for all of them */
   function hallPart(n) {
-    const whole = HB.front < 0, B = HB.front === 0 ? 1 : 0, X = HB.tex[B], N1 = whole ? 1 : n; if (whole) HB.k = 0; gl.bindFramebuffer(gl.FRAMEBUFFER, X.f); gl.viewport(0, 0, HB.w, HB.h); gl.disable(gl.BLEND);
-    const cut = k => k >= N1 ? HB.h : Math.round(HB.h * k / N1), y0 = cut(HB.k), y1 = cut(HB.k + 1); gl.enable(gl.SCISSOR_TEST); gl.scissor(0, y0, HB.w, Math.max(1, y1 - y0));
-    if (HB.k === 0) { const f = whole ? 0 : n * 1.5; HB.rec = []; HB.cam[B] = [S.x, S.y, -S.z, S.yaw + f * (S.dyaw || 0), S.f, S.hz, S.pitch]; stage(f, HB.ov); HB.on = HB.rec; HB.rec = null; }
+    const whole = HB.front < 0, B = HB.front === 0 ? 1 : 0, X = HB.tex[B]; if (whole) HB.k = 0;
+    if (HB.k === 0) { HB.N1 = whole ? 1 : n; HB.w = Math.min(HB.mw, Math.round(S.w * HB.q * HB.ov)); HB.h = Math.min(HB.mh, Math.round(S.h * HB.q * HB.ov)); HB.use[B] = [HB.w, HB.h]; }
+    const N1 = HB.N1; gl.bindFramebuffer(gl.FRAMEBUFFER, X.f); gl.viewport(0, 0, HB.w, HB.h); gl.disable(gl.BLEND);
+    /* the glass floor costs more than the stone, so the lower parts are thinner */
+    const cut = k => k >= N1 ? HB.h : Math.round(HB.h * Math.pow(k / N1, .84) * (k ? 1 : 0)), y0 = cut(HB.k), y1 = cut(HB.k + 1), lo = N1 > 1 ? HB.h - y1 : y0, hi = N1 > 1 ? HB.h - y0 : y1;
+    gl.enable(gl.SCISSOR_TEST); gl.scissor(0, lo, HB.w, Math.max(1, hi - lo));
+    if (HB.k === 0) { const f = whole ? 0 : N1 * 1.5; HB.rec = []; HB.cam[B] = [S.x, S.y, -S.z, S.yaw + f * (S.dyaw || 0), S.f, S.hz, S.pitch]; stage(f, HB.ov); HB.on = HB.rec; HB.rec = null; }
     else { gl.useProgram(P.stage.p); for (const [u, t, x] of HB.on) { gl.activeTexture(gl.TEXTURE0 + u); gl.bindTexture(t, x); } Q.full.draw(); }
     gl.disable(gl.SCISSOR_TEST); if (++HB.k >= N1) { HB.k = 0; HB.front = B; } gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, S.w, S.h);
   }
   function turned() {
-    const u = use(P.warp), c = HB.cam[HB.front]; gl.uniform4f(u.uE1, S.x, S.y, -S.z, S.yaw); gl.uniform3f(u.uL1, S.f, S.hz, S.pitch); gl.uniform4f(u.uE0, c[0], c[1], c[2], c[3]); gl.uniform3f(u.uL0, c[4], c[5], c[6]);
-    gl.uniform4f(u.uGeo, R, HT, DOME[0], DOME[1]); gl.uniform4f(u.uSz, HB.w, HB.h, HB.ov, S.asp); gl.uniform1f(u.uOv, 1); gl.uniform1f(u.uSh, HB.q < .999 ? .30 : .12); bindTex(u.uT, 0, HB.tex[HB.front].t); Q.full.draw();
+    const u = use(P.warp), c = HB.cam[HB.front], [w, h] = HB.use[HB.front], y1 = S.yaw, p1 = S.pitch, y0 = c[3], p0 = c[6], cs = Math.cos, sn = Math.sin, same = Math.max(Math.abs(S.x - c[0]), Math.abs(S.y - c[1]), Math.abs(S.z + c[2]), Math.abs(y1 - y0), Math.abs(S.f - c[4]), Math.abs(S.hz - c[5]), Math.abs(p1 - p0)) < 1e-5;
+    gl.uniform1f(u.uSame, same ? 1 : 0); gl.uniform3f(u.uE1, S.x, S.y, -S.z); gl.uniform3f(u.uE0, c[0], c[1], c[2]); gl.uniform2f(u.uL1, S.f, S.hz); gl.uniform2f(u.uL0, c[4], c[5]); gl.uniform4f(u.uR1, cs(y1), sn(y1), cs(p1), sn(p1)); gl.uniform4f(u.uR0, cs(y0), sn(y0), cs(p0), sn(p0));
+    gl.uniform4f(u.uGeo, R, HT, DOME[0], R / DOME[1]); gl.uniform4f(u.uSz, HB.mw, HB.mh, HB.ov, S.asp); gl.uniform2f(u.uUse, w, h); gl.uniform1f(u.uSh, HB.q < .999 ? .30 : .12); bindTex(u.uT, 0, HB.tex[HB.front].t); Q.full.draw();
   }
   function draw() {
     if (!ok || lost) return; const ready = P.stage.ready() && S.plate >= 3;
@@ -1390,7 +1396,7 @@ const dz = Math.max(.4, R + .13 - fz), tp = S.hy - S.f * (DH - S.y) / dz, bt = S
     if (S.roomK >= 1 && S.room >= 0) { cover(1); return veil(); }
     if (!ready) return; const pr = S.plateR && S.plateR.seen ? S.pa : 0; if (pr > .998 && !S.plateR.zone) { gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ZERO); plate(1); air(pr); return veil(); }
     const ci = idx(S.yaw), K = S.room >= 0 ? E.soft(S.roomK) : 0; S.hy = S.hz; if (stale.size) fresh();
-    if (HB.n > 1 || HB.q < .999) { room4hall(HB.q, OV); hallPart(HB.n); turned(); } else stage(0, 0);
+    if (HB.n > 1 || HB.q < .999 || HB.lv > 0) { if (!C.fixedQ && HB.lv >= 0 && HB.k === 0) pace(); room4hall(C.fixedQ || !(HB.lv >= 0) ? HB.q : LV[HB.lv][1], OV); hallPart(HB.n); turned(); } else stage(0, 0);
     const yaw = S.yaw, ad = S.ad, X = S.hx, Z = S.hz2, dist = Math.hypot(X - S.x, Z - S.z), ha = S.herA * her.a * (onAxis() && walk.s > her.s ? 0 : 1) * clamp((dist - 1.5) / 1.2, 0, 1) * (S.room >= 0 && S.roomK > .9 ? 0 : 1);
     const vp = M.mul(lens(), M.view([S.x, S.y, S.z], yaw, S.pitch, 0)); S.mat = vp; gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
