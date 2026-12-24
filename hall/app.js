@@ -17,7 +17,7 @@ window.HALL = (() => {
   const p = i => String(i).padStart(2, '0');
   const H = {
     title: 'עולם המראות', dir: 'rtl', fonts: { display: 'Bellefair' }, silent: 'media/ui/silent.mp4', under: 'media/live/all.mp4', lamp: 'media/film/lamp.mp4', ceil: 'media/film/ceil.mp4', floor: 'media/film/floor.mp4', floorS: { src: 'media/film/floor_s.mp4', cut: [616 / 1920, 0, 688 / 1920, 1] }, her: { src: 'media/film/she.mp4', pic: 'media/ui/she.webp', asp: 432 / 964, still: 0 }, maxDpr: 2,
-    doors: D.map((d, i) => ({ name: d[0], word: d[1], color: d[2], eyes: d[3], face: d[4], calm: `media/calm/${p(i)}.webp`, awake: `media/awake/${p(i)}.webp`, ani: `media/ani/${p(i)}.webp`, room: { v: `media/world/${p(i)}.webp`, wide: `media/wide/${p(i)}.webp` } }))
+    doors: D.map((d, i) => ({ name: d[0], word: d[1], color: d[2], eyes: d[3], face: d[4], calm: `media/calm/${p(i)}.webp`, awake: `media/awake/${p(i)}.webp`, ani: `media/ani/${p(i)}.webp`, sto: `media/sto/${p(i)}.webp`, room: { v: `media/world/${p(i)}.webp`, s: `media/roo/${p(i)}.webp`, wide: `media/wide/${p(i)}.webp` } }))
   };
   [.46, .42, .42, .43, .46, .43, .52, .50, .41, .45, .58, .44].forEach((y, i) => { H.doors[i].room.eye = y; });
   Object.entries({ 0: [.80, .8], 1: [.69, 1], 2: [.80, .9], 3: [.76, .8], 4: [.71, .8], 6: [.745, .8], 7: [.77, .8], 10: [.51, 1] }).forEach(([i, w]) => { H.doors[i].room.water = w; });
@@ -44,15 +44,15 @@ Object.assign(window.HALL, {
     { kind: 'reveal', fix: 1, dim: .94, h: 'לפני ואחרי', label: 'כמה מהתמונה מגלים', before: 'לפני', after: 'אחרי', pickLabel: 'בחירת עבודה', items: [{ name: 'העבודה הראשונה', before: 'media/world/04.webp', after: '', alt: 'ביתני זכוכית וגביש מואר מעל העננים' }, { name: 'השנייה', before: 'media/calm/05.webp', after: 'media/awake/05.webp', alt: 'זאבה שיצאה מלוח לברדוריט' }, { name: 'השלישית', before: 'media/calm/09.webp', after: 'media/awake/09.webp', alt: 'ינשוף שיצא מלוח סודלייט' }] },
     { kind: 'table', fix: 1, at: [[.17, .562], [.319, .607], [.498, .624], [.681, .607], [.831, .562]], dim: .56, h: 'יש לכם מקום ליד השולחן', label: 'הצוות', foot: 'כאן ייכנסו השמות והפנים של הצוות.', items: [['המייסדת', 'שומעת אתכם לפני שהיא מציירת קו אחד.'], ['המתכנן', 'חושב על מה שתצטרכו בעוד עשר שנים.'], ['הידיים', 'מה שמתוכנן במילימטר, יוצא במילימטר.'], ['מנהלת הפרויקט', 'יודעת איפה הכול עומד, גם בשעה מוזרה.'], ['מי שעונה לטלפון', 'בצלצול השני. תמיד בן אדם.']] },
     { kind: 'lanterns', dim: .40, h: 'במילים שלהם', label: 'משפטים של לקוחות', items: [['כאן ייכנס משפט של לקוחה אמיתית, בדיוק כמו שהיא אמרה אותו.', 'שם הלקוחה'], ['משפט אחד מהלב שווה יותר מעשרה כוכבים.', 'שם הלקוח'], ['פה עולה גם סרטון קצר, אם יש.', 'שם המשפחה']] },
-    { kind: 'vault', dim: .44, h: 'בנו לעצמכם מחיר', coin: '₪', base: 10000, foot: 'המספרים כאן לדוגמה. העסק קובע אותם.', sets: [{ name: 'גודל', on: 1, items: [['קטן', .6], ['בינוני', 1], ['גדול', 1.8]] }, { name: 'גימור', on: 0, items: [['יפה', 1], ['מושלם', 1.35], ['נדיר', 1.9]] }, { name: 'קצב', on: 0, items: [['רגוע', 1], ['מהיר', 1.2]] }] },
-    { kind: 'clock', dim: .46, h: 'עד חצות', line: 'ההטבה של היום נעלמת כשהשעון מתאפס. מחר מחכה כאן אחרת.', act: 'שמרו לי אותה', done: 'שמורה לכם עד חצות' },
+    { kind: 'vault', dim: .44, h: 'בנו לעצמכם מחיר', coin: '₪', base: 10000, foot: 'המספרים כאן לדוגמה. העסק קובע אותם.', wa: 'שלחו לנו בוואטסאפ', hello: 'שלום, בניתי לעצמי מחיר באתר:', total: 'הסכום', bye: 'אשמח להתקדם.', sets: [{ name: 'גודל', on: 1, items: [['קטן', .6], ['בינוני', 1], ['גדול', 1.8]] }, { name: 'גימור', on: 0, items: [['יפה', 1], ['מושלם', 1.35], ['נדיר', 1.9]] }, { name: 'קצב', on: 0, items: [['רגוע', 1], ['מהיר', 1.2]] }] },
+    { kind: 'clock', dim: .46, h: 'עד חצות', line: 'ההטבה של היום נעלמת כשהשעון מתאפס. מחר מחכה כאן אחרת.', act: 'שמרו לי אותה', done: 'שמורה לכם עד חצות', wa: 'לממש בוואטסאפ', hello: 'שלום, שמרתי באתר את ההטבה של היום, %, ואשמח לממש אותה.' },
     { kind: 'stars', dim: .56, h: 'שאלתם את השמיים', at: [[12, 62], [32, 22], [52, 54], [72, 16], [90, 58]], items: [['כמה זמן זה לוקח?', 'תאריך אחד, בכתב, לפני שמתחילים. ואנחנו עומדים בו.'], ['ומה אם אשנה את דעתי?', 'בשלב התכנון משנים כמה שרוצים, בלי לשלם על זה.'], ['אתם מגיעים עד אליי?', 'כן. הפגישה הראשונה יכולה להיות גם אצלכם.'], ['יש אחריות?', 'יש, והיא כתובה בעברית פשוטה, בלי אותיות קטנות.'], ['איך מתחילים?', 'בהודעה אחת. אנחנו חוזרים באותו היום.']] },
     { kind: 'path', fix: 1, at: [[.596, .712], [.396, .656], [.585, .624]], dim: .60, h: 'בואו אלינו', label: 'שלבי הדרך', address: '', noAddress: 'כאן ייפתח הניווט, ישר לדלת של העסק.', open: 'פתוח עכשיו, עד %', closed: 'סגור עכשיו. אפשר לקבוע בהודעה.', hours: [[9, 19], [9, 19], [9, 19], [9, 19], [9, 19], [9, 13], null], nav: [['Waze', 'https://waze.com/ul?navigate=yes&q='], ['מפות Google', 'https://www.google.com/maps/dir/?api=1&destination=']], items: [['יוצאים', 'הכתובת נפתחת בטלפון שלכם בנגיעה אחת.'], ['חונים', 'שומרים לכם מקום, ממש ליד הכניסה.'], ['נכנסים', 'הקפה כבר מוכן.']] },
     { kind: 'letter', dim: .56, h: 'בואו נדבר', wa: 'וואטסאפ', waze: 'ניווט בווייז', call: 'שיחה', lead: 'השאירו שם וטלפון, ונחזור אליכם.', name: 'איך קוראים לכם', phone: 'טלפון', send: 'שלחו עם היונה', wait: 'היונה ממריאה…', fine: 'הפרטים משמשים רק כדי לחזור אליכם.', fineDemo: 'אתר לדוגמה. הפרטים נמחקים אחרי יממה.', eName: 'כתבו שם, כדי שנדע אל מי לחזור.', ePhone: 'בדקו את מספר הטלפון.', eSend: 'היונה לא הצליחה להמריא. נסו שוב, או כתבו לנו בוואטסאפ.', sent: 'תודה, %. היונה כבר בדרך.', example: 'תודה, %. באתר של עסק, הפרטים מגיעים עכשיו לחדר המנהלים.' }
   ]
 });
 
-window.HALL_BIZ={"demo": true, "name": "עולם המראות", "short": "", "line": "שתים־עשרה דלתות. מאחורי כל אחת, עולם.", "logo": "", "legalName": "", "phone": "", "whatsapp": "", "hello": "שלום, הגעתי מהאתר ואשמח לפרטים.", "address": "", "email": "", "accessPerson": "", "accessPhone": "", "accessEmail": "", "updated": "24.12.2026", "leads": {"url": "https://l.cinemacome.workers.dev", "id": "zibotest", "keepDays": 1}};
+window.HALL_BIZ={"demo": true, "name": "עולם המראות", "short": "", "line": "שתים־עשרה דלתות. מאחורי כל אחת, עולם.", "logo": "", "site": "https://avilevi08111979-netizen.github.io/verse/hall/", "icon": "", "legalName": "", "phone": "", "whatsapp": "", "hello": "שלום, הגעתי מהאתר ואשמח לפרטים.", "address": "", "email": "", "accessPerson": "", "accessPhone": "", "accessEmail": "", "updated": "24.12.2026", "leads": {"url": "https://l.cinemacome.workers.dev", "id": "zibotest", "keepDays": 1}};
 HALL.films={"0": {"hold": 0.88, "from": 0.93, "to": 3.33}, "2": {"hold": 1.3, "from": 1.35, "to": 2.74}, "3": {"hold": 0.92, "from": 0.97, "to": 3.42}, "4": {"hold": 1.22, "from": 1.27, "to": 2.04}, "5": {"hold": 1.17, "from": 1.22, "to": 2.4}, "6": {"hold": 1.22, "from": 1.27, "to": 2.7}, "7": {"hold": 1.3, "from": 1.35, "to": 3.29}, "8": {"hold": 1.3, "from": 1.35, "to": 3.28}, "9": {"hold": 1.22, "from": 1.27, "to": 3.22}, "10": {"hold": 1.47, "from": 1.52, "to": 2.39}, "11": {"hold": 1.38, "from": 1.43, "to": 2.56}, "1": {"hold": 1.05, "from": 1.1, "to": 3.29}};Object.entries(HALL.films).forEach(([i,f])=>{HALL.doors[i].film=Object.assign({src:`media/film/${String(i).padStart(2,"0")}.mp4`},f)});HALL.worlds={"9": {}, "11": {}, "5": {}, "6": {}, "7": {}, "8": {}, "10": {}, "1": {}, "2": {}, "3": {}, "4": {}, "0": {}};Object.entries(HALL.worlds).forEach(([i,f])=>{Object.assign(HALL.doors[i].room,{film:`media/live/${String(i).padStart(2,"0")}.mp4`},f)});
 HALL.crystals=[[0.3375, 0.2311], [0.6306, 0.2233], [0.7594, 0.27], [0.175, 0.3167], [0.2431, 0.3056], [0.1575, 0.3667], [0.3075, 0.2389], [0.4994, 0.44], [0.5394, 0.21], [0.4056, 0.2556], [0.2194, 0.3167], [0.5938, 0.2156], [0.1369, 0.3889], [0.3038, 0.72], [0.4494, 0.21], [0.3638, 0.2222], [0.7887, 0.2867], [0.1025, 0.4411], [0.24, 0.27], [0.3519, 0.4767], [0.43, 0.78], [0.3419, 0.7633], [0.1969, 0.6633], [0.8944, 0.5756], [0.6125, 0.4611], [0.1056, 0.5822], [0.4025, 0.2167], [0.6475, 0.7678], [0.6206, 0.74], [0.2831, 0.2489], [0.6631, 0.4889], [0.6762, 0.2344], [0.7106, 0.7478], [0.4112, 0.7789], [0.4406, 0.4444], [0.5681, 0.4478], [0.3306, 0.2711], [0.3088, 0.5178], [0.2606, 0.7011], [0.7919, 0.67], [0.6769, 0.76], [0.54, 0.66], [0.7356, 0.7033], [0.4956, 0.2478], [0.1781, 0.6822], [0.6056, 0.7767], [0.8469, 0.3733], [0.2006, 0.2933], [0.8138, 0.3033], [0.4131, 0.6511], [0.5012, 0.7867], [0.8825, 0.4567], [0.6931, 0.2433], [0.765, 0.6878], [0.5381, 0.7511], [0.4656, 0.7856], [0.3581, 0.6267], [0.8769, 0.6156], [0.5656, 0.6333], [0.27, 0.2933], [0.8275, 0.6767], [0.7288, 0.2533], [0.2206, 0.6789], [0.4456, 0.6589], [0.4931, 0.6633], [0.5925, 0.65], [0.1725, 0.64], [0.4069, 0.46], [0.6812, 0.5589], [0.8269, 0.6411], [0.3094, 0.5778], [0.5619, 0.2511], [0.3862, 0.7411], [0.3787, 0.47], [0.8069, 0.6944], [0.5712, 0.7822], [0.2806, 0.7433], [0.7881, 0.7078], [0.0988, 0.4944], [0.6625, 0.2711], [0.1231, 0.6178], [0.4781, 0.7522], [0.3356, 0.5844], [0.5188, 0.45], [0.1369, 0.6389], [0.6031, 0.2578], [0.4475, 0.75], [0.4638, 0.45], [0.6456, 0.6244], [0.9056, 0.4656], [0.88, 0.4156], [0.4275, 0.2533], [0.6119, 0.6433], [0.0938, 0.5389], [0.3831, 0.64], [0.5819, 0.7456], [0.8588, 0.6433], [0.4831, 0.42], [0.7612, 0.7256], [0.3369, 0.6622], [0.9062, 0.5222], [0.7744, 0.3167], [0.4181, 0.4322], [0.6312, 0.2633], [0.91, 0.6033], [0.6862, 0.3756], [0.5019, 0.5289], [0.3137, 0.4133], [0.2281, 0.7789], [0.7925, 0.43]];
 /* עולם המראות · hall12 · gl.js · v2
@@ -250,7 +250,7 @@ float a=uA;if(uZone>.5)a*=1.-smoothstep(.86,1.,length((q-vec2(.505,.545))/vec2(.
    Nothing here is drawn: stone, gold, glass, floor and lamp are photographs, the animals and the worlds are films. */
 'use strict';
 Object.assign(SH, {
-  stageV: `in vec3 aP;in vec2 aT;uniform float uOv;out vec2 vS;void main(){vS=vec2(aP.x*.5,-aP.y*.5)*uOv+.5;gl_Position=vec4(aP.xy,0.,1.);}`,
+  stageV: `in vec3 aP;in vec2 aT;out vec2 vS;void main(){vS=vec2(aP.x*.5,-aP.y*.5)+.5;gl_Position=vec4(aP.xy,0.,1.);}`,
   stageF: `
 precision highp sampler2DArray;
 in vec2 vS;out vec4 o;
@@ -512,24 +512,19 @@ void main(){vec2 t=vT;if(uFl<0.)t.x+=sin(vH*60.+uT)*.004*vH;
   if(uFl<0.)a*=.26*exp(-vH*2.2);
   c=mix(c,uC*.5+vec3(.52,.48,.40),smoothstep(1.,.2,uA)*uBack*.55);
   a*=mix(uA,smoothstep(0.,.85,uA),uBack);o=vec4(c*a*uDim,a);}`,
-  /* the last whole picture of the hall, seen from where the eye is now */
-  warpV: `in vec3 aP;in vec2 aT;uniform vec4 uR1,uSz;uniform vec2 uL1;out vec2 vS;out vec3 vD;void main(){vS=vec2(aP.x,-aP.y)*.5+.5;vec2 s=vec2((vS.x-.5)*uSz.w/uL1.x,(uL1.y-vS.y)/uL1.x);float fw=uR1.z-s.y*uR1.w;
-  vD=vec3(s.x*uR1.x+uR1.y*fw,s.y*uR1.z+uR1.w,uR1.x*fw-s.x*uR1.y);gl_Position=vec4(aP.xy,0.,1.);}`,
-  warpF: `in vec2 vS;in vec3 vD;out vec4 o;uniform sampler2D uT;uniform vec4 uGeo,uSz,uR0;uniform vec3 uE0,uE1;uniform vec2 uL0,uUse;uniform float uSh,uSame;
-void main(){
-  vec2 v=vS;
-  if(uSame<.5){
-    vec3 d=vD,e=uE1;float RR=uGeo.x*uGeo.x,A=max(dot(d.xz,d.xz),1e-6),B=dot(e.xz,d.xz),C=dot(e.xz,e.xz)-RR,t=(-B+sqrt(max(B*B-A*C,0.)))/A,y=e.y+d.y*t;
-    if(y<0.)t=-e.y/d.y;else if(y>uGeo.y){vec3 a=vec3(e.x,(e.y-uGeo.z)*uGeo.w,e.z),b=vec3(d.x,d.y*uGeo.w,d.z);A=dot(b,b);B=dot(a,b);C=dot(a,a)-RR;t=(-B+sqrt(max(B*B-A*C,0.)))/A;}
-    vec3 q=e+d*t-uE0;float x=q.x*uR0.x-q.z*uR0.y,z=q.x*uR0.y+q.z*uR0.x,w=max(z*uR0.z+q.y*uR0.w,1e-3);v=vec2(.5+x/w*uL0.x/uSz.w,uL0.y-(q.y*uR0.z-z*uR0.w)/w*uL0.x);
-  }
-  vec2 u=(v-.5)/uSz.z+.5,px=1./uSz.xy;u.y=1.-u.y;u=clamp(u*uUse,vec2(1.),uUse-1.)*px;
-  vec3 c=texture(uT,u).rgb,n=texture(uT,u+vec2(0.,px.y)).rgb,m=texture(uT,u-vec2(0.,px.y)).rgb,l=texture(uT,u-vec2(px.x,0.)).rgb,r=texture(uT,u+vec2(px.x,0.)).rgb;
-  /* along a hard edge the picture is smoothed, everywhere else it is made a little crisper */
+  /* a hall that was drawn aside: along a hard edge it is smoothed, everywhere else it is made a little crisper */
+  upV: `in vec3 aP;in vec2 aT;out vec2 vS;void main(){vS=aP.xy*.5+.5;gl_Position=vec4(aP.xy,0.,1.);}`,
+  fineF: `in vec2 vS;out vec4 o;uniform sampler2D uT;uniform vec4 uPx;uniform float uSh;
+void main(){vec2 px=uPx.xy,lo2=px*.5,hi2=(uPx.zw-.5)*px,u=vS*uPx.zw*px;
+  #define T(q) textureLod(uT,clamp(q,lo2,hi2),0.).rgb
+  vec3 c=T(u),n=T(u+vec2(0.,px.y)),m=T(u-vec2(0.,px.y)),l=T(u-vec2(px.x,0.)),r=T(u+vec2(px.x,0.));
   const vec3 Y=vec3(.3,.59,.11);float yn=dot(n,Y),ym=dot(m,Y),yl=dot(l,Y),yr=dot(r,Y),yc=dot(c,Y),lo=min(yc,min(min(yn,ym),min(yl,yr))),hi=max(yc,max(max(yn,ym),max(yl,yr)));
   vec3 k=clamp(c+(c*4.-n-m-l-r)*uSh,min(c,min(min(n,m),min(l,r))),max(c,max(max(n,m),max(l,r))));float e=smoothstep(.10,.30,hi-lo);
-  if(e>.01){vec2 G=vec2(yr-yl,yn-ym);float q=length(G);if(q>.05){vec2 a=vec2(-G.y,G.x)/q*px;vec3 s=(texture(uT,u+a*.65).rgb+texture(uT,u-a*.65).rgb)*.32+(texture(uT,u+a*1.7).rgb+texture(uT,u-a*1.7).rgb)*.18;k=mix(k,s,e*smoothstep(.05,.18,q));}}
-  o=vec4(k,1.);}`
+  if(e>.01){vec2 G=vec2(yr-yl,yn-ym);float q=length(G);if(q>.05){vec2 a=vec2(-G.y,G.x)/q*px;vec3 s=(T(u+a*.65)+T(u-a*.65))*.32+(T(u+a*1.7)+T(u-a*1.7))*.18;k=mix(k,s,e*smoothstep(.05,.18,q));}}
+  o=vec4(k,1.);}`,
+  /* on to the screen. while the hall stands, the new picture melts into the old one */
+  upF: `in vec2 vS;out vec4 o;uniform sampler2D uA,uB;uniform vec4 uRa,uRb;uniform float uK;
+void main(){vec3 c=textureLod(uA,clamp(vS*uRa.xy,uRa.zw,uRa.xy-uRa.zw),0.).rgb;if(uK<.999)c=mix(textureLod(uB,clamp(vS*uRb.xy,uRb.zw,uRb.xy-uRb.zw),0.).rgb,c,uK);o=vec4(c,1.);}`
 });
 
 /* עולם המראות · hall12 · sound.js · v1
@@ -604,12 +599,15 @@ window.HallBiz = (() => {
   const wa = t => intl(B.whatsapp) ? `https://wa.me/${intl(B.whatsapp)}?text=${encodeURIComponent(t || B.hello || '')}` : '', tel = () => B.phone ? 'tel:+' + intl(B.phone) : '', waze = () => B.address ? 'https://waze.com/ul?navigate=yes&q=' + encodeURIComponent(B.address) : '';
   const say = t => { const e = D.querySelector('#toast'); if (!e) return; e.textContent = t; e.classList.add('on'); clearTimeout(say.t); say.t = setTimeout(() => e.classList.remove('on'), 3400); };
   /* a link when the business gave its details. an example when it did not, and only in the example site */
-  const EX = { wa: 'לדוגמה: כאן נפתח הוואטסאפ של העסק.', tel: 'לדוגמה: כאן מתחילה שיחה עם העסק.', waze: 'לדוגמה: כאן נפתח הניווט אל העסק.' };
+  const EX = { wa: 'לדוגמה: כאן נפתח הוואטסאפ של העסק.', tel: 'לדוגמה: כאן מתחילה שיחה עם העסק.', waze: 'לדוגמה: כאן נפתח הניווט אל העסק.', send: 'לדוגמה: אצל העסק ההודעה מגיעה ישר אליו. כאן בוחרים למי לשלוח.' };
   function wire(a, kind, text) {
     const u = kind === 'wa' ? wa(text) : kind === 'tel' ? tel() : waze(); a.hidden = !u && !B.demo;
     if (u) { a.href = u; if (kind !== 'tel') { a.target = '_blank'; a.rel = 'noopener'; } a.onclick = null; } else { a.href = '#'; a.setAttribute('role', 'button'); a.onclick = e => { e.preventDefault(); say(EX[kind]); }; }
     return a;
   }
+  /* a green button with a message that is already written. in the example site nobody is waiting for it yet, so whoever tries it chooses where it goes */
+  const GREEN = t => `<svg viewBox="0 0 26 26" aria-hidden="true"><path d="M13 3.600a9.200 9.200 0 00-7.900 13.900L3.800 22.200l4.900-1.250A9.200 9.200 0 1013 3.600z"/><path d="M9.900 9.300c-.5 3.200 3.500 7.200 6.700 6.700l.7-1.900-2.200-1.300-1.100.9c-1-.5-1.700-1.300-2.100-2.200l.9-1.100-1.200-2.100z"/></svg>${esc(t)}`;
+  function send(a, text) { const n = intl(B.whatsapp); a.hidden = !n && !B.demo; a.href = `https://wa.me/${n}?text=${encodeURIComponent(text)}`; a.target = '_blank'; a.rel = 'noopener'; a.onclick = n ? null : () => say(EX.send); return a; }
   const miss = (v, what) => v ? esc(v) : `<mark>[${what}]</mark>`, who = () => miss(B.legalName || (B.demo ? '' : B.name), 'שם העסק'), mail = (p, e) => [p && `טלפון ${esc(p)}`, e && `דוא״ל ${esc(e)}`].filter(Boolean).join(', ') || '<mark>[טלפון או דוא״ל]</mark>';
   const access = () => `<p>${who()} רוצה שכל אדם יוכל להשתמש באתר, גם מי שגולש עם קורא מסך, רק במקלדת או בלי צליל.</p>
 <h4>מה הותאם</h4><ul><li>כל האתר עובד במקלדת: חצים, Enter ו־Esc, עם סימון ברור של המקום.</li><li>שמות לכל הכפתורים והתמונות, עבור קוראי מסך.</li><li>כתוביות לדיבור של הדמויות.</li><li>טקסט גדול, רקע כהה יותר, ומצב של פחות תנועה.</li><li>ניגודיות הטקסטים נבחרה לפי רמה AA.</li><li>השתקת הצליל בלחיצה אחת.</li></ul>
@@ -617,7 +615,7 @@ window.HallBiz = (() => {
 <p>ההתאמות נעשו לפי תקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע״ג־2013, והתקן הישראלי 5568, ברמה AA.${B.accessChecked ? ` בדיקת נגישות: ${esc(B.accessChecked)}.` : ''}</p>
 <h4>נתקלתם בקושי? ספרו לנו</h4><p>${miss(B.accessPerson, 'שם אחראי הנגישות')}. ${mail(B.accessPhone || B.phone, B.accessEmail || B.email)}. כתבו מה ניסיתם לעשות ובאיזה מכשיר, ונטפל בזה.</p><p>ההצהרה עודכנה ב־${esc(B.updated)}.</p>`;
   const live = () => !!(B.leads && B.leads.url && B.leads.id);
-  const privacy = () => `${B.demo && live() ? '<p>זה אתר לדוגמה של cinemacome.com. שם וטלפון שתשאירו כאן מגיעים לחדר הבדיקה שלנו ונמחקים אחרי 24 שעות. הסימונים הצהובים מתמלאים בפרטים של כל עסק.</p>' : ''}<p>מי אחראי על המידע: ${who()}. ${mail(B.phone, B.email)}.</p>
+  const privacy = () => `${B.demo && live() ? '<p>זה אתר לדוגמה של עולם. שם וטלפון שתשאירו כאן מגיעים לחדר הבדיקה שלנו ונמחקים אחרי 24 שעות. הסימונים הצהובים מתמלאים בפרטים של כל עסק.</p>' : ''}<p>מי אחראי על המידע: ${who()}. ${mail(B.phone, B.email)}.</p>
 <h4>איזה מידע, ולמה</h4><p>בטופס ״צרו קשר״ אנחנו מבקשים שם וטלפון, כדי לחזור אליכם בקשר לפנייה. אין חובה בחוק למסור אותם, וזה תלוי רק ברצונכם. בלי הפרטים פשוט לא נוכל לחזור אליכם.</p>
 <h4>למי המידע מגיע</h4><p>${live() ? `לעסק בלבד. הפרטים נשמרים אצל ספק אחסון (Cloudflare) עבור העסק, ונמחקים ${B.leads.keepDays <= 1 ? 'אחרי 24 שעות' : `אחרי ${+B.leads.keepDays} ימים`}.` : 'באתר הזה הטופס פותח הודעה, והפרטים לא נשמרים באתר.'} אם תבחרו בוואטסאפ או בווייז, השימוש שם הוא לפי התנאים שלהם.</p>
 <h4>הזכויות שלכם</h4><p>אתם יכולים לבקש לראות את המידע עליכם, לתקן אותו או למחוק אותו. פשוט פנו אלינו.</p>
@@ -637,7 +635,7 @@ window.HallBiz = (() => {
     const wd = s.map(k => x.measureText(k).width + z * .05), sum = wd.reduce((a, b) => a + b, 0), mid = wd.slice(0, [...B.name].length).reduce((a, b) => a + b, 0) / 2; let a = -mid; x.fillStyle = '#F3CD7E';
     s.forEach((k, i) => { const m = a + wd[i] / 2; a += wd[i]; x.save(); x.rotate(-m / sum * Math.PI * 2); x.translate(0, -R); x.fillText(k, 0, z * .04); x.restore(); }); x.restore(); return c;
   }
-  return { B, wire, wa, tel, waze, say, access, privacy, lead, live, engrave, esc };
+  return { B, wire, send, GREEN, wa, tel, waze, say, access, privacy, lead, live, engrave, esc };
 })();
 
 /* עולם המראות · hall12 · air.js · v1
@@ -767,7 +765,7 @@ window.HallAir = (() => {
   return { W, H, build, update, draw, room, blow, hand(v) { W.hand = clamp(W.hand + v, -.75, .75); }, was };
 })();
 
-/* עולם המראות · hall12 · hall.js · v6
+/* עולם המראות · hall12 · hall.js · v7
    The palace: a photographed ring of twelve arches. She walks ahead on the path of light,
    the figures come out of the stone and speak, the stone breaks and the camera follows her in. */
 'use strict';
@@ -798,7 +796,7 @@ window.Hall = (() => {
     i, d, th: i * SECT, col: hex(d.color), wake: 0, glow: 0, front: 0, on: 0, open: 0, far: 1, film: 0, said: false, visited: false,
     tx: {}, state: 'calm', want: 0, haze: 0, out: 0, filmK: 0
   }));
-  const cb = { born() { }, focus() { }, tap() { }, crack() { }, boom() { }, say() { }, wake() { }, sleep() { }, step() { }, frame() { } };
+  const cb = { born() { }, focus() { }, tap() { }, crack() { }, boom() { }, say() { }, wake() { }, sleep() { }, step() { }, frame() { }, near() { } };
 
   /* free: she stands anywhere (her.x, her.z) and the eye goes round her. on the way into a door both move on the axis of that door (s along it, lat beside it) */
   const walk = { s: 0, lat: 0, k: 0, y: 2.64, back: 9.6 }, her = { s: 0, lat: 0, x: 0, z: 0, a: 1, back: 0, k: 0, go: 0 }, rest = () => -S.back, FAR = 7.7;
@@ -832,10 +830,10 @@ window.Hall = (() => {
     return true;
   }
   function build() {
-    HB.tex = []; HB.key = ''; HB.k = 0; HB.front = -1; HB.sure = 0; HB.cost = C.fixedQ ? 0 : +(ls0('ms') || 0); HB.ex = +(ls0('lag') || 0);
+    HB.tex = null; HB.key = ''; HB.k = 0; HB.front = -1; HB.sure = 0; clock.on = null; clock.x = gl.getExtension('EXT_disjoint_timer_query_webgl2');
     P = {
       stage: GLX.later(gl, SH.stageV, SH.stageF, 'stage'), her: GLX.prog(gl, SH.herV, SH.herF, 'her'), mote: GLX.prog(gl, SH.moteV, SH.moteF, 'mote'),
-      veil: GLX.prog(gl, SH.domeV, SH.veilF, 'veil'), dust: GLX.prog(gl, DUSTV, DUSTF, 'dust'), cover: GLX.prog(gl, SH.domeV, SH.coverF, 'cover'), plate: GLX.prog(gl, SH.domeV, SH.plateF, 'plate'), warp: GLX.prog(gl, SH.warpV, SH.warpF, 'warp')
+      veil: GLX.prog(gl, SH.domeV, SH.veilF, 'veil'), dust: GLX.prog(gl, DUSTV, DUSTF, 'dust'), cover: GLX.prog(gl, SH.domeV, SH.coverF, 'cover'), plate: GLX.prog(gl, SH.domeV, SH.plateF, 'plate'), fine: GLX.prog(gl, SH.upV, SH.fineF, 'fine'), up: GLX.prog(gl, SH.upV, SH.upF, 'up')
     };
     const q = (x0, y0, x1, y1, u0, v0, u1, v1) => [x0, y0, 0, u0, v0, x1, y0, 0, u1, v0, x1, y1, 0, u1, v1, x0, y1, 0, u0, v1], I = [0, 1, 2, 0, 2, 3];
     Q.full = GLX.mesh(gl, q(-1, -1, 1, 1, 0, 0, 1, 1), I); Q.unit = GLX.mesh(gl, q(-.5, 0, .5, 1, 0, 1, 1, 0), I);
@@ -869,42 +867,89 @@ window.Hall = (() => {
   function lay(L, i, src) {
     if (L.on[i]) return L.on[i];
     return L.on[i] = img(src).then(im => {
-      if (!pen) { pen = D.createElement('canvas'); } pen.width = L.w; pen.height = L.h; const x = pen.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(im, 0, 0, L.w, L.h);
-      for (let k = i; k < 12; k += N) { gl.bindTexture(gl.TEXTURE_2D_ARRAY, L.t); gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, k, L.w, L.h, 1, gl.RGB, gl.UNSIGNED_BYTE, pen); } stale.add(L); dirty();
+      let p = im; if (im.width !== L.w || im.height !== L.h) { p = pen || (pen = D.createElement('canvas')); p.width = L.w; p.height = L.h; const x = p.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(im, 0, 0, L.w, L.h); }
+      for (let k = i; k < 12; k += N) { gl.bindTexture(gl.TEXTURE_2D_ARRAY, L.t); gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, k, L.w, L.h, 1, gl.RGB, gl.UNSIGNED_BYTE, p); } stale.add(L); dirty();
     }).catch(() => { L.on[i] = null; });
   }
   const fresh = () => { stale.forEach(L => { gl.bindTexture(gl.TEXTURE_2D_ARRAY, L.t); gl.generateMipmap(gl.TEXTURE_2D_ARRAY); }); stale.clear(); };
 
   /* ---------- a big screen on a small card ----------
-     the hall is the heavy picture. where the card cannot draw all of it sixty times a second, it is drawn in parts, a part in every frame,
-     and in every frame the last whole picture is turned to where the eye is now: point by point on the wall, the floor and the dome.
-     she, the films, the snow and the light are drawn on top of it, always new and always sharp */
-  const HB = { tex: [], key: '', k: 0, front: -1, cost: 0, rec: null, cam: [null, null], use: [[1, 1], [1, 1]], N1: 1, w: 1, h: 1, n: 1, q: 1, ex: 0 }, OV = 1.07;
-  const LV = [[1, 1, 1, 1], [2, 1, 1, .8], [3, 1, 2, .8], [3, .90, 2, .72], [4, .86, 2, .66], [4, .76, 2, .60], [4, .66, 2, .54], [4, .56, 2, .48]];      /* parts and scale: standing, and on the way to a door, where the stone speaks and must not stutter */
-  function level() {                               /* from what one whole hall costs on this card, in milliseconds */
-    const c = HB.cost * S.w * S.h / 1e6; let i = 0; if (c > 11) { i = 1; while (i < LV.length - 1 && c * LV[i][1] * LV[i][1] * OV * OV / LV[i][0] > 6.6) i++; } HB.base = i; settle();
+     every picture of the hall is whole: one eye, one moment. it is never stretched and never turned afterwards.
+     a phone, and a strong card, draw it straight on the screen. a small card draws it aside: while the hall moves, with fewer points and in every frame;
+     when it only glides, sharper, in every second frame; and when it stands, with every point of the screen, a band in every frame, and the new picture melts into the old one.
+     she, the snow and the light are drawn on top of it, always sharp, and always from the very eye that saw the hall behind them */
+  const HB = { on: 0, cost: 0, comp: 0, ex: 0, T: 16.7, front: -1, k: 0, n: 1, q: 1, w: 1, h: 1, key: '', kind: 'fast', eye: null, sure: 0, cap: 2.6, gaps: [], run: 0, qf: 1, nf: 1, qs: 1, ns: 1, nr: 2, up: 0, fix: '', phone: matchMedia('(pointer: coarse)').matches && Math.min(window.screen.width, window.screen.height) < 500 };
+  const EYE = ['x', 'y', 'z', 'yaw', 'pitch', 'f', 'hz', 'hy', 'hx', 'hz2'], eye = () => { const e = {}; for (const k of EYE) e[k] = S[k]; return e; };
+  /* how far two eyes are from each other, in points of the screen */
+  const apart = (a, b) => { const p = S.h * S.f; return (Math.abs(wrap(a.yaw - b.yaw)) + Math.abs(a.pitch - b.pitch)) * p + Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z) * p / 5 + Math.hypot(a.hx - b.hx, a.hz2 - b.hz2) * p / 9 + (Math.abs(a.f - b.f) + Math.abs(a.hz - b.hz)) * S.h; };
+  /* how to draw, from what one whole hall costs on this card and from how long a frame of this screen is */
+  function level() {
+    if (C.fixedQ) return; const was = HB.on; if (HB.phone || !HB.cost) { HB.on = 0; return; }
+    const full = HB.cost * S.w * S.h / 1e6 * Math.pow(1.13, HB.ex), c = HB.comp || 1 + full * .11, T = HB.T, q = ms => clamp(Math.sqrt(Math.max(ms - c, 1.5) / full), .36, 1);
+    HB.on = full + c > T * (was ? .62 : .74) ? 1 : 0; HB.nf = 1; HB.qf = q(T * .84); if (HB.qf < .42) { HB.nf = 2; HB.qf = q(T * 1.66); }
+    if (HB.qf > .78 && HB.nf === 1) { HB.ns = 1; HB.qs = HB.qf; } else { HB.ns = 2; HB.qs = q(T * 1.64); if (HB.qs < .56) { HB.ns = 3; HB.qs = q(T * 2.4); } }
+    HB.nr = clamp(Math.ceil(full / Math.max(T * .78 - c, 3)), 2, 16); if (!HB.on) room4hall(0);
   }
-  function settle() { const i = Math.min(LV.length - 1, HB.base + HB.ex); if (HB.lv === i) return; HB.lv = i; HB.k = 0; pace(); }
-  const pace = () => { const L = LV[HB.lv], go = S.mode === 'walk'; HB.n = L[go ? 2 : 0]; HB.q = L[go ? 3 : 1]; };
-  function room4hall(q, ov) {
-    const w = Math.round(S.w * q * ov), h = Math.round(S.h * q * ov), key = w + 'x' + h; if (HB.key === key) return; HB.key = key; HB.k = 0; HB.front = -1; HB.mw = w; HB.mh = h; HB.ov = ov;
-    HB.tex.forEach(x => { gl.deleteTexture(x.t); gl.deleteFramebuffer(x.f); });
-    HB.tex = [0, 1].map(() => { const t = gl.createTexture(), f = gl.createFramebuffer(); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, t); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, w, h); for (const [p, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, p, v);
-      gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); return { t, f }; }); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  /* three pictures of the size of the screen: where the hall is being drawn, the one that is seen, and the one before it */
+  function room4hall(on) {
+    const key = on ? S.w + 'x' + S.h : ''; if (HB.key === key) return; HB.key = key; HB.k = 0; HB.front = -1; (HB.tex || []).forEach(x => { gl.deleteTexture(x.t); gl.deleteFramebuffer(x.f); }); HB.tex = null; if (!on) return;
+    HB.tex = [0, 1, 2].map(() => { const t = gl.createTexture(), f = gl.createFramebuffer(); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, t); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, S.w, S.h); for (const [p, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, p, v);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); return { t, f, w: 1, h: 1, q: 0, eye: null, at: 0, ms: 0 }; }); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
   }
-  /* once, before anyone comes in: how long does the whole hall take here? */
+  /* band i of n. the first one decides where the eye is and what the hour is, for all of them. x: what still has to be done in the last frame */
+  function band(i, n, w, h, x) {
+    const cut = k => k >= n ? h : Math.round(h * Math.pow(Math.min(1, k * x / n), .84)), hi = h - cut(i), lo = h - cut(i + 1); gl.bindFramebuffer(gl.FRAMEBUFFER, HB.tex[2].f); gl.viewport(0, 0, w, h); gl.disable(gl.BLEND);
+    if (n > 1) { gl.enable(gl.SCISSOR_TEST); gl.scissor(0, lo, w, Math.max(1, hi - lo)); }
+    if (i === 0) { HB.rec = []; stage(h); HB.bound = HB.rec; HB.rec = null; } else { gl.useProgram(P.stage.p); for (const [u, t, y] of HB.bound) { gl.activeTexture(gl.TEXTURE0 + u); gl.bindTexture(t, y); } Q.full.draw(); }
+    gl.disable(gl.SCISSOR_TEST); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, S.w, S.h);
+  }
+  /* standing, gliding, or in the hand */
+  function pace() {
+    if (HB.fix) return HB.fix; const g = S.drag, now = performance.now(); if (g && g.moved && now - g.t < 160 || S.v > 2.6 * S.h / 1080) HB.run = now + 160; if (now < HB.run) return 'fast';
+    if (S.v > .02 || tw.size || S.goal || S.push || S.room >= 0 || S.mode === 'walk' || S.mode === 'turn' || S.fk > .02 || S.dust.some(q => S.t - q.t < 1.9) || S.steps.some(q => S.t - q.t < 2.4)) return 'slow';
+    return doors.some(d => d.hit || d.wake > .002 && d.wake < .998 || d.film === 1 && (d.filmK < .985 || d.slot && !d.slot.v.paused) || d.film !== 1 && d.filmK > .01) ? 'slow' : 'rest';
+  }
+  const RANK = { rest: 0, slow: 1, fast: 2 };
+  /* one step of the hall that is drawn aside. gives back the eye of the picture that is on the screen now, or nothing when the picture that is there already is the right one */
+  function aside() {
+    room4hall(1); const now = performance.now(), here = eye(), kind = pace(), old = HB.front < 0 ? null : HB.tex[HB.front], melt = old && old.ms ? clamp((now - old.at) / old.ms, 0, 1) : 1; let fresh = false;
+    if (HB.k && RANK[kind] > RANK[HB.kind]) HB.k = 0;                 /* the hall began to move: what was made for a hall that stands is let go */
+    if (HB.k === 0) { HB.kind = kind; HB.n = old ? kind === 'fast' ? HB.nf : kind === 'slow' ? HB.ns : HB.nr : 1; HB.q = kind === 'rest' && old ? 1 : kind === 'fast' ? HB.qf : HB.qs; HB.w = Math.round(S.w * HB.q); HB.h = Math.round(S.h * HB.q); HB.eye = here; }
+    const n = HB.n, own = HB.kind === 'rest' && n > 1, B = HB.tex[HB.front === 0 ? 1 : 0];
+    if (HB.k < n) { const i = HB.k++; if (n === 1) timed(HB, HB.w * HB.h / 1e6, () => band(0, 1, HB.w, HB.h, 1)); else band(i, n, HB.w, HB.h, own ? 1 : 1.1); if (own) HB.k = i + 1; }
+    else if (own) HB.k = n + 1;
+    if (HB.k >= n + (own ? 1 : 0) && melt >= .97) {
+      gl.bindFramebuffer(gl.FRAMEBUFFER, B.f); gl.viewport(0, 0, HB.w, HB.h); const u = use(P.fine); gl.uniform4f(u.uPx, 1 / S.w, 1 / S.h, HB.w, HB.h); gl.uniform1f(u.uSh, HB.q < .98 ? .30 : .12); bindTex(u.uT, 0, HB.tex[2].t); Q.full.draw(); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, S.w, S.h);
+      B.w = HB.w; B.h = HB.h; B.q = HB.q; B.eye = HB.eye; B.at = now; const same = old && apart(old.eye, B.eye) < .30; B.ms = !same ? 0 : old.q < B.q - .03 ? 190 : (n + (own ? 1 : 0) > 1 ? (n + (own ? 1 : 0)) * HB.T : 0);
+      HB.front = HB.front === 0 ? 1 : 0; HB.k = 0; fresh = true;
+    }
+    const A = HB.tex[HB.front]; if (!fresh && apart(A.eye, here) > .04) return null;
+    const m = A.ms ? clamp((now - A.at) / A.ms, 0, 1) : 1, Z = HB.tex[1 - HB.front]; HB.shown = { A, Z, m }; return A.eye;
+  }
+  function show() { const { A, Z, m } = HB.shown, u = use(P.up); gl.uniform4f(u.uRa, A.w / S.w, A.h / S.h, .5 / S.w, .5 / S.h); gl.uniform4f(u.uRb, Z.w / S.w, Z.h / S.h, .5 / S.w, .5 / S.h); gl.uniform1f(u.uK, m); bindTex(u.uA, 0, A.t); bindTex(u.uB, 1, Z.t); Q.full.draw(); }
+  /* the watch of the card itself, where there is one: now and then it is asked how long a picture took */
+  const clock = { x: null, on: null, n: 0 };
+  function timed(o, mp, f) {
+    if (!clock.x || clock.on || HB.phone || (clock.n = (clock.n + 1) % 9)) return f(); const q = gl.createQuery(); gl.beginQuery(clock.x.TIME_ELAPSED_EXT, q); f(); gl.endQuery(clock.x.TIME_ELAPSED_EXT); clock.on = { o, q, mp };
+  }
+  function heard() {
+    const c = clock.on; if (!c || !gl.getQueryParameter(c.q, gl.QUERY_RESULT_AVAILABLE)) return; const ms = gl.getQueryParameter(c.q, gl.QUERY_RESULT) / 1e6, bad = gl.getParameter(clock.x.GPU_DISJOINT_EXT); gl.deleteQuery(c.q); clock.on = null; if (bad || !(ms > .04 && ms < 900)) return;
+    const L = c.o.got || (c.o.got = []); L.push(ms / c.mp); if (L.length > 11) L.shift(); if (L.length < 5) return; const v = L.slice().sort((a, b) => a - b)[2], was = c.o.val; if (was && Math.abs(v / was - 1) < .10) return; c.o.val = v; if (c.o === HB) HB.cost = v; else HB.comp = v + 1.2; level();
+  }
+  const COMP = {};
+  /* once, before anyone comes in: how long does a whole hall take here? a card that slept is given a moment to wake up */
   function weigh() {
-    HB.sure = 1; if (C.fixedQ) return; const px = new Uint8Array(4), keep = [S.pose, S.w, S.h]; let best = 1e9; const q = Math.min(1, Math.sqrt(5e5 / (S.w * S.h)));
-    HB.q = q; room4hall(q, 1); for (let i = 0; i < 5; i++) { const t0 = performance.now(); HB.k = 0; hallPart(1); gl.bindFramebuffer(gl.FRAMEBUFFER, HB.tex[HB.front].f); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); const ms = performance.now() - t0; if (i) best = Math.min(best, ms); }
-    gl.bindFramebuffer(gl.FRAMEBUFFER, null); HB.cost = best / (HB.w * HB.h / 1e6); HB.q = 1; ls0('ms', HB.cost.toFixed(1)); HB.key = ''; HB.front = -1; HB.ex = +(ls0('lag') || 0); HB.lv = -1; level();
+    HB.sure = 1; const G = HB.gaps.slice(3).sort((a, b) => a - b); if (G.length > 8) { const g = G[G.length >> 1]; HB.T = clamp(g < 9.4 ? g * 2 : g, 10, 34); } if (HB.phone || C.fixedQ) return;
+    const px = new Uint8Array(4), q = Math.min(1, Math.sqrt(5e5 / (S.w * S.h))), w = Math.round(S.w * q), h = Math.round(S.h * q), t1 = performance.now(); let best = 1e9; HB.on = 1; room4hall(1);
+    for (let i = 0; i < 18 && (i < 4 || performance.now() - t1 < 130); i++) { const t0 = performance.now(); band(0, 1, w, h, 1); gl.bindFramebuffer(gl.FRAMEBUFFER, HB.tex[2].f); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); const ms = performance.now() - t0; if (i) best = Math.min(best, ms); }
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); HB.cost = Math.max(.3, best - .4) / (w * h / 1e6); HB.ex = +(ls0('ex') || 0); HB.on = 0; level(); if (HB.on && S.w * S.h > 2.15e6) { HB.cap = 2.1; size(); } if (cb.thin) cb.thin(HB.on);
   }
-  const ls0 = (k, v) => { try { const n = 'hall12.' + k + (k === 'lag' && S.w * S.h > 1.3e6 ? 'L' : ''); if (v === undefined) return localStorage.getItem(n); localStorage.setItem(n, v); } catch (e) { return null; } };
+  const ls0 = (k, v) => { try { const n = 'hall12.' + k + (S.w * S.h > 1.3e6 ? 'L' : ''); if (v === undefined) return localStorage.getItem(n); localStorage.setItem(n, v); } catch (e) { return null; } };
   function size() {
     const r = cv.getBoundingClientRect(); S.cw = Math.max(1, r.width); S.ch = Math.max(1, r.height);
-    /* the canvas always has the pixels of the screen. only the hall behind her may be drawn with fewer (S.q), and in a few parts (S.n) */
-    const dpr = Math.min(window.devicePixelRatio || 1, C.maxDpr || 2, Math.max(1, Math.sqrt(2.6e6 / (S.cw * S.ch)))), w = Math.round(S.cw * dpr), h = Math.round(S.ch * dpr);
+    const dpr = Math.min(window.devicePixelRatio || 1, C.maxDpr || 2, Math.max(1, Math.sqrt(HB.cap * 1e6 / (S.cw * S.ch)))), w = Math.round(S.cw * dpr), h = Math.round(S.ch * dpr);
     S.w = w; S.h = h; S.asp = w / h;
-    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; if (HB.cost) { HB.ex = +(ls0('lag') || 0); level(); } }
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; HB.k = 0; HB.front = -1; level(); }
     const a = S.asp, wd = clamp((a - .56) / .9, 0, 1); S.back = 9.6; S.f0 = lerp(.86, .79, wd); S.f1 = lerp(1.12, .98, wd); S.hz0 = lerp(.565, .593, wd); S.up0 = 2.64; place(0); if (S.room >= 0) widen(doors[S.room]);
   }
 
@@ -952,21 +997,21 @@ window.Hall = (() => {
   function loadAround(i, all) {
     const order = [0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6].slice(0, all ? N : 5).map(k => doors[(i + k + N * 2) % N]);
     /* every stone and every animal first, so no arch is ever empty; then the worlds under the floor */
-    const stone = d => lay(T.sto, d.i, d.d.calm), face = d => lay(T.ani, d.i, d.d.ani || d.d.awake), room = d => lay(T.roo, d.i, d.d.room.v);
+    const stone = d => lay(T.sto, d.i, d.d.sto || d.d.calm), face = d => lay(T.ani, d.i, d.d.ani || d.d.awake), room = d => lay(T.roo, d.i, d.d.room.s || d.d.room.v);
     if (!all) { order.forEach(room); return Promise.all([...order.map(stone), ...order.map(face)]); }
     /* one group after the other, so the first picture does not share the line with what nobody sees yet */
     return Promise.all([...order.slice(0, 3).map(stone), ...order.slice(0, 5).map(face)]).then(() => { S.first3 = 1; dirty(); return Promise.all([...order.map(stone), ...order.map(face)]); }).then(() => ready());
   }
 
-  const worlds = () => Promise.all(doors.map(d => lay(T.roo, d.i, d.d.room.v)));
+  const worlds = () => Promise.all(doors.map(d => lay(T.roo, d.i, d.d.room.s || d.d.room.v)));
 
   /* a film frame goes to the card once, when it is new, and never again */
   function isNew(p) {
     const v = p.v; if (v.readyState < 2 || v.seeking) return false; const c = v.currentTime;
     /* a small card gets one film frame at a time, and the worlds far under the glass wait for the others */
-    if (HB.n > 1) { if (HB.up || (p.slow && S.t - (p.at || 0) < .078)) return false; }
+    if (HB.on && !p.top) { if (HB.k || HB.up > 1 || (p.slow && S.t - (p.at || 0) < .078)) return false; }
     if (p.rv) { if (!p.now && Math.abs(c - p.last) < .16) return false; } else if (!p.now && Math.floor(c * (p.fps || 24) + .01) === Math.floor(p.last * (p.fps || 24) + .01)) return false;
-    p.now = 0; p.last = c; HB.up = 1; p.at = S.t; return true;
+    p.now = 0; p.last = c; if (!p.top) HB.up++; p.at = S.t; return true;
   }
   const ready = () => new Promise(res => { const t0 = performance.now(), f = () => { let y = false; try { y = P.stage.ready() && S.plate >= 3; } catch (e) { console.warn(e); return res(false); } if (y || performance.now() - t0 > 25000) res(y); else setTimeout(f, 60); }; f(); });
   const pool = []; let unlocked = false;
@@ -986,13 +1031,13 @@ window.Hall = (() => {
     /* the twelve worlds, all alive in one film, under the glass */
     if (C.under && !S.reduce) { av = mkVideo(); av.d = 1; av.slow = 1; av.v.loop = true; av.tex = GLX.tex(gl); line = line.then(() => film(C.under)); line.then(u => { av.v.muted = true; av.v.onloadeddata = () => { av.ok = 1; }; av.v.src = u; const r = av.v.play(); if (r) r.catch(() => { }); }); }
     if (C.lamp && !S.reduce) { lv = mkVideo(); lv.d = 1; lv.tex = GLX.tex(gl); lv.next = 1e9; AIR.W.on = () => { if (!lv.on) lv.next = S.t; }; line = line.then(() => film(C.lamp)); line.then(u => { lv.v.muted = true; lv.v.onloadeddata = () => { lv.ok = 1; }; lv.v.src = u; lv.v.load(); }); }
-    if (C.her) { hv = mkVideo(); hv.d = 1; hv.v.loop = true; line.then(() => film(C.her.src)).then(u => { hv.v.muted = true; hv.v.src = u; hv.v.load(); hv.v.onloadeddata = () => { hv.ok = 1; hv.v.currentTime = C.her.still || 0; }; }); }
+    if (C.her) { hv = mkVideo(); hv.d = 1; hv.top = 1; hv.v.loop = true; line.then(() => film(C.her.src)).then(u => { hv.v.muted = true; hv.v.src = u; hv.v.load(); hv.v.onloadeddata = () => { hv.ok = 1; hv.v.currentTime = C.her.still || 0; }; }); }
     [...pool, wv, hv, av, lv].filter(Boolean).forEach(p => { p.v.src = C.silent; const r = p.v.play(); if (r) r.then(() => { if (!p.d) p.v.pause(); }).catch(() => { }); });
   }
   /* the world behind the door she is at: starts to live before the door opens */
   let wv = null, hv = null, av = null, lv = null;
   /* the wide picture of a world: only on a wide screen, and only of the world she goes to */
-  function widen(d) { if (!d.d.room.wide || S.asp < .6) return; doors.forEach(o => { if (o !== d && o.tx.wide) { gl.deleteTexture(o.tx.wide); o.tx.wide = undefined; o.wideIn = 0; } }); put(d, 'wide', d.d.room.wide); }
+  function widen(d) { if (!d.d.room.wide || S.asp < .6) return; doors.forEach(o => { if (o !== d && o.tx.wide) { HB.k = 0; gl.deleteTexture(o.tx.wide); o.tx.wide = undefined; o.wideIn = 0; } }); put(d, 'wide', d.d.room.wide); }
   function bring(d) {
     put(d, 'room', d.d.room.v, true); widen(d);
     const src = d.d.room.film; if (!src || !wv || S.reduce || wv.d === d) return;
@@ -1002,13 +1047,13 @@ window.Hall = (() => {
   /* the filmed shots of the hall itself: the ceiling in the wind, the way down over the glass */
   const reels = {};
   function reel(name, src) {
-    if (reels[name]) return reels[name]; const r = reels[name] = mkVideo(); r.d = 1; r.fps = 60; r.zone = name === 'ceil'; r.v.loop = false; r.tex = GLX.tex(gl); r.v.muted = true; r.v.setAttribute('muted', ''); r.v.onloadeddata = () => { r.ok = 1; dirty(); };
+    if (reels[name]) return reels[name]; const r = reels[name] = mkVideo(); r.d = 1; r.top = 1; r.fps = 60; r.zone = name === 'ceil'; r.v.loop = false; r.tex = GLX.tex(gl); r.v.muted = true; r.v.setAttribute('muted', ''); r.v.onloadeddata = () => { r.ok = 1; dirty(); };
     film(src).then(u => { if (r.gone) return; r.v.src = u; r.v.load(); }); return r;
   }
   /* a standing phone sees only the middle of the way down, so it gets only the middle, point for point the same picture */
   let floorP = null;
   function floorReel() { if (reels.floor && reels.floor.cut && S.asp > .636) drop('floor'); if (reels.floor) return reels.floor; const n = C.floorS && S.asp <= .62 ? C.floorS : null, r = reel('floor', n ? n.src : C.floor); r.cut = n && n.cut; floorP = film(n ? n.src : C.floor); return r; }
-  function drop(name) { const r = reels[name]; if (!r) return; r.gone = 1; delete reels[name]; if (S.plateR === r) { S.plateR = null; S.pa = 0; } r.v.pause(); r.v.removeAttribute('src'); r.v.load(); r.v.remove(); if (r.tex) gl.deleteTexture(r.tex); }
+  function drop(name) { const r = reels[name]; if (!r) return; r.gone = 1; delete reels[name]; if (S.plateR === r) { S.plateR = null; S.pa = 0; } r.v.pause(); r.v.removeAttribute('src'); r.v.load(); r.v.remove(); if (r.tex) { HB.k = 0; gl.deleteTexture(r.tex); } }
   function runReel(r, at, rate, loop) { if (!r || !r.ok) return Promise.resolve(false); r.v.loop = !!loop; r.v.playbackRate = rate || 1; if (at !== undefined) r.v.currentTime = at; const p = r.v.play(); return p ? p.then(() => true).catch(() => false) : Promise.resolve(true); }
   function glide(to1, ms, ease, done) { const a = Object.assign({}, S.pose), b = POSE[to1], q = { k: 0 }; S.pose = Object.assign({}, a); const step1 = () => { for (const n in b) S.pose[n] = lerp(a[n], b[n], q.k); }; S.glide = step1; to('pose', q, 'k', 1, ms, ease || E.inout, () => { step1(); S.glide = null; if (done) done(); }); }
   const blobs = new Map();
@@ -1040,12 +1085,12 @@ window.Hall = (() => {
   /* ---------- the figure comes out, sinks back ---------- */
   function wake(d) {
     if (d.want === 1) return; d.want = 1;
-    const F = d.d.film, p = F && takeFilm(d), dur = S.reduce ? 260 : 1500; cb.wake(d);
+    const F = d.d.film, p = F && takeFilm(d), dur = S.reduce ? 260 : 1500; cb.wake(d, !!d.first);
     d.birth = performance.now();
     if (p) {
       const go = () => {
         if (d.want !== 1 || p.d !== d) return;
-        p.v.muted = false; const g = window.HallSound.voice(p.v, d.th); if (!g) p.v.muted = S.mute; p.v.playbackRate = 1; p.v.currentTime = d.first || d.out < .5 ? 0 : Math.max(0, (F.hold || F.from - .3) - .12); p.g = g; p.vol = 1.35 * (F.level || 1); if (F.level && g) g.gain.value = p.vol; d.film = 1; d.wake = 1; d.phase = 'birth';
+        const loud = !!d.first, g = loud || p.v._g ? window.HallSound.voice(p.v, d.th) : null; p.v.muted = !loud || (!g && S.mute); p.v.playbackRate = 1; p.v.currentTime = d.first || d.out < .5 ? 0 : Math.max(0, (F.hold || F.from - .3) - .12); p.g = g; p.vol = loud ? 1.35 * (F.level || 1) : 0; if (g) g.gain.value = p.vol; d.film = 1; d.wake = 1; d.phase = 'birth';
         if (d.first) { p.shown = 0; d.filmK = 0; } else { if (d.out < .5) d.filmK = 1; d.out = 1; }
         const r = p.v.play(); if (r) r.catch(() => { p.v.muted = true; p.v.play().catch(() => { d.film = 0; to('wk' + d.i, d, 'wake', 1, dur, E.soft); }); });
       };
@@ -1085,14 +1130,13 @@ window.Hall = (() => {
     S.steps.push({ x: S.hx + r[0] * k * .13, z: S.hz2 + r[1] * k * .13, t: S.t, side: k }); if (S.steps.length > 5) S.steps.shift(); cb.step(k);
   }
   /* she walks to a place on the glass, or on and on, wherever the eye is turned */
-  function goTo(x, z) { const r = Math.hypot(x, z); if (r > FAR) { x *= FAR / r; z *= FAR / r; } if (Math.hypot(x - her.x, z - her.z) < .35) return; S.goal = { x, z }; stop('yaw', 'pitch'); S.vy = 0; to('pitch', S, 'pitch', 0, 900, E.soft); }
-  const push = v => { if (S.mode !== 'hall') v = 0; S.push = v; if (v) { S.goal = null; S.still = 0; } };
+  function goTo(x, z) { const r = Math.hypot(x, z); if (r > FAR) { x *= FAR / r; z *= FAR / r; } if (Math.hypot(x - her.x, z - her.z) < .35) return; S.goal = { x, z }; stop('yaw', 'pitch'); S.vy = 0; S.mag = null; to('pitch', S, 'pitch', 0, 900, E.soft); }
+  const push = v => { if (S.mode !== 'hall') v = 0; S.push = v; if (v) { S.goal = null; S.mag = null; S.still = 0; S.auto = 0; } };
   function roam(dt) {
     let vx = 0, vz = 0; const sp = S.reduce ? 3.2 : 2.3;
     if (S.goal) {
       const dx = S.goal.x - her.x, dz = S.goal.z - her.z, l = Math.hypot(dx, dz);
-      if (S.drag && S.drag.moved) { const f = fwd(S.yaw); S.goal = { x: her.x + f[0] * l, z: her.z + f[1] * l }; const r = Math.hypot(S.goal.x, S.goal.z); if (r > FAR) { S.goal.x *= FAR / r; S.goal.z *= FAR / r; } }
-      else S.yaw += wrap(Math.atan2(dx, -dz) - S.yaw) * (1 - Math.pow(.06, dt));
+      S.yaw += wrap(Math.atan2(dx, -dz) - S.yaw) * (1 - Math.pow(.06, dt));
       if (l < .12) S.goal = null; else { const face = Math.max(0, Math.cos(wrap(Math.atan2(dx, -dz) - S.yaw))), v = sp * Math.min(1, l / .9) * face * face; vx = dx / l * v; vz = dz / l * v; }
     } else if (S.push) { const f = fwd(S.yaw); vx = f[0] * sp * S.push; vz = f[1] * sp * S.push; }
     const k = 1 - Math.pow(.004, dt); her.vx = lerp(her.vx || 0, vx, k); her.vz = lerp(her.vz || 0, vz, k); if (!S.goal && !S.push && Math.hypot(her.vx, her.vz) < .02) her.vx = her.vz = 0;
@@ -1102,7 +1146,7 @@ window.Hall = (() => {
     if (S.push > 0 && r > FAR - .25) { const a = aim(); if (Math.abs(wrap(Math.atan2(her.x, -her.z) - doors[a.i].th)) < .2 && a.off < .2) { push(0); her.vx = her.vz = 0; cb.tap(a.i, true); } }
   }
   function turnTo(d, ms, done) {
-    const b = S.yaw + wrap(d.th - S.yaw); S.vy = 0; S.gyro = 0;
+    const b = S.yaw + wrap(d.th - S.yaw); S.vy = 0; S.mag = null; S.gyro = 0;
     to('yaw', S, 'yaw', b, S.reduce ? 0 : ms, E.inout, () => { S.yaw = wrap(S.yaw); if (done) done(); });
     to('pitch', S, 'pitch', 0, S.reduce ? 0 : ms, E.inout);
   }
@@ -1119,11 +1163,11 @@ window.Hall = (() => {
   const hush = i => { const d = doors[i]; if (!d) return; d.hush = true; if (d.skip) d.skip(); };
   async function enter(i, o) {
     o = o || {}; const d = doors[i], again = !!o.fast, me = S.token = {}; d.hush = false;
-    S.mode = 'turn'; S.target = i; stop('walk', 'mag', 'her', 'lat', 'hl', 'wk'); S.vy = 0; S.goal = null; S.push = 0; her.vx = her.vz = her.v = 0; S.drag = null;
+    S.mode = 'turn'; S.target = i; stop('walk', 'yaw', 'pitch', 'her', 'lat', 'hl', 'wk'); S.vy = S.vp = 0; S.mag = null; S.auto = 0; S.goal = null; S.push = 0; her.vx = her.vz = her.v = 0; S.drag = null;
     const alive = () => S.token === me;
     if (S.reduce) {
-      turnTo(d, 0); S.mode = 'walk'; walk.d = d; walk.k = 1; walk.lat = her.lat = 0; walk.s = near; her.s = close; d.want = 1; d.wake = 1; d.on = 1; d.front = R; focusOn(i);
-      if (!again) await speak(d); if (!alive()) return false;
+      turnTo(d, 0); S.mode = 'walk'; walk.d = d; walk.k = 1; walk.lat = her.lat = 0; walk.s = near; her.s = close; d.want = 1; d.wake = 1; d.on = 1; d.front = R; focusOn(i); bring(d);
+      if (!again) await speak(d); await Promise.race([img(d.d.room.v).then(() => wait(40)), wait(1500)]).catch(() => { }); if (!alive()) return false;
       d.open = 1; S.roomK = 1; S.room = i; d.visited = true; return true;
     }
     /* first the hall goes round her until she faces the door, then she walks */
@@ -1189,7 +1233,7 @@ window.Hall = (() => {
 
   /* the menu: the hall goes dark behind the twelve stones */
   async function flip(up) {
-    const me = S.token = {}; stop('walk', 'mag', 'her'); doors.forEach(d => sleep(d, true));
+    const me = S.token = {}; stop('walk', 'yaw', 'her'); S.mag = null; doors.forEach(d => sleep(d, true));
     to('dim', S, 'dim', up ? .30 : 1, S.reduce ? 0 : 420, E.out); S.mode = up ? 'star' : 'walk'; her.s = 0; her.a = 1; her.back = 0; S.goal = null; S.push = 0; if (S.room >= 0) { doors[S.room].open = 0; S.room = -1; S.roomK = 0; }
     await wait(up ? 160 : 260); if (S.token !== me) return; S.mode = up ? 'star' : 'hall'; S.still = 0;
   }
@@ -1207,34 +1251,42 @@ window.Hall = (() => {
   const nearest = () => aim().i;
 
   /* ---------- touch ---------- */
-  /* a finger that slides turns the hall, all the way round, up to the mirrors and down through the glass. a finger that rests makes her walk */
+  /* a finger that slides turns the hall, all the way round, up to the mirrors and down through the glass. one finger does one thing:
+     while it slides nobody walks, nobody wakes up and nobody speaks. a finger that truly rests makes her walk, until it moves or lets go */
   function bind(el) {
-    let rest0 = 0;
+    let rest0 = 0; const awake = () => { S.still = 0; S.auto = 0; };
     el.addEventListener('pointerdown', e => {
       if (S.mode !== 'hall' || S.drag || (e.pointerType === 'mouse' && e.button)) return;
       try { el.setPointerCapture(e.pointerId); } catch (_) { }
-      const g = S.drag = { id: e.pointerId, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t: performance.now(), vx: 0, vy: 0, moved: false };
-      stop('yaw', 'mag', 'pitch'); S.vy = S.vp = 0; S.still = 0; clearTimeout(rest0); rest0 = setTimeout(() => { if (S.drag === g && !g.moved && S.mode === 'hall') { g.held = true; push(1); } }, 300);
+      const g = S.drag = { id: e.pointerId, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t: performance.now(), vx: 0, vy: 0, moved: false, far: e.pointerType === 'touch' ? 9 : 6 };
+      stop('yaw', 'pitch'); S.mag = null; S.vy = S.vp = 0; awake(); clearTimeout(rest0); rest0 = setTimeout(() => { if (S.drag === g && !g.moved && S.mode === 'hall') { g.held = true; push(1); } }, 560);
     });
     el.addEventListener('pointermove', e => {
-      const g = S.drag; if (!g || e.pointerId !== g.id) return;
-      const now = performance.now(), dx = e.clientX - g.x, dy = e.clientY - g.y, dt = Math.max(1, now - g.t);
-      if (!g.moved && Math.hypot(e.clientX - g.x0, e.clientY - g.y0) > 7) { g.moved = true; if (S.dragged) S.dragged(); }
-      if (g.moved) {
-        const k = S.hfov / S.cw * 1.25, over = S.pitch > HI ? S.pitch - HI : S.pitch < LO ? LO - S.pitch : 0, py = dy * S.fov / S.ch * 1.15 / (1 + over * 26);
-        S.yaw -= dx * k; S.pitch += py;
-        AIR.hand(dx * k * .55); g.vx = lerp(g.vx, -dx * k / dt, .4); g.vy = lerp(g.vy, py / dt, .4);
-      }
-      g.x = e.clientX; g.y = e.clientY; g.t = now;
+      const g = S.drag; if (!g || e.pointerId !== g.id) return; g.x = e.clientX; g.y = e.clientY; g.t = performance.now();
+      if (!g.moved && Math.hypot(g.x - g.x0, g.y - g.y0) > g.far) { g.moved = true; clearTimeout(rest0); if (g.held) { g.held = false; push(0); } S.goal = null; g.sx = g.x; g.sy = g.y; if (S.dragged) S.dragged(); }
     });
     const up = e => {
-      const g = S.drag; if (!g || e.pointerId !== g.id) return; S.drag = null; clearTimeout(rest0); S.still = 0; if (g.held) push(0);
+      const g = S.drag; if (!g || e.pointerId !== g.id) return; S.drag = null; clearTimeout(rest0); awake(); if (g.held) push(0);
       if (!g.moved) { if (e.type === 'pointerup' && !g.held) pick(e.clientX, e.clientY); return; }
-      const idle = performance.now() - g.t > 80;
-      S.vy = S.reduce || idle ? 0 : clamp(g.vx * 16, -.10, .10); S.vp = S.reduce || idle ? 0 : clamp(g.vy * 16, -.05, .05); if (S.pitch > HI || S.pitch < LO) S.vp = 0;
+      const gone = S.reduce || performance.now() - g.t > 90; settle(gone ? 0 : g.vx, gone || S.pitch > HI || S.pitch < LO ? 0 : g.vy);
     };
     el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
-    let wt = 0; el.addEventListener('wheel', e => { if (S.mode !== 'hall') return; e.preventDefault(); S.still = 0; if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { S.vy = clamp(S.vy + e.deltaX * .00016, -.08, .08); return; } push(e.deltaY < 0 ? 1 : -1); clearTimeout(wt); wt = setTimeout(() => push(0), 170); }, { passive: false });
+    let wt = 0; el.addEventListener('wheel', e => { if (S.mode !== 'hall') return; e.preventDefault(); awake(); if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { S.mag = null; S.vy = clamp(S.vy + e.deltaX * .00016, -.08, .08); return; } push(e.deltaY < 0 ? 1 : -1); clearTimeout(wt); wt = setTimeout(() => push(0), 170); }, { passive: false });
+  }
+  /* the hall follows the finger. the glass of a big screen trembles under a finger, so a slow finger is smoothed a little and a quick one hardly at all */
+  function pull(dt) {
+    const g = S.drag; if (!g || !g.moved || dt <= 0) return; const lx = g.x - g.sx, ly = g.y - g.sy, e = S.reduce ? 1 : 1 - Math.exp(-dt / lerp(.042, .010, clamp(Math.hypot(lx, ly) / 24, 0, 1))), dx = lx * e, dy = ly * e; g.sx += dx; g.sy += dy;
+    const k = S.hfov / S.cw * 1.25, over = S.pitch > HI ? S.pitch - HI : S.pitch < LO ? LO - S.pitch : 0, py = dy * S.fov / S.ch * 1.15 / (1 + over * 26), u = 1 - Math.exp(-dt / .045);
+    S.yaw -= dx * k; S.pitch += py; AIR.hand(dx * k * .55); g.vx = lerp(g.vx, -dx * k / dt, u); g.vy = lerp(g.vy, py / dt, u);
+  }
+  /* let go, the hall glides on as far as the hand sent it, and comes to rest with a door right before her. v, vp: radians a second */
+  const bearing = d => Math.atan2(Math.sin(d.th) * R - her.x, Math.cos(d.th) * R + her.z);          /* where to look, from where she stands, to have this door in the middle */
+  const LEVEL = .42;
+  function settle(v, vp) {
+    v = clamp(v || 0, -6, 6); vp = clamp(vp || 0, -3, 3); if (S.reduce) return; const p1 = S.pitch + vp / 3.4; if (Math.abs(p1) < .15) { vp = 0; to('pitch', S, 'pitch', 0, 900, E.out); } S.vp = vp / 60;
+    if (Math.abs(p1) > LEVEL) { S.vy = v / 60; return; }                 /* up at the mirrors, down through the glass: there is no door to stop at */
+    const free = S.yaw + v / 2.9; let best = null, off = 9; for (const d of doors) { const o = wrap(bearing(d) - free); if (Math.abs(o) < Math.abs(off)) { off = o; best = d; } }
+    const D0 = free + off - S.yaw; S.vy = 0; S.mag = { to: S.yaw + D0, v, w: v * D0 > 0 ? clamp(Math.abs(v / D0), 3.1, 8) : 4.8, t: 0 };
   }
   const HI = 1.12, LO = -.66;
   /* what was touched: a door opens, the glass calls her to come */
@@ -1244,7 +1296,7 @@ window.Hall = (() => {
   }
   function pick(cx, cy) {
     const d = ray(cx, cy), l = Math.hypot(d[0], d[2]), h = hit(S.x, S.z, d[0] / l, d[2] / l), y = S.y + d[1] * h.t / l;
-    if (y < 0) { const t = -S.y / d[1], x = S.x + d[0] * t, z = S.z + d[2] * t; if (Math.hypot(x, z) < R - 1.5) return goTo(x, z); }
+    if (y < 0) { const t = -S.y / d[1], x = S.x + d[0] * t, z = S.z + d[2] * t; if (Math.hypot(x, z) < R - 1.5) { if (Math.abs(wrap(Math.atan2(x - her.x, her.z - z) - S.yaw)) < 1.35) goTo(x, z); return; } }      /* she goes to what is before her. a touch on the glass behind her never spins the hall */
     else if (y > HT) return;
     const i = idx(h.a); cb.tap(i, i === S.focus);
   }
@@ -1264,37 +1316,47 @@ window.Hall = (() => {
   }
 
   /* ---------- one frame ---------- */
-  let last = 0, rafId = 0, need = true, good = 0, cap = 9, capT = 0; const beat = [];
+  let last = 0, rafId = 0, need = true, bad = 0; const beat = [];
   const dirty = () => { need = true; };
   function tick(now) {
     rafId = requestAnimationFrame(tick);
     if (lost || D.hidden) { last = now; return; }
-    { const g = now - (tick.p || now); tick.p = now; if (g > 0 && g < 40) tick.r = lerp(tick.r || g, g, .05); if (tick.r < 9.4 && (tick.n = !tick.n)) return; }
+    { const g = now - (tick.p || now); tick.p = now; if (g > 0 && g < 40) tick.r = lerp(tick.r || g, g, .05); if (!S.lit && g > 5 && g < 45 && HB.gaps.length < 120) HB.gaps.push(g); if (tick.r < 9.4 && (tick.n = !tick.n)) return; }
     const dt = Math.min(.05, (now - (last || now)) / 1000); last = now;
-    const yw = S.yaw; HB.up = 0; update(now, dt); { const v = wrap(S.yaw - yw); S.dyaw = Math.abs(v) > .3 ? 0 : v; } if (S.perf) S.perf(0); draw(); if (S.perf) S.perf(1); cb.frame(S);
-    /* still not smooth: one step lighter. it is remembered, and it never goes up and down while someone is looking */
-    if (!C.fixedQ && S.lit && !C.capture && HB.cost && (S.mode === 'hall' || S.mode === 'walk') && !(S.room >= 0 && S.roomK >= 1) && (tick.h = (tick.h || 0) + 1) > 120) {
-      beat.push(Math.min(.06, dt)); if (beat.length >= 100) { const late = beat.filter(x => x > .0245).length; beat.length = 0; if (late > 22) { if (++good > 1 && HB.base + HB.ex < LV.length - 1) { HB.ex++; ls0('lag', HB.ex); settle(); good = 0; tick.h = 0; } } else good = 0; }
+    HB.up = 0; update(now, dt); if (S.perf) S.perf(0); draw(); if (S.perf) S.perf(1); cb.frame(S);
+    /* still not smooth, for seconds on end: a little lighter. it never goes up and down while someone is looking */
+    if (!C.fixedQ && S.lit && !C.capture && HB.sure && (S.mode === 'hall' || S.mode === 'walk') && !(S.room >= 0 && S.roomK >= 1) && (tick.h = (tick.h || 0) + 1) > 180) {
+      beat.push(dt * 1000); if (beat.length >= 90) { const late = beat.filter(x => x > HB.T * 1.5).length; beat.length = 0; bad = late > 21 ? bad + 1 : 0; if (bad > (HB.phone ? 3 : 1)) { bad = 0; tick.h = 0; if (HB.phone) { if (HB.cap > .9 && S.cw * S.ch < 9e5) { HB.cap = Math.max(.9, Math.min(HB.cap, S.w * S.h / 1e6) * .8); size(); } } else if (HB.ex < 9) { HB.ex++; ls0('ex', HB.ex); level(); if (cb.thin) cb.thin(HB.on); } } }
     }
   }
   function update(now, dt) {
-    S.t += dt; if (S.td === undefined) S.td = 5; if (!S.hold && !S.reduce) S.td += dt; runTweens(now); if (!S.reduce) { AIR.update(dt, { x: S.x, z: S.z }); if (S.hold) { const W = AIR.W; W.sx = W.sz = W.vx = W.vz = 0; } } S.flo = lerp(S.flo || 0, S.mode === 'hall' && !S.reduce && !S.drag ? 1 : S.mode === 'hall' && !S.reduce ? S.flo : 0, .02);
+    S.t += dt; if (S.td === undefined) S.td = 5; if (!S.hold && !S.reduce) S.td += dt; runTweens(now); if (!S.reduce) { AIR.update(dt, { x: S.x, z: S.z }); if (S.hold) { const W = AIR.W; W.sx = W.sz = W.vx = W.vz = 0; } } S.flo = HB.on ? S.flo > .004 ? S.flo * .9 : 0 : lerp(S.flo || 0, S.mode === 'hall' && !S.reduce && !S.drag ? 1 : S.mode === 'hall' && !S.reduce ? S.flo : 0, .02); if (S.mode === 'hall') pull(dt); else S.mag = null;
     if (S.mode === 'hall' && !S.drag) {
-      if (Math.abs(S.vy) > .00008 || Math.abs(S.vp) > .00008) { S.yaw += S.vy * dt * 60; S.pitch += S.vp * dt * 60; const k = Math.pow(.945, dt * 60); S.vy *= k; S.vp *= k; }
-      if (S.pitch > HI || S.pitch < LO) { S.vp = 0; S.pitch = lerp(S.pitch, clamp(S.pitch, LO, HI), 1 - Math.pow(.0008, dt)); }
-      /* left alone, the hall goes round slowly */
-      S.still += dt; if (S.turnKey) { S.still = 0; S.vy = lerp(S.vy, S.turnKey * .024, .16); } if (S.goal || S.push) S.still = 0;
-      if (S.still > 7 && !S.reduce && !C.capture) S.yaw += .055 * dt * E.soft(clamp((S.still - 7) / 3, 0, 1));
+      if (Math.abs(S.vy) > .00008 || Math.abs(S.vp) > .00008) { S.yaw += S.vy * dt * 60; S.pitch += S.vp * dt * 60; const k = Math.pow(.945, dt * 60); S.vy *= k; S.vp *= k; } else S.vy = S.vp = 0;
+      if (S.pitch > HI || S.pitch < LO) { S.vp = 0; S.pitch = lerp(S.pitch, clamp(S.pitch, LO, HI), 1 - Math.pow(.0008, dt)); if (Math.abs(S.pitch - clamp(S.pitch, LO, HI)) < 2e-4) S.pitch = clamp(S.pitch, LO, HI); }
+      if (S.turnKey) { S.still = 0; S.auto = 0; S.mag = null; S.vy = lerp(S.vy, S.turnKey * .024, .16); }
+      /* a spring without a bounce. it takes over the speed of the hand, and stops exactly in the middle of a door */
+      const m = S.mag; if (m) { m.t += dt; const w = m.w + m.t * 2.4, x = S.yaw - m.to, b = m.v + w * x, q = Math.exp(-w * dt); S.yaw = m.to + (x + b * dt) * q; m.v = (b - w * (x + b * dt)) * q; if (Math.abs(S.yaw - m.to) < 2e-4 && Math.abs(m.v) < 4e-3) { S.yaw = m.to; S.mag = null; } }
+      S.still += dt; if (S.goal || S.push) S.still = 0;
+      const quiet = !m && !S.goal && !S.push && !S.turnKey && !S.reduce && !tw.has('yaw') && (her.v || 0) < .05 && Math.abs(S.vp) < .001, level = Math.abs(S.pitch) < LEVEL;
+      if (quiet && level && Math.abs(S.vy) < .0045) { const a = aim(), o = wrap(bearing(doors[a.i]) - S.yaw); if (S.vy || Math.abs(o) > 5e-4) settle(S.vy * 60, 0); }
+      /* left alone, the hall presents its doors: it glides to the next one, and rests before it */
+      if (quiet && level && S.still > 14 && !C.capture) { const d = doors[(aim().i + 1) % N]; S.still = 3; S.auto = 1; to('yaw', S, 'yaw', S.yaw + wrap(bearing(d) - S.yaw), 2600, E.inout); if (S.pitch) to('pitch', S, 'pitch', 0, 2600, E.inout); }
     }
     if (S.mode === 'entry' && !S.reduce && !S.pose) S.yaw += .035 * dt;
     if (S.mode === 'hall') roam(dt); else her.v = 0; if (S.mode !== 'hall') S.fon = 0; lit(dt); for (const d of doors) if (d.hit) d.hit = d.hit < .01 ? 0 : d.hit * Math.pow(.10, dt);
     if (Math.abs(S.yaw) > 40) S.yaw = wrap(S.yaw);
     place(dt);
     if (S.mode === 'hall') {
-      const a = aim(), i = a.i, quick = Math.abs(S.vy) > .02 || (S.drag && Math.abs(S.drag.vx) > .0026) || Math.abs(S.pitch) > .42;
-      if (a.off < SECT * .40 && !quick) focusOn(i); else if (S.focus >= 0 && (a.off > SECT * .47 || S.focus !== i || Math.abs(S.pitch) > .5)) focusOn(-1);
-      if (S.focus >= 0) { const d = doors[S.focus]; if (d.front > R * .80 && d.want !== 1 && !quick && S.still < 7) wake(d); }
-    }
+      const a = aim(), i = a.i, level = Math.abs(S.pitch) < LEVEL, m = S.mag, go = S.drag || S.goal || S.push || S.turnKey || tw.has('yaw') || (her.v || 0) > .12 || Math.abs(S.vy) > .0012 || Math.abs(S.vp) > .003 || m && (Math.abs(S.yaw - m.to) > .012 || Math.abs(m.v) > .07);
+      S.calm = go ? 0 : (S.calm || 0) + dt;
+      if (S.focus >= 0 && (a.off > SECT * .47 || S.focus !== i || Math.abs(S.pitch) > .5)) focusOn(-1);
+      /* nobody wakes up in the hand. only when it has let go, and the hall stands still before a door, the light runs to it and the stone comes alive */
+      if (S.focus < 0 && S.calm > .06 && level && a.off < SECT * .40) focusOn(i, !!S.auto);
+      if (S.focus >= 0 && S.calm > .32) { const d = doors[S.focus]; if (d.front > R * .80 && d.want !== 1) wake(d); }
+      /* the name of the door that passes by, without a sound */
+      const sp = Math.abs(S.yaw - (S.yawN === undefined ? S.yaw : S.yawN)) / Math.max(dt, .001), nr = S.focus >= 0 ? S.focus : level && a.off < SECT * .42 && sp < 1.9 ? i : -1; S.yawN = S.yaw; if (nr !== S.nr) { S.nr = nr; cb.near(nr); }
+    } else { S.calm = 0; S.nr = undefined; }
     if (tw.has('her') && walk.d && S.room < 0) { const n = Math.floor(her.s / .78); if (n !== her.step) { her.step = n; if (her.s < R - .4) step(); } }
     /* the head moves a little with every step */
     S.bob = S.reduce || !(tw.has('walk') || her.v > .4) ? lerp(S.bob || 0, 0, .1) : lerp(S.bob || 0, Math.sin(S.t * 8.4) * .012, .3); S.y = S.up + S.bob;
@@ -1305,6 +1367,7 @@ window.Hall = (() => {
       if (hv.ok && isNew(hv)) { GLX.upload(gl, T.her, v, { live: true, mip: true }); S.herOn = 1; }
     }
     if (S.glide) S.glide();
+    if (Math.abs(S.bob) < 2e-5) S.bob = 0; if (HB.on) { const e = eye(), o = S.eye0; S.v = o && dt > 0 ? apart(e, o) / (dt * 60) : 0; S.eye0 = e; }
     /* a breath of wind now and then: the lamp sways, and comes to rest */
     if (lv && lv.ok) {
       const see = !(S.room >= 0 && S.roomK > .9) && S.mode !== 'star' && !S.reduce;
@@ -1315,7 +1378,7 @@ window.Hall = (() => {
     }
     if (S.plateR && S.pa > .002) { const r = S.plateR; if (isNew(r)) { GLX.upload(gl, r.tex, r.v, { live: true }); r.seen = 1; } }
     if (av && av.ok) {
-      const see = !(S.room >= 0 && S.roomK > .98) && S.mode !== 'star' && !S.reduce && !(HB.lv > 0 && S.mode === 'walk');
+      const see = !(S.room >= 0 && S.roomK > .98) && S.mode !== 'star' && !S.reduce && !(HB.on && S.mode === 'walk');
       if (see && !av.on && S.t > (av.no || 0)) { av.on = 1; const r = av.v.play(); if (r) r.catch(() => { av.on = 0; av.no = S.t + 1.5; }); } else if (!see && av.on) { av.on = 0; av.v.pause(); }
       if (see && isNew(av)) { GLX.upload(gl, av.tex, av.v, { live: true, mip: true }); av.seen = 1; }
       S.alive = lerp(S.alive || 0, av.seen && !S.reduce ? 1 : 0, .03);
@@ -1345,16 +1408,16 @@ window.Hall = (() => {
   function blink(i) { const T0 = 3.6 + (i * 1.37 % 2.9), x = S.t / T0 + i * .37, u = (x - Math.floor(x)) * T0; return u < .09 ? u / .09 : u < .15 ? 1 : u < .33 ? 1 - (u - .15) / .18 : 0; }
   const doorPos = d => [Math.sin(d.th) * R, -Math.cos(d.th) * R];
   const live0 = d => d.world && d.world.ready ? d.live || 0 : 0;
-  /* the hall itself. ahd: how many frames ahead of now, ov: how much more than the screen it draws */
-  function stage(ahd, ov) {
+  /* the hall itself, whole. h: how many rows of points it has */
+  function stage(h) {
     const ci = idx(S.yaw), cd = doors[ci];
     S.hy = S.hz; if (stale.size) fresh();
-    const yaw = S.yaw + ahd * (S.dyaw || 0), ry = wrap(yaw - cd.th), c0 = Math.cos(cd.th), s0 = Math.sin(cd.th), fx = S.x * c0 + S.z * s0, fz = S.x * s0 - S.z * c0;
+    const yaw = S.yaw, ry = wrap(yaw - cd.th), c0 = Math.cos(cd.th), s0 = Math.sin(cd.th), fx = S.x * c0 + S.z * s0, fz = S.x * s0 - S.z * c0;
     /* the door that is awake, or was a moment ago */
     let ad = S.room >= 0 ? doors[S.room] : null; if (!ad) { ad = S.focus >= 0 && (doors[S.focus].wake > 0 || doors[S.focus].want) ? doors[S.focus] : null; if (!ad) ad = doors.reduce((a, d) => d.wake > (a ? a.wake : 0) ? d : a, null) || cd; } S.ad = ad;
     const TA = gl.TEXTURE_2D_ARRAY, u = use(P.stage), arr = (loc, unit, L) => { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(TA, L.t); if (HB.rec) HB.rec.push([unit, TA, L.t]); gl.uniform1i(loc, unit); };
     gl.uniform3f(u.uCam, fx, S.y, fz); gl.uniform3f(u.uLens, S.f, S.hy, S.pitch); gl.uniform4f(u.uL, LAMP[0], LAMP[1] / .835, (S.room >= 0 ? 1 - S.roomK : 1) * lerp(.35, 1, S.light) * (S.lampK === undefined ? 1 : S.lampK), 0); gl.uniform1f(u.uTd, S.td === undefined ? 5 : S.td); gl.uniform1f(u.uMir, S.mir === undefined ? 1 : S.mir); gl.uniform4fv(u.uQ, S.Q || (S.Q = [1, 1, 1, 1])); { const W = AIR.W, x = S.reduce ? 0 : W.sx, z = S.reduce ? 0 : W.sz, X = x * c0 + z * s0, Z = x * s0 - z * c0; gl.uniform2f(u.uSw, X, Z); gl.uniform4f(u.uAir, S.reduce ? 0 : clamp(W.g + Math.abs(W.hand) * .8, 0, 1.2), X, Z, S.hold || S.reduce ? 0 : W.g); { const b = []; for (let i = 0; i < 12; i++) { const t = S.reduce ? 0 : S.t, a = doors[i % N].th - cd.th; b.push(S.reduce ? 0 : .0125 * Math.sin(t * (1.02 + .10 * Math.sin(i * 7)) + i * 2.1), S.reduce ? 0 : (S.lx ? S.lx[i % N][0] : 0) + Math.sin(t * .37 + i * 1.9) * .0078 + Math.sin(t * .19 + i * 4.1) * .0062, S.reduce ? 0 : (S.lx ? S.lx[i % N][1] : 0) + Math.sin(t * .29 + i * 2.7) * .0046, .95 * Math.sin(t * .21 + i * 1.7) + (X * Math.cos(a) - Z * Math.sin(a)) * 2.4); } gl.uniform4fv(u.uBr, b.map(v => v || 0)); } { const q = S.fp, k = q ? S.fk : 0; gl.uniform4f(u.uTc, q ? q[0] * c0 + q[2] * s0 : 0, q ? q[1] : 0, q ? q[0] * s0 - q[2] * c0 : 0, k); const c = S.focus >= 0 ? doors[S.focus].col : [1, .8, .45]; gl.uniform3f(u.uTk, c[0] * .45 + .60, c[1] * .45 + .46, c[2] * .45 + .30); } } gl.uniform4f(u.uGeo, R, HT, DW / 2, DH); gl.uniform4fv(u.uTop, DOME); gl.uniform1f(u.uAsp, S.asp); gl.uniform1f(u.uYaw, ry); gl.uniform1f(u.uYaw0, cd.th); gl.uniform1f(u.uN0, ci); gl.uniform1f(u.uT, S.reduce ? 3 : S.t);
-    gl.uniform1f(u.uLight, S.light * clamp(S.plate / 3, 0, 1)); gl.uniform1f(u.uPx, (ov ? HB.h / HB.ov : S.h) * S.f); gl.uniform1f(u.uOv, ov || 1); gl.uniform1f(u.uDim, S.room >= 0 ? 1 : S.dim === undefined ? 1 : S.dim);
+    gl.uniform1f(u.uLight, S.light * clamp(S.plate / 3, 0, 1)); gl.uniform1f(u.uPx, h * S.f); gl.uniform1f(u.uDim, S.room >= 0 ? 1 : S.dim === undefined ? 1 : S.dim);
     if (!S.ca) { S.ca = []; for (let i = 0; i < 12; i++) S.ca.push(...doors[i % N].col); } const ls = []; for (let i = 0; i < 12; i++) { const d = doors[i % N]; ls.push(d.glow + (d.hit || 0) * 1.5, d.on, d.front, S.reduce ? 1 : d.out); }
     gl.uniform3fv(u.uCa, S.ca); gl.uniform4fv(u.uLit, ls); gl.uniform3fv(u.uC2, ad.col); gl.uniform1f(u.uLive, live0(ad));
     const live = ad.world && ad.world.ready, wt = live ? ad.world.tex : ad.tx.room, filmOn = ad.film === 1 && ad.filmTex, two = ad.film > 0 && ad.filmTex ? ad.filmTex : ad.tx.awake, K = S.room >= 0 ? E.soft(S.roomK) : 0, br = S.reduce ? 0 : 1;
@@ -1372,31 +1435,20 @@ const dz = Math.max(.4, R + .13 - fz), tp = S.hy - S.f * (DH - S.y) / dz, bt = S
     const st = []; for (let i = 0; i < 5; i++) { const q = S.steps[i]; if (q && S.t - q.t < 2.4) { const w = fr(q.x, q.z); st.push(w[0], w[1], S.t - q.t, 1); } else st.push(0, 0, -1, 0); } gl.uniform4fv(u.uStep, st);
     bindTex(u.uWall, 0, T.wall); bindTex(u.uDome, 1, T.dome); bindTex(u.uOcu, 2, T.oculus); bindTex(u.uVein, 3, T.vein); bindTex(u.uSky, 4, T.sky); bindTex(u.uA, 5, ad.filmTex || T.blank); bindTex(u.uW, 6, wt); bindTex(u.uLamp, 10, lv && lv.seen ? lv.tex : T.lamp); bindTex(u.uLady, 11, T.her); bindTex(u.uCol, 12, T.col); bindTex(u.uAll, 13, av && av.tex); gl.uniform1f(u.uAlive, S.alive || 0); arr(u.uSto, 7, T.sto); arr(u.uAni, 8, T.ani); arr(u.uRoo, 9, T.roo); gl.activeTexture(gl.TEXTURE0); Q.full.draw();
   }
-  /* one part of the hall into the back picture. the first part decides where the eye is and what the hour is, for all of them */
-  function hallPart(n) {
-    const whole = HB.front < 0, B = HB.front === 0 ? 1 : 0, X = HB.tex[B]; if (whole) HB.k = 0;
-    if (HB.k === 0) { HB.N1 = whole ? 1 : n; HB.w = Math.min(HB.mw, Math.round(S.w * HB.q * HB.ov)); HB.h = Math.min(HB.mh, Math.round(S.h * HB.q * HB.ov)); HB.use[B] = [HB.w, HB.h]; }
-    const N1 = HB.N1; gl.bindFramebuffer(gl.FRAMEBUFFER, X.f); gl.viewport(0, 0, HB.w, HB.h); gl.disable(gl.BLEND);
-    /* the glass floor costs more than the stone, so the lower parts are thinner */
-    const cut = k => k >= N1 ? HB.h : Math.round(HB.h * Math.pow(k / N1, .84) * (k ? 1 : 0)), y0 = cut(HB.k), y1 = cut(HB.k + 1), lo = N1 > 1 ? HB.h - y1 : y0, hi = N1 > 1 ? HB.h - y0 : y1;
-    gl.enable(gl.SCISSOR_TEST); gl.scissor(0, lo, HB.w, Math.max(1, hi - lo));
-    if (HB.k === 0) { const f = whole ? 0 : N1 * 1.5; HB.rec = []; HB.cam[B] = [S.x, S.y, -S.z, S.yaw + f * (S.dyaw || 0), S.f, S.hz, S.pitch]; stage(f, HB.ov); HB.on = HB.rec; HB.rec = null; }
-    else { gl.useProgram(P.stage.p); for (const [u, t, x] of HB.on) { gl.activeTexture(gl.TEXTURE0 + u); gl.bindTexture(t, x); } Q.full.draw(); }
-    gl.disable(gl.SCISSOR_TEST); if (++HB.k >= N1) { HB.k = 0; HB.front = B; } gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, S.w, S.h);
-  }
-  function turned() {
-    const u = use(P.warp), c = HB.cam[HB.front], [w, h] = HB.use[HB.front], y1 = S.yaw, p1 = S.pitch, y0 = c[3], p0 = c[6], cs = Math.cos, sn = Math.sin, same = Math.max(Math.abs(S.x - c[0]), Math.abs(S.y - c[1]), Math.abs(S.z + c[2]), Math.abs(y1 - y0), Math.abs(S.f - c[4]), Math.abs(S.hz - c[5]), Math.abs(p1 - p0)) < 1e-5;
-    gl.uniform1f(u.uSame, same ? 1 : 0); gl.uniform3f(u.uE1, S.x, S.y, -S.z); gl.uniform3f(u.uE0, c[0], c[1], c[2]); gl.uniform2f(u.uL1, S.f, S.hz); gl.uniform2f(u.uL0, c[4], c[5]); gl.uniform4f(u.uR1, cs(y1), sn(y1), cs(p1), sn(p1)); gl.uniform4f(u.uR0, cs(y0), sn(y0), cs(p0), sn(p0));
-    gl.uniform4f(u.uGeo, R, HT, DOME[0], R / DOME[1]); gl.uniform4f(u.uSz, HB.mw, HB.mh, HB.ov, S.asp); gl.uniform2f(u.uUse, w, h); gl.uniform1f(u.uSh, HB.q < .999 ? .30 : .12); bindTex(u.uT, 0, HB.tex[HB.front].t); Q.full.draw();
-  }
   function draw() {
     if (!ok || lost) return; const ready = P.stage.ready() && S.plate >= 3;
     if (!S.lit) { if (!(ready && T.sto.on.length && S.first3)) return; S.lit = 1; D.documentElement.classList.add('lit'); }
-    if (ready && !HB.sure && S.plate >= 3) weigh(); gl.viewport(0, 0, S.w, S.h); gl.disable(gl.DEPTH_TEST); gl.depthMask(false); gl.disable(gl.BLEND);
-    if (S.roomK >= 1 && S.room >= 0) { cover(1); return veil(); }
-    if (!ready) return; const pr = S.plateR && S.plateR.seen ? S.pa : 0; if (pr > .998 && !S.plateR.zone) { gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ZERO); plate(1); air(pr); return veil(); }
-    const ci = idx(S.yaw), K = S.room >= 0 ? E.soft(S.roomK) : 0; S.hy = S.hz; if (stale.size) fresh();
-    if (HB.n > 1 || HB.q < .999 || HB.lv > 0) { if (!C.fixedQ && HB.lv >= 0 && HB.k === 0) pace(); room4hall(C.fixedQ || !(HB.lv >= 0) ? HB.q : LV[HB.lv][1], OV); hallPart(HB.n); turned(); } else stage(0, 0);
+    if (ready && !HB.sure) weigh(); gl.viewport(0, 0, S.w, S.h); gl.disable(gl.DEPTH_TEST); gl.depthMask(false); gl.disable(gl.BLEND);
+    if (S.roomK >= 1 && S.room >= 0) { HB.k = 0; HB.front = -1; cover(1); return veil(); }
+    if (!ready) return; const pr = S.plateR && S.plateR.seen ? S.pa : 0; if (pr > .998 && !S.plateR.zone) { HB.k = 0; HB.front = -1; gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ZERO); plate(1); air(pr); return veil(); }
+    S.hy = S.hz; if (stale.size && !HB.k) fresh(); if (clock.on) heard();
+    if (!HB.on) { timed(HB, S.w * S.h / 1e6, () => stage(S.h)); return over(pr); }
+    const here = eye(), seen = aside(); if (!seen) return;             /* the next picture is on its way. the screen keeps the one it has */
+    Object.assign(S, seen); timed(COMP, 1, () => { show(); over(pr); }); Object.assign(S, here);
+  }
+  /* what is drawn on top of the hall */
+  function over(pr) {
+    const ci = idx(S.yaw), K = S.room >= 0 ? E.soft(S.roomK) : 0;
     const yaw = S.yaw, ad = S.ad, X = S.hx, Z = S.hz2, dist = Math.hypot(X - S.x, Z - S.z), ha = S.herA * her.a * (onAxis() && walk.s > her.s ? 0 : 1) * clamp((dist - 1.5) / 1.2, 0, 1) * (S.room >= 0 && S.roomK > .9 ? 0 : 1);
     const vp = M.mul(lens(), M.view([S.x, S.y, S.z], yaw, S.pitch, 0)); S.mat = vp; gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
@@ -1531,18 +1583,22 @@ window.HallRooms = (() => {
   /* build your own price */
   kinds.vault = (r, el) => {
     const st = r.sets.map(s => s.on || 0);
-    el.innerHTML = `<h2>${esc(r.h)}</h2><div class="vault"><output class="sum" aria-live="polite"></output>${r.sets.map((s, a) => `<div class="seg" role="radiogroup" aria-label="${esc(s.name)}"><span>${esc(s.name)}</span>${s.items.map((x, b) => `<button type="button" role="radio" aria-checked="${b === st[a]}">${esc(x[0])}</button>`).join('')}</div>`).join('')}</div><p class="foot">${esc(r.foot)}</p>`;
+    el.innerHTML = `<h2>${esc(r.h)}</h2><div class="vault"><output class="sum" aria-live="polite"></output><a class="main gw">${window.HallBiz.GREEN(r.wa)}</a>${r.sets.map((s, a) => `<div class="seg" role="radiogroup" aria-label="${esc(s.name)}"><span>${esc(s.name)}</span>${s.items.map((x, b) => `<button type="button" role="radio" aria-checked="${b === st[a]}">${esc(x[0])}</button>`).join('')}</div>`).join('')}</div><p class="foot">${esc(r.foot)}</p>`;
     const out = $('.sum', el); let cur = 0, raf; const sum = () => Math.round(r.base * r.sets.reduce((m, s, a) => m * s.items[st[a]][1], 1) / 100) * 100, put = v => { out.textContent = r.coin + Math.round(v).toLocaleString('he-IL'); };
+    /* the message is written anew with every choice: all of them, and the exact price. it never waits for the numbers to finish rolling */
+    const letter = () => window.HallBiz.send($('.gw', el), [r.hello, ...r.sets.map((s, a) => `• ${s.name}: ${s.items[st[a]][0]}`), `${r.total}: ${sum().toLocaleString('he-IL')} ${r.coin}`, r.bye].join('\n'));
     const roll = () => { const a = cur, b = sum(), t0 = performance.now(); cancelAnimationFrame(raf); if (H.S.reduce) { cur = b; return put(b); } const f = t => { const k = Math.min(1, (t - t0) / 620), e = 1 - Math.pow(1 - k, 4); cur = a + (b - a) * e; put(cur); if (k < 1) raf = requestAnimationFrame(f); }; raf = requestAnimationFrame(f); };
-    $$('.seg', el).forEach((s, a) => $$('button', s).forEach((b, k) => b.onclick = () => { st[a] = k; $$('button', s).forEach((x, i) => x.setAttribute('aria-checked', i === k)); roll(); ping(a * 3 + k); }));
-    el._in = () => { cur = 0; roll(); }; put(sum());
+    $$('.seg', el).forEach((s, a) => $$('button', s).forEach((b, k) => b.onclick = () => { st[a] = k; $$('button', s).forEach((x, i) => x.setAttribute('aria-checked', i === k)); letter(); roll(); ping(a * 3 + k); }));
+    el._in = () => { cur = 0; roll(); }; put(sum()); letter();
   };
   /* the clock runs to midnight, for real */
   kinds.clock = (r, el) => {
-    el.innerHTML = `<h2>${esc(r.h)}</h2><div class="clock"><time role="timer"></time><p>${esc(r.line)}</p><button class="main" type="button">${esc(r.act)}</button></div>`;
-    const t = $('time', el), b = $('.main', el); let iv;
-    const f = () => { const n = new Date(), e = new Date(n); e.setHours(24, 0, 0, 0); const s = Math.max(0, Math.floor((e - n) / 1000)), v = [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map(p2), k = v.join(''); if (t.dataset.v !== k) { t.dataset.v = k; t.innerHTML = v.map(q => `<b>${q}</b>`).join('<i>:</i>'); t.setAttribute('aria-label', `${+v[0]} שעות ו־${+v[1]} דקות`); } };
-    b.onclick = () => { b.textContent = r.done; b.disabled = true; ping(9, .2); snd().play('spark', { vol: .35 }); };
+    el.innerHTML = `<h2>${esc(r.h)}</h2><div class="clock"><time role="timer"></time><p>${esc(r.line)}</p><div class="acts"><button class="main keep" type="button">${esc(r.act)}</button><a class="main gw off">${window.HallBiz.GREEN(r.wa)}</a></div></div>`;
+    const t = $('time', el), b = $('.keep', el), w = $('.gw', el); let iv, day = '';
+    /* what was kept stays kept until midnight, also when the visitor comes back later today. only then there is something to redeem */
+    const today = () => { const n = new Date(); return `${n.getDate()}.${n.getMonth() + 1}.${n.getFullYear()}`; }, kept = v => { try { if (v === undefined) return localStorage.getItem('hall12.deal'); localStorage.setItem('hall12.deal', v); } catch (e) { return kept.v; } }, paint = on => { b.textContent = on ? r.done : r.act; b.disabled = on; w.classList.toggle('off', !on); };
+    const f = () => { if (day !== today()) { day = today(); window.HallBiz.send(w, r.hello.replace('%', day)); paint(kept() === day); } const n = new Date(), e = new Date(n); e.setHours(24, 0, 0, 0); const s = Math.max(0, Math.floor((e - n) / 1000)), v = [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map(p2), k = v.join(''); if (t.dataset.v !== k) { t.dataset.v = k; t.innerHTML = v.map(q => `<b>${q}</b>`).join('<i>:</i>'); t.setAttribute('aria-label', `${+v[0]} שעות ו־${+v[1]} דקות`); } };
+    b.onclick = e => { kept.v = day; kept(day); paint(true); ping(9, .2); snd().play('spark', { vol: .35 }); if (!e.detail && !w.hidden) w.focus({ preventScroll: true }); };
     el._in = () => { f(); clearInterval(iv); iv = setInterval(f, 250); }; el._out = () => clearInterval(iv);
   };
   /* questions are stars. the line between them is what was already asked */
@@ -1665,7 +1721,7 @@ window.HallSpell = (() => {
   function threads(f, now) {
     const p = f.way, n = p.length; if (n < 3) return; g.lineCap = g.lineJoin = 'round'; g.globalAlpha = 1; const col = tone(), S = [];
     for (let i = 0; i < n; i++) { const a = p[Math.max(0, i - 1)], b = p[Math.min(n - 1, i + 1)], dx = b.x - a.x, dy = b.y - a.y, l = Math.hypot(dx, dy) || 1, u = clamp((now - p[i].t) / LIFE, 0, 1), w = Math.sin(p[i].s * .048 - now * .005) * (2 + 15 * Math.sqrt(u)); S.push([p[i].x, p[i].y, -dy / l * w, dx / l * w, 1 - u]); }
-    const strand = (m, c, wide, core) => { for (let i = 1; i < n - 1; i++) { const q = S[i - 1], o = S[i], z = S[i + 1], k = o[4]; if (k <= .02) continue; const x = o[0] + o[2] * m, y = o[1] + o[3] * m; g.strokeStyle = core ? `rgba(${mix(c, .72)},${Math.min(1, k * 1.25)})` : `rgba(${deep(c)},${k * .34})`; g.lineWidth = wide * (core ? .35 + .65 * k : k); g.beginPath(); g.moveTo((q[0] + q[2] * m + x) / 2, (q[1] + q[3] * m + y) / 2); g.quadraticCurveTo(x, y, (z[0] + z[2] * m + x) / 2, (z[1] + z[3] * m + y) / 2); g.stroke(); } };
+    const strand = (m, c, wide, core) => { if (!core && few()) return; for (let i = 1; i < n - 1; i++) { const q = S[i - 1], o = S[i], z = S[i + 1], k = o[4]; if (k <= .02) continue; const x = o[0] + o[2] * m, y = o[1] + o[3] * m; g.strokeStyle = core ? `rgba(${mix(c, .72)},${Math.min(1, k * 1.25)})` : `rgba(${deep(c)},${k * .34})`; g.lineWidth = wide * (core ? .35 + .65 * k : k); g.beginPath(); g.moveTo((q[0] + q[2] * m + x) / 2, (q[1] + q[3] * m + y) / 2); g.quadraticCurveTo(x, y, (z[0] + z[2] * m + x) / 2, (z[1] + z[3] * m + y) / 2); g.stroke(); } };
     strand(0, col, 22, 0); strand(1, GOLD, 9, 0); strand(-1, col, 9, 0); strand(1, GOLD, 2.4, 1); strand(-1, col === GOLD ? WARM : col, 2.4, 1);
   }
   function frame(now) {
@@ -1705,7 +1761,7 @@ window.HallSpell = (() => {
     }
     g.globalAlpha = 1; if (fingers.size || dust.length || rings.length || fly.length) raf = requestAnimationFrame(frame); else { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); cv.style.display = 'none'; }
   }
-  function size() { W = innerWidth; H = innerHeight; R = Math.min(1.6, window.devicePixelRatio || 1); cv.width = Math.round(W * R); cv.height = Math.round(H * R); }
+  function size() { W = innerWidth; H = innerHeight; R = few() ? Math.min(.75, 960 / W) : Math.min(1.6, window.devicePixelRatio || 1); cv.width = Math.round(W * R); cv.height = Math.round(H * R); }
 
   function init(o) {
     cv = D.createElement('canvas'); cv.id = 'spell'; cv.setAttribute('aria-hidden', 'true'); D.body.appendChild(cv); g = cv.getContext('2d'); if (!g) return; calm = o.calm; tone = o.tone; wind = o.wind; feel = o.feel; homes = o.homes || homes; home = o.home || home; few = o.few || few; size(); addEventListener('resize', size);
@@ -1715,7 +1771,7 @@ window.HallSpell = (() => {
     addEventListener('pointerdown', e => { if (e.pointerType !== 'touch' && !e.button) down('m', e.clientX, e.clientY); }, q); addEventListener('pointermove', e => { if (e.pointerType !== 'touch' && fingers.has('m')) (e.getCoalescedEvents ? e.getCoalescedEvents() : [e]).forEach(k => move('m', k.clientX, k.clientY)); }, q);
     const end = e => { if (e.pointerType !== 'touch') up('m'); }; addEventListener('pointerup', end, q); addEventListener('pointercancel', end, q); addEventListener('blur', () => [...fingers.keys()].forEach(up));
   }
-  return { init, down, move, up, fingers, dust, fly };
+  return { init, down, move, up, size, fingers, dust, fly };
 })();
 
 /* עולם המראות · hall12 · main.js · v2
@@ -1829,12 +1885,13 @@ window.HallSpell = (() => {
   /* ---------- in the hall ---------- */
   const door = $('#door'), nm = door.firstElementChild; let nmT = 0;
   function name(i) { if (+door.dataset.i === i && nm.textContent) return door.classList.add('on'); door.classList.remove('on'); clearTimeout(nmT); nmT = setTimeout(() => { nm.textContent = C.doors[i].name; door.dataset.i = i; door.style.setProperty('--c', C.doors[i].color); if (state === 'hall') door.classList.add('on'); }, nm.textContent ? 150 : 0); }
-  H.cb.focus = i => {
-    if (state !== 'hall') return; if (i < 0) { clearTimeout(nmT); door.classList.remove('on'); return; } if (S.still > 7) return name(i); live.textContent = C.doors[i].name; A.note(i, i * H.SECT, .20); A.play('spark', { vol: .10, th: i * H.SECT, r: 5, gap: .9 }); name(i);
-  };
+  /* the name goes with the door that passes by, without a sound. the note is heard only when the hall has come to rest before a door */
+  H.cb.near = i => { if (state !== 'hall') return; if (i < 0) { clearTimeout(nmT); door.classList.remove('on'); } else name(i); };
+  H.cb.focus = (i, quiet) => { if (state !== 'hall' || i < 0 || quiet) return; live.textContent = C.doors[i].name; A.note(i, i * H.SECT, .20); A.play('spark', { vol: .10, th: i * H.SECT, r: 5, gap: .9 }); };
+  H.cb.thin = () => window.HallSpell.size();
   H.cb.tap = i => { if (state !== 'hall' || busy) return; go(i); };
   S.dragged = () => { hint.classList.remove('on'); store.set('hint', '1'); };
-  H.cb.wake = d => { A.level(.34, .5); if (!d.d.film) A.play('crumble', { vol: .5, th: d.th, r: 6 }); };
+  H.cb.wake = (d, loud) => { if (loud) A.level(.34, .5); if (!d.d.film) A.play('crumble', { vol: .5, th: d.th, r: 6 }); };
   H.cb.sleep = () => { if (state === 'hall') A.level(.62, 1.4); };
   H.cb.step = side => A.step(side);
   H.cb.say = d => { A.level(.20, .3); if (pref.captions || S.mute) { cap.textContent = C.says[d.i]; cap.classList.add('on'); } };
@@ -1921,7 +1978,7 @@ window.HallSpell = (() => {
     calm: () => S.reduce, wind: () => window.HallAir.W.om, tone: () => room >= 0 ? C.doors[room].color : S.focus >= 0 ? C.doors[S.focus].color : '#FFC95E',
     feel: (x, y, on) => { if (state === 'hall') H.touch(x, y, on); },
     homes: () => state === 'hall' ? H.homes() : state === 'star' ? tiles.map(b => { const r = b.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height * .42, r: r.width * .55, on: r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth }; }) : null,
-    home: i => { if (state === 'hall') H.bless(i); }
+    home: i => { if (state === 'hall') H.bless(i); }, few: () => !!H.HB.on
   });
 
   /* ---------- light the first lamp ---------- */
