@@ -423,7 +423,7 @@ vec4 lady(vec3 e,vec3 d){
    it gives back the hall, the twelve animals, the paths and her, broken into hundreds of pieces, over the stars */
 vec4 mirror(vec3 p,vec3 r,float t0){
   float A=dot(r.xz,r.xz),B=dot(p.xz,r.xz),C=dot(p.xz,p.xz)-uGeo.x*uGeo.x,t=(-B+sqrt(max(B*B-A*C,0.)))/max(A,1e-6);vec3 c;
-  if(r.y<0.&&-p.y/r.y<t){t=-p.y/r.y;vec2 G=p.xz+r.xz*t;float cov,k=length(G)/uGeo.x;c=mix(vec3(.050,.085,.180),vec3(.16,.17,.21),k*k);vec3 q=paths(G,gFP*(t+t0),1.,false,cov);c=c*(1.-cov*.6)+q*1.15;vec2 h=G-uHer.xy;c+=vec3(1.,.95,.86)*exp(-dot(h,h)*1.6)*.7;
+  if(r.y<0.&&-p.y/r.y<t){t=-p.y/r.y;vec2 G=p.xz+r.xz*t;float cov,k=length(G)/uGeo.x;c=mix(vec3(.050,.085,.180),vec3(.16,.17,.21),k*k);vec3 q=paths(G,gFP*(t+t0),1.,false,cov);c=c*(1.-cov*.6)+q*1.15;vec2 h=G-uHer.xy;c+=vec3(1.,.95,.86)*exp(-dot(h,h)*1.6)*.7*(1.-uCi.x);
     vec4 w=lady(p,r);c=c*(1.-w.a)+w.rgb;}
   else{vec3 q=p+r*t;if(q.y>=uGeo.y*.955)return vec4(0.);c=onWall(p,r,t,2,t0).rgb;}
   vec4 l=lamp(p,r,t);return vec4(c*(1.-l.a)+l.rgb,1.);
@@ -505,7 +505,7 @@ vec3 glass(vec3 e,vec3 d,float tg){
   vec2 vt=G/3.1;float ve=textureGrad(uVein,vt,vec2(pg/3.1,0.),vec2(0.,pg/max(s,.05)/3.1)).r;c+=vec3(.75,.86,1.)*max(ve-.10,0.)*.16;
   float a0=floor(atan(G.x,G.y)/SECT+.5);
   float na=a0,cov=0.;vec3 pl=vec3(0.);if(uQ.y>.5)pl=paths(G,pg,.72+1.9*max(ve-.06,0.),true,cov);vec2 hb=G-uHer.xy;r=length(hb);c=c*(1.-cov*.50*(1.-uCi.x))+pl*(1.-.62*exp(-r*r*1.0))*(1.-.93*uCi.x);
-  c+=vec3(1.,.96,.90)*(exp(-r*r*2.6)*.55+exp(-r*r*.45)*.10)*(1.-.9*uCi.x);
+  c+=vec3(1.,.96,.90)*(exp(-r*r*2.6)*.55+exp(-r*r*.45)*.10)*(1.-uCi.x);
   /* a line of light under every door */
   {float b=na*SECT,xx=dot(G,vec2(cos(b),-sin(b))),z=dot(G,vec2(sin(b),cos(b))),ins=smoothstep(uGeo.z+.10,uGeo.z-.10,abs(xx));int i=door(na);
    c+=mix(uCa[i],vec3(1.,.95,.86),.72)*ins*(exp(-abs(R-.06-z)*8.)*1.35+exp(-max(R-z,0.)*1.5)*.20)*(.85+.5*uLit[i].x)*(1.-.75*uCi.x);
@@ -524,7 +524,7 @@ void main(){
   float ed=clamp((e.y+d.y*tw)/(gFP*tw*length(d))+.5,0.,1.);
   if(ed>0.)c=look(e,d,false,0.);if(ed<1.){float t3=min(tg,tw);vec3 g=glass(e,vec3(d.x,min(d.y,-e.y/t3),d.z),t3);vec4 l=lamp(e,d,t3);g=g*(1.-l.a)+l.rgb;c=ed>0.?mix(g,c,ed):g;tw=t3;}
   /* the shaft of light from the eye of the dome */
-  float tm=clamp(-B/A,0.,tw);vec3 m=e+d*tm;float dm=length(m.xz);c+=vec3(1.,.95,.86)*(.085*exp(-dm*dm*.22)+.05*exp(-dm*dm*1.6))*(1.+.22*sin(uT*.31)+.10*sin(uT*.83+1.))*smoothstep(0.,7.,m.y+1.5)*smoothstep(20.,11.,m.y)*(1.-uK)*(1.-.9*uCi.x);
+  float tm=clamp(-B/A,0.,tw);vec3 m=e+d*tm;float dm=length(m.xz);c+=vec3(1.,.95,.86)*(.085*exp(-dm*dm*.22)+.05*exp(-dm*dm*1.6))*(1.+.22*sin(uT*.31)+.10*sin(uT*.83+1.))*smoothstep(0.,7.,m.y+1.5)*smoothstep(20.,11.,m.y)*(1.-uK)*(1.-uCi.x);
   c*=mix(.34,1.,uLight);
   vec2 vq=(vS-.5)*vec2(min(uAsp,1.),1.);c*=1.-.40*dot(vq,vq)*(1.-uK)*(1.-.7*uCi.x);c*=1.-.40*smoothstep(.88,1.,vS.y)*(1.-uK)*(1.-.6*uCi.x);
   c+=(rnd(vS*913.)-.5)*.007*(1.-uK);
@@ -1172,7 +1172,7 @@ window.Hall = (() => {
   }
   /* she walks to a place on the glass, or on and on, wherever the eye is turned */
   function goTo(x, z) { const r = Math.hypot(x, z); if (r > FAR) { x *= FAR / r; z *= FAR / r; } if (Math.hypot(x - her.x, z - her.z) < .35) return; S.goal = { x, z }; stop('yaw', 'pitch'); S.vy = 0; S.mag = null; to('pitch', S, 'pitch', 0, 900, E.soft); }
-  const push = v => { if (S.mode !== 'hall') v = 0; S.push = v; if (v) { S.goal = null; S.mag = null; S.still = 0; S.auto = 0; } };
+  const push = v => { if (S.mode !== 'hall' || S.cinema) v = 0; S.push = v; if (v) { S.goal = null; S.mag = null; S.still = 0; S.auto = 0; } };
   function roam(dt) {
     let vx = 0, vz = 0; const sp = S.reduce ? 3.2 : 2.3;
     if (S.goal) {
@@ -1481,7 +1481,7 @@ const dz = Math.max(.4, R + .13 - fz), tp = S.hy - S.f * (DH - S.y) / dz, bt = S
       gl.uniform3f(u.uWin, lerp((T0 + B0) / 2, .5, k), lerp(hh * 1.015, H1, k), bt);
     }
     gl.uniform4fv(u.uFace, ad.d.face || [.5, .46, .36, .7]); const la = clamp(wrap(Math.atan2(S.x, -S.z) + (Math.hypot(S.x, S.z) < .5 ? 0 : Math.PI) - ad.th), -.6, .6) * (onAxis() ? 0 : 1); gl.uniform2f(u.uLook, la * .030, br * Math.sin(S.t * 1.1) * .0012);
-    const hs = her.s, ax = onAxis(), X = S.hx, Z = S.hz2, dist = Math.hypot(X - S.x, Z - S.z), ha = S.herA * her.a * (ax && walk.s > hs ? 0 : 1) * clamp((dist - 1.5) / 1.2, 0, 1) * (S.room >= 0 && S.roomK > .9 ? 0 : 1), fr = (x, z) => [x * c0 + z * s0, x * s0 - z * c0], hf = fr(X, Z);
+    const hs = her.s, ax = onAxis(), X = S.hx, Z = S.hz2, dist = Math.hypot(X - S.x, Z - S.z), ha = 0 * S.herA * her.a * (ax && walk.s > hs ? 0 : 1) * clamp((dist - 1.5) / 1.2, 0, 1) * (S.room >= 0 && S.roomK > .9 ? 0 : 1), fr = (x, z) => [x * c0 + z * s0, x * s0 - z * c0], hf = fr(X, Z);
     gl.uniform4f(u.uHer, hf[0], hf[1], ha, C.her ? C.her.asp || 432 / 964 : .45);
     const pa = []; for (let i = 0; i < 12; i++) { const o = doorPos(doors[i % N]), q = i < N ? fr(o[0], o[1]) : [0, 0], dx = q[0] - hf[0], dz = q[1] - hf[1], l = Math.max(.01, Math.hypot(dx, dz)); pa.push(dx / l, dz / l, i < N ? l : 0); } gl.uniform3fv(u.uPa, pa); const co = []; for (let i = 0; i < 12; i++) { const b = (i + .5) * SECT; co.push(Math.sin(b) * (R - .50), Math.cos(b) * (R - .50)); } gl.uniform2fv(u.uCo, co);
     const st = []; for (let i = 0; i < 5; i++) { const q = S.steps[i]; if (q && S.t - q.t < 2.4) { const w = fr(q.x, q.z); st.push(w[0], w[1], S.t - q.t, 1); } else st.push(0, 0, -1, 0); } gl.uniform4fv(u.uStep, st);
@@ -1501,7 +1501,7 @@ const dz = Math.max(.4, R + .13 - fz), tp = S.hy - S.f * (DH - S.y) / dz, bt = S
   /* what is drawn on top of the hall */
   function over(pr) {
     const ci = idx(S.yaw), K = S.room >= 0 ? E.soft(S.roomK) : 0;
-    const yaw = S.yaw, ad = S.ad, X = S.hx, Z = S.hz2, dist = Math.hypot(X - S.x, Z - S.z), ha = S.herA * her.a * (onAxis() && walk.s > her.s ? 0 : 1) * clamp((dist - 1.5) / 1.2, 0, 1) * (S.room >= 0 && S.roomK > .9 ? 0 : 1);
+    const yaw = S.yaw, ad = S.ad, X = S.hx, Z = S.hz2, dist = Math.hypot(X - S.x, Z - S.z), ha = 0 * S.herA * her.a * (onAxis() && walk.s > her.s ? 0 : 1) * clamp((dist - 1.5) / 1.2, 0, 1) * (S.room >= 0 && S.roomK > .9 ? 0 : 1);
     const vp = M.mul(lens(), M.view([S.x, S.y, S.z], yaw, S.pitch, 0)); S.mat = vp; gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     /* she */
@@ -1517,7 +1517,7 @@ const dz = Math.max(.4, R + .13 - fz), tp = S.hy - S.f * (DH - S.y) / dz, bt = S
   }
   function air(pr, K) {
     if (S.reduce) return; K = K || 0; const vp = M.mul(lens(), M.view([S.x, S.y, S.z], S.yaw, S.pitch, 0));
-    AIR.draw(gl, { vp, eye: [S.x, S.y, S.z], t: S.t, px: S.h * S.f, h: Math.min(S.w, S.h), min: Math.max(1.5, S.h / S.ch * 1.15), a: clamp(1 - K * 1.7, 0, 1) * lerp(.55, 1, S.light) * (S.dim === undefined ? 1 : S.dim), glass: 1 - pr, her: [S.hx || 0, S.hz2 || 0, S.herA * her.a > .5 ? 1 : 0], doors: doors.map(doorPos), col: S.ca, lamp: [LAMP[0], LAMP[1] / .835], sw: [AIR.W.sx, AIR.W.sz], spark: S.hold ? 0 : 1 - pr, dome: 1 });
+    AIR.draw(gl, { vp, eye: [S.x, S.y, S.z], t: S.t, px: S.h * S.f, h: Math.min(S.w, S.h), min: Math.max(1.5, S.h / S.ch * 1.15), a: clamp(1 - K * 1.7, 0, 1) * lerp(.55, 1, S.light) * (S.dim === undefined ? 1 : S.dim), glass: 1 - pr, her: [S.hx || 0, S.hz2 || 0, 0], doors: doors.map(doorPos), col: S.ca, lamp: [LAMP[0], LAMP[1] / .835], sw: [AIR.W.sx, AIR.W.sz], spark: S.hold ? 0 : 1 - pr, dome: 1 });
   }
   function plate(a) { const u = use(P.plate), k = crop(); gl.uniform1f(u.uA, a); gl.uniform2f(u.uS, S.asp / FA / k, 1 / k); gl.uniform1f(u.uDim, lerp(.34, 1, S.light) * (S.dim === undefined ? 1 : S.dim)); gl.uniform1f(u.uZone, S.plateR.zone ? 1 : 0); gl.uniform4fv(u.uCrop, S.plateR.zone ? [536 / 1920, 196 / 1080, 864 / 1920, 784 / 1080] : S.plateR.cut || [0, 0, 1, 1]); bindTex(u.uTex, 0, S.plateR.tex); Q.full.draw(); }
   /* a wide screen: the film keeps its full height, and the world goes on beside it. wider still, the whole picture grows until it covers */
