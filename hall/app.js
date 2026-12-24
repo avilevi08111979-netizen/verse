@@ -390,7 +390,8 @@ vec4 mirror(vec3 p,vec3 r,float t0){
   else{vec3 q=p+r*t;if(q.y>=uGeo.y*.955)return vec4(0.);c=onWall(p,r,t,2,t0).rgb;}
   vec4 l=lamp(p,r,t);return vec4(c*(1.-l.a)+l.rgb,1.);
 }
-vec3 dome(vec3 e,vec3 d,float t0){
+/* eye: seen by the eye itself. what is written with it is built only once, so a small machine is ready in half the time */
+vec3 dome(vec3 e,vec3 d,float t0,bool eye){
   float R=uGeo.x,k=R/uTop.y;vec3 a=vec3(e.x,(e.y-uTop.x)*k,e.z),b=vec3(d.x,d.y*k,d.z);
   float A=dot(b,b),B=dot(a,b),C=dot(a,a)-R*R,t=(-B+sqrt(max(B*B-A*C,0.)))/A;vec3 p=a+b*t;
   float r=length(p.xz),yo=uTop.x+uTop.y*sqrt(1.-uTop.z*uTop.z/(R*R)),ld=length(d),fp=gFP*(t+t0)*ld;
@@ -399,13 +400,13 @@ vec3 dome(vec3 e,vec3 d,float t0){
   float gold=smoothstep(.00,.10,c.r-c.b+.04),up=1.05+.22*vn(vec2(th*40.,ph*70.)+uTd*.35)*smoothstep(.42,.8,max(c.r,c.b));c*=up;
   /* every pane is a small round mirror hung in the glass, and each is turned to one of the animals, or to her: from wherever you stand
      the faces look back at you. they wake and fade slowly, so there are always stars between them */
-  if(v<1.02&&gold<.99&&uMir>.01&&t0==0.){
+  if(eye&&v<1.02&&gold<.99&&uMir>.01){
     vec2 id=vec2(clamp(floor((u-.08)/.21),0.,3.),clamp(floor(v*6.),0.,5.));float dn=float(door(n)),s1=rnd(id+vec2(dn*7.,3.)),s2=rnd(id*3.1+vec2(1.,dn*5.)),s3=rnd(id*1.7+vec2(dn*2.3,9.));
     float on=smoothstep(-.35,.25,sin(uTd*.16+s1*TAU)+.30);
     if(on>.01){float tc=(n-.5+.08+.21*(id.x+.5))*SECT,pc=(id.y+.5)/6.*pm;vec3 Cs=vec3(cos(pc)*sin(tc),sin(pc),cos(pc)*cos(tc))*R,Cr=vec3(Cs.x,uTop.x+Cs.y/k,Cs.z),pr=vec3(p.x,uTop.x+p.y/k,p.z);
       float td=(n+6.+floor(s2*5.)-2.)*SECT;vec3 tg=s3<.16?vec3(uHer.x,.9,uHer.y):vec3(sin(td)*R,2.75,cos(td)*R);
       vec3 to=normalize(tg-Cr),ey=normalize(e-Cr);ey.y=-abs(ey.y);vec3 N=normalize(to+ey);vec3 off=pr-Cr;off-=N*dot(off,N);
-      N=normalize(N+off*mix(.070,.105,s2)+vec3(sin(uTd*.62+s1*TAU*2.),.4*sin(uTd*.5+s3*TAU),cos(uTd*.53+s2*TAU*2.))*(.012+.022*uAir.w));vec3 dr=d/ld;if(t0>0.)dr=normalize(pr-e);vec4 mm=mirror(pr+N*.02,reflect(dr,N),(t+t0)*ld);
+      N=normalize(N+off*mix(.070,.105,s2)+vec3(sin(uTd*.62+s1*TAU*2.),.4*sin(uTd*.5+s3*TAU),cos(uTd*.53+s2*TAU*2.))*(.012+.022*uAir.w));vec3 dr=d/ld;vec4 mm=mirror(pr+N*.02,reflect(dr,N),(t+t0)*ld);
       vec2 cu=fract(vec2((u-.08)/.21,v*6.));float rim=smoothstep(.0,.10,min(min(cu.x,1.-cu.x),min(cu.y,1.-cu.y)));
       vec3 m=mm.rgb*vec3(.86,.93,1.06)*mix(.55,1.,rim);c=mix(c,mix(c*(1.-.80*mm.a)+m*.94,c,gold),on*uMir);c+=vec3(.55,.70,1.)*(1.-rim)*.10*on*(1.-gold);}}
   if(d.y>0.){float t2=(yo-e.y)/d.y;vec2 q=(e+d*t2).xz;float rr=length(q)/uTop.z;if(rr<1.16){vec2 w=q/uTop.z*.448;float f2=gFP*(t2+t0)*ld/uTop.z*.448;
@@ -414,11 +415,11 @@ vec3 dome(vec3 e,vec3 d,float t0){
   return c;
 }
 /* twelve columns, round: each is the photographed column, and it turns the same side to every eye */
-vec4 column(vec3 e,vec3 d,inout float tw,float t0){
+vec4 column(vec3 e,vec3 d,inout float tw,float t0,bool eye){
   if(e.y+d.y*tw>uGeo.y*1.35)return vec4(0.);
   float dl=length(d.xz);vec2 f=d.xz/dl;float best=tw,X=0.;vec2 Cb=vec2(0.);
-  float bb=dot(e.xz,f),rc=uGeo.x-.5;vec2 hc=e.xz+f*(-bb+sqrt(max(bb*bb-dot(e.xz,e.xz)+rc*rc,0.)));float k0=floor(atan(hc.x,hc.y)/SECT)+23.;
-  for(int j=0;j<3;j++){vec2 C=uCo[int(mod(k0+float(j),12.)+.5)%12],v=C-e.xz;float al=dot(v,f),x=v.x*f.y-v.y*f.x,t=al/dl,y=e.y+d.y*t,ay=1.-y/uGeo.y,ww=ay>.945?.68:ay>.905?.62:ay>.292?.46:ay>.183?.92:.80;
+  float bb=dot(e.xz,f),rc=uGeo.x-.5;vec2 hc=e.xz+f*(-bb+sqrt(max(bb*bb-dot(e.xz,e.xz)+rc*rc,0.)));float tg=(f.x*hc.y-f.y*hc.x)/rc,k0=floor(atan(hc.x,hc.y)/SECT)+24.,sd0=tg>0.?-1.:1.;int nn=abs(tg)>.86?3:abs(tg)>.05?2:1;
+  for(int j=0;j<3;j++){if(j>=nn)break;vec2 C=uCo[int(mod(k0+(j==0?0.:j==1?sd0:-sd0),12.)+.5)%12],v=C-e.xz;float x=v.x*f.y-v.y*f.x;if(abs(x)>.921)continue;float al=dot(v,f),t=al/dl,y=e.y+d.y*t,ay=1.-y/uGeo.y,ww=ay>.945?.68:ay>.905?.62:ay>.292?.46:ay>.183?.92:.80;
     if(al>.3&&abs(x)<ww&&t<best&&y>0.&&ay>.022){best=t;X=x;Cb=C;}}
   if(best>=tw)return vec4(0.);
   float y=e.y+d.y*best,fp=gFP*(best+t0)*length(d);vec2 q=vec2(.5-X/(.92*112./97.)*.5,1.-y/uGeo.y);vec4 c=textureGrad(uCol,q,vec2(fp*.72/2.1,0.),vec2(0.,fp*.72/uGeo.y));
@@ -426,14 +427,14 @@ vec4 column(vec3 e,vec3 d,inout float tw,float t0){
   float nx=clamp(X/.46,-1.,1.),nz=sqrt(1.-nx*nx);vec2 N=-f*nz-vec2(f.y,-f.x)*nx,In=-normalize(Cb);{float rd=smoothstep(.185,.200,1.-y/uGeo.y)*smoothstep(.945,.935,1.-y/uGeo.y);c.rgb*=mix(1.,.50+.66*clamp(dot(N,In)*.6+.5,0.,1.)-.18*nx*nx,.9*rd);}
   /* the two doors beside it lay their colours on it */
   float a=atan(Cb.x,Cb.y)/SECT;vec2 rt=vec2(-In.y,In.x);float sd=dot(N,rt);int i0=door(floor(a)),i1=door(floor(a)+1.);c.rgb+=c.rgb*(uCa[i0]*uLit[i0].x*max(-sd,0.)+uCa[i1]*uLit[i1].x*max(sd,0.))*.8*exp(-max(y-3.,0.)*.5);
-  if(t0<=0.&&uQ.w>.5){float at=atan(Cb.x,Cb.y)+X*.085;c.rgb*=.985+shim(at,y)*(.085+.20*exp(-y*.38))*(1.+.8*uAir.x);vec3 sp=spots(at,y,Cb/uGeo.x)*(.70+.45*uAir.x);c.rgb+=c.rgb*sp*.46;c.rgb=wand(c.rgb,e+d*best);}
+  if(eye&&uQ.w>.5){float at=atan(Cb.x,Cb.y)+X*.085;c.rgb*=.985+shim(at,y)*(.085+.20*exp(-y*.38))*(1.+.8*uAir.x);vec3 sp=spots(at,y,Cb/uGeo.x)*(.70+.45*uAir.x);c.rgb+=c.rgb*sp*.46;c.rgb=wand(c.rgb,e+d*best);}
   c.rgb*=c.a;tw=best;return c;
 }
 /* a ray of the eye, or of the floor: the wall, the dome over it, the lamp before them */
 vec3 look(vec3 e,vec3 d,bool below,float t0){
   float A=dot(d.xz,d.xz),B=dot(e.xz,d.xz),C=dot(e.xz,e.xz)-uGeo.x*uGeo.x,t=(-B+sqrt(max(B*B-A*C,0.)))/max(A,1e-6);vec3 c;
-  if(e.y+d.y*t>=uGeo.y)c=dome(e,d,t0);else{vec4 w=onWall(e,d,t,below?1:0,t0);c=w.rgb;if(w.a<.996)c+=dome(e,d,t0)*(1.-w.a);}
-  float tc=t;vec4 k=vec4(0.);if(uQ.z>.5)k=column(e,d,tc,t0);if(k.a>.004)c=c*(1.-k.a)+k.rgb;else tc=t;
+  float wa=0.;c=vec3(0.);if(e.y+d.y*t<uGeo.y){vec4 w=onWall(e,d,t,below?1:0,t0);c=w.rgb;wa=w.a;}if(wa<.996)c+=dome(e,d,t0,!below)*(1.-wa);
+  float tc=t;vec4 k=vec4(0.);if(uQ.z>.5)k=column(e,d,tc,t0,!below);if(k.a>.004)c=c*(1.-k.a)+k.rgb;else tc=t;
   vec4 l=lamp(e,d,tc);return c*(1.-l.a)+l.rgb;
 }
 /* what is under the glass: twelve worlds, each under its own door, standing in a sea of night clouds far below */
@@ -886,9 +887,10 @@ window.Hall = (() => {
   function level() {
     if (C.fixedQ) return; const was = HB.on; if (HB.phone || !HB.cost) { HB.on = 0; return; }
     const full = HB.full = HB.cost * S.w * S.h / 1e6 * 1.1 * Math.pow(1.13, HB.ex), c = HB.c = HB.comp || Math.min(7, 1 + full * .11), T = HB.T, q = ms => clamp(Math.sqrt(Math.max(ms - c, 1.5) / full), .36, 1);
-    HB.on = full + c > T * (was ? .62 : .74) ? 1 : 0; HB.nf = 1; HB.qf = q(T * .80); if (HB.qf < .42) { HB.nf = 2; HB.qf = q(T * 1.55); }
-    if (HB.qf > .78 && HB.nf === 1) { HB.ns = 1; HB.qs = HB.qf; } else { HB.ns = 2; HB.qs = q(T * 1.5); if (HB.qs < .56) { HB.ns = 3; HB.qs = q(T * 2.3); } }
-    HB.nr = clamp(Math.ceil(full / Math.max(T * .78 - c, 3)), 2, 16); if (!HB.on) room4hall(0);
+    /* a part of every frame belongs to the browser and to the films that arrive */
+    HB.on = full + c > T * (was ? .56 : .66) ? 1 : 0; HB.nf = 1; HB.qf = q(T * .68); if (HB.qf < .40) { HB.nf = 2; HB.qf = q(T * 1.35); }
+    if (HB.qf > .66 && HB.nf === 1) { HB.ns = 1; HB.qs = HB.qf; } else { HB.ns = 2; HB.qs = q(T * 1.36); if (HB.qs < .54) { HB.ns = 3; HB.qs = q(T * 2.1); } }
+    HB.nr = clamp(Math.ceil(full / Math.max(T * .70 - c, 3)), 2, 16); if (!HB.on) room4hall(0);
   }
   /* three pictures of the size of the screen: where the hall is being drawn, the one that is seen, and the one before it */
   function room4hall(on) {
@@ -1380,7 +1382,7 @@ window.Hall = (() => {
     if (av && av.ok) {
       const see = !(S.room >= 0 && S.roomK > .98) && S.mode !== 'star' && !S.reduce && !(HB.on && S.mode === 'walk');
       if (see && !av.on && S.t > (av.no || 0)) { av.on = 1; const r = av.v.play(); if (r) r.catch(() => { av.on = 0; av.no = S.t + 1.5; }); } else if (!see && av.on) { av.on = 0; av.v.pause(); }
-      if (see && isNew(av)) { GLX.upload(gl, av.tex, av.v, { live: true, mip: true }); av.seen = 1; }
+      if (see && !(HB.on && HB.kind === 'fast' && av.seen) && isNew(av)) { GLX.upload(gl, av.tex, av.v, { live: true, mip: true }); av.seen = 1; }
       S.alive = lerp(S.alive || 0, av.seen && !S.reduce ? 1 : 0, .03);
     }
     S.herA = lerp(S.herA || 0, S.herOn ? 1 : 0, .08);
