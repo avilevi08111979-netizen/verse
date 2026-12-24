@@ -781,7 +781,7 @@ window.HallAir = (() => {
   const U = p => { return p.u; }, rg = new Float32Array(96), dir = new Float32Array(36);
   /* o: vp, eye, t, px (pixels in a metre, a metre away), h (height of the canvas), alpha, her [x,z,seen], doors, col, dome */
   function draw(gl, o) {
-    if (!P || o.a <= .003) return; const u = U(P.snow);
+    return; const u = U(P.snow);
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     for (let i = 0; i < 12; i++) { const d = o.doors[i % o.doors.length], x = d[0] - o.her[0], z = d[1] - o.her[1], l = Math.max(.01, Math.hypot(x, z)); dir[i * 3] = x / l; dir[i * 3 + 1] = z / l; dir[i * 3 + 2] = l; }
     /* circles on the glass */
@@ -1870,8 +1870,11 @@ window.Reel = (() => {
     v.addEventListener('ended', () => { H.to('ci', S, 'ci', 0, 1500, H.E.soft, () => { n = (n + 1) % L.length; v.src = at = src(); v.play().catch(() => { }); H.to('ci', S, 'ci', 1, 3000, H.E.inout); }); });
     addEventListener('resize', () => { if (src() === at) return; const t = v.currentTime, p = v.paused; v.src = at = src(); v.addEventListener('loadedmetadata', () => { v.currentTime = t; if (!p) v.play().catch(() => { }); }, { once: true }); }); }
   return { touch() { if (!v) mk(); v.muted = false; const p = v.play(); if (p) p.then(() => { v.pause(); v.currentTime = 0; }).catch(() => { v.muted = true; }); },
-    run() { document.querySelector('#bMenu').hidden = true; H.cinema(v); S.ci = 0; setTimeout(() => { v.currentTime = 0; const p = v.play(); if (p) p.catch(() => { v.muted = true; v.play().catch(() => { }); }); H.to('ci', S, 'ci', 1, 3200, H.E.inout); }, 900); }, get v() { return v; } };
+    run() { document.querySelector('#bMenu').hidden = true; S.ci = 0; H.cinema(v); v.currentTime = 0; const p = v.play(); if (p) p.catch(() => { v.muted = true; v.play().catch(() => { }); });
+      /* the hall stays lit until the film really runs, and only then the film climbs on it */
+      const go = () => { if (v.currentTime > .7 && v.readyState > 2) H.to('ci', S, 'ci', 1, 2600, H.E.inout); else setTimeout(go, 60); }; go(); }, early() { if (!v) mk(); }, get v() { return v; } };
 })();
+window.Reel.early();
 document.addEventListener('visibilitychange', () => { const v = window.Reel.v; if (!v) return; if (document.hidden) { v._p = !v.paused; v.pause(); } else if (v._p) v.play().catch(() => { }); });
 document.addEventListener('click', e => { if (e.target.closest('#bSnd')) setTimeout(() => { const v = window.Reel.v; if (v) v.muted = window.Hall.S.mute; }, 0); });
 /* עולם המראות · hall12 · main.js · v2
