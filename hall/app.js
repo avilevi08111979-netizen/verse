@@ -968,13 +968,13 @@ window.Hall = (() => {
   const blobs = new Map();
   function film(src) {
     if (C.capture || self.__cap) return Promise.resolve(src);
-    if (!blobs.has(src)) blobs.set(src, fetch(src).then(r => { if (!r.ok) throw 0; return r.blob(); }).then(b => URL.createObjectURL(b.type ? b : new Blob([b], { type: 'video/mp4' }))).catch(() => src));
+    if (!blobs.has(src)) blobs.set(src, fetch(src, { priority: /\/film\/\d\d\./.test(src) ? 'high' : /lamp|her|show/.test(src) ? 'low' : 'auto' }).then(r => { if (!r.ok) throw 0; return r.blob(); }).then(b => URL.createObjectURL(b.type ? b : new Blob([b], { type: 'video/mp4' }))).catch(() => src));
     return blobs.get(src);
   }
   /* while she looks at one door, its world and the doors beside it are already on their way */
   let ahead0 = 0;
   function ahead(i) {
-    const me = ++ahead0, L = [doors[i].d.film, doors[i].d.room.film, doors[(i + 1) % N].d.film, doors[(i + N - 1) % N].d.film].map(x => x && (x.src || x)).filter(Boolean);
+    const me = ++ahead0, L = [doors[i].d.film, doors[(i + 1) % N].d.film, doors[(i + N - 1) % N].d.film, doors[i].d.room.film].map(x => x && (x.src || x)).filter(Boolean);
     const wide = S.asp > .6 && doors[i].d.room.wide; if (wide) img(wide).catch(() => { });
     (async () => { for (const s of L) { if (me !== ahead0) return; await film(s); } if (navigator.connection && navigator.connection.saveData) return; for (let k = 2; k <= N / 2; k++) for (const j of [i + k, i - k]) { if (me !== ahead0) return; const f = doors[((j % N) + N) % N].d.film; if (f) await film(f.src); } })();
   }
