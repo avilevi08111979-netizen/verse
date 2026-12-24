@@ -1460,7 +1460,7 @@ const dz = Math.max(.4, R + .13 - fz), tp = S.hy - S.f * (DH - S.y) / dz, bt = S
     }
     for (const q of S.dust) { const age = S.t - q.t; if (age > 1.8 || K > .6) continue; const d = q.d, o = doorPos(d), g = use(P.dust, vp); gl.uniform4f(g.uO, o[0], 0, o[1], 0); gl.uniform3f(g.uX, Math.cos(d.th), 0, Math.sin(d.th)); gl.uniform3f(g.uZ, -Math.sin(d.th), 0, Math.cos(d.th)); gl.uniform1f(g.uAge, age); gl.uniform1f(g.uPx, S.h * S.f); gl.uniform1f(g.uW, DW / 2); gl.uniform1f(g.uH, DH); gl.uniform3f(g.uC, d.col[0] * .6 + .34, d.col[1] * .6 + .30, d.col[2] * .6 + .24); Q.dust.draw(gl.POINTS); }
     if (pr > .002) { gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); plate(pr); }
-    air(pr, K);
+    air(pr, K); window.HallSpell.light(gl, S.cw, S.ch);
     veil();
   }
   function air(pr, K) {
@@ -1656,7 +1656,7 @@ window.HallRooms = (() => {
   return { open, close, map, get: i => made[i] };
 })();
 
-/* עולם המראות · hall12 · spell.js · v3
+/* עולם המראות · hall12 · spell.js · v4
    The finger is a wand. A touch throws sparks and wakes five small lights that circle the finger. A stroke leaves two threads of light
    that wind around each other, and star dust that the wind takes. When a finger that rested lets go, twelve lights leave it, and every
    one flies home, to its own door. (Ziv, 24.12.2026: no magic circle. Too childish.) It is drawn above everything, and only while something of it is alive. */
@@ -1664,7 +1664,7 @@ window.HallRooms = (() => {
 window.HallSpell = (() => {
   const C = window.HALL, D = document, TAU = Math.PI * 2, rnd = (a, b) => a + (b - a) * Math.random(), clamp = (v, a, b) => v < a ? a : v > b ? b : v, out = t => 1 - Math.pow(1 - t, 3), soft = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   const GOLD = '#FFC95E', WARM = '#FFE9BE', DOORS = C.doors.map(d => d.color), N = DOORS.length, LIFE = 900, REST = .5, MAX = 540;
-  let cv, g, W = 1, H = 1, R = 1, raf = 0, last = 0, calm = () => false, tone = () => GOLD, wind = () => 0, feel = () => { }, homes = () => null, home = () => { }, few = () => false;
+  let cv, g, W = 1, H = 1, R = 1, raf = 0, last = 0, calm = () => false, tone = () => GOLD, wind = () => 0, feel = () => { }, homes = () => null, home = () => { }, few = () => false, stage = () => false, G = false; const lean = () => few() && !stage();
   const dust = [], rings = [], fly = [], fingers = new Map();
 
   /* ---------- the pictures of light, painted once: a grain, a glow and a star in every colour, and the shade that lets them shine on white marble ---------- */
@@ -1681,7 +1681,39 @@ window.HallSpell = (() => {
     }
     return sprites[key] = s;
   }
-  const put = (kind, c, x, y, z, a) => { if (a < .01) return; g.globalAlpha = a > 1 ? 1 : a; g.drawImage(paint(kind, c), x - z / 2, y - z / 2, z, z); };
+  const put = (kind, c, x, y, z, a, rot) => {
+    if (a < .01) return; if (a > 1) a = 1;
+    if (G) { if (Q.n >= Q.max) return; const o = Q.n++ * 7, B = Q.b; B[o] = x; B[o + 1] = y; B[o + 2] = z; B[o + 3] = rot || 0; B[o + 4] = kind === 'shade' ? ALL.length : ALL.indexOf(c); B[o + 5] = kind === 'star' ? 1 : kind === 'bit' ? 2 : 0; B[o + 6] = a; return; }
+    g.globalAlpha = a; if (rot) { g.save(); g.translate(x, y); g.rotate(rot); g.drawImage(paint(kind, c), -z / 2, -z / 2, z, z); g.restore(); } else g.drawImage(paint(kind, c), x - z / 2, y - z / 2, z, z);
+  };
+
+  /* ---------- in the hall itself the light of the finger is drawn by the card, in the same picture as the hall: a thousand sparks weigh nothing there.
+     above the menu and inside the worlds, where there are words over the picture, it is drawn on a sheet of its own ---------- */
+  const ALL = [GOLD, WARM, ...DOORS], CELL = 96, Q = { n: 0, max: 900, b: new Float32Array(900 * 7) }, L3 = { n: 0, max: 9000, b: new Float32Array(9000 * 8), parts: [] }; let card = null;
+  const QV = `in vec2 aP;in vec4 aI;in vec3 aJ;uniform vec2 uS,uC;out vec2 vT;out vec2 vA;void main(){vec2 q=aP*aI.z;float s=sin(aI.w),c=cos(aI.w);q=vec2(q.x*c-q.y*s,q.x*s+q.y*c);vec2 p=(aI.xy+q)/uS*2.-1.;gl_Position=vec4(p.x,-p.y,0.,1.);vT=(aJ.xy+aP+.5)*uC;vA=vec2(aJ.z,aJ.x>13.5?1.:aJ.y<.5?.42:aJ.y<1.5?.66:.90);}`;
+  const QF = `in vec2 vT;in vec2 vA;out vec4 o;uniform sampler2D uT;void main(){vec4 t=texture(uT,vT);o=vec4(t.rgb*vA.x,t.a*vA.x*vA.y);}`;
+  const WV = `in vec4 aP;in vec4 aC;uniform vec2 uS;out vec2 vD;out vec4 vC;void main(){vec2 p=aP.xy/uS*2.-1.;gl_Position=vec4(p.x,-p.y,0.,1.);vD=aP.zw;vC=aC;}`;
+  const WF = `in vec2 vD;in vec4 vC;out vec4 o;void main(){float d=abs(vD.x)*vD.y,a=vC.a;vec3 dp=vC.rgb*(vC.rgb*.42+.55);if(vD.y>10.){float h=exp(-d*d*.026)*a*a*.95;o=vec4(dp*h,h*.72);return;}float k=smoothstep(1.8,.3,d)*min(1.,a*1.3),h=exp(-d*d*.10)*a*(.35+.60*a);o=vec4(mix(vC.rgb,vec3(1.),.72)*k+dp*h,min(1.,k*.85+h*.70));}`;
+  function light(gl, w, h) {
+    if (!G || !(Q.n || L3.n)) return;
+    if (!card || card.gl !== gl) {
+      const c = D.createElement('canvas'); c.width = CELL * (ALL.length + 1); c.height = CELL * 3; const x = c.getContext('2d'); ALL.forEach((k, i) => ['glow', 'star', 'bit'].forEach((q, r) => x.drawImage(paint(q, k), i * CELL, r * CELL, CELL, CELL))); x.drawImage(paint('shade', GOLD), ALL.length * CELL, 0, CELL, CELL);
+      const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      const q = GLX.prog(gl, QV, QF, 'sparks'), r = GLX.prog(gl, WV, WF, 'threads'), at = (p, n, size, stride, off, div) => { const k = gl.getAttribLocation(p.p, n); gl.enableVertexAttribArray(k); gl.vertexAttribPointer(k, size, gl.FLOAT, false, stride, off); if (div) gl.vertexAttribDivisor(k, 1); }, buf = d => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, d, typeof d === 'number' ? gl.DYNAMIC_DRAW : gl.STATIC_DRAW); return b; };
+      const va = gl.createVertexArray(); gl.bindVertexArray(va); buf(new Float32Array([-.5, -.5, .5, -.5, -.5, .5, .5, .5])); at(q, 'aP', 2, 8, 0); const vb = buf(Q.b.byteLength); at(q, 'aI', 4, 28, 0, 1); at(q, 'aJ', 3, 28, 16, 1);
+      const wa = gl.createVertexArray(); gl.bindVertexArray(wa); const wb = buf(L3.b.byteLength); at(r, 'aP', 4, 32, 0); at(r, 'aC', 4, 32, 16); gl.bindVertexArray(null); card = { gl, t, q, r, va, vb, wa, wb };
+    }
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, card.t);
+    const sparks = (a, n) => { if (n <= 0) return; gl.useProgram(card.q.p); gl.uniform2f(card.q.u.uS, w, h); gl.uniform2f(card.q.u.uC, 1 / (ALL.length + 1), 1 / 3); gl.uniform1i(card.q.u.uT, 0); gl.bindVertexArray(card.va); gl.bindBuffer(gl.ARRAY_BUFFER, card.vb); gl.bufferSubData(gl.ARRAY_BUFFER, 0, Q.b, a * 7, n * 7); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, n); };
+    sparks(0, Q.dark); if (L3.n) { gl.useProgram(card.r.p); gl.uniform2f(card.r.u.uS, w, h); gl.bindVertexArray(card.wa); gl.bindBuffer(gl.ARRAY_BUFFER, card.wb); gl.bufferSubData(gl.ARRAY_BUFFER, 0, L3.b, 0, L3.n * 8); for (const [a, n] of L3.parts) gl.drawArrays(gl.TRIANGLE_STRIP, a, n); } sparks(Q.dark, Q.n - Q.dark); gl.bindVertexArray(null);
+  }
+  /* a thread of light: a ribbon that follows the way of the finger, round in its bends */
+  function ribbon(S, m, c, wide) {
+    const n = S.length, a = L3.n, col = rgb(c).map(v => v / 255), P = i => [S[i][0] + S[i][2] * m, S[i][1] + S[i][3] * m, S[i][4]]; if (n < 3) return; let px = 0, py = 0, has = 0;
+    const dot = (x, y, k, dx, dy) => { if (L3.n + 2 > L3.max) return; const l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l, w = wide / 2; for (const q of [-1, 1]) { const o = L3.n++ * 8, B = L3.b; B[o] = x + nx * w * q; B[o + 1] = y + ny * w * q; B[o + 2] = q; B[o + 3] = w; B[o + 4] = col[0]; B[o + 5] = col[1]; B[o + 6] = col[2]; B[o + 7] = Math.max(0, k); } };
+    for (let i = 1; i < n - 1; i++) { const p = P(i - 1), q = P(i), r = P(i + 1), ax = (p[0] + q[0]) / 2, ay = (p[1] + q[1]) / 2, bx = (q[0] + r[0]) / 2, by = (q[1] + r[1]) / 2, len = Math.hypot(bx - ax, by - ay), N1 = Math.max(1, Math.min(7, Math.ceil(len / 7))); for (let j = 0; j < N1; j++) { const t = j / N1, u = 1 - t; dot(u * u * ax + 2 * u * t * q[0] + t * t * bx, u * u * ay + 2 * u * t * q[1] + t * t * by, p[2] * u * .5 + q[2] * .5 + r[2] * t * .5, 2 * (u * (q[0] - ax) + t * (bx - q[0])), 2 * (u * (q[1] - ay) + t * (by - q[1]))); } }
+    if (L3.n - a > 3) L3.parts.push([a, L3.n - a]);
+  }
   const pick = () => { const r = Math.random(); return r < .42 ? GOLD : r < .60 ? WARM : r < .84 ? tone() : DOORS[Math.floor(Math.random() * N)]; };
 
   function spark(x, y, vx, vy, o) {
@@ -1694,13 +1726,13 @@ window.HallSpell = (() => {
   function down(id, x, y) {
     const now = performance.now(); fingers.set(id, { x, y, vx: 0, vy: 0, tm: now, way: [{ x, y, t: now, s: 0 }], in: 0, a: rnd(0, TAU), rest: 0, on: 1, em: 0 }); feel(x, y, 1);
     if (calm()) { rings.push({ x, y, t: 0, l: .5, r: 46, c: tone() }); return wake(); }
-    burst(x, y, few() ? 9 : 34, few() ? 220 : 380); for (let i = 0; i < (few() ? 1 : 4); i++) { const a = i * TAU / 4 + .5; spark(x + Math.cos(a) * 30, y + Math.sin(a) * 30, Math.cos(a) * 120, Math.sin(a) * 120 - 20, { k: 'star', l: rnd(.5, .9), s: 1.2 }); } wake();
+    burst(x, y, lean() ? 9 : 34, lean() ? 220 : 380); for (let i = 0; i < (lean() ? 1 : 4); i++) { const a = i * TAU / 4 + .5; spark(x + Math.cos(a) * 30, y + Math.sin(a) * 30, Math.cos(a) * 120, Math.sin(a) * 120 - 20, { k: 'star', l: rnd(.5, .9), s: 1.2 }); } wake();
   }
   function move(id, x, y) {
     const f = fingers.get(id); if (!f || !f.on) return; const now = performance.now(), dt = Math.max(4, now - f.tm) / 1000, dx = x - f.x, dy = y - f.y, l = Math.hypot(dx, dy); if (l < .5) return;
     f.vx += (dx / dt - f.vx) * .35; f.vy += (dy / dt - f.vy) * .35; f.tm = now; if (l > 2.2) f.rest = 0; feel(x, y, 1);
     if (!calm()) {
-      f.em += l / (few() ? 9 : 3.4); const n = Math.min(18, Math.floor(f.em)); f.em = Math.min(1, f.em - n); for (let i = 0; i < n; i++) { const u = (i + Math.random()) / n, a = rnd(0, TAU), s = rnd(6, 74); spark(f.x + dx * u + rnd(-5, 5), f.y + dy * u + rnd(-5, 5), f.vx * .10 + Math.cos(a) * s, f.vy * .10 + Math.sin(a) * s - 14); }
+      f.em += l / (lean() ? 9 : 3.4); const n = Math.min(18, Math.floor(f.em)); f.em = Math.min(1, f.em - n); for (let i = 0; i < n; i++) { const u = (i + Math.random()) / n, a = rnd(0, TAU), s = rnd(6, 74); spark(f.x + dx * u + rnd(-5, 5), f.y + dy * u + rnd(-5, 5), f.vx * .10 + Math.cos(a) * s, f.vy * .10 + Math.sin(a) * s - 14); }
       const p = f.way[f.way.length - 1]; if (!p || Math.hypot(x - p.x, y - p.y) > 5) { f.way.push({ x, y, t: now, s: p ? p.s + Math.hypot(x - p.x, y - p.y) : 0 }); if (f.way.length > 110) f.way.shift(); }
     }
     f.x = x; f.y = y; wake();
@@ -1715,20 +1747,21 @@ window.HallSpell = (() => {
   }
 
   /* ---------- one frame ---------- */
-  function wake() { if (raf || !g) return; cv.style.display = 'block'; last = performance.now(); raf = requestAnimationFrame(frame); }
+  function wake() { if (raf || !g) return; G = !calm() && !!stage(); if (!G) cv.style.display = 'block'; last = performance.now(); raf = requestAnimationFrame(frame); }
   function circle(x, y, r) { g.beginPath(); g.arc(x, y, Math.max(0, r), 0, TAU); g.stroke(); }
   /* two threads that wind around the way of the finger, and open as they grow old */
   function threads(f, now) {
-    const p = f.way, n = p.length; if (n < 3) return; g.lineCap = g.lineJoin = 'round'; g.globalAlpha = 1; const col = tone(), S = [];
+    const p = f.way, n = p.length; if (n < 3) return; if (!G) { g.lineCap = g.lineJoin = 'round'; g.globalAlpha = 1; } const col = tone(), S = [];
     for (let i = 0; i < n; i++) { const a = p[Math.max(0, i - 1)], b = p[Math.min(n - 1, i + 1)], dx = b.x - a.x, dy = b.y - a.y, l = Math.hypot(dx, dy) || 1, u = clamp((now - p[i].t) / LIFE, 0, 1), w = Math.sin(p[i].s * .048 - now * .005) * (2 + 15 * Math.sqrt(u)); S.push([p[i].x, p[i].y, -dy / l * w, dx / l * w, 1 - u]); }
-    const strand = (m, c, wide, core) => { if (!core && few()) return; for (let i = 1; i < n - 1; i++) { const q = S[i - 1], o = S[i], z = S[i + 1], k = o[4]; if (k <= .02) continue; const x = o[0] + o[2] * m, y = o[1] + o[3] * m; g.strokeStyle = core ? `rgba(${mix(c, .72)},${Math.min(1, k * 1.25)})` : `rgba(${deep(c)},${k * .34})`; g.lineWidth = wide * (core ? .35 + .65 * k : k); g.beginPath(); g.moveTo((q[0] + q[2] * m + x) / 2, (q[1] + q[3] * m + y) / 2); g.quadraticCurveTo(x, y, (z[0] + z[2] * m + x) / 2, (z[1] + z[3] * m + y) / 2); g.stroke(); } };
+    if (G) { ribbon(S, 0, col, 44); ribbon(S, 1, GOLD, 19); ribbon(S, -1, col === GOLD ? WARM : col, 19); return; }
+    const strand = (m, c, wide, core) => { if (!core && lean()) return; for (let i = 1; i < n - 1; i++) { const q = S[i - 1], o = S[i], z = S[i + 1], k = o[4]; if (k <= .02) continue; const x = o[0] + o[2] * m, y = o[1] + o[3] * m; g.strokeStyle = core ? `rgba(${mix(c, .72)},${Math.min(1, k * 1.25)})` : `rgba(${deep(c)},${k * .34})`; g.lineWidth = wide * (core ? .35 + .65 * k : k); g.beginPath(); g.moveTo((q[0] + q[2] * m + x) / 2, (q[1] + q[3] * m + y) / 2); g.quadraticCurveTo(x, y, (z[0] + z[2] * m + x) / 2, (z[1] + z[3] * m + y) / 2); g.stroke(); } };
     strand(0, col, 22, 0); strand(1, GOLD, 9, 0); strand(-1, col, 9, 0); strand(1, GOLD, 2.4, 1); strand(-1, col === GOLD ? WARM : col, 2.4, 1);
   }
   function frame(now) {
-    raf = 0; const dt = Math.min(.04, (now - last) / 1000); last = now; g.setTransform(R, 0, 0, R, 0, 0); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.clearRect(0, 0, W, H); const w = wind(), quiet = calm();
+    raf = 0; const dt = Math.min(.04, (now - last) / 1000); last = now; const w = wind(), quiet = calm(), was = G; G = !quiet && !!stage(); Q.n = L3.n = 0; L3.parts.length = 0; if (!G || !was) { if (G) { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); cv.style.display = 'none'; } else { if (was) cv.style.display = 'block'; g.setTransform(R, 0, 0, R, 0, 0); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.clearRect(0, 0, W, H); } }
     /* a little shade under the light, so that it shines on white marble too */
     if (!quiet) for (const f of fingers.values()) { f.in = clamp(f.in + (f.on ? dt / .16 : -dt / .30), 0, 1); put('shade', GOLD, f.x, f.y, 250, .34 * f.in); let s = -99; for (const p of f.way) if (p.s - s > 26) { s = p.s; put('shade', GOLD, p.x, p.y, 96, .20 * (1 - (now - p.t) / LIFE)); } }
-    g.globalCompositeOperation = 'lighter';
+    Q.dark = Q.n; if (!G) g.globalCompositeOperation = 'lighter';
     for (const [id, f] of fingers) {
       while (f.way.length && now - f.way[0].t > LIFE) f.way.shift(); if (!quiet) threads(f, now);
       if (f.on) {
@@ -1756,22 +1789,22 @@ window.HallSpell = (() => {
       const p = dust[i]; p.t += dt; const u = p.t / p.l; if (u >= 1) { dust.splice(i, 1); continue; } const dr = Math.pow(.075, dt); p.vx *= dr; p.vy *= dr; p.vy += p.g * dt;
       p.vx += (Math.sin(p.y * .021 + now * .0021 + p.p) * 95 + w * 520) * dt; p.vy += Math.cos(p.x * .019 - now * .0017 + p.p) * 70 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
       const fade = Math.min(1, u * 9) * Math.pow(1 - u, .6);
-      if (p.k === 'star') { const z = p.s * (.25 + .75 * Math.sin(Math.min(1, u * 1.1) * Math.PI)); p.a += p.w * dt; g.globalAlpha = clamp(fade * 1.2, 0, 1); g.save(); g.translate(p.x, p.y); g.rotate(p.a); g.drawImage(paint('star', p.c), -z / 2, -z / 2, z, z); g.restore(); }
+      if (p.k === 'star') { const z = p.s * (.25 + .75 * Math.sin(Math.min(1, u * 1.1) * Math.PI)); p.a += p.w * dt; put('star', p.c, p.x, p.y, z, fade * 1.2, p.a); }
       else put(p.k, p.c, p.x, p.y, p.s * (.55 + .45 * (1 - u)), fade * (p.k === 'bit' ? .55 + .45 * Math.sin(p.t * p.f + p.p) : .7));
     }
-    g.globalAlpha = 1; if (fingers.size || dust.length || rings.length || fly.length) raf = requestAnimationFrame(frame); else { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); cv.style.display = 'none'; }
+    g.globalAlpha = 1; if (fingers.size || dust.length || rings.length || fly.length) raf = requestAnimationFrame(frame); else { Q.n = Q.dark = L3.n = 0; L3.parts.length = 0; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); cv.style.display = 'none'; }
   }
   function size() { W = innerWidth; H = innerHeight; R = few() ? Math.min(.75, 960 / W) : Math.min(1.6, window.devicePixelRatio || 1); cv.width = Math.round(W * R); cv.height = Math.round(H * R); }
 
   function init(o) {
-    cv = D.createElement('canvas'); cv.id = 'spell'; cv.setAttribute('aria-hidden', 'true'); D.body.appendChild(cv); g = cv.getContext('2d'); if (!g) return; calm = o.calm; tone = o.tone; wind = o.wind; feel = o.feel; homes = o.homes || homes; home = o.home || home; few = o.few || few; size(); addEventListener('resize', size);
+    cv = D.createElement('canvas'); cv.id = 'spell'; cv.setAttribute('aria-hidden', 'true'); D.body.appendChild(cv); g = cv.getContext('2d'); if (!g) return; calm = o.calm; tone = o.tone; wind = o.wind; feel = o.feel; homes = o.homes || homes; home = o.home || home; few = o.few || few; stage = o.stage || stage; size(); addEventListener('resize', size);
     const all = [GOLD, WARM, ...DOORS], ks = ['bit', 'glow', 'star']; let n = 0; const next = () => { for (let i = 0; i < 6 && n < all.length * 3; i++, n++) paint(ks[n % 3], all[Math.floor(n / 3)]); if (n < all.length * 3) setTimeout(next, 30); }; paint('shade', GOLD); next();
     const q = { passive: true, capture: true }, each = f => e => { for (const t of e.changedTouches) f(t.identifier, t.clientX, t.clientY); };
     addEventListener('touchstart', each(down), q); addEventListener('touchmove', each(move), q); addEventListener('touchend', each(up), q); addEventListener('touchcancel', each(up), q);
     addEventListener('pointerdown', e => { if (e.pointerType !== 'touch' && !e.button) down('m', e.clientX, e.clientY); }, q); addEventListener('pointermove', e => { if (e.pointerType !== 'touch' && fingers.has('m')) (e.getCoalescedEvents ? e.getCoalescedEvents() : [e]).forEach(k => move('m', k.clientX, k.clientY)); }, q);
     const end = e => { if (e.pointerType !== 'touch') up('m'); }; addEventListener('pointerup', end, q); addEventListener('pointercancel', end, q); addEventListener('blur', () => [...fingers.keys()].forEach(up));
   }
-  return { init, down, move, up, size, fingers, dust, fly };
+  return { init, down, move, up, size, light, fingers, dust, fly };
 })();
 
 /* עולם המראות · hall12 · main.js · v2
@@ -1978,7 +2011,7 @@ window.HallSpell = (() => {
     calm: () => S.reduce, wind: () => window.HallAir.W.om, tone: () => room >= 0 ? C.doors[room].color : S.focus >= 0 ? C.doors[S.focus].color : '#FFC95E',
     feel: (x, y, on) => { if (state === 'hall') H.touch(x, y, on); },
     homes: () => state === 'hall' ? H.homes() : state === 'star' ? tiles.map(b => { const r = b.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height * .42, r: r.width * .55, on: r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth }; }) : null,
-    home: i => { if (state === 'hall') H.bless(i); }, few: () => !!H.HB.on
+    home: i => { if (state === 'hall') H.bless(i); }, few: () => !!H.HB.on, stage: () => (state === 'hall' || state === 'walk') && !root.classList.contains('flat')
   });
 
   /* ---------- light the first lamp ---------- */
