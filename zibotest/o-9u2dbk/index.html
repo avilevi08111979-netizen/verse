@@ -366,6 +366,7 @@ span.num,b.num{white-space:nowrap}
 .leads{display:grid;gap:4px;border-color:var(--brass);background:linear-gradient(180deg,rgba(226,168,102,.11),var(--panel) 62%)}
 .leads h2{margin:0;font-size:20px}.leads .hint{margin:0 0 4px}
 .leads .ld{display:grid;gap:10px;padding:14px 0;border-top:1px solid var(--line)}.leads .ld b{display:block;color:var(--light);font-weight:500;font-size:19px;overflow-wrap:anywhere}.leads .ld small{color:var(--mist);font-size:14px}
+#ldPill{position:fixed;z-index:84;inset-inline-start:max(18px,env(safe-area-inset-right,0px));bottom:calc(22px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;min-height:54px;padding:0 24px;border-radius:999px;background:#1c7d4e;color:#fff;font:500 17px/1 Heebo,Arial,sans-serif;text-decoration:none;box-shadow:0 14px 34px -10px rgba(16,24,32,.5)}#ldPill[hidden]{display:none}
 .leads .do{display:flex;flex-wrap:wrap;gap:8px}.leads .do>*{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 16px;border-radius:999px;border:1px solid var(--brass);background:transparent;color:var(--stone);font:inherit;font-size:15px;text-decoration:none;cursor:pointer}
 .leads .do .q1{background:var(--brass);color:var(--night);flex:1 1 100%;font-family:var(--la)}.leads .do .w{background:#1c7d4e;border-color:#1c7d4e;color:#fff}
 </style>
@@ -3303,7 +3304,10 @@ span.num,b.num{white-space:nowrap}
   function ago(t){ var m=Math.round((Date.now()-t)/6e4); if(m<1) return 'עכשיו'; if(m===1) return 'לפני דקה'; if(m<60) return 'לפני '+m+' דקות'; var h=Math.round(m/60); if(h<24) return h===1?'לפני שעה':'לפני '+h+' שעות'; var d=Math.round(h/24); return d===1?'אתמול':'לפני '+d+' ימים'; }
   function nice(p){ return p.length===10?p.slice(0,3)+'-'+p.slice(3):p.slice(0,2)+'-'+p.slice(2); }
   function api(m,id){ return fetch(URL_+(id?'/'+id:''),{method:m,cache:'no-store',credentials:'omit',headers:{authorization:'Bearer '+KEY}}).then(function(r){ if(!r.ok) throw r.status; return r.json(); }); }
+  /* the home screen covers the form: there, a button at the bottom says that someone is waiting and leads to the list */
+  function pill(){ var H=document.getElementById('zhome'), b=document.getElementById('ldPill'); if(!H){ if(L.length) setTimeout(pill,700); return; } if(!b){ b=document.createElement('a'); b.id='ldPill'; b.href='#'; b.setAttribute('data-go','new'); H.appendChild(b); } b.hidden=!L.length; b.textContent=L.length===1?'פנייה חדשה מהאתר':L.length+' פניות חדשות מהאתר'; }
   function draw(){
+    pill();
     box.hidden=!L.length&&!say.dataset.bad;
     if(!say.dataset.bad) say.textContent=(L.length===1?'אדם אחד מחכה שתחזרו אליו.':L.length+' אנשים מחכים שתחזרו אליהם.')+(keep?' כל פנייה נמחקת לבד אחרי '+(keep<=24?'24 שעות.':Math.round(keep/24)+' ימים.'):'');
     list.innerHTML=L.map(function(x){ var t='שלום '+x.name+', קיבלנו את הפנייה שלך מהאתר. מתי נוח לדבר?';
