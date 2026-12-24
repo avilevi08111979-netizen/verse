@@ -888,7 +888,7 @@ window.Hall = (() => {
     if (C.fixedQ) return; const was = HB.on; if (HB.phone || !HB.cost) { HB.on = 0; return; }
     const full = HB.full = HB.cost * S.w * S.h / 1e6 * 1.1 * Math.pow(1.13, HB.ex), c = HB.c = HB.comp || Math.min(7, 1 + full * .11), T = HB.T, q = ms => clamp(Math.sqrt(Math.max(ms - c, 1.5) / full), .36, 1);
     /* a part of every frame belongs to the browser and to the films that arrive */
-    HB.on = full + c > T * (was ? .56 : .66) ? 1 : 0; HB.nf = 1; HB.qf = q(T * .68); if (HB.qf < .40) { HB.nf = 2; HB.qf = q(T * 1.35); }
+    HB.on = full + c > T * (was ? .56 : .66) ? 1 : 0; HB.nf = 1; HB.qf = q(T * .68); if (full * .13 + c > T * .68) { HB.nf = 2; HB.qf = q(T * 1.35); }
     if (HB.qf > .66 && HB.nf === 1) { HB.ns = 1; HB.qs = HB.qf; } else { HB.ns = 2; HB.qs = q(T * 1.36); if (HB.qs < .54) { HB.ns = 3; HB.qs = q(T * 2.1); } }
     HB.nr = clamp(Math.ceil(full / Math.max(T * .70 - c, 3)), 2, 16); if (!HB.on) room4hall(0);
   }
@@ -944,7 +944,7 @@ window.Hall = (() => {
     HB.sure = 1; const G = HB.gaps.slice(3).sort((a, b) => a - b); if (G.length > 8) { const g = G[G.length >> 1]; HB.T = clamp(g < 9.4 ? g * 2 : g, 10, 34); } if (HB.phone || C.fixedQ) return;
     const px = new Uint8Array(4), q = Math.min(1, Math.sqrt(5e5 / (S.w * S.h))), w = Math.round(S.w * q), h = Math.round(S.h * q), t1 = performance.now(); let best = 1e9; HB.on = 1; room4hall(1);
     for (let i = 0; i < 18 && (i < 4 || performance.now() - t1 < 130); i++) { const t0 = performance.now(); band(0, 1, w, h, 1); gl.bindFramebuffer(gl.FRAMEBUFFER, HB.tex[2].f); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); const ms = performance.now() - t0; if (i) best = Math.min(best, ms); }
-    gl.bindFramebuffer(gl.FRAMEBUFFER, null); HB.cost = Math.max(.3, best - .4) / (w * h / 1e6); HB.ex = +(ls0('ex') || 0); HB.on = 0; HB.warm = clock.x ? 48 : 0; level(); if (HB.on && S.w * S.h > 2.15e6) { HB.cap = 2.1; size(); } if (cb.thin) cb.thin(HB.on);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); HB.cost = Math.max(.3, best - .4) / (w * h / 1e6); HB.ex = +(ls0('step') || 0); HB.on = 0; HB.warm = clock.x ? 48 : 0; level(); if (HB.on && S.w * S.h > 2.15e6) { HB.cap = 2.1; size(); } if (cb.thin) cb.thin(HB.on);
   }
   const ls0 = (k, v) => { try { const n = 'hall12.' + k + (S.w * S.h > 1.3e6 ? 'L' : ''); if (v === undefined) return localStorage.getItem(n); localStorage.setItem(n, v); } catch (e) { return null; } };
   function size() {
@@ -1328,7 +1328,7 @@ window.Hall = (() => {
     HB.up = 0; update(now, dt); if (S.perf) S.perf(0); draw(); if (S.perf) S.perf(1); cb.frame(S);
     /* still not smooth, for seconds on end: a little lighter. it never goes up and down while someone is looking */
     if (!C.fixedQ && S.lit && !C.capture && HB.sure && (S.mode === 'hall' || S.mode === 'walk') && !(S.room >= 0 && S.roomK >= 1) && (tick.h = (tick.h || 0) + 1) > 180) {
-      beat.push(dt * 1000); if (beat.length >= 90) { const late = beat.filter(x => x > HB.T * 1.5).length; beat.length = 0; bad = late > 21 ? bad + 1 : 0; if (bad > (HB.phone ? 3 : 1)) { bad = 0; tick.h = 0; if (HB.phone) { if (HB.cap > .9 && S.cw * S.ch < 9e5) { HB.cap = Math.max(.9, Math.min(HB.cap, S.w * S.h / 1e6) * .8); size(); } } else if (HB.ex < 9) { HB.ex++; ls0('ex', HB.ex); level(); if (cb.thin) cb.thin(HB.on); } } }
+      beat.push(dt * 1000); if (beat.length >= 90) { const late = beat.filter(x => x > HB.T * 1.5).length; beat.length = 0; bad = late > 21 ? bad + 1 : 0; if (bad > (HB.phone ? 3 : 1)) { bad = 0; tick.h = 0; if (HB.phone) { if (HB.cap > .9 && S.cw * S.ch < 9e5) { HB.cap = Math.max(.9, Math.min(HB.cap, S.w * S.h / 1e6) * .8); size(); } } else if (HB.ex < 9) { HB.ex++; ls0('step', HB.ex); level(); if (cb.thin) cb.thin(HB.on); } } }
     }
   }
   function update(now, dt) {
