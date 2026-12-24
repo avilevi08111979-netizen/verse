@@ -379,7 +379,7 @@ vec4 lamp(vec3 e,vec3 d,float tmax){
 /* she, small, in the mirrors */
 vec4 lady(vec3 e,vec3 d){
   vec2 v=uHer.xy-e.xz;float D=length(v);if(D<.05||uHer.z<.01)return vec4(0.);vec2 n=v/D;float dn=dot(d.xz,n);if(dn<1e-3)return vec4(0.);float t=D/dn;vec3 p=e+d*t;float y=p.y/1.76+.043,x=dot(p.xz-uHer.xy,vec2(n.y,-n.x))/(1.76*uHer.w)+.5;
-  if(y<0.||y>1.||x<0.||x>1.)return vec4(0.);vec3 c=textureLod(uLady,vec2(x,1.-y),2.).rgb;float a=(1.-smoothstep(.06,.30,c.g-max(c.r,c.b)))*uHer.z,l=dot(c,vec3(.3,.5,.2));return vec4(vec3(.86,.89,1.)*l*1.25*a,a);
+  if(y<0.||y>1.||x<0.||x>1.)return vec4(0.);vec3 c=textureLod(uLady,vec2(clamp(x,.01,.99)*.5,1.-y),2.6).rgb;float a=textureLod(uLady,vec2(clamp(x,.01,.99)*.5+.5,1.-y),2.6).g*uHer.z,l=dot(c,vec3(.3,.5,.2));return vec4(vec3(.86,.89,1.)*l*1.25*a,a);
 }
 /* the dome of mirrors: every pane between the golden ribs is a flat mirror of its own, tilted like the glass it sits in.
    it gives back the hall, the twelve animals, the paths and her, broken into hundreds of pieces, over the stars */
@@ -497,14 +497,14 @@ void main(){
   herF: `in vec2 vT;in float vH;out vec4 o;uniform sampler2D uTex;uniform vec3 uC;uniform vec2 uWi;uniform float uA,uK,uFl,uBack,uLight,uT,uDim;
 float h2(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 void main(){vec2 t=vT;if(uFl<0.)t.x+=sin(vH*60.+uT)*.004*vH;
-  {float w=smoothstep(.46,.0,vH),g=.30+1.5*uWi.x,x=t.x-.5;w*=w;t.x+=w*(sin(uT*1.55+vH*10.)*.013+sin(uT*2.6-vH*17.+x*9.)*.010)*g-w*uWi.y*.060;t.x+=(sin(uT*.55)*.0045+sin(uT*.31+1.)*.003)*smoothstep(.0,.8,vH);t.y+=sin(uT*1.25)*.0011*smoothstep(.55,.85,vH);}vec3 c=texture(uTex,t).rgb;
-  float g=c.g-max(c.r,c.b),a=1.-smoothstep(.06,.30,g);c.g=min(c.g,max(c.r,c.b)*1.02);
-  /* what is gown and what is skin is judged on a patch, not on one point, or every sequin flips between the two */vec3 cw=textureLod(uTex,t,3.2).rgb;cw.g=min(cw.g,max(cw.r,cw.b)*1.02);cw=mix(cw,c,.18);
+  {float w=smoothstep(.46,.0,vH),g=.30+1.5*uWi.x,x=t.x-.5;w*=w;t.x+=w*(sin(uT*1.55+vH*10.)*.013+sin(uT*2.6-vH*17.+x*9.)*.010)*g-w*uWi.y*.060;t.x+=(sin(uT*.55)*.0045+sin(uT*.31+1.)*.003)*smoothstep(.0,.8,vH);t.y+=sin(uT*1.25)*.0011*smoothstep(.55,.85,vH);}t.x=clamp(t.x,.004,.996)*.5;vec3 c=texture(uTex,t).rgb;float a=texture(uTex,t+vec2(.5,0.)).g;a=smoothstep(.04,.96,a);
+  /* what is gown and what is skin is judged on a patch, not on one point, or every sequin flips between the two */vec3 cw=textureLod(uTex,t,3.6).rgb;cw=mix(cw,c,.18);
   float l=dot(c,vec3(.3,.5,.2)),mx=max(cw.r,max(cw.g,cw.b)),sat=(mx-min(cw.r,min(cw.g,cw.b)))/max(mx,.03),gown=smoothstep(.34,.14,sat)*smoothstep(.70,.62,vH);
   float up=exp(-vH*1.9);l=pow(l,1.02)*1.22+.34*smoothstep(.55,.90,l);
   vec3 lit=l*mix(vec3(.80,.84,.95),uC*1.42+.12,uK*(.26+.56*up))*(.62+.75*up*uK);
   lit+=mix(uC,vec3(1.),.35)*smoothstep(.62,.95,l)*(.30+.45*uK);
   {vec2 zz=vT*vec2(74.,164.),z=floor(zz);float h=h2(z);vec2 zf=fract(zz)-.5-(vec2(h2(z+7.),h2(z+19.))-.5)*.5;float b=pow(.5+.5*sin(uT*(1.4+2.6*h)+h*70.+uWi.x*3.),26.)*1.7*exp(-dot(zf,zf)*15.);lit+=mix(uC,vec3(1.),.6)*b*step(.45,h)*smoothstep(.20,.55,l)*(.9+.9*uWi.x);}
+  {vec3 h=max(lit-.58,0.);lit=min(lit,.58)+.40*(1.-exp(-h/.62));}
   c=mix(c*mix(vec3(.62,.60,.60),uC*.7+.38,uK*.45),lit,gown);
   c*=mix(.34,1.,uLight);
   /* the light of the open world: she becomes a shape with a burning rim */
