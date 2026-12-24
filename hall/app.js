@@ -930,12 +930,12 @@ window.Hall = (() => {
   }
   function show() { const { A, Z, m } = HB.shown, u = use(P.up); gl.uniform4f(u.uRa, A.w / S.w, A.h / S.h, .5 / S.w, .5 / S.h); gl.uniform4f(u.uRb, Z.w / S.w, Z.h / S.h, .5 / S.w, .5 / S.h); gl.uniform1f(u.uK, m); bindTex(u.uA, 0, A.t); bindTex(u.uB, 1, Z.t); Q.full.draw(); }
   /* the watch of the card itself, where there is one: now and then it is asked how long a picture took */
-  const clock = { x: null, on: null, n: 0 };
+  const clock = { x: null, on: null, n: 0, skip: 0 };
   function timed(o, mp, f) {
     if (!clock.x || clock.on || HB.phone || (clock.n = (clock.n + 1) % (HB.warm > 0 ? 3 : 9))) return f(); const q = gl.createQuery(); gl.beginQuery(clock.x.TIME_ELAPSED_EXT, q); f(); gl.endQuery(clock.x.TIME_ELAPSED_EXT); clock.on = { o, q, mp };
   }
   function heard() {
-    const c = clock.on; if (!c || !gl.getQueryParameter(c.q, gl.QUERY_RESULT_AVAILABLE)) return; const ms = gl.getQueryParameter(c.q, gl.QUERY_RESULT) / 1e6, bad = gl.getParameter(clock.x.GPU_DISJOINT_EXT); gl.deleteQuery(c.q); clock.on = null; if (bad || !(ms > .04 && ms < 900)) return;
+    const c = clock.on; if (!c || !gl.getQueryParameter(c.q, gl.QUERY_RESULT_AVAILABLE)) return; const ms = gl.getQueryParameter(c.q, gl.QUERY_RESULT) / 1e6, bad = gl.getParameter(clock.x.GPU_DISJOINT_EXT); gl.deleteQuery(c.q); clock.on = null; if (clock.skip > 0) { clock.skip--; return; } if (bad || !(ms > .04 && ms < 900)) return;
     const L = c.o.got || (c.o.got = []); L.push(ms / c.mp); if (L.length > 11) L.shift(); if (L.length < 5) return; const v = L.slice().sort((a, b) => a - b)[2], was = c.o.val; if (was && Math.abs(v / was - 1) < .10) return; c.o.val = v; if (c.o === HB) HB.cost = v; else HB.comp = v + 1.2; level();
   }
   const COMP = {};
@@ -1324,6 +1324,7 @@ window.Hall = (() => {
     rafId = requestAnimationFrame(tick);
     if (lost || D.hidden) { last = now; return; }
     { const g = now - (tick.p || now); tick.p = now; if (g > 0 && g < 40) tick.r = lerp(tick.r || g, g, .05); if (!S.lit && g > 5 && g < 45 && HB.gaps.length < 120) HB.gaps.push(g); if (tick.r < 9.4 && (tick.n = !tick.n)) return; }
+    if (now - (last || now) > 700) { beat.length = 0; bad = 0; tick.h = 60; clock.skip = 5; }     /* a window that is covered by another one is shown once a second. nothing is learned from that */
     const dt = Math.min(.05, (now - (last || now)) / 1000); last = now;
     HB.up = 0; update(now, dt); if (S.perf) S.perf(0); draw(); if (S.perf) S.perf(1); cb.frame(S);
     /* still not smooth, for seconds on end: a little lighter. it never goes up and down while someone is looking */
