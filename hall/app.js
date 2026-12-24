@@ -16,7 +16,7 @@ window.HALL = (() => {
   ];
   const p = i => String(i).padStart(2, '0');
   const H = {
-    title: 'עולם המראות', dir: 'rtl', fonts: { display: 'Bellefair' }, silent: 'media/ui/silent.mp4', under: 'media/live/all.mp4', lamp: 'media/film/lamp.mp4', ceil: 'media/film/ceil.mp4', floor: 'media/film/floor.mp4', her: { src: 'media/film/her.mp4', pic: 'media/ui/her.webp', asp: 432 / 964, still: 0 }, maxDpr: 2,
+    title: 'עולם המראות', dir: 'rtl', fonts: { display: 'Bellefair' }, silent: 'media/ui/silent.mp4', under: 'media/live/all.mp4', lamp: 'media/film/lamp.mp4', ceil: 'media/film/ceil.mp4', floor: 'media/film/floor.mp4', floorS: { src: 'media/film/floor_s.mp4', cut: [616 / 1920, 0, 688 / 1920, 1] }, her: { src: 'media/film/her.mp4', pic: 'media/ui/her.webp', asp: 432 / 964, still: 0 }, maxDpr: 2,
     doors: D.map((d, i) => ({ name: d[0], word: d[1], color: d[2], eyes: d[3], face: d[4], calm: `media/calm/${p(i)}.webp`, awake: `media/awake/${p(i)}.webp`, ani: `media/ani/${p(i)}.webp`, room: { v: `media/world/${p(i)}.webp`, wide: `media/wide/${p(i)}.webp` } }))
   };
   [.46, .42, .42, .43, .46, .43, .52, .50, .41, .45, .58, .44].forEach((y, i) => { H.doors[i].room.eye = y; });
@@ -762,7 +762,7 @@ window.Hall = (() => {
     gl = cv.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: !!C.debug });
     if (!gl) return false;
     cv.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; });
-    cv.addEventListener('webglcontextrestored', () => { lost = false; build(); doors.forEach(d => { d.tx = {}; d.loaded = 0; }); loadAround(0, true); });
+    cv.addEventListener('webglcontextrestored', () => { lost = false; build(); doors.forEach(d => { d.tx = {}; d.loaded = 0; }); loadAround(0, true).then(worlds); });
     build(); size(); ok = true;
     return true;
   }
@@ -862,10 +862,13 @@ window.Hall = (() => {
   function loadAround(i, all) {
     const order = [0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6].slice(0, all ? N : 5).map(k => doors[(i + k + N * 2) % N]);
     /* every stone and every animal first, so no arch is ever empty; then the worlds under the floor */
-    const stones = order.map(d => lay(T.sto, d.i, d.d.calm)), faces = order.map(d => lay(T.ani, d.i, d.d.ani || d.d.awake)), rooms = order.map(d => lay(T.roo, d.i, d.d.room.v));
-    faces.slice(0, 5).length && Promise.all([...stones.slice(0, 3), ...faces.slice(0, 5)]).then(() => { S.first3 = 1; });
-    return all ? Promise.all([...stones, ...faces, ...rooms]).then(() => ready()) : Promise.all([...stones.slice(0, 5), ...faces.slice(0, 5)]);
+    const stone = d => lay(T.sto, d.i, d.d.calm), face = d => lay(T.ani, d.i, d.d.ani || d.d.awake), room = d => lay(T.roo, d.i, d.d.room.v);
+    if (!all) { order.forEach(room); return Promise.all([...order.map(stone), ...order.map(face)]); }
+    /* one group after the other, so the first picture does not share the line with what nobody sees yet */
+    return Promise.all([...order.slice(0, 3).map(stone), ...order.slice(0, 5).map(face)]).then(() => { S.first3 = 1; dirty(); return Promise.all([...order.map(stone), ...order.map(face)]); }).then(() => ready());
   }
+
+  const worlds = () => Promise.all(doors.map(d => lay(T.roo, d.i, d.d.room.v)));
 
   /* a film frame goes to the card once, when it is new, and never again */
   function isNew(p) {
@@ -884,12 +887,14 @@ window.Hall = (() => {
   }
   function unlock() {                              /* once, inside the first touch */
     if (unlocked) return; unlocked = true;
+    /* the way down is on the screen first, so it comes first; then the worlds under the glass, the lamp, and her walk */
+    let line = wait(80).then(() => floorP).then(() => { const d = doors[Math.max(0, S.room)].d; return d.film && film(d.film.src); });
     for (let i = 0; i < 2; i++) pool.push(mkVideo());
     wv = mkVideo(); wv.v.loop = true;
-    if (C.her) { hv = mkVideo(); hv.d = 1; hv.v.loop = true; film(C.her.src).then(u => { hv.v.muted = true; hv.v.src = u; hv.v.load(); hv.v.onloadeddata = () => { hv.ok = 1; hv.v.currentTime = C.her.still || 0; }; }); }
     /* the twelve worlds, all alive in one film, under the glass */
-    if (C.under && !S.reduce) { av = mkVideo(); av.d = 1; av.v.loop = true; av.tex = GLX.tex(gl); film(C.under).then(u => { av.v.muted = true; av.v.onloadeddata = () => { av.ok = 1; }; av.v.src = u; const r = av.v.play(); if (r) r.catch(() => { }); }); }
-    if (C.lamp && !S.reduce) { lv = mkVideo(); lv.d = 1; lv.tex = GLX.tex(gl); lv.next = 1e9; AIR.W.on = () => { if (!lv.on) lv.next = S.t; }; film(C.lamp).then(u => { lv.v.muted = true; lv.v.onloadeddata = () => { lv.ok = 1; }; lv.v.src = u; lv.v.load(); }); }
+    if (C.under && !S.reduce) { av = mkVideo(); av.d = 1; av.v.loop = true; av.tex = GLX.tex(gl); line = line.then(() => film(C.under)); line.then(u => { av.v.muted = true; av.v.onloadeddata = () => { av.ok = 1; }; av.v.src = u; const r = av.v.play(); if (r) r.catch(() => { }); }); }
+    if (C.lamp && !S.reduce) { lv = mkVideo(); lv.d = 1; lv.tex = GLX.tex(gl); lv.next = 1e9; AIR.W.on = () => { if (!lv.on) lv.next = S.t; }; line = line.then(() => film(C.lamp)); line.then(u => { lv.v.muted = true; lv.v.onloadeddata = () => { lv.ok = 1; }; lv.v.src = u; lv.v.load(); }); }
+    if (C.her) { hv = mkVideo(); hv.d = 1; hv.v.loop = true; line.then(() => film(C.her.src)).then(u => { hv.v.muted = true; hv.v.src = u; hv.v.load(); hv.v.onloadeddata = () => { hv.ok = 1; hv.v.currentTime = C.her.still || 0; }; }); }
     [...pool, wv, hv, av, lv].filter(Boolean).forEach(p => { p.v.src = C.silent; const r = p.v.play(); if (r) r.then(() => { if (!p.d) p.v.pause(); }).catch(() => { }); });
   }
   /* the world behind the door she is at: starts to live before the door opens */
@@ -908,6 +913,9 @@ window.Hall = (() => {
     if (reels[name]) return reels[name]; const r = reels[name] = mkVideo(); r.d = 1; r.fps = 60; r.zone = name === 'ceil'; r.v.loop = false; r.tex = GLX.tex(gl); r.v.muted = true; r.v.setAttribute('muted', ''); r.v.onloadeddata = () => { r.ok = 1; dirty(); };
     film(src).then(u => { if (r.gone) return; r.v.src = u; r.v.load(); }); return r;
   }
+  /* a standing phone sees only the middle of the way down, so it gets only the middle, point for point the same picture */
+  let floorP = null;
+  function floorReel() { if (reels.floor && reels.floor.cut && S.asp > .636) drop('floor'); if (reels.floor) return reels.floor; const n = C.floorS && S.asp <= .62 ? C.floorS : null, r = reel('floor', n ? n.src : C.floor); r.cut = n && n.cut; floorP = film(n ? n.src : C.floor); return r; }
   function drop(name) { const r = reels[name]; if (!r) return; r.gone = 1; delete reels[name]; if (S.plateR === r) { S.plateR = null; S.pa = 0; } r.v.pause(); r.v.removeAttribute('src'); r.v.load(); r.v.remove(); if (r.tex) gl.deleteTexture(r.tex); }
   function runReel(r, at, rate, loop) { if (!r || !r.ok) return Promise.resolve(false); r.v.loop = !!loop; r.v.playbackRate = rate || 1; if (at !== undefined) r.v.currentTime = at; const p = r.v.play(); return p ? p.then(() => true).catch(() => false) : Promise.resolve(true); }
   function glide(to1, ms, ease, done) { const a = Object.assign({}, S.pose), b = POSE[to1], q = { k: 0 }; S.pose = Object.assign({}, a); const step1 = () => { for (const n in b) S.pose[n] = lerp(a[n], b[n], q.k); }; S.glide = step1; to('pose', q, 'k', 1, ms, ease || E.inout, () => { step1(); S.glide = null; if (done) done(); }); }
@@ -1287,7 +1295,7 @@ const dz = Math.max(.4, R + .13 - fz), tp = S.hy - S.f * (DH - S.y) / dz, bt = S
     if (S.reduce) return; K = K || 0; const vp = M.mul(lens(), M.view([S.x, S.y, S.z], S.yaw, S.pitch, 0));
     AIR.draw(gl, { vp, eye: [S.x, S.y, S.z], t: S.t, px: S.h * S.f, h: Math.min(S.w, S.h), min: Math.max(1.5, S.h / S.ch * 1.15), a: clamp(1 - K * 1.7, 0, 1) * lerp(.55, 1, S.light) * (S.dim === undefined ? 1 : S.dim), glass: 1 - pr, her: [S.hx || 0, S.hz2 || 0, S.herA * her.a > .5 ? 1 : 0], doors: doors.map(doorPos), col: S.ca, lamp: [LAMP[0], LAMP[1] / .835], sw: [AIR.W.sx, AIR.W.sz], spark: S.hold ? 0 : 1 - pr, dome: 1 });
   }
-  function plate(a) { const u = use(P.plate), k = crop(); gl.uniform1f(u.uA, a); gl.uniform2f(u.uS, S.asp / FA / k, 1 / k); gl.uniform1f(u.uDim, lerp(.34, 1, S.light) * (S.dim === undefined ? 1 : S.dim)); gl.uniform1f(u.uZone, S.plateR.zone ? 1 : 0); gl.uniform4fv(u.uCrop, S.plateR.zone ? [536 / 1920, 196 / 1080, 864 / 1920, 784 / 1080] : [0, 0, 1, 1]); bindTex(u.uTex, 0, S.plateR.tex); Q.full.draw(); }
+  function plate(a) { const u = use(P.plate), k = crop(); gl.uniform1f(u.uA, a); gl.uniform2f(u.uS, S.asp / FA / k, 1 / k); gl.uniform1f(u.uDim, lerp(.34, 1, S.light) * (S.dim === undefined ? 1 : S.dim)); gl.uniform1f(u.uZone, S.plateR.zone ? 1 : 0); gl.uniform4fv(u.uCrop, S.plateR.zone ? [536 / 1920, 196 / 1080, 864 / 1920, 784 / 1080] : S.plateR.cut || [0, 0, 1, 1]); bindTex(u.uTex, 0, S.plateR.tex); Q.full.draw(); }
   /* a wide screen: the film keeps its full height, and the world goes on beside it. wider still, the whole picture grows until it covers */
   const WID = 3.1605, wideK = d => d.tx.wide ? E.soft(d.wideIn || 0) : 0, fitOf = d => { const w = S.asp / PA; return w > 1 && d.d.room.wide ? Math.max(1, w / WID) : 1; };
   /* on a very wide screen a part of the height is hidden: every world says which part of it is the heart */
@@ -1311,7 +1319,7 @@ const dz = Math.max(.4, R + .13 - fz), tp = S.hy - S.f * (DH - S.y) / dz, bt = S
   return {
     S, doors, N, R, SECT, E, init, size, bind, enter, leave, flip, focusOn, turnTo, wake, sleep, unlock, loadAround, put, draw, update, to, stop, screen, fitOf: () => S.room >= 0 ? fitOf(doors[S.room]) : 1, panOf: () => S.room >= 0 ? panOf(doors[S.room]) : 0, wait, cb, wrap, step, takeFilm, her, walk,
     start() { if (!rafId) { last = 0; rafId = requestAnimationFrame(tick); } }, halt() { cancelAnimationFrame(rafId); rafId = 0; },
-    next(k) { const i = ((nearest() + k) % N + N) % N; turnTo(doors[i], 620); return i; }, nearest, gl: () => gl, goTo, push, touch, homes, bless, place, aim, reel, drop, runReel, glide, POSE, get reels() { return reels; }, DW, DH, HW, PL, pool, project, dive, bring, film, ahead, get last() { return S.last || 0; }
+    next(k) { const i = ((nearest() + k) % N + N) % N; turnTo(doors[i], 620); return i; }, nearest, gl: () => gl, goTo, push, touch, homes, bless, place, aim, reel, floorReel, worlds, film, drop, runReel, glide, POSE, get reels() { return reels; }, DW, DH, HW, PL, pool, project, dive, bring, film, ahead, get last() { return S.last || 0; }
   };
 })();
 
@@ -1657,7 +1665,7 @@ window.HallSpell = (() => {
      then the filmed floor: over the clear glass, down behind her. and from there the hall is yours */
   function ceremony() {
     return new Promise(done => {
-      S.mode = 'intro'; const c = H.reels.ceil, f = H.reels.floor || H.reel('floor', C.floor), T0 = performance.now(); let over = false, part = 0, t1 = 0, k = 0, rang = 0; S.yaw = 0;
+      S.mode = 'intro'; const c = H.reels.ceil, f = H.floorReel(), T0 = performance.now(); let over = false, part = 0, t1 = 0, k = 0, rang = 0; S.yaw = 0;
       if (!S.pose) S.pose = Object.assign({}, H.POSE.ceil);
       const now = () => performance.now(), listen = on => { const g = on ? addEventListener : removeEventListener; g('pointerdown', skip, true); g('keydown', skip, true); };
       const end = () => { if (over) return; over = true; S.tick = null; listen(false); H.stop('pose', 'pa'); S.glide = null; S.pose = null; S.yaw = S.pitch = 0; S.lk = 1; S.hold = 0; S.lampK = 1; setTimeout(() => H.to('lk', S, 'lk', 0, 1700, H.E.soft), 480); H.to('pa', S, 'pa', 0, 520, H.E.soft, () => { H.drop('ceil'); H.drop('floor'); }); done(); };
@@ -1666,7 +1674,7 @@ window.HallSpell = (() => {
       const live = r => r && r.ok && r.v.readyState >= 2;
       if (live(c)) { S.plateR = c; S.hold = 1; H.to('pa', S, 'pa', 0, 300, H.E.soft, () => { H.runReel(c, .5, 1); H.to('pa', S, 'pa', 1, 300, H.E.soft); }); }
       S.tick = () => {
-        const t = now() - T0;
+        const t = now() - T0; if (f.cut && S.asp > .636 && part < 3 && part !== 9) { S.plateR = S.plateR === f ? null : S.plateR; f.ok = 0; if (part === 2) return end(); }   /* turned on its side in the middle */
         if (part === 0) {                                              /* the wind */
           if (!rang && t > 1300) { rang = 1; A.play('fall', { vol: .20, rate: .55 }); [0, 420, 900, 1500, 2300].forEach((d, n) => setTimeout(() => { if (!over) A.play('spark', { vol: .16 - n * .02, th: n * 1.3, r: 5, rate: 1 + n * .05 }); }, d)); }
           const up = live(c) && c.on !== 0 && t < 7000 ? c.v.currentTime > 5.2 && t > 3300 : t > 2600;       /* here the filmed lamp passes its own resting place */
@@ -1769,11 +1777,13 @@ window.HallSpell = (() => {
   /* ---------- light the first lamp ---------- */
   applyPref(); show();
   let good = false; try { good = H.init(cv); } catch (e) { console.warn(e); }
-  let loaded = Promise.resolve();
+  let loaded = Promise.resolve(), start = null;
   if (!good) flat();
   else { S.veil = 0; S.light = .52; S.herA = 0; S.mode = 'entry'; H.doors.forEach(d => { d.out = 1; }); H.bind(cv);
     /* before the first touch: the ceiling already breathes behind the name */
-    if (!S.reduce && hash().k === 'hall') { S.pose = Object.assign({}, H.POSE.ceil); const c = H.reel('ceil', C.ceil); let tries = 0; const go = setInterval(() => { if (state !== 'entry' || ++tries > 240) return clearInterval(go); if (c.ok) { clearInterval(go); S.plateR = c; S.hold = 1; S.lampK = 1; S.pa = .003; H.runReel(c, 0, 1, true).then(() => { if (state === 'entry') { H.to('pa', S, 'pa', 1, 700, H.E.soft, () => { S.lampK = 0; }); } H.reel('floor', C.floor); }); } }, 80); } loaded = Promise.race([H.loadAround(0, true), wait(22000)]); H.start(); loaded.then(() => { if (state === 'entry') H.ahead(0); }).catch(() => { }); }
+    if (!S.reduce && hash().k === 'hall') { S.pose = Object.assign({}, H.POSE.ceil); let c, tries = 0; start = () => { if (state === 'entry') c = H.reel('ceil', C.ceil); return H.film(C.ceil); }; const go = setInterval(() => { if (state !== 'entry' || ++tries > 700) return clearInterval(go); if (c && c.ok) { clearInterval(go); S.plateR = c; S.hold = 1; S.lampK = 1; S.pa = .003; H.runReel(c, 0, 1, true).then(() => { if (state === 'entry') { H.to('pa', S, 'pa', 1, 700, H.E.soft, () => { S.lampK = 0; }); } }); } }, 80); } loaded = Promise.race([H.loadAround(0, true), wait(22000)]); H.start();
+    /* then what comes next, in the order in which it is seen: the ceiling in the wind, the worlds under the glass, the way down, the first door */
+    loaded.then(() => start && start()).then(() => H.worlds()).then(() => { if (!start || state !== 'entry') return; const f = H.floorReel(); return H.film(f.cut ? C.floorS.src : C.floor); }).then(() => { if (state === 'entry') H.ahead(0); }).catch(() => { }); }
   $('#enter').onclick = begin; entry.addEventListener('click', e => { if (!e.target.closest('#eAcc')) begin(); });
   /* a new version may arrive while someone is writing: the letter keeps its words */
   const hot = self.claude && self.claude.hot; if (hot) { try { hot.snapshot(() => ({ f: [...D.querySelectorAll('.letter input,.letter textarea')].map(x => x.value) })); hot.ready(d => { self.__letter = d && d.f; }); } catch (e) { } }
