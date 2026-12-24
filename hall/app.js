@@ -939,9 +939,9 @@ window.Hall = (() => {
     p = pool.find(x => !x.d) || pool.find(x => x.d && x.d.want === 0 && x.d.wake < .02) || pool.find(x => x.d && x.d.i !== S.focus);
     if (!p) return null;
     if (p.d) { p.d.film = 0; p.d.slot = null; p.d.filmReady = false; }
-    p.v.pause(); p.d = d; d.slot = p; d.filmReady = false; p.last = -1; p.shown = 0;
+    p.v.pause(); p.direct = null; p.d = d; d.slot = p; d.filmReady = false; p.last = -1; p.shown = 0;
     if (!p.tex) p.tex = GLX.tex(gl);
-    film(d.d.film.src).then(u => { if (p.d !== d) return; p.v.src = u; p.v.load(); p.v.onseeked = p.v.onloadeddata = () => { if (p.d === d) { d.filmReady = true; dirty(); } }; });
+    film(d.d.film.src).then(u => { if (p.d !== d || p.direct === d) return; p.v.src = u; p.v.load(); p.v.onseeked = p.v.onloadeddata = () => { if (p.d === d) { d.filmReady = true; dirty(); } }; });
     return p;
   }
 
@@ -959,7 +959,7 @@ window.Hall = (() => {
       stop('wk' + d.i);
       if (S.reduce) { d.film = 0; to('wk' + d.i, d, 'wake', 1, dur, E.soft); return; }
       if (d.filmReady && p.v.readyState >= 2) go(); else {
-        let n = 0; const w = setInterval(() => { if (d.want !== 1 || p.d !== d) return clearInterval(w); if (d.filmReady && p.v.readyState >= 2) { clearInterval(w); go(); } else if (++n > 40) { clearInterval(w); d.film = 0; to('wk' + d.i, d, 'wake', 1, dur, E.soft); } }, 60);
+        let n = 0; d.trying = 1; const w = setInterval(() => { if (d.want !== 1 || p.d !== d) { d.trying = 0; return clearInterval(w); } if (d.filmReady && p.v.readyState >= 2) { d.trying = 0; clearInterval(w); go(); } else if (++n > (d.rush ? 150 : 40)) { d.trying = 0; clearInterval(w); d.film = 0; to('wk' + d.i, d, 'wake', 1, dur, E.soft); } }, 60);
       }
     } else { d.film = 0; to('wk' + d.i, d, 'wake', 1, dur * (1 - d.wake * .6), E.soft); }
   }
@@ -1021,8 +1021,10 @@ window.Hall = (() => {
   function herTo(target, ms, ease) { her.step = Math.floor(her.s / .78); to('her', her, 's', target, ms, ease || E.lin); }
 
   /* enter(i): one movement. the hall turns, she walks, it speaks, the stone breaks, the camera follows her through */
+  /* whoever has heard it already goes straight on */
+  const hush = i => { const d = doors[i]; if (!d) return; d.hush = true; if (d.skip) d.skip(); };
   async function enter(i, o) {
-    o = o || {}; const d = doors[i], again = (d.visited || o.fast) && !o.full, me = S.token = {};
+    o = o || {}; const d = doors[i], again = !!o.fast, me = S.token = {}; d.hush = false;
     S.mode = 'turn'; S.target = i; stop('walk', 'mag', 'her', 'lat', 'hl', 'wk'); S.vy = 0; S.goal = null; S.push = 0; her.vx = her.vz = her.v = 0; S.drag = null;
     const alive = () => S.token === me;
     if (S.reduce) {
@@ -1032,7 +1034,9 @@ window.Hall = (() => {
     }
     /* first the hall goes round her until she faces the door, then she walks */
     const hd = Math.atan2(fwd(d.th)[0] * R - her.x, -(fwd(d.th)[1] * R - her.z)), a = Math.abs(wrap(hd - S.yaw)), tm = clamp(240 + a * 460, 240, 1200);
-    to('yaw', S, 'yaw', S.yaw + wrap(hd - S.yaw), tm, E.inout, () => { S.yaw = wrap(S.yaw); }); to('pitch', S, 'pitch', 0, tm, E.inout); focusOn(i, true); wake(d); bring(d); her.go = 1; her.back = 0; her.a = 1;
+    to('yaw', S, 'yaw', S.yaw + wrap(hd - S.yaw), tm, E.inout, () => { S.yaw = wrap(S.yaw); }); to('pitch', S, 'pitch', 0, tm, E.inout); focusOn(i, true); d.rush = !again; if (d.want === 1 && d.film !== 1 && !d.trying) d.want = 0; wake(d); bring(d);
+    /* the film of the figure is not here yet: do not wait for all of it, let it play while it comes */
+    if (!again && d.slot && !d.filmReady) { const p = d.slot; setTimeout(() => { if (alive() && p.d === d && !d.filmReady) { p.direct = d; p.v.src = d.d.film.src; p.v.onseeked = p.v.onloadeddata = () => { if (p.d === d) { d.filmReady = true; dirty(); } }; p.v.load(); } }, 700); } her.go = 1; her.back = 0; her.a = 1;
     if (a > .10 || Math.abs(S.pitch) > .06) { await wait(tm * .86); if (!alive()) return false; }
     const FD = d.d.film; let ms;
     if (again) { ms = 1300; align(d, ms, E.inout); stride(d, walk.s, near, ms, E.inout); herTo(Math.max(close, her.s), ms, E.inout); await wait(1120); }
@@ -1040,11 +1044,10 @@ window.Hall = (() => {
       /* she sets out at the touch; the animal opens its mouth while she is already on her way */
       const t0 = performance.now(), len = FD ? (FD.to - FD.from) * 1000 : 1900, lead = FD ? 560 : 500; ms = Math.max(2300, len + lead + 250);
       align(d, ms, E.soft); stride(d, walk.s, near, ms, E.soft); herTo(Math.max(close, her.s), ms, t => t * t * (1.6 - .6 * t));
-      while (alive() && FD && !(d.film === 1 && d.slot && d.slot.v.currentTime > (FD.hold || FD.from - .3) - .25) && performance.now() - t0 < 4200) await wait(40);
+      while (alive() && !d.hush && FD && !(d.film === 1 && d.slot && d.slot.v.currentTime > (FD.hold || FD.from - .3) - .25) && performance.now() - t0 < 9000) await wait(40);
       if (!FD) await wait(500);
       if (!alive()) return false;
-      cb.say && cb.say(d, len);
-      await speak(d);
+      if (!d.hush) { cb.say && cb.say(d, len); await speak(d); }
     }
     if (!alive()) return false;
     /* the stone splits, from the floor up */
@@ -1319,7 +1322,7 @@ const dz = Math.max(.4, R + .13 - fz), tp = S.hy - S.f * (DH - S.y) / dz, bt = S
   return {
     S, doors, N, R, SECT, E, init, size, bind, enter, leave, flip, focusOn, turnTo, wake, sleep, unlock, loadAround, put, draw, update, to, stop, screen, fitOf: () => S.room >= 0 ? fitOf(doors[S.room]) : 1, panOf: () => S.room >= 0 ? panOf(doors[S.room]) : 0, wait, cb, wrap, step, takeFilm, her, walk,
     start() { if (!rafId) { last = 0; rafId = requestAnimationFrame(tick); } }, halt() { cancelAnimationFrame(rafId); rafId = 0; },
-    next(k) { const i = ((nearest() + k) % N + N) % N; turnTo(doors[i], 620); return i; }, nearest, gl: () => gl, goTo, push, touch, homes, bless, place, aim, reel, floorReel, worlds, film, drop, runReel, glide, POSE, get reels() { return reels; }, DW, DH, HW, PL, pool, project, dive, bring, film, ahead, get last() { return S.last || 0; }
+    next(k) { const i = ((nearest() + k) % N + N) % N; turnTo(doors[i], 620); return i; }, nearest, gl: () => gl, goTo, push, touch, homes, bless, hush, place, aim, reel, floorReel, worlds, film, drop, runReel, glide, POSE, get reels() { return reels; }, DW, DH, HW, PL, pool, project, dive, bring, film, ahead, get last() { return S.last || 0; }
   };
 })();
 
@@ -1366,10 +1369,12 @@ window.HallRooms = (() => {
   };
   /* the film plays on the screen that hangs in the world */
   kinds.film = (r, el) => {
-    el.innerHTML = `<h2>${esc(r.h)}</h2><button class="screen" type="button" aria-label="${esc(r.open)}"><video playsinline muted loop preload="metadata" src="${r.src}"></video><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 13.5v21L35 24z"/></svg></button><p class="foot">${esc(r.foot)}</p>`;
-    const b = $('.screen', el), v = $('video', b);
-    const fit = () => { if (el.classList.contains('big')) return; const m = map(r.screen); b.style.cssText = `left:${m.x}px;top:${m.y}px;width:${m.w}px;height:${m.h}px`; };
-    el._fit = fit; el._in = () => { fit(); v.play().catch(() => { }); }; el._out = () => { v.pause(); v.muted = true; el.classList.remove('big'); };
+    el.innerHTML = `<h2>${esc(r.h)}</h2><button class="screen" type="button" aria-label="${esc(r.open)}"><video playsinline muted loop preload="metadata" src="${r.src}"></video><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 13.5v21L35 24z"/></svg></button><canvas class="pool" width="320" height="120" aria-hidden="true"></canvas><p class="foot">${esc(r.foot)}</p>`;
+    const b = $('.screen', el), v = $('video', b), pc = $('.pool', el), g = pc.getContext('2d'); let raf = 0, sea = null;
+    /* the water under the seats shows what the screen shows, upside down, broken by the ripples */
+    const pool = t => { raf = requestAnimationFrame(pool); if (el.classList.contains('big')) return; const W = pc.width, H1 = pc.height, x0 = W * .155, w = W * .652, y0 = H1 * .143, h = H1 * .748; g.globalAlpha = 1; if (!sea) { sea = g.createLinearGradient(0, 0, 0, H1); sea.addColorStop(0, '#2b1319'); sea.addColorStop(.5, '#331820'); sea.addColorStop(1, '#4a2029'); } g.fillStyle = sea; g.fillRect(0, 0, W, H1); { const T = H.S.reduce ? 0 : t * .001; for (let y = 0; y < H1; y += 3) { const q = Math.sin(y * .9 + T * 1.3) * Math.sin(y * .37 - T * .8); g.fillStyle = q > 0 ? `rgba(150,74,84,${q * .20})` : `rgba(10,3,8,${-q * .34})`; g.fillRect(0, y, W, 1.6); } } if (v.readyState < 2) return; const T = H.S.reduce ? 0 : t * .001; g.globalAlpha = .58; for (let y = 0; y < h; y += 2) { const k = y / h, sx = Math.sin(y * .55 - T * 2.6) * (1 + 3.4 * k) + Math.sin(y * .21 + T * 1.5) * 1.6; g.drawImage(v, 0, v.videoHeight * (1 - k) - v.videoHeight * 2 / h, v.videoWidth, v.videoHeight * 2 / h, x0 + sx, y0 + y, w, 2); } };
+    const fit = () => { if (el.classList.contains('big')) return; const m = map(r.screen); b.style.cssText = `left:${m.x}px;top:${m.y}px;width:${m.w}px;height:${m.h}px`; const q = map([.13, .77, .90, 1]); pc.style.cssText = `left:${q.x}px;top:${q.y}px;width:${q.w}px;height:${q.h}px`; };
+    el._fit = fit; el._in = () => { fit(); cancelAnimationFrame(raf); raf = requestAnimationFrame(pool); v.play().catch(() => { }); }; el._out = () => { cancelAnimationFrame(raf); v.pause(); v.muted = true; el.classList.remove('big'); };
     b.onclick = () => { const big = el.classList.toggle('big'); snd().level(big ? .12 : .4, .6); if (big) { b.style.cssText = ''; v.currentTime = 0; v.muted = !snd().on; v.play().catch(() => { v.muted = true; v.play(); }); b.setAttribute('aria-label', r.close); } else { v.muted = true; fit(); b.setAttribute('aria-label', r.open); } };
     el._back = () => { if (el.classList.contains('big')) { b.click(); return true; } };
   };
@@ -1615,7 +1620,9 @@ window.HallSpell = (() => {
   }
 
   /* ---------- the menu: the twelve stones, awake, each with its name ---------- */
-  const tiles = C.doors.map((d, i) => { const b = D.createElement('button'); b.type = 'button'; b.innerHTML = `<span class="pic"><img src="${d.awake}" alt="" decoding="async" loading="lazy"></span><b>${d.name}</b>`; b.style.setProperty('--c', d.color); b.style.setProperty('--i', i); b.onclick = () => fromStar(i); b.onpointerenter = e => { if (e.pointerType === 'mouse') A.note(i, 0, .10); }; star.appendChild(b); return b; });
+  /* a touch while something is still moving is kept, and answered the moment it has arrived */
+  let kept = null; const soon = f => { const first = !kept; kept = f; if (!first) return; const t0 = performance.now(), go = () => { if (busy && performance.now() - t0 < 2500) return setTimeout(go, 30); const g = kept; kept = null; if (!busy && g) g(); }; go(); };
+  const tiles = C.doors.map((d, i) => { const b = D.createElement('button'); b.type = 'button'; b.innerHTML = `<span class="pic"><img src="${d.awake}" alt="" decoding="async" loading="lazy"></span><b>${d.name}</b>`; b.style.setProperty('--c', d.color); b.style.setProperty('--i', i); b.onclick = () => busy ? soon(() => fromStar(i)) : fromStar(i); b.onpointerenter = e => { if (e.pointerType === 'mouse') A.note(i, 0, .10); }; star.appendChild(b); return b; });
 
   /* ---------- history: back is always one step ---------- */
   const hash = () => { const s = location.hash.replace(/^#\/?/, ''); return s === 'menu' ? { k: 'star' } : C.slugs.includes(s) ? { k: 'room', i: C.slugs.indexOf(s) } : { k: 'hall' }; };
@@ -1704,15 +1711,15 @@ window.HallSpell = (() => {
   H.cb.step = side => A.step(side);
   H.cb.say = d => { A.level(.20, .3); if (pref.captions || S.mute) { cap.textContent = C.says[d.i]; cap.classList.add('on'); } };
   const buzz = p => { if (navigator.vibrate) try { navigator.vibrate(p); } catch (e) { } };
-  H.cb.crack = d => { buzz([45, 30, 55, 25, 70, 18, 90, 12, 60]); cap.classList.remove('on'); A.play('crumble', { vol: .7, th: d.th, r: 4, rate: .82 }); A.level(.10, .3); };
+  H.cb.crack = d => { root.classList.remove('talk'); buzz([45, 30, 55, 25, 70, 18, 90, 12, 60]); cap.classList.remove('on'); A.play('crumble', { vol: .7, th: d.th, r: 4, rate: .82 }); A.level(.10, .3); };
   H.cb.boom = d => { cap.classList.remove('on'); A.play('boom', { vol: .85, th: d.th, r: 3 }); A.play('crumble', { vol: .75, th: d.th, r: 3, rate: 1.05 }); buzz([900, 40, 260, 40, 160, 50, 90]); A.level(.06, .1); setTimeout(() => A.level(.40, 2.6), 700); };
   H.cb.frame = () => { A.look(S.yaw, 0, (S.hx || 0) * .5, (S.hz2 || 0) * .5); if (S.tick) try { S.tick(); } catch (e) { console.warn(e); S.tick = null; if (S.bail) S.bail(); } };
   const go = i => { if (state !== 'hall') return; depth++; mark(C.slugs[i]); inRoom(i); };
   door.onclick = () => go(+door.dataset.i || 0);
 
   async function inRoom(i, fast) {
-    if (busy) { H.doors[i].skip && H.doors[i].skip(); return; } busy = true; hint.classList.remove('on'); store.set('hint', '1'); room = i; state = 'walk'; show(); S.dim = 1; live.textContent = C.doors[i].name;
-    const ok = await H.enter(i, { full: false, fast }); busy = false; if (!ok) return;
+    if (busy) { H.doors[i].skip && H.doors[i].skip(); return; } busy = true; hint.classList.remove('on'); store.set('hint', '1'); room = i; state = 'walk'; show(); if (!fast && !S.reduce) root.classList.add('talk'); S.dim = 1; live.textContent = C.doors[i].name;
+    const ok = await H.enter(i, { fast }); busy = false; root.classList.remove('talk'); if (!ok) return;
     arrive(i);
   }
   function arrive(i) {
@@ -1731,21 +1738,28 @@ window.HallSpell = (() => {
   async function outStar() { if (busy) return; busy = true; star.classList.remove('on'); setTimeout(() => { star.hidden = true; }, 240); A.play('fall', { vol: .24, rate: 1.25 }); state = 'walk'; show(); await H.flip(false); state = 'hall'; busy = false; A.level(.62, 1.4); show(); }
   /* the chosen stone opens until its world is the whole screen */
   async function fromStar(i, silent) {
-    if (busy || state !== 'star') return; busy = true; if (!silent) mark(C.slugs[i], true); state = 'walk'; show(); A.note(i, 0, .3); A.play('boom', { vol: .34, rate: 1.15 }); if (!silent) buzz([600, 40, 180, 40, 90]); const r = tiles[i].firstElementChild.getBoundingClientRect();
+    if (busy || state !== 'star') return; busy = true;
+    /* from the menu too the figure speaks first: the hall comes back already facing its door */
+    if (!silent && !S.reduce && !root.classList.contains('flat')) { mark(C.slugs[i], true); H.film(C.doors[i].film.src).catch(() => { }); state = 'walk'; show(); star.classList.remove('on'); setTimeout(() => { star.hidden = true; }, 240); A.play('fall', { vol: .24, rate: 1.25 }); S.yaw = H.doors[i].th; S.pitch = 0; await H.flip(false); state = 'hall'; busy = false; return inRoom(i); } if (!silent) mark(C.slugs[i], true); state = 'walk'; show(); A.note(i, 0, .3); A.play('boom', { vol: .34, rate: 1.15 }); if (!silent) buzz([600, 40, 180, 40, 90]); const r = tiles[i].firstElementChild.getBoundingClientRect();
     await H.dive(i);
     if (!root.classList.contains('flat') && !S.reduce && cv.animate) { cv.classList.add('up'); try { await cv.animate([{ clipPath: `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px round 6px)` }, { clipPath: 'inset(0 0 0 0 round 0)' }], { duration: 640, easing: 'cubic-bezier(.77,0,.175,1)' }).finished; } catch (e) { } }
     star.classList.remove('on'); star.hidden = true; cv.classList.remove('up'); busy = false; arrive(i);
   }
 
   /* ---------- corners ---------- */
-  bMenu.onclick = () => { if (busy) return; if (state === 'star') return goBack(); if (state === 'room') { mark('menu', true); return sync(); } if (state === 'hall') { depth++; mark('menu'); inStar(); } };
-  bBack.onclick = () => { if (busy) return; const el = R.get(room); if (state === 'room' && el && el._back && el._back()) return; goBack(); };
+  bMenu.onclick = () => { if (busy) return soon(() => bMenu.onclick()); if (state === 'star') return goBack(); if (state === 'room') { mark('menu', true); return sync(); } if (state === 'hall') { depth++; mark('menu'); inStar(); } };
+  bBack.onclick = () => { if (busy) return soon(() => bBack.onclick()); const el = R.get(room); if (state === 'room' && el && el._back && el._back()) return; goBack(); };
   const paintSnd = () => { bSnd.setAttribute('aria-pressed', !S.mute); bSnd.classList.toggle('off', S.mute); };
   bSnd.onclick = () => { S.mute = !S.mute; A.mute(S.mute); store.set('mute', S.mute ? '1' : '0'); paintSnd(); if (!S.mute) { A.begin(); A.note(H.last || 0, undefined, .2); } };
   S.mute = store.get('mute') === '1'; paintSnd();
   const sw = (id, k) => { const b = $('#' + id); b.setAttribute('aria-checked', pref[k]); b.onclick = () => { pref[k] = !pref[k]; store.set(k, pref[k] ? '1' : '0'); b.setAttribute('aria-checked', pref[k]); applyPref(); }; };
   sw('aMotion', 'motion'); sw('aCap', 'captions'); sw('aText', 'text'); sw('aDeep', 'contrast');
   const openSheet = () => { sheet.showModal ? sheet.showModal() : sheet.setAttribute('open', ''); }, closeSheet = () => { sheet.close ? sheet.close() : sheet.removeAttribute('open'); };
+  $('#bSkip').onclick = () => { root.classList.remove('talk'); H.hush(room); };
+  /* a finger on a big screen is never quite still, and the browser drops such a tap. here it counts: down and up on the same button is a tap */
+  let tp = null; addEventListener('pointerdown', e => { const b = e.target.closest && e.target.closest('button,a'); tp = b && e.pointerType === 'touch' && e.isPrimary ? { b, id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp } : null; }, true);
+  addEventListener('click', () => { tp = null; }, true); addEventListener('pointercancel', () => { tp = null; }, true);
+  addEventListener('pointerup', e => { const q = tp; if (!q || q.id !== e.pointerId) return; const u = D.elementFromPoint(e.clientX, e.clientY); if (e.timeStamp - q.t > 1200 || Math.hypot(e.clientX - q.x, e.clientY - q.y) > 48 || !u || u.closest('button,a') !== q.b) { tp = null; return; } setTimeout(() => { if (tp === q) { tp = null; q.b.click(); } }, 80); }, true);
   bAcc.onclick = openSheet; $('#eAcc').onclick = openSheet; $('#shClose').onclick = closeSheet; sheet.addEventListener('click', e => { if (e.target === sheet) closeSheet(); });
 
   /* ---------- keys ---------- */
