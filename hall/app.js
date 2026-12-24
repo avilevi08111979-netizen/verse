@@ -16,7 +16,7 @@ window.HALL = (() => {
   ];
   const p = i => String(i).padStart(2, '0');
   const H = {
-    title: 'עולם המראות', dir: 'rtl', fonts: { display: 'Bellefair' }, silent: 'media/ui/silent.mp4', under: 'media/live/all.mp4', lamp: 'media/film/lamp.mp4', ceil: 'media/film/ceil.mp4', floor: 'media/film/floor.mp4', floorS: { src: 'media/film/floor_s.mp4', cut: [616 / 1920, 0, 688 / 1920, 1] }, her: { src: 'media/film/her.mp4', pic: 'media/ui/her.webp', asp: 432 / 964, still: 0 }, maxDpr: 2,
+    title: 'עולם המראות', dir: 'rtl', fonts: { display: 'Bellefair' }, silent: 'media/ui/silent.mp4', under: 'media/live/all.mp4', lamp: 'media/film/lamp.mp4', ceil: 'media/film/ceil.mp4', floor: 'media/film/floor.mp4', floorS: { src: 'media/film/floor_s.mp4', cut: [616 / 1920, 0, 688 / 1920, 1] }, her: { src: 'media/film/she.mp4', pic: 'media/ui/she.webp', asp: 432 / 964, still: 0 }, maxDpr: 2,
     doors: D.map((d, i) => ({ name: d[0], word: d[1], color: d[2], eyes: d[3], face: d[4], calm: `media/calm/${p(i)}.webp`, awake: `media/awake/${p(i)}.webp`, ani: `media/ani/${p(i)}.webp`, room: { v: `media/world/${p(i)}.webp`, wide: `media/wide/${p(i)}.webp` } }))
   };
   [.46, .42, .42, .43, .46, .43, .52, .50, .41, .45, .58, .44].forEach((y, i) => { H.doors[i].room.eye = y; });
@@ -1315,7 +1315,7 @@ window.Hall = (() => {
     }
     if (S.plateR && S.pa > .002) { const r = S.plateR; if (isNew(r)) { GLX.upload(gl, r.tex, r.v, { live: true }); r.seen = 1; } }
     if (av && av.ok) {
-      const see = !(S.room >= 0 && S.roomK > .98) && S.mode !== 'star' && !S.reduce;
+      const see = !(S.room >= 0 && S.roomK > .98) && S.mode !== 'star' && !S.reduce && !(HB.lv > 0 && S.mode === 'walk');
       if (see && !av.on && S.t > (av.no || 0)) { av.on = 1; const r = av.v.play(); if (r) r.catch(() => { av.on = 0; av.no = S.t + 1.5; }); } else if (!see && av.on) { av.on = 0; av.v.pause(); }
       if (see && isNew(av)) { GLX.upload(gl, av.tex, av.v, { live: true, mip: true }); av.seen = 1; }
       S.alive = lerp(S.alive || 0, av.seen && !S.reduce ? 1 : 0, .03);
