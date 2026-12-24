@@ -525,7 +525,11 @@ void main(){
   }
   vec2 u=(v-.5)/uSz.z+.5,px=1./uSz.xy;u.y=1.-u.y;
   vec3 c=texture(uT,u).rgb,n=texture(uT,u+vec2(0.,px.y)).rgb,m=texture(uT,u-vec2(0.,px.y)).rgb,l=texture(uT,u-vec2(px.x,0.)).rgb,r=texture(uT,u+vec2(px.x,0.)).rgb;
-  o=vec4(clamp(c+(c*4.-n-m-l-r)*uSh,min(c,min(min(n,m),min(l,r))),max(c,max(max(n,m),max(l,r)))),1.);}`
+  /* along a hard edge the picture is smoothed, everywhere else it is made a little crisper */
+  const vec3 Y=vec3(.3,.59,.11);float yn=dot(n,Y),ym=dot(m,Y),yl=dot(l,Y),yr=dot(r,Y),yc=dot(c,Y),lo=min(yc,min(min(yn,ym),min(yl,yr))),hi=max(yc,max(max(yn,ym),max(yl,yr)));
+  vec3 k=clamp(c+(c*4.-n-m-l-r)*uSh,min(c,min(min(n,m),min(l,r))),max(c,max(max(n,m),max(l,r))));float e=smoothstep(.10,.30,hi-lo);
+  if(e>.01){vec2 G=vec2(yr-yl,yn-ym);float q=length(G);if(q>.05){vec2 a=vec2(-G.y,G.x)/q*px;vec3 s=(texture(uT,u+a*.65).rgb+texture(uT,u-a*.65).rgb)*.32+(texture(uT,u+a*1.7).rgb+texture(uT,u-a*1.7).rgb)*.18;k=mix(k,s,e*smoothstep(.05,.18,q));}}
+  o=vec4(k,1.);}`
 });
 
 /* עולם המראות · hall12 · sound.js · v1
