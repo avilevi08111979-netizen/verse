@@ -24,7 +24,8 @@ p{text-wrap:pretty}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #hall{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;opacity:0;transition:opacity 600ms ease}.lit #hall{opacity:1}
 #hall:active{cursor:grabbing}#hall:focus-visible{outline-offset:-6px;border-radius:0}
-.hv{position:fixed;top:0;left:0;width:2px;height:2px;opacity:.01;pointer-events:none}
+/* never painted: a film in the page, however small, makes the browser put the whole screen together again for every frame of it */
+.hv{display:none}
 
 /* the entrance: the hall itself, half asleep. one touch */
 #entry{position:fixed;inset:0;z-index:5;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:calc(var(--t) + max(22px,3.6vh)) var(--pad) calc(var(--b) + 22px);background:linear-gradient(rgba(4,5,14,.62),rgba(4,5,14,.12) 34%,rgba(4,5,14,0) 60%,rgba(4,5,14,.72))}
