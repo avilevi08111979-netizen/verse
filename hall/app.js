@@ -825,7 +825,7 @@ window.Hall = (() => {
     gyro: 0, dim: 1, lampK: 1, pa: 0, lk: 0, hold: 0, td: 5, fk: 0, fa: 0, fyy: 2.9, fon: 0, fp: null, bloom: 1, px: 0, py: 0, hover: -1, drag: null, steps: [], dust: [], first: true
   };
   const doors = C.doors.map((d, i) => ({
-    i, d, th: i * SECT, col: hex(d.color), wake: 0, glow: 0, front: 0, on: 0, open: 0, far: 1, film: 0, said: false, visited: false,
+    i, d, th: i * SECT, col: hex(d.color), wake: 0, glow: 0, front: 0, on: 0, open: 0, far: 1, film: 0, said: false,
     tx: {}, state: 'calm', want: 0, haze: 0, out: 0, filmK: 0
   }));
   const cb = { born() { }, focus() { }, tap() { }, crack() { }, boom() { }, say() { }, wake() { }, sleep() { }, step() { }, frame() { }, near() { } };
@@ -1125,12 +1125,12 @@ window.Hall = (() => {
         if (d.want !== 1 || p.d !== d) return;
         const loud = !!d.first, g = loud || p.v._g ? window.HallSound.voice(p.v, d.th) : null; p.v.muted = !loud || (!g && S.mute); p.v.playbackRate = 1; p.v.currentTime = d.first || d.out < .5 ? 0 : Math.max(0, (F.hold || F.from - .3) - .12); p.g = g; p.vol = loud ? 1.35 * (F.level || 1) : 0; if (g) g.gain.value = p.vol; d.film = 1; d.wake = 1; d.phase = 'birth';
         if (d.first) { p.shown = 0; d.filmK = 0; } else { if (d.out < .5) d.filmK = 1; d.out = 1; }
-        const r = p.v.play(); if (r) r.catch(() => { p.v.muted = true; p.v.play().catch(() => { d.film = 0; to('wk' + d.i, d, 'wake', 1, dur, E.soft); }); });
+        const r = p.v.play(); if (r) r.catch(e => { if (d.want !== 1 || p.d !== d || d.phase !== 'birth') return; if (e && e.name === 'NotAllowedError') p.v.muted = true; p.v.play().catch(() => { d.film = 0; to('wk' + d.i, d, 'wake', 1, dur, E.soft); }); });
       };
       stop('wk' + d.i);
       if (S.reduce) { d.film = 0; to('wk' + d.i, d, 'wake', 1, dur, E.soft); return; }
       if (d.filmReady && p.v.readyState >= 2) go(); else {
-        let n = 0; d.trying = 1; const w = setInterval(() => { if (d.want !== 1 || p.d !== d) { d.trying = 0; return clearInterval(w); } if (d.filmReady && p.v.readyState >= 2) { d.trying = 0; clearInterval(w); go(); } else if (++n > (d.rush ? 150 : 40)) { d.trying = 0; clearInterval(w); d.film = 0; if (d.first) { d.first = 0; to('ou' + d.i, d, 'out', 1, 500, E.soft); } to('wk' + d.i, d, 'wake', 1, dur, E.soft); } }, 60);
+        let n = 0; d.trying = 1; const w = setInterval(() => { if (d.want !== 1 || p.d !== d) { d.trying = 0; return clearInterval(w); } if (d.filmReady && p.v.readyState >= 2) { d.trying = 0; clearInterval(w); go(); } else if (++n > (d.rush ? 225 : 40)) { d.trying = 0; clearInterval(w); d.film = 0; if (d.first) { d.first = 0; to('ou' + d.i, d, 'out', 1, 500, E.soft); } to('wk' + d.i, d, 'wake', 1, dur, E.soft); } }, 60);
       }
     } else { d.film = 0; to('wk' + d.i, d, 'wake', 1, dur * (1 - d.wake * .6), E.soft); }
   }
@@ -1150,7 +1150,7 @@ window.Hall = (() => {
       if (F && p && p.d === d && d.film === 1) {
         const v = p.v; d.phase = 'speak';
         if (v.currentTime < F.from - .4 || v.currentTime > F.to) v.currentTime = F.from;
-        const r = v.play(); if (r) r.catch(() => { v.muted = true; v.play().catch(end); });
+        const r = v.play(); if (r) r.catch(e => { if (done) return; if (e && e.name === 'NotAllowedError') v.muted = true; v.play().catch(end); });
         const chk = () => { if (done) return; if (v.currentTime >= F.to || v.ended) end(); else setTimeout(chk, 40); }; chk();
         tm = setTimeout(end, (F.to - Math.min(F.from, v.currentTime) + 3) * 1000);
       } else tm = setTimeout(end, S.reduce ? 200 : 900);
@@ -1191,61 +1191,59 @@ window.Hall = (() => {
   }
   function herTo(target, ms, ease) { her.step = Math.floor(her.s / .78); to('her', her, 's', target, ms, ease || E.lin); }
 
-  /* enter(i): one movement. the hall turns, she walks, it speaks, the stone breaks, the camera follows her through */
-  /* whoever has heard it already goes straight on */
+  /* enter(i): one movement. the hall turns, she walks, it speaks, the stone breaks, the camera follows her through.
+     every door, every time: the hall remembers nobody. the longest sentence in the house sets the pace, so she walks to every door the same walk in the same time,
+     and a figure with a short sentence wakes a little later, that all of them end at the same moment, just before she arrives */
+  const BORN = 260, PACE = BORN + Math.max(1900, ...C.doors.map(d => d.film ? Math.min(d.film.to * 1000, 5000) : 0)), ARRIVE = 400;
+  /* whoever does not want to hear goes straight on */
   const hush = i => { const d = doors[i]; if (!d) return; d.hush = true; if (d.skip) d.skip(); };
-  async function enter(i, o) {
-    o = o || {}; const d = doors[i], again = !!o.fast, me = S.token = {}; d.hush = false;
+  async function enter(i) {
+    const d = doors[i], me = S.token = {}, FD = d.d.film; d.hush = false;
     S.mode = 'turn'; S.target = i; stop('walk', 'yaw', 'pitch', 'her', 'lat', 'hl', 'wk'); S.vy = S.vp = 0; S.mag = null; S.auto = 0; S.goal = null; S.push = 0; her.vx = her.vz = her.v = 0; S.drag = null;
     const alive = () => S.token === me;
     if (S.reduce) {
       turnTo(d, 0); S.mode = 'walk'; walk.d = d; walk.k = 1; walk.lat = her.lat = 0; walk.s = near; her.s = close; d.want = 1; d.wake = 1; d.on = 1; d.front = R; focusOn(i); bring(d);
-      if (!again) await speak(d); await Promise.race([img(d.d.room.v).then(() => wait(40)), wait(1500)]).catch(() => { }); if (!alive()) return false;
-      d.open = 1; S.roomK = 1; S.room = i; d.visited = true; return true;
+      await speak(d); await Promise.race([img(d.d.room.v).then(() => wait(40)), wait(1500)]).catch(() => { }); if (!alive()) return false;
+      d.open = 1; S.roomK = 1; S.room = i; return true;
     }
     /* first the hall goes round her until she faces the door, then she walks */
     const hd = Math.atan2(fwd(d.th)[0] * R - her.x, -(fwd(d.th)[1] * R - her.z)), a = Math.abs(wrap(hd - S.yaw)), tm = clamp(240 + a * 460, 240, 1200);
-    to('yaw', S, 'yaw', S.yaw + wrap(hd - S.yaw), tm, E.inout, () => { S.yaw = wrap(S.yaw); }); to('pitch', S, 'pitch', 0, tm, E.inout); focusOn(i, true); d.rush = !again; bring(d);
-    /* the first time, the figure sinks into its stone and breaks out of it again, fast, already on its way to the sentence */
-    if (!again && d.d.film) { stop('wk' + i); if (d.slot) d.slot.v.pause(); d.film = 0; d.want = 0; d.trying = 0; d.first = 1; d.wake = 0; to('ou' + i, d, 'out', 0, 240, E.soft); setTimeout(() => { if (alive()) { cb.born && cb.born(d); wake(d); } }, 260); }
-    else { if (d.want === 1 && d.film !== 1 && !d.trying) d.want = 0; wake(d); }
+    cb.touch && cb.touch(d); to('yaw', S, 'yaw', S.yaw + wrap(hd - S.yaw), tm, E.inout, () => { S.yaw = wrap(S.yaw); }); to('pitch', S, 'pitch', 0, tm, E.inout); focusOn(i, true); d.rush = true; bring(d); her.go = 1; her.back = 0; her.a = 1;
     /* the film of the figure is not here yet: do not wait for all of it, let it play while it comes */
-    if (!again && d.slot && !d.filmReady) { const p = d.slot; setTimeout(() => { if (alive() && p.d === d && !d.filmReady) { p.direct = d; p.v.src = d.d.film.src; p.v.onseeked = p.v.onloadeddata = () => { if (p.d === d) { d.filmReady = true; dirty(); } }; p.v.load(); } }, 700); } her.go = 1; her.back = 0; her.a = 1;
+    if (d.slot && !d.filmReady) { const p = d.slot; setTimeout(() => { if (alive() && p.d === d && !d.filmReady) { p.direct = d; p.v.src = d.d.film.src; p.v.onseeked = p.v.onloadeddata = () => { if (p.d === d) { d.filmReady = true; dirty(); } }; p.v.load(); } }, 700); }
     if (a > .10 || Math.abs(S.pitch) > .06) { await wait(tm * .86); if (!alive()) return false; }
-    const FD = d.d.film; let ms;
-    if (again) { ms = 940; align(d, ms, E.inout); stride(d, walk.s, near, ms, E.inout); herTo(Math.max(close, her.s), ms, E.inout); await wait(780); }
-    else {
-      /* she sets out at the touch; the animal opens its mouth while she is already on her way */
-      const t0 = performance.now(), len = FD ? (FD.to - FD.from) * 1000 : 1900, lead = FD ? FD.from * 1000 + 300 : 500; ms = Math.max(2300, len + lead + 250);
-      align(d, ms, E.soft); stride(d, walk.s, near, ms, E.soft); herTo(Math.max(close, her.s), ms, t => t * t * (1.6 - .6 * t));
-      while (alive() && !d.hush && FD && !(d.film === 1 && d.slot && d.slot.v.currentTime > (FD.hold || FD.from - .3) - .25) && performance.now() - t0 < 9000) await wait(40);
-      if (!FD) await wait(500);
-      if (!alive()) return false;
-      if (!d.hush) { cb.say && cb.say(d, len); await speak(d); }
-      if (d.first) { d.first = 0; d.out = 1; }
-    }
+    /* she sets out. from here on every door has the same clock */
+    const t0 = performance.now(), ms = PACE + ARRIVE, late = FD ? clamp(PACE - BORN - FD.to * 1000, 0, 1700) : 0; let born = 0;
+    align(d, ms, E.soft); stride(d, walk.s, near, ms, E.soft); herTo(Math.max(close, her.s), ms, t => t * t * (1.6 - .6 * t));
+    /* the figure sinks into its stone and breaks out of it again, already on its way to the sentence */
+    const wakes = () => { if (!alive() || d.hush) return; born = 1; cb.born && cb.born(d); wake(d); };
+    if (FD) setTimeout(() => { if (!alive() || d.hush) return; stop('wk' + i); if (d.slot) d.slot.v.pause(); d.film = 0; d.want = 0; d.trying = 0; d.first = 1; d.wake = 0; to('ou' + i, d, 'out', 0, 240, E.soft); setTimeout(wakes, BORN); }, late);
+    else { if (d.want === 1 && d.film !== 1 && !d.trying) d.want = 0; born = 1; wake(d); await wait(PACE - 900); }
+    while (alive() && !d.hush && FD && !(born && d.film === 1 && d.slot && d.slot.v.currentTime > (FD.hold || FD.from - .3) - .25) && performance.now() - t0 < 14000) await wait(40);
     if (!alive()) return false;
-    /* the stone splits, from the floor up. someone who has been here before gets the same door, quicker */
-    const Q = again ? .6 : 1;
-    cb.crack && cb.crack(d); d.crack = .02; S.shake = .3; to('ck' + i, d, 'crack', 1, 420 * Q, t => t * t); to('sh', S, 'shake', .5, 420, E.lin);
-    await wait(400 * Q); if (!alive()) { d.crack = 0; return false; }
-    /* boom. she goes on into the light and becomes a shape in it */
+    if (!d.hush) { cb.say && cb.say(d); await speak(d); if (!alive()) return false; }
+    if (d.first) { d.first = 0; stop('ou' + i); to('ou' + i, d, 'out', 1, 200, E.soft); }
+    /* "skip": she hurries to the door, but she never flies through it */
+    const left = (close - her.s) / close; if (d.hush && left > .06) { const q = 700 + 1100 * left, e = E.soft; to('lat', walk, 'lat', 0, q, e); to('hl', her, 'lat', 0, q, e); to('wk', walk, 'k', 1, q, e); to('yaw', S, 'yaw', S.yaw + wrap(d.th - S.yaw), q, e); stride(d, walk.s, near, q, e); herTo(Math.max(close, her.s), q, e); await wait(Math.max(0, q - ARRIVE)); if (!alive()) return false; }
+    /* the stone splits, from the floor up */
+    cb.crack && cb.crack(d); d.crack = .02; S.shake = .3; to('ck' + i, d, 'crack', 1, 420, t => t * t); to('sh', S, 'shake', .5, 420, E.lin);
+    await wait(ARRIVE); if (!alive()) { d.crack = 0; return false; }
+    /* boom. she goes on into the light at the pace she came with, and becomes a shape in it */
     d.haze = 1; S.dust = [{ d, t: S.t }]; S.shake = 1;
     to('sh', S, 'shake', 0, 760, E.out);
-    to('op' + i, d, 'open', 1, 1250 * Q, E.out);
-    to('ck' + i, d, 'crack', 0, 700 * Q, E.out);
-    to('hz' + i, d, 'haze', .0, 2100 * Q, E.soft);
-    to('hb', her, 'back', 1, 460, E.out); herTo(Math.max(close, her.s) + 3.4, 1500 * Q, E.soft);
+    to('op' + i, d, 'open', 1, 1250, E.out);
+    to('ck' + i, d, 'crack', 0, 700, E.out);
+    to('hz' + i, d, 'haze', .0, 2100, E.soft);
+    to('hb', her, 'back', 1, 460, E.out); herTo(Math.max(close, her.s) + 3.4, 1420, E.lin);
     cb.boom && cb.boom(d);
-    await wait(300 * Q); if (!alive()) return false;
-    to('ha', her, 'a', 0, 820 * Q, E.soft);
-    await wait(220 * Q); if (!alive()) return false;
+    await wait(300); if (!alive()) return false;
+    to('ha', her, 'a', 0, 820, E.soft);
+    await wait(220); if (!alive()) return false;
     S.room = i; S.roomK = 0;
-    stride(d, walk.s, R - .9, 1750 * Q, E.inout);
-    await wait(430 * Q); if (!alive()) return false;
-    to('rk', S, 'roomK', 1, 1350 * Q, E.inout);
-    d.visited = true;
-    await wait(1360 * Q); if (!alive()) return false;
+    stride(d, walk.s, R - .9, 1750, E.inout);
+    await wait(430); if (!alive()) return false;
+    to('rk', S, 'roomK', 1, 1350, E.inout);
+    await wait(1360); if (!alive()) return false;
     her.go = 0;
     return true;
   }
@@ -1271,7 +1269,7 @@ window.Hall = (() => {
     await wait(up ? 160 : 260); if (S.token !== me) return; S.mode = up ? 'star' : 'hall'; S.still = 0;
   }
   /* from a stone in the menu straight into its world */
-  function dive(i) { const d = doors[i]; S.token = {}; S.room = i; S.roomK = 1; bring(d); put(d, 'room', d.d.room.v, true); d.visited = true; d.open = 1; S.dim = 1; walk.s = R - .9; walk.d = d; walk.k = 1; walk.lat = her.lat = 0; her.s = 0; her.x = her.z = 0; S.yaw = d.th; S.pitch = 0; S.mode = 'walk'; return Promise.resolve(true); }
+  function dive(i) { const d = doors[i]; S.token = {}; S.room = i; S.roomK = 1; bring(d); put(d, 'room', d.d.room.v, true); d.open = 1; S.dim = 1; walk.s = R - .9; walk.d = d; walk.k = 1; walk.lat = her.lat = 0; her.s = 0; her.x = her.z = 0; S.yaw = d.th; S.pitch = 0; S.mode = 'walk'; return Promise.resolve(true); }
 
   /* ---------- gaze ---------- */
   function focusOn(i, quiet) {
@@ -1859,8 +1857,6 @@ window.HallSpell = (() => {
   const pref = { motion: store.get('motion') === '1' || (store.get('motion') === null && matchMedia('(prefers-reduced-motion: reduce)').matches), captions: store.get('captions') === '1', text: store.get('text') === '1', contrast: store.get('contrast') === '1' };
   let state = 'entry', room = -1, busy = false, roomN = 0;
   const wait = H.wait, Z = window.HallBiz;
-  /* the doors this visitor has opened already. the first time the figure speaks; after that the door is simply open */
-  const seen = new Set((store.get('seen') || '').split(',').filter(Boolean).map(Number)), saw = i => { seen.add(i); store.set('seen', [...seen].join(',')); };
 
   /* ---------- preferences ---------- */
   function applyPref() {
@@ -1890,7 +1886,7 @@ window.HallSpell = (() => {
     if (state === 'entry') return; const w = hash();
     if (w.k === 'hall') { if (state === 'room') return outRoom(); if (state === 'star') return outStar(); }
     if (w.k === 'star' && state !== 'star') { if (state === 'room') await outRoom(true); return inStar(true); }
-    if (w.k === 'room' && (state !== 'room' || room !== w.i)) { if (state === 'star') return fromStar(w.i, true); if (state === 'room') await outRoom(true); return inRoom(w.i, true); }
+    if (w.k === 'room' && (state !== 'room' || room !== w.i)) { if (state === 'star') return fromStar(w.i, true); if (state === 'room') await outRoom(true); return inRoom(w.i); }
   }
   let fitS = null;
   function show() {
@@ -1924,7 +1920,7 @@ window.HallSpell = (() => {
     setTimeout(() => A.begin(), quick ? 100 : 500);
     if (!quick) await ceremony();
     S.light = 1; H.stop('light'); H.doors.forEach(d => { d.on = 0; d.front = 0; d.out = 1; H.stop('fr' + d.i, 'gl' + d.i, 'on' + d.i, 'ou' + d.i); }); S.pitch = 0; S.still = 0; S.focus = -1; S.pose = null; S.mode = 'hall'; state = 'hall'; hud.hidden = false; requestAnimationFrame(() => hud.classList.add('on')); show();
-    if (w.k !== 'hall') { mark('', true); state = 'hall'; if (w.k === 'room') { depth++; mark(C.slugs[w.i]); inRoom(w.i, true); } else { depth++; mark('menu'); inStar(true); } }
+    if (w.k !== 'hall') { mark('', true); state = 'hall'; if (w.k === 'room') { depth++; mark(C.slugs[w.i]); inRoom(w.i); } else { depth++; mark('menu'); inStar(true); } }
     else setTimeout(() => { if (state === 'hall' && !store.get('hint')) { hint.textContent = matchMedia('(pointer: fine)').matches ? U.hintMouse : U.hint; hint.classList.add('on'); } }, 5200);
   }
   /* the opening, in one movement. the filmed ceiling: a gust passes and the lamp sways. the eye comes down past the doors, each with its note.
@@ -1972,15 +1968,19 @@ window.HallSpell = (() => {
   H.cb.say = d => { A.level(.20, .3); if (pref.captions || S.mute) { cap.textContent = C.says[d.i]; cap.classList.add('on'); } };
   const buzz = p => { if (navigator.vibrate) try { navigator.vibrate(p); } catch (e) { } };
   H.cb.born = d => { A.play('crumble', { vol: .55, th: d.th, r: 5, rate: 1.15 }); A.play('spark', { vol: .16, th: d.th, r: 5 }); buzz([20, 30, 35, 25, 50]); A.level(.22, .25); };
-  H.cb.crack = d => { root.classList.remove('talk'); buzz([45, 30, 55, 25, 70, 18, 90, 12, 60]); cap.classList.remove('on'); A.play('crumble', { vol: .7, th: d.th, r: 4, rate: .82 }); A.level(.10, .3); };
+  H.cb.crack = d => { talk(false); buzz([45, 30, 55, 25, 70, 18, 90, 12, 60]); cap.classList.remove('on'); A.play('crumble', { vol: .7, th: d.th, r: 4, rate: .82 }); A.level(.10, .3); };
   H.cb.boom = d => { cap.classList.remove('on'); A.play('boom', { vol: .85, th: d.th, r: 3 }); A.play('crumble', { vol: .75, th: d.th, r: 3, rate: 1.05 }); buzz([900, 40, 260, 40, 160, 50, 90]); A.level(.06, .1); setTimeout(() => A.level(.40, 2.6), 700); };
   H.cb.frame = () => { A.look(S.yaw, 0, (S.hx || 0) * .5, (S.hz2 || 0) * .5); if (S.tick) try { S.tick(); } catch (e) { console.warn(e); S.tick = null; if (S.bail) S.bail(); } };
   const go = i => { if (state !== 'hall') return; depth++; mark(C.slugs[i]); inRoom(i); };
   door.onclick = () => go(+door.dataset.i || 0);
 
-  async function inRoom(i, fast) {
-    if (busy) { H.doors[i].skip && H.doors[i].skip(); return; } busy = true; hint.classList.remove('on'); store.set('hint', '1'); room = i; state = 'walk'; show(); fast = fast || seen.has(i); if (!fast && !S.reduce) root.classList.add('talk'); S.dim = 1; live.textContent = C.doors[i].name;
-    const ok = await H.enter(i, { fast }); busy = false; root.classList.remove('talk'); if (!ok) return; saw(i);
+  /* the touch is answered at once: the note of that door, and a small tap in the hand */
+  H.cb.touch = d => { A.note(d.i, d.th, .22); buzz(14); };
+  /* "skip" stands where the name of the door stood. it wakes up only after a while, so a second touch on the name is never taken for a wish to skip */
+  let talkT = 0; const talk = on => { clearTimeout(talkT); root.classList.remove('talk', 'can'); if (on) { root.classList.add('talk'); talkT = setTimeout(() => root.classList.add('can'), 1300); } };
+  async function inRoom(i) {
+    if (busy) return; busy = true; hint.classList.remove('on'); store.set('hint', '1'); room = i; state = 'walk'; show(); if (!S.reduce) talk(true); S.dim = 1; live.textContent = C.doors[i].name;
+    const ok = await H.enter(i); busy = false; talk(false); if (!ok) return;
     arrive(i);
   }
   function arrive(i) {
@@ -1999,9 +1999,9 @@ window.HallSpell = (() => {
   async function outStar() { if (busy) return; busy = true; star.classList.remove('on'); setTimeout(() => { star.hidden = true; }, 240); A.play('fall', { vol: .24, rate: 1.25 }); state = 'walk'; show(); await H.flip(false); state = 'hall'; busy = false; A.level(.62, 1.4); show(); }
   /* the chosen stone opens until its world is the whole screen */
   async function fromStar(i, silent) {
-    if (busy || state !== 'star') return; busy = true;
+    if (busy || state !== 'star') return; busy = true; if (!silent) mark(C.slugs[i], true);
     /* from the menu too the figure speaks first: the hall comes back already facing its door */
-    if (!silent && !seen.has(i) && !S.reduce && !root.classList.contains('flat')) { mark(C.slugs[i], true); H.film(C.doors[i].film.src).catch(() => { }); state = 'walk'; show(); star.classList.remove('on'); setTimeout(() => { star.hidden = true; }, 240); A.play('fall', { vol: .24, rate: 1.25 }); S.yaw = H.doors[i].th; S.pitch = 0; await H.flip(false); state = 'hall'; busy = false; return inRoom(i); } if (!silent) mark(C.slugs[i], true); state = 'walk'; show(); A.note(i, 0, .3); A.play('boom', { vol: .34, rate: 1.15 }); if (!silent) buzz([600, 40, 180, 40, 90]); const r = tiles[i].firstElementChild.getBoundingClientRect();
+    if (!S.reduce && !root.classList.contains('flat')) { H.film(C.doors[i].film.src).catch(() => { }); state = 'walk'; show(); star.classList.remove('on'); setTimeout(() => { star.hidden = true; }, 240); A.play('fall', { vol: .24, rate: 1.25 }); S.yaw = H.doors[i].th; S.pitch = 0; await H.flip(false); state = 'hall'; busy = false; return inRoom(i); } state = 'walk'; show(); A.note(i, 0, .3); A.play('boom', { vol: .34, rate: 1.15 }); if (!silent) buzz([600, 40, 180, 40, 90]); const r = tiles[i].firstElementChild.getBoundingClientRect();
     await H.dive(i);
     if (!root.classList.contains('flat') && !S.reduce && cv.animate) { cv.classList.add('up'); try { await cv.animate([{ clipPath: `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px round 6px)` }, { clipPath: 'inset(0 0 0 0 round 0)' }], { duration: 640, easing: 'cubic-bezier(.77,0,.175,1)' }).finished; } catch (e) { } }
     star.classList.remove('on'); star.hidden = true; cv.classList.remove('up'); busy = false; arrive(i);
@@ -2016,7 +2016,7 @@ window.HallSpell = (() => {
   const sw = (id, k) => { const b = $('#' + id); b.setAttribute('aria-checked', pref[k]); b.onclick = () => { pref[k] = !pref[k]; store.set(k, pref[k] ? '1' : '0'); b.setAttribute('aria-checked', pref[k]); applyPref(); }; };
   sw('aMotion', 'motion'); sw('aCap', 'captions'); sw('aText', 'text'); sw('aDeep', 'contrast');
   const openSheet = () => { sheet.showModal ? sheet.showModal() : sheet.setAttribute('open', ''); }, closeSheet = () => { sheet.close ? sheet.close() : sheet.removeAttribute('open'); };
-  $('#bSkip').onclick = () => { root.classList.remove('talk'); H.hush(room); };
+  $('#bSkip').onclick = () => { if (!root.classList.contains('can')) return; talk(false); H.hush(room); };
   /* a finger on a big screen is never quite still, and the browser drops such a tap. here it counts: down and up on the same button is a tap */
   let tp = null; addEventListener('pointerdown', e => { const b = e.target.closest && e.target.closest('button,a'); tp = b && e.pointerType === 'touch' && e.isPrimary ? { b, id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp } : null; }, true);
   addEventListener('click', () => { tp = null; }, true); addEventListener('pointercancel', () => { tp = null; }, true);
@@ -2024,7 +2024,6 @@ window.HallSpell = (() => {
   /* the business */
   const sg = $('#sign'); fitS = () => { sg.classList.remove('two'); if (sg.scrollWidth > sg.clientWidth + 1) sg.classList.add('two'); }; sg.textContent = Z.B.short || Z.B.name || ''; sg.hidden = !sg.textContent; document.fonts.ready.then(fitS); addEventListener('resize', fitS); const bWa = $('#bWa'); Z.wire(bWa, Z.B.whatsapp || !Z.B.phone ? 'wa' : 'tel'); if (!Z.B.whatsapp && Z.B.phone) bWa.setAttribute('aria-label', 'התקשרו אלינו');
   $('#dAcc div').innerHTML = Z.access(); $('#dPri div').innerHTML = Z.privacy();
-  $('#aAgain').onclick = () => { seen.clear(); store.set('seen', ''); closeSheet(); Z.say('החיות ידברו שוב בכניסה הבאה.'); };
   window.HallDocs = w => { openSheet(); const d = $(w === 'privacy' ? '#dPri' : '#dAcc'); d.open = true; d.scrollIntoView({ block: 'start' }); };
   /* the frame round the hall is for whoever walks with the keyboard, and only for them */
   addEventListener('keydown', e => { if (/^(Tab|Arrow)/.test(e.key)) root.classList.add('keys'); }, true); addEventListener('pointerdown', () => root.classList.remove('keys'), true);
