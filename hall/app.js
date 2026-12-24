@@ -1213,7 +1213,7 @@ window.Hall = (() => {
     if (d.slot && !d.filmReady) { const p = d.slot; setTimeout(() => { if (alive() && p.d === d && !d.filmReady) { p.direct = d; p.v.src = d.d.film.src; p.v.onseeked = p.v.onloadeddata = () => { if (p.d === d) { d.filmReady = true; dirty(); } }; p.v.load(); } }, 700); }
     if (a > .10 || Math.abs(S.pitch) > .06) { await wait(tm * .86); if (!alive()) return false; }
     /* she sets out. from here on every door has the same clock */
-    const t0 = performance.now(), ms = PACE + ARRIVE, late = FD ? clamp(PACE - BORN - FD.to * 1000, 0, 2600) : 0; let born = 0;
+    const t0 = performance.now(), ms = PACE + ARRIVE, late = FD ? clamp(PACE - BORN - FD.to * 1000, 0, 3600) : 0; let born = 0;
     align(d, ms, E.soft); stride(d, walk.s, near, ms, E.soft); herTo(Math.max(close, her.s), ms, t => t * t * (1.6 - .6 * t));
     /* the figure sinks into its stone and breaks out of it again, already on its way to the sentence */
     const wakes = () => { if (!alive() || d.hush) return; born = 1; cb.born && cb.born(d); wake(d); };
