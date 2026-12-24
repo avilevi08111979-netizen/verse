@@ -1994,6 +1994,12 @@ window.HallSpell = (() => {
   $('#enter').onclick = begin; entry.addEventListener('click', e => { if (!e.target.closest('#eAcc')) begin(); });
   /* a new version may arrive while someone is writing: the letter keeps its words */
   const hot = self.claude && self.claude.hot; if (hot) { try { hot.snapshot(() => ({ f: [...D.querySelectorAll('.letter input,.letter textarea')].map(x => x.value) })); hot.ready(d => { self.__letter = d && d.f; }); } catch (e) { } }
+  /* a look behind the curtain, only for whoever keeps the hall: with ?m in the address it writes how it works on this very screen */
+  if (/[?&]m\b/.test(location.search) && good) {
+    const p = D.createElement('pre'); p.id = 'meter'; p.dir = 'ltr'; D.body.appendChild(p); const g = H.gl(), x = g.getExtension('WEBGL_debug_renderer_info'), card = g.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : g.RENDERER), all = { n: 0, late: 0 }; let n = 0, late = 0, bad = 0, t0 = 0, last = 0;
+    const f = t => { requestAnimationFrame(f); const B = H.HB; if (last) { const d = t - last; n++; all.n++; if (d > B.T * 1.5) { late++; all.late++; } bad = Math.max(bad, d); } last = t; if (t - t0 < 1000) return; t0 = t;
+      p.textContent = `${card}\nscreen ${window.screen.width}x${window.screen.height} x${devicePixelRatio}   window ${innerWidth}x${innerHeight}   picture ${S.w}x${S.h}\n${B.phone ? 'phone, whole' : B.on ? `aside: ${B.kind} ${Math.round(B.q * 100)}% in ${B.n}   fast ${Math.round(B.qf * 100)}%/${B.nf}  slow ${Math.round(B.qs * 100)}%/${B.ns}  still /${B.nr}` : 'whole'}\nhall ${B.cost.toFixed(1)} ms/MP   rest ${B.comp.toFixed(1)} ms   frame ${B.T.toFixed(1)} ms   step ${B.ex}\n${n} frames, late ${late}, longest ${Math.round(bad)} ms   (all: ${all.late}/${all.n})   ${navigator.hardwareConcurrency || '?'} cores`; n = late = bad = 0; }; requestAnimationFrame(f);
+  }
   window.HallApp = { begin, go, inStar, outRoom, get state() { return state; }, get busy() { return busy; }, arrive, sync };
 })();
 
