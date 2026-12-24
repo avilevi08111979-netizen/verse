@@ -249,3 +249,32 @@ blockquote{max-width:34rem;display:grid;gap:14px}blockquote p{font:400 clamp(32p
 .k-film.big .pool{opacity:0;transition:none}
 #bSkip{bottom:calc(var(--b) + 16px);left:50%;translate:-50% 0;padding-inline:24px;opacity:0;pointer-events:none}
 .talk[data-state=walk] #hud #bSkip{opacity:.92;pointer-events:auto;transition-delay:600ms}
+
+/* the business: its name in gold */
+.mast{display:grid;justify-items:center;gap:clamp(6px,1.4vh,16px);max-width:100%}
+.mast h1{background:linear-gradient(180deg,#FFF6DC 12%,#F1CF8B 48%,#C28E3B 88%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none!important;filter:drop-shadow(0 2px 10px rgba(3,4,12,.9)) drop-shadow(0 0 26px rgba(3,4,12,.6))}
+#entry .mast h1:not(.logo){background-size:100% 1lh;background-origin:content-box;font-size:min(clamp(56px,min(22vw,13.2vh),190px),var(--fit,22vw));text-wrap:balance;padding:.06em .04em .12em}
+.mast .logo img{display:block;height:clamp(84px,17vh,190px);width:auto;max-width:78vw;object-fit:contain}.mast .logo{background:none;color:inherit}
+.mast .line{font-size:clamp(1.1875rem,min(5vw,2.7vh),1.75rem);font-weight:600;line-height:1.35;color:#F6DCA2;max-width:26ch;text-wrap:balance;text-shadow:0 0 12px #03040c,0 0 3px #03040c}
+#entry.go .mast{transform:scale(1.18);opacity:0;filter:blur(6px)}
+#sign{position:absolute;top:calc(var(--t) + 14px);left:50%;translate:-50% 0;height:52px;line-height:50px;padding:0 clamp(12px,3.4vw,26px);border-radius:26px;background:rgba(7,9,26,.8);box-shadow:inset 0 0 0 1px rgba(233,190,110,.55);color:#F8D893;max-width:calc(100vw - 246px);font:400 clamp(21px,5.6vw,32px)/50px Bellefair,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity 240ms ease;pointer-events:none}
+[data-state=room] #sign,[data-state=star] #sign,[data-state=walk] #sign,[data-state=intro] #sign{opacity:0}
+#bWa{bottom:calc(var(--b) + 76px);inset-inline-end:calc(var(--l) + 14px);background:rgba(18,74,48,.88);text-decoration:none}#bWa[hidden]{display:none}[data-state=star] #bWa{opacity:0;pointer-events:none}
+#toast{position:fixed;z-index:95;left:50%;translate:-50% 0;bottom:calc(var(--b) + 150px);max-width:min(88vw,30rem);width:max-content;padding:14px 22px;border-radius:14px;background:#F4EBD8;color:#241a0c;font-weight:600;text-align:center;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity 200ms ease,transform 260ms var(--out);box-shadow:0 18px 50px rgba(3,4,12,.55)}#toast.on{opacity:1;transform:none}
+/* the last room */
+.court{width:min(100%,28rem);display:grid;gap:14px;margin-block:auto}.now3{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.now3 .main{flex:1 1 40%;font:600 1.125rem/1 Assistant,sans-serif;min-height:56px;padding:0 14px;white-space:nowrap}.now3 .main[hidden]{display:none}.now3 .gw{flex-basis:100%;background:#1E7A4C;color:#fff;font-size:1.25rem;min-height:60px}
+.court .letter{width:100%;margin:0;border-radius:10px;padding:20px 22px 16px;box-shadow:0 0 0 1px #C99A4B,0 0 0 6px #F4EBD8,0 0 0 7.5px #C99A4B,0 30px 80px -10px rgba(0,0,0,.7)}
+.letter .lead{font:400 1.625rem/1.1 Bellefair,serif}.letter .err{min-height:0}.letter .err:empty{display:none}.letter .fine{font-size:.9375rem;color:#4b3a22}.lnk{display:inline;min-height:32px;text-decoration:underline;font-weight:600;color:#241a0c}
+.fly .now3{opacity:0}.flown .now3{opacity:1}.flown h2{display:none}.flown .sent{top:auto;position:static;order:-1;margin-top:auto;font-size:min(clamp(30px,8.4vw,60px),9vh);line-height:1.15;text-wrap:balance}.flown .court{margin-block:24px auto}.flown .letter{display:none}
+/* the documents */
+#sheet{max-height:88vh;max-height:88dvh;overflow:auto;overscroll-behavior:contain}#sheet .again{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;width:100%;text-align:start;font-weight:600;border-bottom:1px solid rgba(36,26,12,.16)}#sheet .again span{font-weight:400;color:#4b3a22;font-size:1rem}
+#sheet details{border-bottom:1px solid rgba(36,26,12,.16)}#sheet summary{min-height:56px;display:flex;align-items:center;justify-content:space-between;font-weight:600;cursor:pointer;list-style:none}#sheet summary::-webkit-details-marker{display:none}#sheet summary::after{content:"+";font-size:1.75rem;font-weight:400}#sheet details[open] summary::after{content:"\2212"}
+#sheet details div{padding:0 0 20px;-webkit-user-select:text;user-select:text}#sheet details p{padding-top:0;margin-bottom:10px}#sheet h4{font:600 1.125rem/1.3 Assistant,sans-serif;margin:14px 0 4px}#sheet li{margin:0 18px 6px 0;list-style:disc;font-size:1.0625rem}#sheet mark{background:#F3D48A;color:#241a0c;border-radius:4px;padding:0 4px}
+@media (max-height:560px){.court{width:min(100%,44rem,100vw - 176px);grid-template-columns:.8fr 1.2fr;align-items:center}.now3 .main{flex-basis:100%;min-height:46px}.now3 .gw{min-height:50px}.court .letter{grid-template-columns:1fr 1fr;gap:4px 18px;padding:12px 18px 10px}.letter .lead,.letter .fine,.letter .err,.court .letter [type=submit]{grid-column:1/-1}.letter .lead{font-size:1.375rem}.letter .fine{font-size:.875rem}#entry .mast h1:not(.logo){font-size:min(clamp(48px,17vh,84px),var(--fit,22vw))}#entry .mast br{display:none}.mast{gap:2px}#bWa{bottom:calc(var(--b) + 70px)}#toast{bottom:20px}.flown .court{grid-template-columns:1fr}.flown .now3{flex-wrap:nowrap}.flown .now3 .main{flex-basis:0}}
+@media (min-aspect-ratio:4/5){#entry .mast br{display:none}}
+[data-last] #bWa{opacity:0;pointer-events:none;visibility:hidden}
+/* in a room the corner button steps down beside the sound, off the text */
+#bWa{transition:translate 320ms var(--out),opacity 200ms ease,transform 160ms var(--out)}[data-state=room] #bWa{translate:56px 62px}@media (max-height:560px){[data-state=room] #bWa{translate:54px 56px}}.calm #bWa{transition:none}
+#sign[hidden]{display:none}#sign.two{white-space:normal;font-size:clamp(15px,4vw,19px);line-height:1.12;display:grid;place-items:center;text-align:center;text-wrap:balance;width:max-content;padding-block:6px}
+@media (max-height:560px){.court .letter{padding:8px 18px}.court{margin-block:12px auto}}
+:root:has(.room.big) #bWa{opacity:0;pointer-events:none}

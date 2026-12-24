@@ -48,10 +48,11 @@ Object.assign(window.HALL, {
     { kind: 'clock', dim: .46, h: 'עד חצות', line: 'ההטבה של היום נעלמת כשהשעון מתאפס. מחר מחכה כאן אחרת.', act: 'שמרו לי אותה', done: 'שמורה לכם עד חצות' },
     { kind: 'stars', dim: .56, h: 'שאלתם את השמיים', at: [[12, 62], [32, 22], [52, 54], [72, 16], [90, 58]], items: [['כמה זמן זה לוקח?', 'תאריך אחד, בכתב, לפני שמתחילים. ואנחנו עומדים בו.'], ['ומה אם אשנה את דעתי?', 'בשלב התכנון משנים כמה שרוצים, בלי לשלם על זה.'], ['אתם מגיעים עד אליי?', 'כן. הפגישה הראשונה יכולה להיות גם אצלכם.'], ['יש אחריות?', 'יש, והיא כתובה בעברית פשוטה, בלי אותיות קטנות.'], ['איך מתחילים?', 'בהודעה אחת. אנחנו חוזרים באותו היום.']] },
     { kind: 'path', fix: 1, at: [[.596, .712], [.396, .656], [.585, .624]], dim: .60, h: 'בואו אלינו', label: 'שלבי הדרך', address: '', noAddress: 'כאן ייפתח הניווט, ישר לדלת של העסק.', open: 'פתוח עכשיו, עד %', closed: 'סגור עכשיו. אפשר לקבוע בהודעה.', hours: [[9, 19], [9, 19], [9, 19], [9, 19], [9, 19], [9, 13], null], nav: [['Waze', 'https://waze.com/ul?navigate=yes&q='], ['מפות Google', 'https://www.google.com/maps/dir/?api=1&destination=']], items: [['יוצאים', 'הכתובת נפתחת בטלפון שלכם בנגיעה אחת.'], ['חונים', 'שומרים לכם מקום, ממש ליד הכניסה.'], ['נכנסים', 'הקפה כבר מוכן.']] },
-    { kind: 'letter', dim: .56, h: 'כתבו, ואנחנו בדרך', name: 'איך קוראים לכם', phone: 'טלפון', text: 'מה תרצו לספר לנו', send: 'שלחו עם היונה', eName: 'כתבו שם, כדי שנדע אל מי לחזור.', ePhone: 'חסרות ספרות במספר הטלפון.', sent: '% תודה. היונה כבר בדרך.', foot: 'כאן יתחבר הטלפון של העסק. בינתיים שום פרט לא נשמר ולא נשלח.' }
+    { kind: 'letter', dim: .56, h: 'בואו נדבר', wa: 'וואטסאפ', waze: 'ניווט בווייז', call: 'שיחה', lead: 'השאירו שם וטלפון, ונחזור אליכם.', name: 'איך קוראים לכם', phone: 'טלפון', send: 'שלחו עם היונה', wait: 'היונה ממריאה…', fine: 'הפרטים משמשים רק כדי לחזור אליכם.', fineDemo: 'אתר לדוגמה. הפרטים נמחקים אחרי יממה.', eName: 'כתבו שם, כדי שנדע אל מי לחזור.', ePhone: 'בדקו את מספר הטלפון.', eSend: 'היונה לא הצליחה להמריא. נסו שוב, או כתבו לנו בוואטסאפ.', sent: 'תודה, %. היונה כבר בדרך.', example: 'תודה, %. באתר של עסק, הפרטים מגיעים עכשיו לחדר המנהלים.' }
   ]
 });
 
+window.HALL_BIZ={"demo": true, "name": "עולם המראות", "short": "", "line": "שתים־עשרה דלתות. מאחורי כל אחת, עולם.", "logo": "", "legalName": "", "phone": "", "whatsapp": "", "hello": "שלום, הגעתי מהאתר ואשמח לפרטים.", "address": "", "email": "", "accessPerson": "", "accessPhone": "", "accessEmail": "", "updated": "24.12.2026", "leads": {"url": "https://l.cinemacome.workers.dev", "id": "zibotest", "keepDays": 1}};
 HALL.films={"0": {"from": 2.95, "to": 7.45}, "2": {"from": 2.9, "to": 6.5}, "3": {"from": 3.0, "to": 7.7}, "4": {"from": 2.7, "to": 6.61}, "5": {"from": 2.65, "to": 7.15}, "6": {"from": 2.75, "to": 7.2}, "7": {"from": 2.95, "to": 7.05}, "8": {"from": 3.0, "to": 7.3}, "9": {"from": 2.75, "to": 7.42}, "10": {"from": 3.2, "to": 6.72}, "11": {"from": 3.1, "to": 6.45}, "1": {"from": 2.95, "to": 7.72}};Object.entries(HALL.films).forEach(([i,f])=>{HALL.doors[i].film=Object.assign({src:`media/film/${String(i).padStart(2,"0")}.mp4`},f)});HALL.worlds={"9": {}, "11": {}, "5": {}, "6": {}, "7": {}, "8": {}, "10": {}, "1": {}, "2": {}, "3": {}, "4": {}, "0": {}};Object.entries(HALL.worlds).forEach(([i,f])=>{Object.assign(HALL.doors[i].room,{film:`media/live/${String(i).padStart(2,"0")}.mp4`},f)});
 HALL.crystals=[[0.3375, 0.2311], [0.6306, 0.2233], [0.7594, 0.27], [0.175, 0.3167], [0.2431, 0.3056], [0.1575, 0.3667], [0.3075, 0.2389], [0.4994, 0.44], [0.5394, 0.21], [0.4056, 0.2556], [0.2194, 0.3167], [0.5938, 0.2156], [0.1369, 0.3889], [0.3038, 0.72], [0.4494, 0.21], [0.3638, 0.2222], [0.7887, 0.2867], [0.1025, 0.4411], [0.24, 0.27], [0.3519, 0.4767], [0.43, 0.78], [0.3419, 0.7633], [0.1969, 0.6633], [0.8944, 0.5756], [0.6125, 0.4611], [0.1056, 0.5822], [0.4025, 0.2167], [0.6475, 0.7678], [0.6206, 0.74], [0.2831, 0.2489], [0.6631, 0.4889], [0.6762, 0.2344], [0.7106, 0.7478], [0.4112, 0.7789], [0.4406, 0.4444], [0.5681, 0.4478], [0.3306, 0.2711], [0.3088, 0.5178], [0.2606, 0.7011], [0.7919, 0.67], [0.6769, 0.76], [0.54, 0.66], [0.7356, 0.7033], [0.4956, 0.2478], [0.1781, 0.6822], [0.6056, 0.7767], [0.8469, 0.3733], [0.2006, 0.2933], [0.8138, 0.3033], [0.4131, 0.6511], [0.5012, 0.7867], [0.8825, 0.4567], [0.6931, 0.2433], [0.765, 0.6878], [0.5381, 0.7511], [0.4656, 0.7856], [0.3581, 0.6267], [0.8769, 0.6156], [0.5656, 0.6333], [0.27, 0.2933], [0.8275, 0.6767], [0.7288, 0.2533], [0.2206, 0.6789], [0.4456, 0.6589], [0.4931, 0.6633], [0.5925, 0.65], [0.1725, 0.64], [0.4069, 0.46], [0.6812, 0.5589], [0.8269, 0.6411], [0.3094, 0.5778], [0.5619, 0.2511], [0.3862, 0.7411], [0.3787, 0.47], [0.8069, 0.6944], [0.5712, 0.7822], [0.2806, 0.7433], [0.7881, 0.7078], [0.0988, 0.4944], [0.6625, 0.2711], [0.1231, 0.6178], [0.4781, 0.7522], [0.3356, 0.5844], [0.5188, 0.45], [0.1369, 0.6389], [0.6031, 0.2578], [0.4475, 0.75], [0.4638, 0.45], [0.6456, 0.6244], [0.9056, 0.4656], [0.88, 0.4156], [0.4275, 0.2533], [0.6119, 0.6433], [0.0938, 0.5389], [0.3831, 0.64], [0.5819, 0.7456], [0.8588, 0.6433], [0.4831, 0.42], [0.7612, 0.7256], [0.3369, 0.6622], [0.9062, 0.5222], [0.7744, 0.3167], [0.4181, 0.4322], [0.6312, 0.2633], [0.91, 0.6033], [0.6862, 0.3756], [0.5019, 0.5289], [0.3137, 0.4133], [0.2281, 0.7789], [0.7925, 0.43]];
 /* עולם המראות · hall12 · gl.js · v2
@@ -575,6 +576,51 @@ window.HallSound = (() => {
   return { init, begin, level, play, note, step, voice, look, mute, get on() { return on; }, get ready() { return !!ac; }, get ctx() { return ac; }, buf };
 })();
 
+/* עולם המראות · hall12 · biz.js · v1
+   The business in the hall: its name in gold, one button that is always there, the two documents the law asks for, and the way a lead goes home. */
+'use strict';
+window.HallBiz = (() => {
+  const B = window.HALL_BIZ || {}, D = document, esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const intl = p => { const d = String(p || '').replace(/\D/g, ''); return !d ? '' : d.startsWith('972') ? d : '972' + d.replace(/^0/, ''); };
+  const wa = t => intl(B.whatsapp) ? `https://wa.me/${intl(B.whatsapp)}?text=${encodeURIComponent(t || B.hello || '')}` : '', tel = () => B.phone ? 'tel:+' + intl(B.phone) : '', waze = () => B.address ? 'https://waze.com/ul?navigate=yes&q=' + encodeURIComponent(B.address) : '';
+  const say = t => { const e = D.querySelector('#toast'); if (!e) return; e.textContent = t; e.classList.add('on'); clearTimeout(say.t); say.t = setTimeout(() => e.classList.remove('on'), 3400); };
+  /* a link when the business gave its details. an example when it did not, and only in the example site */
+  const EX = { wa: 'לדוגמה: כאן נפתח הוואטסאפ של העסק.', tel: 'לדוגמה: כאן מתחילה שיחה עם העסק.', waze: 'לדוגמה: כאן נפתח הניווט אל העסק.' };
+  function wire(a, kind, text) {
+    const u = kind === 'wa' ? wa(text) : kind === 'tel' ? tel() : waze(); a.hidden = !u && !B.demo;
+    if (u) { a.href = u; if (kind !== 'tel') { a.target = '_blank'; a.rel = 'noopener'; } a.onclick = null; } else { a.href = '#'; a.setAttribute('role', 'button'); a.onclick = e => { e.preventDefault(); say(EX[kind]); }; }
+    return a;
+  }
+  const miss = (v, what) => v ? esc(v) : `<mark>[${what}]</mark>`, who = () => miss(B.legalName || (B.demo ? '' : B.name), 'שם העסק'), mail = (p, e) => [p && `טלפון ${esc(p)}`, e && `דוא״ל ${esc(e)}`].filter(Boolean).join(', ') || '<mark>[טלפון או דוא״ל]</mark>';
+  const access = () => `<p>${who()} רוצה שכל אדם יוכל להשתמש באתר, גם מי שגולש עם קורא מסך, רק במקלדת או בלי צליל.</p>
+<h4>מה הותאם</h4><ul><li>כל האתר עובד במקלדת: חצים, Enter ו־Esc, עם סימון ברור של המקום.</li><li>שמות לכל הכפתורים והתמונות, עבור קוראי מסך.</li><li>כתוביות לדיבור של הדמויות.</li><li>טקסט גדול, רקע כהה יותר, ומצב של פחות תנועה.</li><li>ניגודיות הטקסטים נבחרה לפי רמה AA.</li><li>השתקת הצליל בלחיצה אחת.</li></ul>
+<h4>מה עוד לא מלא</h4><p>האולם התלת־ממדי והסרטים הם חוויה חזותית. כל התוכן נמצא גם בתפריט ובחדרים כטקסט, אבל אין תיאור קולי לסרטים.</p>
+<p>ההתאמות נעשו לפי תקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע״ג־2013, והתקן הישראלי 5568, ברמה AA.${B.accessChecked ? ` בדיקת נגישות: ${esc(B.accessChecked)}.` : ''}</p>
+<h4>נתקלתם בקושי? ספרו לנו</h4><p>${miss(B.accessPerson, 'שם אחראי הנגישות')}. ${mail(B.accessPhone || B.phone, B.accessEmail || B.email)}. כתבו מה ניסיתם לעשות ובאיזה מכשיר, ונטפל בזה.</p><p>ההצהרה עודכנה ב־${esc(B.updated)}.</p>`;
+  const live = () => !!(B.leads && B.leads.url && B.leads.id);
+  const privacy = () => `${B.demo && live() ? '<p>זה אתר לדוגמה של cinemacome.com. שם וטלפון שתשאירו כאן מגיעים לחדר הבדיקה שלנו ונמחקים אחרי 24 שעות. הסימונים הצהובים מתמלאים בפרטים של כל עסק.</p>' : ''}<p>מי אחראי על המידע: ${who()}. ${mail(B.phone, B.email)}.</p>
+<h4>איזה מידע, ולמה</h4><p>בטופס ״צרו קשר״ אנחנו מבקשים שם וטלפון, כדי לחזור אליכם בקשר לפנייה. אין חובה בחוק למסור אותם, וזה תלוי רק ברצונכם. בלי הפרטים פשוט לא נוכל לחזור אליכם.</p>
+<h4>למי המידע מגיע</h4><p>${live() ? `לעסק בלבד. הפרטים נשמרים אצל ספק אחסון (Cloudflare) עבור העסק, ונמחקים ${B.leads.keepDays <= 1 ? 'אחרי 24 שעות' : `אחרי ${+B.leads.keepDays} ימים`}.` : 'באתר הזה הטופס פותח הודעה, והפרטים לא נשמרים באתר.'} אם תבחרו בוואטסאפ או בווייז, השימוש שם הוא לפי התנאים שלהם.</p>
+<h4>הזכויות שלכם</h4><p>אתם יכולים לבקש לראות את המידע עליכם, לתקן אותו או למחוק אותו. פשוט פנו אלינו.</p>
+<h4>מה נשמר במכשיר</h4><p>רק ההעדפות שלכם: צליל, נגישות, ואילו דלתות כבר פתחתם. אין באתר עוגיות פרסום ואין מעקב. חברת האחסון של האתר עשויה לרשום כתובת IP לצורכי אבטחה.</p><p>המדיניות עודכנה ב־${esc(B.updated)}.</p>`;
+  /* the lead: straight to the managers' room of the business. nothing about it stays in this page */
+  async function lead(name, phone) {
+    if (!live()) return B.demo ? 'example' : 'none'; const c = new AbortController(), t = setTimeout(() => c.abort(), 9000);
+    try { const r = await fetch(`${B.leads.url}/v1/${encodeURIComponent(B.leads.id)}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name, phone, src: 'hall' }), signal: c.signal, credentials: 'omit', referrerPolicy: 'no-referrer' }); return r.ok ? 'sent' : 'fail'; } catch (e) { return 'fail'; } finally { clearTimeout(t); }
+  }
+  /* the name, engraved in gold in the crown of the dome */
+  function engrave(im) {
+    const c = D.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'), W = c.width; x.drawImage(im, 0, 0); if (!B.name) return c;
+    /* a ring of lapis round the skylight, the name set in it in gold. the letters stand on the inside, so the far half reads upright */
+    const R = W * .228, z = W * .074, w = W * .098, t = B.name + ' ✦ '; x.save(); x.translate(W / 2, W / 2); x.font = `400 ${z}px Bellefair, serif`; x.textAlign = 'center'; x.textBaseline = 'middle';
+    const k0 = [...t].reduce((q, k) => q + x.measureText(k).width + z * .05, 0), n = Math.max(1, Math.round(Math.PI * 2 * R / k0)), s = [...t.repeat(n)], fit = Math.min(1, Math.PI * 2 * R / (k0 * n)); if (fit < 1) x.font = `400 ${z * fit}px Bellefair, serif`;
+    x.lineWidth = w; x.strokeStyle = '#070b26'; x.beginPath(); x.arc(0, 0, R, 0, 7); x.stroke(); x.lineWidth = W * .006; x.strokeStyle = '#D9A94F'; for (const q of [-.5, .5]) { x.beginPath(); x.arc(0, 0, R + w * q, 0, 7); x.stroke(); }
+    const wd = s.map(k => x.measureText(k).width + z * .05), sum = wd.reduce((a, b) => a + b, 0), mid = wd.slice(0, [...B.name].length).reduce((a, b) => a + b, 0) / 2; let a = -mid; x.fillStyle = '#F3CD7E';
+    s.forEach((k, i) => { const m = a + wd[i] / 2; a += wd[i]; x.save(); x.rotate(-m / sum * Math.PI * 2); x.translate(0, -R); x.fillText(k, 0, z * .04); x.restore(); }); x.restore(); return c;
+  }
+  return { B, wire, wa, tel, waze, say, access, privacy, lead, live, engrave, esc };
+})();
+
 /* עולם המראות · hall12 · air.js · v1
    One wind for the whole hall. Every few seconds a breath of air goes round it, and everything answers it together: the snow that comes in
    through the eye of the dome, the gold dust, the lamp and its crystals, the light on the marble, her gown. The hand is a wind too. */
@@ -733,7 +779,7 @@ window.Hall = (() => {
     i, d, th: i * SECT, col: hex(d.color), wake: 0, glow: 0, front: 0, on: 0, open: 0, far: 1, film: 0, said: false, visited: false,
     tx: {}, state: 'calm', want: 0, haze: 0, out: 0, filmK: 0
   }));
-  const cb = { focus() { }, tap() { }, crack() { }, boom() { }, say() { }, wake() { }, sleep() { }, step() { }, frame() { } };
+  const cb = { born() { }, focus() { }, tap() { }, crack() { }, boom() { }, say() { }, wake() { }, sleep() { }, step() { }, frame() { } };
 
   /* free: she stands anywhere (her.x, her.z) and the eye goes round her. on the way into a door both move on the axis of that door (s along it, lat beside it) */
   const walk = { s: 0, lat: 0, k: 0, y: 2.64, back: 9.6 }, her = { s: 0, lat: 0, x: 0, z: 0, a: 1, back: 0, k: 0, go: 0 }, rest = () => -S.back, FAR = 7.7;
@@ -778,7 +824,7 @@ window.Hall = (() => {
     Q.mote = GLX.mesh(gl, m);
     const ds = []; for (let i = 0; i < 260; i++) ds.push(rnd(), rnd(), rnd(), rnd(), rnd()); Q.dust = GLX.mesh(gl, ds);
     T = { blank: GLX.tex(gl, { px: [12, 13, 18, 255] }), sky: GLX.tex(gl, { px: [16, 26, 54, 255] }), her: null, sto: layers(432, 768), ani: layers(576, 1024), roo: layers(432, 768) };
-    S.lit = 0; S.plate = 0; T.light = GLX.tex(gl, { px: [40, 40, 40, 255] }); AIR.build(gl, C, { R, top: DOME[0], high: DOME[1], ocu: DOME[2] }); ['wall', 'dome', 'col', 'oculus', 'lamp', 'vein', 'sky', 'light'].forEach(k => { if (!T[k]) T[k] = GLX.tex(gl, { px: [30, 34, 48, 255] }); img('media/ui/' + k + '.webp').then(i => {
+    S.lit = 0; S.plate = 0; T.light = GLX.tex(gl, { px: [40, 40, 40, 255] }); AIR.build(gl, C, { R, top: DOME[0], high: DOME[1], ocu: DOME[2] }); ['wall', 'dome', 'col', 'oculus', 'lamp', 'vein', 'sky', 'light'].forEach(k => { if (!T[k]) T[k] = GLX.tex(gl, { px: [30, 34, 48, 255] }); (k === 'oculus' ? D.fonts.load('60px Bellefair', 'אבג').catch(() => { }) : Promise.resolve()).then(() => img('media/ui/' + k + '.webp')).then(i => { if (k === 'oculus') { i = window.HallBiz.engrave(i); }
       GLX.upload(gl, T[k], i, k === 'wall' ? { alpha: true } : k === 'col' ? { alpha: true, straight: true } : null); if (k === 'light') { gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT); } if (k === 'sky' || k === 'vein') { gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.MIRRORED_REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.MIRRORED_REPEAT); } if (k === 'wall' || k === 'dome' || k === 'col') S.plate++;
     }).catch(() => { }); });
     if (hv) hv.last = -1; if (C.her) { T.her = GLX.tex(gl); img(C.her.pic).then(i => { if (!hv || hv.last < 0) { GLX.upload(gl, T.her, i, { live: true, mip: true }); S.herOn = 1; } }).catch(() => { }); }
@@ -953,17 +999,19 @@ window.Hall = (() => {
     if (p) {
       const go = () => {
         if (d.want !== 1 || p.d !== d) return;
-        p.v.muted = false; const g = window.HallSound.voice(p.v, d.th); if (!g) p.v.muted = S.mute; p.v.currentTime = d.out < .5 ? 0 : Math.max(0, (F.hold || F.from - .3) - .55); if (F.level && g) g.gain.value = 1.35 * F.level; d.film = 1; d.wake = 1; d.phase = 'birth'; if (d.out < .5) d.filmK = 1; d.out = 1;
+        p.v.muted = false; const g = window.HallSound.voice(p.v, d.th); if (!g) p.v.muted = S.mute; p.v.playbackRate = 1; p.v.currentTime = d.first ? .18 : d.out < .5 ? 0 : Math.max(0, (F.hold || F.from - .3) - .55); p.g = g; p.vol = 1.35 * (F.level || 1); if (F.level && g) g.gain.value = p.vol; d.film = 1; d.wake = 1; d.phase = 'birth';
+        if (d.first) { p.shown = 0; d.filmK = 0; p.v.playbackRate = 3; if (g) g.gain.value = 0; else p.v.muted = true; } else { if (d.out < .5) d.filmK = 1; d.out = 1; }
         const r = p.v.play(); if (r) r.catch(() => { p.v.muted = true; p.v.play().catch(() => { d.film = 0; to('wk' + d.i, d, 'wake', 1, dur, E.soft); }); });
       };
       stop('wk' + d.i);
       if (S.reduce) { d.film = 0; to('wk' + d.i, d, 'wake', 1, dur, E.soft); return; }
       if (d.filmReady && p.v.readyState >= 2) go(); else {
-        let n = 0; d.trying = 1; const w = setInterval(() => { if (d.want !== 1 || p.d !== d) { d.trying = 0; return clearInterval(w); } if (d.filmReady && p.v.readyState >= 2) { d.trying = 0; clearInterval(w); go(); } else if (++n > (d.rush ? 150 : 40)) { d.trying = 0; clearInterval(w); d.film = 0; to('wk' + d.i, d, 'wake', 1, dur, E.soft); } }, 60);
+        let n = 0; d.trying = 1; const w = setInterval(() => { if (d.want !== 1 || p.d !== d) { d.trying = 0; return clearInterval(w); } if (d.filmReady && p.v.readyState >= 2) { d.trying = 0; clearInterval(w); go(); } else if (++n > (d.rush ? 150 : 40)) { d.trying = 0; clearInterval(w); d.film = 0; if (d.first) { d.first = 0; to('ou' + d.i, d, 'out', 1, 500, E.soft); } to('wk' + d.i, d, 'wake', 1, dur, E.soft); } }, 60);
       }
     } else { d.film = 0; to('wk' + d.i, d, 'wake', 1, dur * (1 - d.wake * .6), E.soft); }
   }
   function sleep(d, fast) {
+    if (d.first) { d.first = 0; d.out = 1; stop('ou' + d.i); } if (d.slot && d.slot.v.playbackRate !== 1) d.slot.v.playbackRate = 1;
     if (d.want === 0 && d.wake === 0) return; if (d.want === 1) cb.sleep(d); d.want = 0; d.phase = '';
     if (d.slot) d.slot.v.pause();
     if (d.film) { d.film = .001; }
@@ -1034,7 +1082,10 @@ window.Hall = (() => {
     }
     /* first the hall goes round her until she faces the door, then she walks */
     const hd = Math.atan2(fwd(d.th)[0] * R - her.x, -(fwd(d.th)[1] * R - her.z)), a = Math.abs(wrap(hd - S.yaw)), tm = clamp(240 + a * 460, 240, 1200);
-    to('yaw', S, 'yaw', S.yaw + wrap(hd - S.yaw), tm, E.inout, () => { S.yaw = wrap(S.yaw); }); to('pitch', S, 'pitch', 0, tm, E.inout); focusOn(i, true); d.rush = !again; if (d.want === 1 && d.film !== 1 && !d.trying) d.want = 0; wake(d); bring(d);
+    to('yaw', S, 'yaw', S.yaw + wrap(hd - S.yaw), tm, E.inout, () => { S.yaw = wrap(S.yaw); }); to('pitch', S, 'pitch', 0, tm, E.inout); focusOn(i, true); d.rush = !again; bring(d);
+    /* the first time, the figure sinks into its stone and breaks out of it again, fast, already on its way to the sentence */
+    if (!again && d.d.film) { stop('wk' + i); if (d.slot) d.slot.v.pause(); d.film = 0; d.want = 0; d.trying = 0; d.first = 1; d.wake = 0; to('ou' + i, d, 'out', 0, 240, E.soft); setTimeout(() => { if (alive()) { cb.born && cb.born(d); wake(d); } }, 260); }
+    else { if (d.want === 1 && d.film !== 1 && !d.trying) d.want = 0; wake(d); }
     /* the film of the figure is not here yet: do not wait for all of it, let it play while it comes */
     if (!again && d.slot && !d.filmReady) { const p = d.slot; setTimeout(() => { if (alive() && p.d === d && !d.filmReady) { p.direct = d; p.v.src = d.d.film.src; p.v.onseeked = p.v.onloadeddata = () => { if (p.d === d) { d.filmReady = true; dirty(); } }; p.v.load(); } }, 700); } her.go = 1; her.back = 0; her.a = 1;
     if (a > .10 || Math.abs(S.pitch) > .06) { await wait(tm * .86); if (!alive()) return false; }
@@ -1042,12 +1093,13 @@ window.Hall = (() => {
     if (again) { ms = 1300; align(d, ms, E.inout); stride(d, walk.s, near, ms, E.inout); herTo(Math.max(close, her.s), ms, E.inout); await wait(1120); }
     else {
       /* she sets out at the touch; the animal opens its mouth while she is already on her way */
-      const t0 = performance.now(), len = FD ? (FD.to - FD.from) * 1000 : 1900, lead = FD ? 560 : 500; ms = Math.max(2300, len + lead + 250);
+      const t0 = performance.now(), len = FD ? (FD.to - FD.from) * 1000 : 1900, lead = FD ? 1250 : 500; ms = Math.max(2300, len + lead + 250);
       align(d, ms, E.soft); stride(d, walk.s, near, ms, E.soft); herTo(Math.max(close, her.s), ms, t => t * t * (1.6 - .6 * t));
       while (alive() && !d.hush && FD && !(d.film === 1 && d.slot && d.slot.v.currentTime > (FD.hold || FD.from - .3) - .25) && performance.now() - t0 < 9000) await wait(40);
       if (!FD) await wait(500);
       if (!alive()) return false;
       if (!d.hush) { cb.say && cb.say(d, len); await speak(d); }
+      if (d.first) { d.first = 0; d.out = 1; }
     }
     if (!alive()) return false;
     /* the stone splits, from the floor up */
@@ -1232,6 +1284,7 @@ window.Hall = (() => {
       const p = d.slot; if (d.want === 1 && p && d.film === 1) {
         const F = d.d.film; if (d.phase === 'birth' && p.v.currentTime >= (F.hold || F.from - .3)) { p.v.pause(); d.phase = 'hold'; }
         if (d.filmReady && isNew(p)) { p.shown = 1; GLX.upload(gl, p.tex, p.v, { live: true }); d.filmTex = p.tex; }
+        if (d.first && p.shown) { d.filmK = 1; d.out = 1; stop('ou' + d.i); if (p.v.currentTime >= F.from - .14) { d.first = 0; p.v.playbackRate = 1; if (p.g) p.g.gain.value = p.vol; else p.v.muted = S.mute; } }
       }
       if (d.world && wv.d === d && wv.ok && S.mode !== 'star' && isNew(wv)) { GLX.upload(gl, wv.tex, wv.v, { live: true }); d.world.ready = true; }
       d.live = lerp(d.live || 0, d.world && d.world.ready ? 1 : 0, .07);
@@ -1438,7 +1491,7 @@ window.HallRooms = (() => {
   };
   /* stones on the water, one after another */
   kinds.path = (r, el) => {
-    el.innerHTML = `<h2>${esc(r.h)}</h2><p class="now"></p><div class="qa say in" aria-live="polite"></div><div class="stones" role="group" aria-label="${esc(r.label)}">${r.items.map((x, i) => `<button type="button" aria-pressed="${!i}" aria-label="${esc(x[0])}"></button>`).join('')}</div><div class="two">${r.nav.map(n => `<a class="main" ${r.address ? `href="${n[1] + encodeURIComponent(r.address)}" target="_blank" rel="noopener"` : 'href="#" role="button"'}>${esc(n[0])}</a>`).join('')}</div>`;
+    el.innerHTML = `<h2>${esc(r.h)}</h2><p class="now"></p><div class="qa say in" aria-live="polite"></div><div class="stones" role="group" aria-label="${esc(r.label)}">${r.items.map((x, i) => `<button type="button" aria-pressed="${!i}" aria-label="${esc(x[0])}"></button>`).join('')}</div><div class="two">${r.nav.map(n => `<a class="main" ${(r.address = r.address || (window.HALL_BIZ || {}).address) ? `href="${n[1] + encodeURIComponent(r.address)}" target="_blank" rel="noopener"` : 'href="#" role="button"'}>${esc(n[0])}</a>`).join('')}</div>`;
     const B = $$('.stones button', el), q = $('.qa', el), now = $('.now', el), go = i => { B.forEach((b, k) => { b.setAttribute('aria-pressed', k === i); b.classList.toggle('seen', k <= i); }); say(q, `<b>${esc(r.items[i][0])}</b><p>${esc(r.items[i][1])}</p>`); };
     B.forEach((b, i) => b.onclick = () => { go(i); snd().step(i % 2 ? 1 : -1); ping(i * 2); }); go(0);
     if (!r.address) $$('.two a', el).forEach(a => a.onclick = e => { e.preventDefault(); say(q, `<p>${esc(r.noAddress)}</p>`); });
@@ -1446,15 +1499,21 @@ window.HallRooms = (() => {
     el._in = () => { el._fit(); const d = new Date(), h = d.getHours() + d.getMinutes() / 60, w = r.hours[d.getDay()], open = w && h >= w[0] && h < w[1]; now.textContent = open ? r.open.replace('%', p2(w[1]) + ':00') : r.closed; now.classList.toggle('yes', !!open); };
   };
   /* a letter that folds and flies */
+  /* the end of the way: one touch to the business, or two words and the business calls back */
   kinds.letter = (r, el) => {
-    el.innerHTML = `<h2>${esc(r.h)}</h2><form class="letter" novalidate><label>${esc(r.name)}<input name="n" autocomplete="name" enterkeyhint="next" required></label><label>${esc(r.phone)}<input name="p" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" enterkeyhint="next" required></label><label>${esc(r.text)}<textarea name="t" rows="2" enterkeyhint="send"></textarea></label><p class="err" role="alert"></p><button class="main" type="submit">${esc(r.send)}</button></form><p class="sent" role="status" tabindex="-1"></p><p class="foot">${esc(r.foot)}</p>`;
-    const f = $('form', el), er = $('.err', el), ok = $('.sent', el);
-    f.onsubmit = e => {
-      e.preventDefault(); const n = f.n.value.trim(), p = f.p.value.replace(/\D/g, ''), bad = !n ? [f.n, r.eName] : p.length < 9 ? [f.p, r.ePhone] : null;
+    const Z = window.HallBiz, B = Z.B;
+    el.innerHTML = `<h2>${esc(r.h)}</h2><div class="court"><div class="now3"><a class="main gw">${esc(r.wa)}</a><a class="main gz">${esc(r.waze)}</a><a class="main gt">${esc(r.call)}</a></div>
+      <form class="letter" novalidate><p class="lead">${esc(r.lead)}</p><label>${esc(r.name)}<input name="n" autocomplete="name" maxlength="60" enterkeyhint="next" required></label><label>${esc(r.phone)}<input name="p" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" dir="ltr" enterkeyhint="send" required></label><p class="err" role="alert"></p><button class="main" type="submit">${esc(r.send)}</button><p class="fine">${esc(B.demo && Z.live() ? r.fineDemo : r.fine)} <button type="button" class="lnk">מדיניות הפרטיות</button></p></form></div><p class="sent" role="status" tabindex="-1"></p>`;
+    const f = $('form', el), er = $('.err', el), ok = $('.sent', el), go = $('[type=submit]', f); Z.wire($('.gw', el), 'wa'); Z.wire($('.gz', el), 'waze'); Z.wire($('.gt', el), 'tel'); $('.lnk', el).onclick = () => window.HallDocs('privacy'); let on = 0;
+    f.onsubmit = async e => {
+      e.preventDefault(); if (on) return; const n = f.n.value.trim(), p = f.p.value.replace(/\D/g, ''), il = p.replace(/^972/, '0'), bad = !n ? [f.n, r.eName] : !/^0(5\d{8}|7\d{8}|[23489]\d{7})$/.test(il) ? [f.p, r.ePhone] : null;
       $$('[aria-invalid]', f).forEach(x => x.removeAttribute('aria-invalid'));
       if (bad) { er.textContent = bad[1]; bad[0].setAttribute('aria-invalid', 'true'); bad[0].focus(); return; }
-      er.textContent = ''; document.activeElement.blur(); el.classList.add('fly'); snd().play('spark', { vol: .4 }); ping(11, .2);
-      setTimeout(() => { el.classList.add('flown'); ok.textContent = r.sent.replace('%', n); ok.focus(); }, H.S.reduce ? 50 : 1500);
+      er.textContent = ''; document.activeElement.blur(); on = 1; go.textContent = r.wait; let a = await Z.lead(n, il); go.textContent = r.send; on = 0;
+      if (a === 'none') { const u = Z.wa(`שלום, אני ${n}. אשמח שתחזרו אליי: ${il}`); if (u) { window.open(u, '_blank', 'noopener'); a = 'sent'; } else a = 'fail'; }
+      if (a === 'fail') { er.textContent = r.eSend; return; }
+      f.reset(); el.classList.add('fly'); snd().play('spark', { vol: .4 }); ping(11, .2);
+      setTimeout(() => { el.classList.add('flown'); ok.textContent = (a === 'example' ? r.example : r.sent).replace('%', n); ok.focus(); }, H.S.reduce ? 50 : 1500);
     };
     el._out = () => el.classList.remove('fly', 'flown');
   };
@@ -1604,7 +1663,9 @@ window.HallSpell = (() => {
   const cv = $('#hall'), entry = $('#entry'), hud = $('#hud'), rooms = $('#rooms'), star = $('#star'), cap = $('#cap'), hint = $('#hint'), live = $('#live'), bMenu = $('#bMenu'), bBack = $('#bBack'), bSnd = $('#bSnd'), bAcc = $('#bAcc'), sheet = $('#sheet');
   const pref = { motion: store.get('motion') === '1' || (store.get('motion') === null && matchMedia('(prefers-reduced-motion: reduce)').matches), captions: store.get('captions') === '1', text: store.get('text') === '1', contrast: store.get('contrast') === '1' };
   let state = 'entry', room = -1, busy = false, roomN = 0;
-  const wait = H.wait;
+  const wait = H.wait, Z = window.HallBiz;
+  /* the doors this visitor has opened already. the first time the figure speaks; after that the door is simply open */
+  const seen = new Set((store.get('seen') || '').split(',').filter(Boolean).map(Number)), saw = i => { seen.add(i); store.set('seen', [...seen].join(',')); };
 
   /* ---------- preferences ---------- */
   function applyPref() {
@@ -1636,8 +1697,9 @@ window.HallSpell = (() => {
     if (w.k === 'star' && state !== 'star') { if (state === 'room') await outRoom(true); return inStar(true); }
     if (w.k === 'room' && (state !== 'room' || room !== w.i)) { if (state === 'star') return fromStar(w.i, true); if (state === 'room') await outRoom(true); return inRoom(w.i, true); }
   }
+  let fitS = null;
   function show() {
-    root.dataset.state = state; bBack.hidden = state === 'hall' || state === 'entry'; bMenu.setAttribute('aria-expanded', state === 'star'); bMenu.classList.toggle('here', state === 'star');
+    root.dataset.state = state; bBack.hidden = state === 'hall' || state === 'entry'; bMenu.setAttribute('aria-expanded', state === 'star'); bMenu.classList.toggle('here', state === 'star'); root.toggleAttribute('data-last', state === 'room' && HALL.rooms[room].kind === 'letter'); if (fitS && state === 'hall') requestAnimationFrame(fitS);
   }
 
   /* ---------- the entrance ---------- */
@@ -1711,6 +1773,7 @@ window.HallSpell = (() => {
   H.cb.step = side => A.step(side);
   H.cb.say = d => { A.level(.20, .3); if (pref.captions || S.mute) { cap.textContent = C.says[d.i]; cap.classList.add('on'); } };
   const buzz = p => { if (navigator.vibrate) try { navigator.vibrate(p); } catch (e) { } };
+  H.cb.born = d => { A.play('crumble', { vol: .55, th: d.th, r: 5, rate: 1.15 }); A.play('spark', { vol: .16, th: d.th, r: 5 }); buzz([20, 30, 35, 25, 50]); A.level(.22, .25); };
   H.cb.crack = d => { root.classList.remove('talk'); buzz([45, 30, 55, 25, 70, 18, 90, 12, 60]); cap.classList.remove('on'); A.play('crumble', { vol: .7, th: d.th, r: 4, rate: .82 }); A.level(.10, .3); };
   H.cb.boom = d => { cap.classList.remove('on'); A.play('boom', { vol: .85, th: d.th, r: 3 }); A.play('crumble', { vol: .75, th: d.th, r: 3, rate: 1.05 }); buzz([900, 40, 260, 40, 160, 50, 90]); A.level(.06, .1); setTimeout(() => A.level(.40, 2.6), 700); };
   H.cb.frame = () => { A.look(S.yaw, 0, (S.hx || 0) * .5, (S.hz2 || 0) * .5); if (S.tick) try { S.tick(); } catch (e) { console.warn(e); S.tick = null; if (S.bail) S.bail(); } };
@@ -1718,8 +1781,8 @@ window.HallSpell = (() => {
   door.onclick = () => go(+door.dataset.i || 0);
 
   async function inRoom(i, fast) {
-    if (busy) { H.doors[i].skip && H.doors[i].skip(); return; } busy = true; hint.classList.remove('on'); store.set('hint', '1'); room = i; state = 'walk'; show(); if (!fast && !S.reduce) root.classList.add('talk'); S.dim = 1; live.textContent = C.doors[i].name;
-    const ok = await H.enter(i, { fast }); busy = false; root.classList.remove('talk'); if (!ok) return;
+    if (busy) { H.doors[i].skip && H.doors[i].skip(); return; } busy = true; hint.classList.remove('on'); store.set('hint', '1'); room = i; state = 'walk'; show(); fast = fast || seen.has(i); if (!fast && !S.reduce) root.classList.add('talk'); S.dim = 1; live.textContent = C.doors[i].name;
+    const ok = await H.enter(i, { fast }); busy = false; root.classList.remove('talk'); if (!ok) return; saw(i);
     arrive(i);
   }
   function arrive(i) {
@@ -1740,7 +1803,7 @@ window.HallSpell = (() => {
   async function fromStar(i, silent) {
     if (busy || state !== 'star') return; busy = true;
     /* from the menu too the figure speaks first: the hall comes back already facing its door */
-    if (!silent && !S.reduce && !root.classList.contains('flat')) { mark(C.slugs[i], true); H.film(C.doors[i].film.src).catch(() => { }); state = 'walk'; show(); star.classList.remove('on'); setTimeout(() => { star.hidden = true; }, 240); A.play('fall', { vol: .24, rate: 1.25 }); S.yaw = H.doors[i].th; S.pitch = 0; await H.flip(false); state = 'hall'; busy = false; return inRoom(i); } if (!silent) mark(C.slugs[i], true); state = 'walk'; show(); A.note(i, 0, .3); A.play('boom', { vol: .34, rate: 1.15 }); if (!silent) buzz([600, 40, 180, 40, 90]); const r = tiles[i].firstElementChild.getBoundingClientRect();
+    if (!silent && !seen.has(i) && !S.reduce && !root.classList.contains('flat')) { mark(C.slugs[i], true); H.film(C.doors[i].film.src).catch(() => { }); state = 'walk'; show(); star.classList.remove('on'); setTimeout(() => { star.hidden = true; }, 240); A.play('fall', { vol: .24, rate: 1.25 }); S.yaw = H.doors[i].th; S.pitch = 0; await H.flip(false); state = 'hall'; busy = false; return inRoom(i); } if (!silent) mark(C.slugs[i], true); state = 'walk'; show(); A.note(i, 0, .3); A.play('boom', { vol: .34, rate: 1.15 }); if (!silent) buzz([600, 40, 180, 40, 90]); const r = tiles[i].firstElementChild.getBoundingClientRect();
     await H.dive(i);
     if (!root.classList.contains('flat') && !S.reduce && cv.animate) { cv.classList.add('up'); try { await cv.animate([{ clipPath: `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px round 6px)` }, { clipPath: 'inset(0 0 0 0 round 0)' }], { duration: 640, easing: 'cubic-bezier(.77,0,.175,1)' }).finished; } catch (e) { } }
     star.classList.remove('on'); star.hidden = true; cv.classList.remove('up'); busy = false; arrive(i);
@@ -1760,6 +1823,11 @@ window.HallSpell = (() => {
   let tp = null; addEventListener('pointerdown', e => { const b = e.target.closest && e.target.closest('button,a'); tp = b && e.pointerType === 'touch' && e.isPrimary ? { b, id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp } : null; }, true);
   addEventListener('click', () => { tp = null; }, true); addEventListener('pointercancel', () => { tp = null; }, true);
   addEventListener('pointerup', e => { const q = tp; if (!q || q.id !== e.pointerId) return; const u = D.elementFromPoint(e.clientX, e.clientY); if (e.timeStamp - q.t > 1200 || Math.hypot(e.clientX - q.x, e.clientY - q.y) > 48 || !u || u.closest('button,a') !== q.b) { tp = null; return; } setTimeout(() => { if (tp === q) { tp = null; q.b.click(); } }, 80); }, true);
+  /* the business */
+  const sg = $('#sign'); fitS = () => { sg.classList.remove('two'); if (sg.scrollWidth > sg.clientWidth + 1) sg.classList.add('two'); }; sg.textContent = Z.B.short || Z.B.name || ''; sg.hidden = !sg.textContent; document.fonts.ready.then(fitS); addEventListener('resize', fitS); const bWa = $('#bWa'); Z.wire(bWa, Z.B.whatsapp || !Z.B.phone ? 'wa' : 'tel'); if (!Z.B.whatsapp && Z.B.phone) bWa.setAttribute('aria-label', 'התקשרו אלינו');
+  $('#dAcc div').innerHTML = Z.access(); $('#dPri div').innerHTML = Z.privacy();
+  $('#aAgain').onclick = () => { seen.clear(); store.set('seen', ''); closeSheet(); Z.say('החיות ידברו שוב בכניסה הבאה.'); };
+  window.HallDocs = w => { openSheet(); const d = $(w === 'privacy' ? '#dPri' : '#dAcc'); d.open = true; d.scrollIntoView({ block: 'start' }); };
   bAcc.onclick = openSheet; $('#eAcc').onclick = openSheet; $('#shClose').onclick = closeSheet; sheet.addEventListener('click', e => { if (e.target === sheet) closeSheet(); });
 
   /* ---------- keys ---------- */

@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>חדר בדיקה · חדר הבעלים</title>
 <meta name="claude:search" content="חדר הבעלים של אולם תצוגה: נכנסים עם שם משתמש וסיסמה בסטודיו לבן עם כדור תלת־ממדי שבנוי מאריחים. בפנים רואים מה החדר הביא החודש, את מד היעד ומה קורה עכשיו, מכינים הצעת מחיר שהופכת לסרט אישי, ועוקבים אחרי הלקוחות.">
+<script>(function(){var m=location.hash.match(/^#k=([A-Za-z0-9_-]{20,64})$/);if(m){try{localStorage.setItem('zibotest:zs_leadkey',m[1])}catch(e){}history.replaceState(null,'',location.pathname+location.search)}})()</script>
 <script>window.ZROOM={slug:"zibotest",biz:"חדר בדיקה",cloud:{"apiKey": "AIzaSyDqDXtVSaYLbJNtNIsnsH8XQH1hJSebHk0", "authDomain": "fx45381q.firebaseapp.com", "projectId": "fx45381q", "appId": "1:1034793272385:web:16bff030b3c0e35ea0f2c0"}};</script>
 <link rel="stylesheet" href="sys/zsys.css?v=86d9a1402f">
 <script src="sys/zui.js?v=eb4e235b47"></script>
@@ -361,6 +362,12 @@ span.num,b.num{white-space:nowrap}
 .toast button{flex:none;font:inherit;font-family:var(--la);font-size:15px;color:var(--night);background:var(--brass);border:0;border-radius:999px;min-height:40px;padding:0 16px;cursor:pointer}
 
 .top .lgo{height:48px;width:auto;flex:none;filter:drop-shadow(0 6px 14px rgba(0,0,0,.5))}
+
+.leads{display:grid;gap:4px;border-color:var(--brass);background:linear-gradient(180deg,rgba(226,168,102,.11),var(--panel) 62%)}
+.leads h2{margin:0;font-size:20px}.leads .hint{margin:0 0 4px}
+.leads .ld{display:grid;gap:10px;padding:14px 0;border-top:1px solid var(--line)}.leads .ld b{display:block;color:var(--light);font-weight:500;font-size:19px;overflow-wrap:anywhere}.leads .ld small{color:var(--mist);font-size:14px}
+.leads .do{display:flex;flex-wrap:wrap;gap:8px}.leads .do>*{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 16px;border-radius:999px;border:1px solid var(--brass);background:transparent;color:var(--stone);font:inherit;font-size:15px;text-decoration:none;cursor:pointer}
+.leads .do .q1{background:var(--brass);color:var(--night);flex:1 1 100%;font-family:var(--la)}.leads .do .w{background:#1c7d4e;border-color:#1c7d4e;color:#fff}
 </style>
 </head>
 <body>
@@ -369,6 +376,11 @@ span.num,b.num{white-space:nowrap}
     <img class="lgo" src="../m/logo.png" alt="חדר בדיקה">
     <div><h1>חדר הבעלים</h1><p class="s">כל הצעת מחיר הופכת לסרט אישי. דקה אחת.</p></div>
   </div>
+  <section class="card leads" id="ldBox" aria-labelledby="ldH" hidden>
+    <h2 id="ldH">פניות חדשות מהאתר</h2>
+    <p class="hint" id="ldSay" role="status"></p>
+    <div id="ldList"></div>
+  </section>
   <div class="ntfw" id="ntfw">
     <button type="button" class="door ntf" id="ntfBtn" aria-expanded="false" aria-controls="opened">
       <span class="dk" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 3.2a5.6 5.6 0 0 0-5.6 5.6v3.6L4.7 15.6c-.4.7.1 1.6.9 1.6h12.8c.8 0 1.3-.9.9-1.6l-1.7-3.2V8.8A5.6 5.6 0 0 0 12 3.2Z" fill="currentColor"/><path d="M9.6 19a2.5 2.5 0 0 0 4.8 0" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg><em id="ntfN" hidden></em></span>
@@ -3281,6 +3293,30 @@ span.num,b.num{white-space:nowrap}
   }
   draw(false); poll(); setInterval(poll,15000); setInterval(function(){ draw(false); },60000);
   document.addEventListener('visibilitychange',function(){ if(!document.hidden) poll(); });
+})();
+
+/* leads from the site: they wait in a private box that opens only with this room's key. nothing about them is kept on this phone */
+(function(){
+  var URL_='https://l.cinemacome.workers.dev/v1/zibotest', KEY='', box=document.getElementById('ldBox'), list=document.getElementById('ldList'), say=document.getElementById('ldSay'), known=null, busy=false, L=[], keep=0;
+  try{ KEY=localStorage.getItem('zibotest:zs_leadkey')||''; }catch(e){} if(!KEY) return;
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function ago(t){ var m=Math.round((Date.now()-t)/6e4); if(m<1) return 'עכשיו'; if(m===1) return 'לפני דקה'; if(m<60) return 'לפני '+m+' דקות'; var h=Math.round(m/60); if(h<24) return h===1?'לפני שעה':'לפני '+h+' שעות'; var d=Math.round(h/24); return d===1?'אתמול':'לפני '+d+' ימים'; }
+  function nice(p){ return p.length===10?p.slice(0,3)+'-'+p.slice(3):p.slice(0,2)+'-'+p.slice(2); }
+  function api(m,id){ return fetch(URL_+(id?'/'+id:''),{method:m,cache:'no-store',credentials:'omit',headers:{authorization:'Bearer '+KEY}}).then(function(r){ if(!r.ok) throw r.status; return r.json(); }); }
+  function draw(){
+    box.hidden=!L.length&&!say.dataset.bad;
+    if(!say.dataset.bad) say.textContent=(L.length===1?'אדם אחד מחכה שתחזרו אליו.':L.length+' אנשים מחכים שתחזרו אליהם.')+(keep?' כל פנייה נמחקת לבד אחרי '+(keep<=24?'24 שעות.':Math.round(keep/24)+' ימים.'):'');
+    list.innerHTML=L.map(function(x){ var t='שלום '+x.name+', קיבלנו את הפנייה שלך מהאתר. מתי נוח לדבר?';
+      return '<div class="ld" data-id="'+esc(x.id)+'"><div><b>'+esc(x.name)+'</b><small><span dir="ltr">'+esc(nice(x.phone))+'</span>, '+esc(ago(x.t))+'</small></div><div class="do"><button type="button" class="q1">הצעת מחיר</button>'+(/^05/.test(x.phone)?'<a class="w" href="https://wa.me/972'+esc(x.phone.replace(/^0/,''))+'?text='+encodeURIComponent(t)+'" target="_blank" rel="noopener">וואטסאפ</a>':'')+'<a href="tel:'+esc(x.phone)+'">להתקשר</a><button type="button" class="dn">טופל</button></div></div>'; }).join('');
+  }
+  function poll(){ if(busy||document.hidden) return; busy=true;
+    api('GET').then(function(r){ delete say.dataset.bad; L=r.leads||[]; keep=r.keepHours; var fresh=known&&L.some(function(x){ return !known[x.id]; }); known={}; L.forEach(function(x){ known[x.id]=1; }); draw(); if(fresh){ try{ navigator.vibrate&&navigator.vibrate([180,90,180]); }catch(e){} } })
+      .catch(function(s){ if(s===401){ say.dataset.bad='1'; L=[]; say.textContent='המפתח של הפניות לא מתאים. פותחים שוב את הקישור האישי.'; draw(); } }).then(function(){ busy=false; }); }
+  list.addEventListener('click',function(e){ var b=e.target.closest('button'), d=e.target.closest('.ld'); if(!b||!d) return; var x=L.filter(function(q){ return q.id===d.dataset.id; })[0]; if(!x) return;
+    if(b.classList.contains('q1')){ var f=document.getElementById('f'), w=x.name.replace(/^משפחת\s+/,'').split(' '); f.elements.fam.value=w.length>1?w.slice(1).join(' '):w[0]; f.elements.name.value=/^משפחת\s/.test(x.name)?'':x.name; f.elements.phone.value=nice(x.phone);
+      ['fam','name','phone'].forEach(function(k){ f.elements[k].dispatchEvent(new Event('input',{bubbles:true})); }); f.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}); f.elements.fam.focus({preventScroll:true}); return; }
+    b.disabled=true; b.textContent='רגע…'; api('DELETE',x.id).then(function(){ L=L.filter(function(q){ return q!==x; }); draw(); }).catch(function(){ b.disabled=false; b.textContent='לא הצליח. שוב'; }); });
+  poll(); setInterval(poll,15000); document.addEventListener('visibilitychange',poll);
 })();
 </script>
 </body>
