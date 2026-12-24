@@ -55,6 +55,37 @@ Object.assign(window.HALL, {
 window.HALL_BIZ={"demo": true, "name": "עולם המראות", "short": "", "line": "שתים־עשרה דלתות. מאחורי כל אחת, עולם.", "logo": "", "site": "https://avilevi08111979-netizen.github.io/verse/hall/", "icon": "", "legalName": "", "phone": "", "whatsapp": "", "hello": "שלום, הגעתי מהאתר ואשמח לפרטים.", "address": "", "email": "", "accessPerson": "", "accessPhone": "", "accessEmail": "", "updated": "24.12.2026", "leads": {"url": "https://l.cinemacome.workers.dev", "id": "zibotest", "keepDays": 1}};
 HALL.films={"0": {"hold": 0.88, "from": 0.93, "to": 3.33}, "2": {"hold": 1.3, "from": 1.35, "to": 2.74}, "3": {"hold": 0.92, "from": 0.97, "to": 3.42}, "4": {"hold": 1.22, "from": 1.27, "to": 2.04}, "5": {"hold": 1.17, "from": 1.22, "to": 2.4}, "6": {"hold": 1.22, "from": 1.27, "to": 2.7}, "7": {"hold": 1.3, "from": 1.35, "to": 3.29}, "8": {"hold": 1.3, "from": 1.35, "to": 3.28}, "9": {"hold": 1.22, "from": 1.27, "to": 3.22}, "10": {"hold": 1.47, "from": 1.52, "to": 2.39}, "11": {"hold": 1.38, "from": 1.43, "to": 2.56}, "1": {"hold": 1.05, "from": 1.1, "to": 3.29}};Object.entries(HALL.films).forEach(([i,f])=>{HALL.doors[i].film=Object.assign({src:`media/film/${String(i).padStart(2,"0")}.mp4`},f)});HALL.worlds={"9": {}, "11": {}, "5": {}, "6": {}, "7": {}, "8": {}, "10": {}, "1": {}, "2": {}, "3": {}, "4": {}, "0": {}};Object.entries(HALL.worlds).forEach(([i,f])=>{Object.assign(HALL.doors[i].room,{film:`media/live/${String(i).padStart(2,"0")}.mp4`},f)});
 HALL.crystals=[[0.3375, 0.2311], [0.6306, 0.2233], [0.7594, 0.27], [0.175, 0.3167], [0.2431, 0.3056], [0.1575, 0.3667], [0.3075, 0.2389], [0.4994, 0.44], [0.5394, 0.21], [0.4056, 0.2556], [0.2194, 0.3167], [0.5938, 0.2156], [0.1369, 0.3889], [0.3038, 0.72], [0.4494, 0.21], [0.3638, 0.2222], [0.7887, 0.2867], [0.1025, 0.4411], [0.24, 0.27], [0.3519, 0.4767], [0.43, 0.78], [0.3419, 0.7633], [0.1969, 0.6633], [0.8944, 0.5756], [0.6125, 0.4611], [0.1056, 0.5822], [0.4025, 0.2167], [0.6475, 0.7678], [0.6206, 0.74], [0.2831, 0.2489], [0.6631, 0.4889], [0.6762, 0.2344], [0.7106, 0.7478], [0.4112, 0.7789], [0.4406, 0.4444], [0.5681, 0.4478], [0.3306, 0.2711], [0.3088, 0.5178], [0.2606, 0.7011], [0.7919, 0.67], [0.6769, 0.76], [0.54, 0.66], [0.7356, 0.7033], [0.4956, 0.2478], [0.1781, 0.6822], [0.6056, 0.7767], [0.8469, 0.3733], [0.2006, 0.2933], [0.8138, 0.3033], [0.4131, 0.6511], [0.5012, 0.7867], [0.8825, 0.4567], [0.6931, 0.2433], [0.765, 0.6878], [0.5381, 0.7511], [0.4656, 0.7856], [0.3581, 0.6267], [0.8769, 0.6156], [0.5656, 0.6333], [0.27, 0.2933], [0.8275, 0.6767], [0.7288, 0.2533], [0.2206, 0.6789], [0.4456, 0.6589], [0.4931, 0.6633], [0.5925, 0.65], [0.1725, 0.64], [0.4069, 0.46], [0.6812, 0.5589], [0.8269, 0.6411], [0.3094, 0.5778], [0.5619, 0.2511], [0.3862, 0.7411], [0.3787, 0.47], [0.8069, 0.6944], [0.5712, 0.7822], [0.2806, 0.7433], [0.7881, 0.7078], [0.0988, 0.4944], [0.6625, 0.2711], [0.1231, 0.6178], [0.4781, 0.7522], [0.3356, 0.5844], [0.5188, 0.45], [0.1369, 0.6389], [0.6031, 0.2578], [0.4475, 0.75], [0.4638, 0.45], [0.6456, 0.6244], [0.9056, 0.4656], [0.88, 0.4156], [0.4275, 0.2533], [0.6119, 0.6433], [0.0938, 0.5389], [0.3831, 0.64], [0.5819, 0.7456], [0.8588, 0.6433], [0.4831, 0.42], [0.7612, 0.7256], [0.3369, 0.6622], [0.9062, 0.5222], [0.7744, 0.3167], [0.4181, 0.4322], [0.6312, 0.2633], [0.91, 0.6033], [0.6862, 0.3756], [0.5019, 0.5289], [0.3137, 0.4133], [0.2281, 0.7789], [0.7925, 0.43]];
+window.HALL_V={"media/ani/00.webp":"bbde77a4","media/ani/01.webp":"37e513ea","media/ani/02.webp":"aa46bd81","media/ani/03.webp":"158d705c","media/ani/04.webp":"8441d42c","media/ani/05.webp":"fde0c302","media/ani/06.webp":"62a00bf4","media/ani/07.webp":"e8ee182f","media/ani/08.webp":"5b82ba87","media/ani/09.webp":"d161adbb","media/ani/10.webp":"8368abdf","media/ani/11.webp":"0fc4214f","media/awake/00.webp":"7136ef25","media/awake/01.webp":"58e7da2e","media/awake/02.webp":"ec2081e3","media/awake/03.webp":"4eb6b9e4","media/awake/04.webp":"5e0c6f05","media/awake/05.webp":"3cc08ff4","media/awake/06.webp":"b0303955","media/awake/07.webp":"6d6d31e5","media/awake/08.webp":"ec2277c6","media/awake/09.webp":"ac4d27ad","media/awake/10.webp":"e307eb6d","media/awake/11.webp":"4efadc81","media/calm/00.webp":"9077cca2","media/calm/01.webp":"242d712c","media/calm/02.webp":"01d7917d","media/calm/03.webp":"c3b9e4e4","media/calm/04.webp":"794451b8","media/calm/05.webp":"78934a0f","media/calm/06.webp":"7cd9a349","media/calm/07.webp":"b886226e","media/calm/08.webp":"d5733788","media/calm/09.webp":"0f6a11a6","media/calm/10.webp":"38806809","media/calm/11.webp":"c782087f","media/film/00.mp4":"5bd07a14","media/film/01.mp4":"b98db657","media/film/02.mp4":"f578ff6a","media/film/03.mp4":"f123421e","media/film/04.mp4":"13b9792f","media/film/05.mp4":"43eea8c9","media/film/06.mp4":"973fb7ab","media/film/07.mp4":"bb66435f","media/film/08.mp4":"0f9ba651","media/film/09.mp4":"222cf8aa","media/film/10.mp4":"a746fbba","media/film/11.mp4":"4830e04a","media/film/ceil.mp4":"7db6ae1e","media/film/floor.mp4":"187ec202","media/film/floor_s.mp4":"f5b5dcc9","media/film/lamp.mp4":"99330660","media/film/she.mp4":"7cb3c9d1","media/film/show.mp4":"fd75624d","media/gal/00.webp":"20011cca","media/gal/01.webp":"90c202cf","media/gal/02.webp":"d18d6893","media/gal/03.webp":"9e1be863","media/gal/04.webp":"ac98f66b","media/gal/05.webp":"052b3045","media/gal/06.webp":"6fc82742","media/gal/07.webp":"dd0bfd22","media/gal/08.webp":"dbff77cd","media/gal/09.webp":"37469412","media/gal/10.webp":"819f3d0d","media/gal/11.webp":"68290504","media/live/00.mp4":"873bff46","media/live/01.mp4":"02655938","media/live/02.mp4":"4beeee0b","media/live/03.mp4":"b015a71e","media/live/04.mp4":"aa336373","media/live/05.mp4":"cf7a45e2","media/live/06.mp4":"fe732f78","media/live/07.mp4":"5ff49265","media/live/08.mp4":"43c6fbac","media/live/09.mp4":"76501839","media/live/10.mp4":"35b1353d","media/live/11.mp4":"25de3bd1","media/live/all.mp4":"a84e16d5","media/roo/00.webp":"7019c807","media/roo/01.webp":"c07ff5fe","media/roo/02.webp":"8ff9df8e","media/roo/03.webp":"bce0b65a","media/roo/04.webp":"f0e07255","media/roo/05.webp":"7ace3cd2","media/roo/06.webp":"622acf07","media/roo/07.webp":"8e886795","media/roo/08.webp":"6104dbc5","media/roo/09.webp":"05fd75e2","media/roo/10.webp":"a1a60eae","media/roo/11.webp":"7f59bbf4","media/sound/boom.mp3":"2559c1ae","media/sound/crumble.mp3":"ba45c5fe","media/sound/fall.mp3":"05a84e24","media/sound/music.mp3":"8165352f","media/sound/note.mp3":"65c78d6c","media/sound/spark.mp3":"645a07ce","media/sound/steps.mp3":"38c888ee","media/sto/00.webp":"ad34f8ff","media/sto/01.webp":"1e43f473","media/sto/02.webp":"bd8786ab","media/sto/03.webp":"f500f0b6","media/sto/04.webp":"773c55c9","media/sto/05.webp":"1d4bd56d","media/sto/06.webp":"23ab43bd","media/sto/07.webp":"4b8bd355","media/sto/08.webp":"1acb7332","media/sto/09.webp":"f268b5ef","media/sto/10.webp":"b357e74a","media/sto/11.webp":"7ed9bdff","media/ui/ceil.webp":"a32c23b5","media/ui/col.webp":"668e2371","media/ui/dome.webp":"77adbdc8","media/ui/icon-180.png":"81764a78","media/ui/icon-192.png":"049fdfb0","media/ui/icon-32.png":"2f391a78","media/ui/icon-48.png":"aa29a31b","media/ui/icon-512.png":"dfab12bb","media/ui/lamp.webp":"0035e3a8","media/ui/light.webp":"604dc1f2","media/ui/oculus.webp":"7fbdd841","media/ui/she.webp":"e92bc8f7","media/ui/silent.mp4":"49ee5678","media/ui/sky.webp":"7d37f1f5","media/ui/vein.webp":"c35017e3","media/ui/wall.webp":"1dbb63bf","media/wide/00.webp":"9cd40597","media/wide/01.webp":"620a8557","media/wide/02.webp":"bb4a1dc7","media/wide/03.webp":"c8701eb3","media/wide/04.webp":"9ca5ffd1","media/wide/05.webp":"be31f2a5","media/wide/06.webp":"25e018dc","media/wide/07.webp":"ab1bda58","media/wide/08.webp":"c5fe3248","media/wide/09.webp":"0faaf8a4","media/wide/10.webp":"84d7aef7","media/wide/11.webp":"db7d85dc","media/world/00.webp":"a4097b1a","media/world/01.webp":"ae15ab2c","media/world/02.webp":"ac12d22a","media/world/03.webp":"fa537323","media/world/04.webp":"63f483a1","media/world/05.webp":"bd8ea84d","media/world/06.webp":"9a2c627a","media/world/07.webp":"280ac6bf","media/world/08.webp":"af3b29a9","media/world/09.webp":"711f09aa","media/world/10.webp":"ceb2739a","media/world/11.webp":"e9b5529b"};
+/* עולם המראות · hall12 · fresh.js · v1
+   A phone remembers pages and films. Two promises: every picture, film and sound is asked for by the mark of its own content, so an old film can never be
+   dressed on a new hall; and a page that is not the newest one replaces itself before anybody goes in. */
+'use strict';
+window.HallFresh = (() => {
+  const V = window.HALL_V || {}, root = document.documentElement, mine = root.dataset.v || '';
+  /* the address of a picture, a film or a sound, with its mark */
+  const at = p => { if (typeof p !== 'string') return p; const q = p.replace(/\?v=.*$/, ''); return V[q] ? q + '?v=' + V[q] : p; };
+  const done = new Set(), walk = o => { if (!o || typeof o !== 'object' || done.has(o)) return; done.add(o); for (const k of Object.keys(o)) { const x = o[k]; if (typeof x === 'string') { const y = at(x); if (y !== x) o[k] = y; } else walk(x); } };
+  walk(window.HALL); walk(window.HALL_BIZ);
+  /* is this the newest page? asked at the entrance, and again when someone comes back to a tab that was left alone for ten minutes */
+  const LONG = 6e5; let asked = 0, away = 0;
+  async function ask(back) {
+    if (!mine || !/^http/.test(location.protocol)) return; asked = Date.now();
+    try {
+      const r = await fetch('v.txt?' + asked.toString(36), { cache: 'no-store', credentials: 'omit' }), v = r.ok ? (await r.text()).trim() : '';
+      if (!/^[0-9a-f]{8}$/.test(v) || v === mine) return;
+      if (!back && root.dataset.state !== 'entry') return;                                          /* whoever is inside already is left in peace */
+      if ([...document.querySelectorAll('.letter input,.letter textarea')].some(x => x.value)) return;   /* and so is a letter that is being written */
+      const k = (sessionStorage.getItem('hall12.v') || '').split(' '); if (k[0] === v && Date.now() - k[1] < 6e4) return;       /* never round in a circle */
+      sessionStorage.setItem('hall12.v', v + ' ' + Date.now()); const u = new URL(location.href); u.searchParams.set('v', v); location.replace(u.href);
+    } catch (_) { }
+  }
+  try { const u = new URL(location.href); if (u.searchParams.has('v')) { u.searchParams.delete('v'); history.replaceState(history.state, '', u.href); } } catch (_) { }
+  ask();
+  document.addEventListener('visibilitychange', () => { if (document.hidden) away = Date.now(); else if (away && Date.now() - away > LONG) ask(true); });
+  addEventListener('pageshow', e => { if (e.persisted && Date.now() - asked > LONG) ask(true); });
+  return { at, ask, mine };
+})();
+
 /* עולם המראות · hall12 · gl.js · v2
    WebGL2 helpers: programs, textures, matrices. No dependencies. */
 'use strict';
@@ -987,7 +1018,7 @@ window.Hall = (() => {
   /* ---------- pictures, words, films ---------- */
   const imgs = new Map();
   function img(src) {
-    if (!imgs.has(src)) imgs.set(src, new Promise((res, rej) => { const i = new Image(); i.decoding = 'async'; i.onload = () => (i.decode ? i.decode().catch(() => { }) : Promise.resolve()).then(() => window.createImageBitmap ? createImageBitmap(i, { premultiplyAlpha: 'none' }).catch(() => i) : i).then(res); i.onerror = rej; i.src = src; }));
+    src = window.HallFresh.at(src); if (!imgs.has(src)) imgs.set(src, new Promise((res, rej) => { const i = new Image(); i.decoding = 'async'; i.onload = () => (i.decode ? i.decode().catch(() => { }) : Promise.resolve()).then(() => window.createImageBitmap ? createImageBitmap(i, { premultiplyAlpha: 'none' }).catch(() => i) : i).then(res); i.onerror = rej; i.src = src; }));
     return imgs.get(src);
   }
   function put(d, key, src, now) {
@@ -1061,7 +1092,7 @@ window.Hall = (() => {
   const blobs = new Map();
   function film(src) {
     if (C.capture || self.__cap) return Promise.resolve(src);
-    if (!blobs.has(src)) blobs.set(src, fetch(src, { priority: /\/film\/\d\d\./.test(src) ? 'high' : /lamp|her|show/.test(src) ? 'low' : 'auto' }).then(r => { if (!r.ok) throw 0; return r.blob(); }).then(b => URL.createObjectURL(b.type ? b : new Blob([b], { type: 'video/mp4' }))).catch(() => src));
+    src = window.HallFresh.at(src); if (!blobs.has(src)) blobs.set(src, fetch(src, { priority: /\/film\/\d\d\./.test(src) ? 'high' : /lamp|her|show/.test(src) ? 'low' : 'auto' }).then(r => { if (!r.ok) throw 0; return r.blob(); }).then(b => URL.createObjectURL(b.type ? b : new Blob([b], { type: 'video/mp4' }))).catch(() => src));
     return blobs.get(src);
   }
   /* while she looks at one door, its world and the doors beside it are already on their way */
@@ -1265,7 +1296,7 @@ window.Hall = (() => {
     });
     el.addEventListener('pointermove', e => {
       const g = S.drag; if (!g || e.pointerId !== g.id) return; g.x = e.clientX; g.y = e.clientY; g.t = performance.now();
-      if (!g.moved && Math.hypot(g.x - g.x0, g.y - g.y0) > g.far) { g.moved = true; clearTimeout(rest0); if (g.held) { g.held = false; push(0); } S.goal = null; g.sx = g.x; g.sy = g.y; if (S.dragged) S.dragged(); }
+      if (!g.moved && Math.hypot(g.x - g.x0, g.y - g.y0) > g.far) { g.moved = true; clearTimeout(rest0); { const X = Math.abs(g.x - g.x0), Y = Math.abs(g.y - g.y0); g.ax = X > Y * 1.2 ? 1 : Y > X * 1.6 ? 2 : 0; } if (g.held) { g.held = false; push(0); } S.goal = null; g.sx = g.x; g.sy = g.y; if (S.dragged) S.dragged(); }
     });
     const up = e => {
       const g = S.drag; if (!g || e.pointerId !== g.id) return; S.drag = null; clearTimeout(rest0); awake(); if (g.held) push(0);
@@ -1277,18 +1308,24 @@ window.Hall = (() => {
   }
   /* the hall follows the finger. the glass of a big screen trembles under a finger, so a slow finger is smoothed a little and a quick one hardly at all */
   function pull(dt) {
-    const g = S.drag; if (!g || !g.moved || dt <= 0) return; const lx = g.x - g.sx, ly = g.y - g.sy, e = S.reduce ? 1 : 1 - Math.exp(-dt / lerp(.042, .010, clamp(Math.hypot(lx, ly) / 24, 0, 1))), dx = lx * e, dy = ly * e; g.sx += dx; g.sy += dy;
+    const g = S.drag; if (!g || !g.moved || dt <= 0) return;
+    /* a hand that goes sideways goes sideways: the horizon stays, and she stays in the middle. it looks up only when it clearly means it */
+    if (g.ax) { const X = Math.abs(g.x - g.x0), Y = Math.abs(g.y - g.y0); if (g.ax === 1) { g.sy = g.y; if (Y > 48 + X * .35) g.ax = 0; } else { g.sx = g.x; if (X > 40 + Y * .35) g.ax = 0; } }
+    const lx = g.x - g.sx, ly = g.y - g.sy, e = S.reduce ? 1 : 1 - Math.exp(-dt / lerp(.042, .010, clamp(Math.hypot(lx, ly) / 24, 0, 1))), dx = lx * e, dy = ly * e; g.sx += dx; g.sy += dy;
     const k = S.hfov / S.cw * 1.25, over = S.pitch > HI ? S.pitch - HI : S.pitch < LO ? LO - S.pitch : 0, py = dy * S.fov / S.ch * 1.15 / (1 + over * 26), u = 1 - Math.exp(-dt / .045);
     S.yaw -= dx * k; S.pitch += py; AIR.hand(dx * k * .55); g.vx = lerp(g.vx, -dx * k / dt, u); g.vy = lerp(g.vy, py / dt, u);
   }
-  /* let go, the hall glides on as far as the hand sent it, and comes to rest with a door right before her. v, vp: radians a second */
+  /* let go, the hall glides on as far as the hand sent it, and comes to rest with a door right before her and she in the very middle. v, vp: radians a second.
+     home: nobody has touched for a while, so it comes back by itself, slowly */
   const bearing = d => Math.atan2(Math.sin(d.th) * R - her.x, Math.cos(d.th) * R + her.z);          /* where to look, from where she stands, to have this door in the middle */
   const LEVEL = .42;
-  function settle(v, vp) {
-    v = clamp(v || 0, -6, 6); vp = clamp(vp || 0, -3, 3); if (S.reduce) return; const p1 = S.pitch + vp / 3.4; if (Math.abs(p1) < .15) { vp = 0; to('pitch', S, 'pitch', 0, 900, E.out); } S.vp = vp / 60;
-    if (Math.abs(p1) > LEVEL) { S.vy = v / 60; return; }                 /* up at the mirrors, down through the glass: there is no door to stop at */
-    const free = S.yaw + v / 2.9; let best = null, off = 9; for (const d of doors) { const o = wrap(bearing(d) - free); if (Math.abs(o) < Math.abs(off)) { off = o; best = d; } }
-    const D0 = free + off - S.yaw; S.vy = 0; S.mag = { to: S.yaw + D0, v, w: v * D0 > 0 ? clamp(Math.abs(v / D0), 3.1, 8) : 4.8, t: 0 };
+  const spring = (x, v, w, dt) => { const b = v + w * x, q = Math.exp(-w * dt), y = x + b * dt; return [y * q, (b - w * y) * q]; };
+  /* three places to rest: before the doors with her in the middle, up at the mirrors, down over the world under the glass. never in between, where she would be cut in half */
+  function settle(v, vp, home) {
+    v = clamp(v || 0, -6, 6); vp = clamp(vp || 0, -3, 3); if (S.reduce) return; const p1 = home ? 0 : S.pitch + vp / 3.4, pt = p1 > .56 ? clamp(p1, .74, HI) : p1 < -.34 ? clamp(p1, LO, -.46) : 0;
+    let D0 = v / 3.4, w = 3.4; const fit = (v, d, w) => v * d > 0 ? clamp(Math.abs(v / d), 3.1, 8) : w;
+    if (!pt) { const free = S.yaw + v / 2.9; let off = 9; for (const d of doors) { const o = wrap(bearing(d) - free); if (Math.abs(o) < Math.abs(off)) off = o; } D0 = free + off - S.yaw; w = fit(v, D0, 4.8); }
+    S.vy = S.vp = 0; stop('pitch'); S.mag = { to: S.yaw + D0, pt, v, p: vp, w: home ? 1.3 : w, wp: home ? 1.3 : fit(vp, pt - S.pitch, 4.4), t: 0 };
   }
   const HI = 1.12, LO = -.66;
   /* what was touched: a door opens, the glass calls her to come */
@@ -1336,13 +1373,15 @@ window.Hall = (() => {
     S.t += dt; if (S.td === undefined) S.td = 5; if (!S.hold && !S.reduce) S.td += dt; runTweens(now); if (!S.reduce) { AIR.update(dt, { x: S.x, z: S.z }); if (S.hold) { const W = AIR.W; W.sx = W.sz = W.vx = W.vz = 0; } } S.flo = HB.on ? S.flo > .004 ? S.flo * .9 : 0 : lerp(S.flo || 0, S.mode === 'hall' && !S.reduce && !S.drag ? 1 : S.mode === 'hall' && !S.reduce ? S.flo : 0, .02); if (S.mode === 'hall') pull(dt); else S.mag = null;
     if (S.mode === 'hall' && !S.drag) {
       if (Math.abs(S.vy) > .00008 || Math.abs(S.vp) > .00008) { S.yaw += S.vy * dt * 60; S.pitch += S.vp * dt * 60; const k = Math.pow(.945, dt * 60); S.vy *= k; S.vp *= k; } else S.vy = S.vp = 0;
-      if (S.pitch > HI || S.pitch < LO) { S.vp = 0; S.pitch = lerp(S.pitch, clamp(S.pitch, LO, HI), 1 - Math.pow(.0008, dt)); if (Math.abs(S.pitch - clamp(S.pitch, LO, HI)) < 2e-4) S.pitch = clamp(S.pitch, LO, HI); }
+      if (!S.mag && (S.pitch > HI || S.pitch < LO)) { S.vp = 0; S.pitch = lerp(S.pitch, clamp(S.pitch, LO, HI), 1 - Math.pow(.0008, dt)); if (Math.abs(S.pitch - clamp(S.pitch, LO, HI)) < 2e-4) S.pitch = clamp(S.pitch, LO, HI); }
       if (S.turnKey) { S.still = 0; S.auto = 0; S.mag = null; S.vy = lerp(S.vy, S.turnKey * .024, .16); }
       /* a spring without a bounce. it takes over the speed of the hand, and stops exactly in the middle of a door */
-      const m = S.mag; if (m) { m.t += dt; const w = m.w + m.t * 2.4, x = S.yaw - m.to, b = m.v + w * x, q = Math.exp(-w * dt); S.yaw = m.to + (x + b * dt) * q; m.v = (b - w * (x + b * dt)) * q; if (Math.abs(S.yaw - m.to) < 2e-4 && Math.abs(m.v) < 4e-3) { S.yaw = m.to; S.mag = null; } }
+      const m = S.mag; if (m) { m.t += dt; const g = m.t * 2.4, a = spring(S.yaw - m.to, m.v, m.w + g, dt), b = spring(S.pitch - m.pt, m.p, m.wp + g, dt); S.yaw = m.to + a[0]; m.v = a[1]; S.pitch = m.pt + b[0]; m.p = b[1]; if (Math.abs(a[0]) < 2e-4 && Math.abs(a[1]) < 4e-3 && Math.abs(b[0]) < 2e-4 && Math.abs(b[1]) < 4e-3) { S.yaw = m.to; S.pitch = m.pt; S.mag = null; } }
       S.still += dt; if (S.goal || S.push) S.still = 0;
       const quiet = !m && !S.goal && !S.push && !S.turnKey && !S.reduce && !tw.has('yaw') && (her.v || 0) < .05 && Math.abs(S.vp) < .001, level = Math.abs(S.pitch) < LEVEL;
-      if (quiet && level && Math.abs(S.vy) < .0045) { const a = aim(), o = wrap(bearing(doors[a.i]) - S.yaw); if (S.vy || Math.abs(o) > 5e-4) settle(S.vy * 60, 0); }
+      if (quiet && level && Math.abs(S.vy) < .0045) { const a = aim(), o = wrap(bearing(doors[a.i]) - S.yaw); if (S.vy || Math.abs(o) > 5e-4 || Math.abs(S.pitch) > 5e-4) settle(S.vy * 60, 0); }
+      /* up at the mirrors or down through the glass it waits as long as someone looks around, and a little more. then it comes home, and she is in the middle again */
+      if (quiet && !level && S.still > 7 && !C.capture) { S.still = 3; S.auto = 1; settle(0, 0, true); }
       /* left alone, the hall presents its doors: it glides to the next one, and rests before it */
       if (quiet && level && S.still > 14 && !C.capture) { const d = doors[(aim().i + 1) % N]; S.still = 3; S.auto = 1; to('yaw', S, 'yaw', S.yaw + wrap(bearing(d) - S.yaw), 2600, E.inout); if (S.pitch) to('pitch', S, 'pitch', 0, 2600, E.inout); }
     }
@@ -1351,7 +1390,7 @@ window.Hall = (() => {
     if (Math.abs(S.yaw) > 40) S.yaw = wrap(S.yaw);
     place(dt);
     if (S.mode === 'hall') {
-      const a = aim(), i = a.i, level = Math.abs(S.pitch) < LEVEL, m = S.mag, go = S.drag || S.goal || S.push || S.turnKey || tw.has('yaw') || (her.v || 0) > .12 || Math.abs(S.vy) > .0012 || Math.abs(S.vp) > .003 || m && (Math.abs(S.yaw - m.to) > .012 || Math.abs(m.v) > .07);
+      const a = aim(), i = a.i, level = Math.abs(S.pitch) < LEVEL, m = S.mag, go = S.drag || S.goal || S.push || S.turnKey || tw.has('yaw') || (her.v || 0) > .12 || Math.abs(S.vy) > .0012 || Math.abs(S.vp) > .003 || m && (Math.abs(S.yaw - m.to) > .012 || Math.abs(m.v) > .07 || Math.abs(S.pitch - m.pt) > .03);
       S.calm = go ? 0 : (S.calm || 0) + dt;
       if (S.focus >= 0 && (a.off > SECT * .47 || S.focus !== i || Math.abs(S.pitch) > .5)) focusOn(-1);
       /* nobody wakes up in the hand. only when it has let go, and the hall stands still before a door, the light runs to it and the stone comes alive */
@@ -1565,7 +1604,7 @@ window.HallRooms = (() => {
     ba.onpointermove = e => { if (e.pointerId === id) set(from(e)); }; ba.onpointerup = ba.onpointercancel = e => { if (e.pointerId === id) id = null; };
     ba.onkeydown = e => { const k = { ArrowLeft: -.05, ArrowRight: .05, Home: -1, End: 1 }[e.key]; if (k) { e.preventDefault(); e.stopPropagation(); set(v + k); } };
     const wide = matchMedia('(min-aspect-ratio:4/5)'); let now = 0;
-    const lie = () => { const on = !r.items[now].after && wide.matches, src = on ? r.items[now].before.replace('/world/', '/wide/') : r.items[now].before; ba.classList.toggle('full', on); if (b.getAttribute('src') !== src) b.src = src; if (on) { const m = map([.5 - 1.58025, 0, .5 + 1.58025, 1]); b.style.cssText += `;left:${m.x}px;top:${m.y}px;width:${m.w}px;height:${m.h}px`; } else ['left', 'top', 'width', 'height'].forEach(k => b.style.removeProperty(k)); set(v); };
+    const lie = () => { const on = !r.items[now].after && wide.matches, src = on ? window.HallFresh.at(r.items[now].before.replace(/\?.*$/, '').replace('/world/', '/wide/')) : r.items[now].before; ba.classList.toggle('full', on); if (b.getAttribute('src') !== src) b.src = src; if (on) { const m = map([.5 - 1.58025, 0, .5 + 1.58025, 1]); b.style.cssText += `;left:${m.x}px;top:${m.y}px;width:${m.w}px;height:${m.h}px`; } else ['left', 'top', 'width', 'height'].forEach(k => b.style.removeProperty(k)); set(v); };
     const show = i => { const x = r.items[i]; now = i; ba.classList.toggle('live', !x.after); if (x.after) a.src = x.after; a.hidden = !x.after; a.alt = x.alt; $$('.pick button', el).forEach((q, k) => q.setAttribute('aria-pressed', k === i)); lie(); };
     $$('.pick button', el).forEach((q, i) => q.onclick = () => { show(i); sweep(); ping(i * 3 + 1); });
     const sweep = () => { cancelAnimationFrame(raf); if (H.S.reduce) return set(.5); const t0 = performance.now(), f = t => { const k = Math.min(1, (t - t0) / 1500), e = 1 - Math.pow(1 - k, 4); set(.98 - .48 * e); if (k < 1 && id === null) raf = requestAnimationFrame(f); }; raf = requestAnimationFrame(f); };
