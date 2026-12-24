@@ -1,0 +1,1782 @@
+/* the first pack: twelve animals, twelve stones, twelve worlds. swap this file and the hall is another site */
+window.HALL = (() => {
+  const D = [
+    ['אודות', 'אודות', '#E0A63A', [.352, .383, .63, .383], [.5, .46, .34, .66]],
+    ['תמונות', 'תמונות', '#1FB5AE', [.459, .43, .526, .43], [.5, .46, .42, .74]],
+    ['הסרט', 'הסרט', '#C8102E', [.319, .383, .681, .383], [.5, .47, .32, .72]],
+    ['מה אנחנו עושים', 'מה אנחנו|עושים', '#D9752B', [.344, .44, .656, .44], [.5, .46, .36, .62]],
+    ['עבודות', 'עבודות', '#9CCB5A', [.396, .396, .611, .396], [.5, .46, .40, .74]],
+    ['הצוות', 'הצוות', '#6FA8D6', [.367, .408, .648, .408], [.5, .46, .36, .70]],
+    ['לקוחות מספרים', 'לקוחות|מספרים', '#F08FA6', [.359, .379, .644, .379], [.5, .48, .38, .70]],
+    ['מחירים', 'מחירים', '#0F9D58', [.378, .448, .622, .448], [.5, .46, .36, .70]],
+    ['מבצעים', 'מבצעים', '#8B45D6', [.356, .446, .637, .446], [.5, .46, .36, .70]],
+    ['שאלות', 'שאלות', '#2F5BE0', [.333, .429, .652, .429], [.5, .46, .36, .68]],
+    ['איך מגיעים', 'איך|מגיעים', '#47C6EE', [0, 0, 0, 0], [.5, .48, .40, .74]],
+    ['צרו קשר', 'צרו קשר', '#F2DDB0', [.444, .365, .556, .365], [.5, .46, .40, .70]]
+  ];
+  const p = i => String(i).padStart(2, '0');
+  const H = {
+    title: 'עולם המראות', dir: 'rtl', fonts: { display: 'Bellefair' }, silent: 'media/ui/silent.mp4', under: 'media/live/all.mp4', lamp: 'media/film/lamp.mp4', ceil: 'media/film/ceil.mp4', floor: 'media/film/floor.mp4', her: { src: 'media/film/her.mp4', pic: 'media/ui/her.webp', asp: 432 / 964, still: 0 }, maxDpr: 2,
+    doors: D.map((d, i) => ({ name: d[0], word: d[1], color: d[2], eyes: d[3], face: d[4], calm: `media/calm/${p(i)}.webp`, awake: `media/awake/${p(i)}.webp`, ani: `media/ani/${p(i)}.webp`, room: { v: `media/world/${p(i)}.webp`, wide: `media/wide/${p(i)}.webp` } }))
+  };
+  [.46, .42, .42, .43, .46, .43, .52, .50, .41, .45, .58, .44].forEach((y, i) => { H.doors[i].room.eye = y; });
+  Object.entries({ 0: [.80, .8], 1: [.69, 1], 2: [.80, .9], 3: [.76, .8], 4: [.71, .8], 6: [.745, .8], 7: [.77, .8], 10: [.51, 1] }).forEach(([i, w]) => { H.doors[i].room.water = w; });
+  H.doors[10].lids = [.274, .451, .724, .451, .5];
+  return H;
+})();
+
+/* the words of the site. everything here is what a business replaces */
+Object.assign(window.HALL, {
+  ui: {
+    enter: 'היכנסו', sub: 'שתים־עשרה דלתות. מאחורי כל אחת, עולם.', phones: 'עם אוזניות זה עולם אחר.', menu: 'תפריט', back: 'אחורה', close: 'סגירה', sound: 'צליל', access: 'נגישות',
+    hint: 'גררו לכל כיוון. החזיקו ללכת. געו בדלת והיכנסו.', hintMouse: 'גררו לכל כיוון. החזיקו ללכת. לחצו על דלת והיכנסו.', skip: 'דילוג', where: 'לאן?',
+    a11y: { h: 'נגישות', motion: 'פחות תנועה', captions: 'כתוביות לדיבור', text: 'טקסט גדול', contrast: 'רקע כהה יותר', note: 'אפשר לטייל גם במקלדת: חצים כדי להסתובב, Enter כדי להיכנס, Esc כדי לחזור.', ai: 'הדמויות, הקולות והעולמות באתר נוצרו בבינה מלאכותית.' }
+  },
+  /* what each figure says, for captions */
+  says: ['אתם עומדים להיכנס לאודות. כאן תדעו מי אנחנו באמת.', 'אתם עומדים להיכנס לתמונות. אל תמצמצו, זה יפה מדי.', 'אתם עומדים להיכנס לסרט. תחזיקו חזק!', 'אתם עומדים לראות מה אנחנו עושים. אני לא מדבר הרבה. אני עובד.', 'אתם עומדים להיכנס לעבודות שלנו. רואים הכול.', 'אתם עומדים לפגוש את הצוות שלנו. אנחנו משפחה.', 'אתם עומדים לפגוש את הלקוחות שלנו. אני זוכרת את כולם.', 'אתם עומדים להיכנס למחירים. אל פחד, אני לא נושכת.', 'אתם עומדים לגלות את המבצעים שלנו. זה סוד. רק לכם.', 'אתם עומדים להיכנס לשאלות. יש לי תשובה לכל שאלה.', 'אתם עומדים לגלות איך מגיעים אלינו. בואו איתי!', 'אתם עומדים ליצור איתנו קשר. אני כבר בדרך.'],
+  sound: { noteBase: 1140, files: { music: 'media/sound/music.mp3', note: 'media/sound/note.mp3', steps: 'media/sound/steps.mp3', spark: 'media/sound/spark.mp3', boom: 'media/sound/boom.mp3', crumble: 'media/sound/crumble.mp3', fall: 'media/sound/fall.mp3' } },
+  slugs: ['about', 'pictures', 'film', 'what', 'works', 'team', 'clients', 'prices', 'offers', 'questions', 'way', 'contact'],
+  rooms: [
+    { kind: 'story', dim: .62, h: 'מי אנחנו באמת', lines: ['התחלנו מהחלטה אחת: לעשות את זה כמו שצריך.', 'כל פרט עובר אצלנו ביד. גם מה שאף אחד לא יראה.', 'אנחנו מסיימים רק כשאתם מחייכים.'], next: 'המשיכו', again: 'מההתחלה' },
+    { kind: 'gallery', dim: .5, h: 'אל תמצמצו', label: 'גלריית תמונות, מחליקים לצד', foot: 'החליקו לצד.', wide: [[1, 'מסגרות זהב מרחפות מעל לגונה בדמדומים'], [9, 'טלסקופ זהב במצפה כוכבים, ומאחוריו כוכב עם טבעות'], [8, 'גן אמטיסט סגול מתחת לשעון ירח'], [4, 'ביתני זכוכית על הר מתחת לזוהר הצפון'], [[0, 1, 2, 3], 'אריה, טווס, סוס ושור יוצאים מהאבן'], [10, 'אבני דריכה על ים זוהר אל מגדל לבן'], [7, 'כספת אזמרגד עם אלפי מגירות זהב'], [6, 'מרפסת שיש ורודה, שתי כורסאות ולהבה'], [0, 'ספרייה עגולה ובמרכזה עץ זהב'], [[4, 5, 6, 7], 'עיט, זאבה, פילה ודרקונית יוצאים מהאבן'], [5, 'שולחן קרח עגול על אגם קפוא'], [3, 'קתדרלת ברונזה וזהב נוזלי'], [2, 'אולם קולנוע מרחף בין עננים אדומים'], [11, 'שולחן כתיבה במרפסת שיש ומכתבים שעפים אל השמש'], [[8, 9, 10, 11], 'שועלה, ינשוף, דולפינה ויונה יוצאים מהאבן']], pics: [['media/world/01.webp', 'מסגרות זהב מרחפות מעל לגונה'], ['media/world/09.webp', 'טלסקופ זהב בחלל העמוק'], ['media/gal/01.webp', 'טווס יוצא מאבן טורקיז'], ['media/world/10.webp', 'אבני דריכה על ים זוהר'], ['media/world/04.webp', 'ביתני זכוכית מרחפים על הר'], ['media/gal/08.webp', 'שועלה יוצאת מאמטיסט'], ['media/world/08.webp', 'גן סגול מתחת לירח מלא'], ['media/world/05.webp', 'שולחן עגול ביער מושלג'], ['media/gal/10.webp', 'דולפינים יוצאים מאקוומרין'], ['media/world/03.webp', 'נפחייה של זהב נוזלי']] },
+    { kind: 'film', fix: 1, dim: .8, h: 'שקט באולם', src: 'media/film/show.mp4', screen: [.249, .3075, .751, .4775], open: 'הפעלת הסרט על מסך מלא', close: 'חזרה לאולם', foot: 'געו במסך.' },
+    { kind: 'forge', dim: .46, h: 'מה אנחנו עושים', items: [['מקשיבים', 'שעה אחת שלמה, בלי מחירון ובלי קטלוג. רק אתם.'], ['מתכננים', 'אתם רואים הכול מראש, עוד לפני שמישהו מתחיל לעבוד.'], ['יוצרים', 'הידיים הכי טובות, החומרים הכי טובים, ואף קיצור דרך.'], ['נשארים', 'גם אחרי שסיימנו, יש מי שעונה לכם.']] },
+    { kind: 'reveal', fix: 1, dim: .94, h: 'לפני ואחרי', label: 'כמה מהתמונה מגלים', before: 'לפני', after: 'אחרי', pickLabel: 'בחירת עבודה', items: [{ name: 'העבודה הראשונה', before: 'media/world/04.webp', after: '', alt: 'ביתני זכוכית וגביש מואר מעל העננים' }, { name: 'השנייה', before: 'media/calm/05.webp', after: 'media/awake/05.webp', alt: 'זאבה שיצאה מלוח לברדוריט' }, { name: 'השלישית', before: 'media/calm/09.webp', after: 'media/awake/09.webp', alt: 'ינשוף שיצא מלוח סודלייט' }] },
+    { kind: 'table', fix: 1, at: [[.17, .562], [.319, .607], [.498, .624], [.681, .607], [.831, .562]], dim: .56, h: 'יש לכם מקום ליד השולחן', label: 'הצוות', foot: 'כאן ייכנסו השמות והפנים של הצוות.', items: [['המייסדת', 'שומעת אתכם לפני שהיא מציירת קו אחד.'], ['המתכנן', 'חושב על מה שתצטרכו בעוד עשר שנים.'], ['הידיים', 'מה שמתוכנן במילימטר, יוצא במילימטר.'], ['מנהלת הפרויקט', 'יודעת איפה הכול עומד, גם בשעה מוזרה.'], ['מי שעונה לטלפון', 'בצלצול השני. תמיד בן אדם.']] },
+    { kind: 'lanterns', dim: .40, h: 'במילים שלהם', label: 'משפטים של לקוחות', items: [['כאן ייכנס משפט של לקוחה אמיתית, בדיוק כמו שהיא אמרה אותו.', 'שם הלקוחה'], ['משפט אחד מהלב שווה יותר מעשרה כוכבים.', 'שם הלקוח'], ['פה עולה גם סרטון קצר, אם יש.', 'שם המשפחה']] },
+    { kind: 'vault', dim: .44, h: 'בנו לעצמכם מחיר', coin: '₪', base: 10000, foot: 'המספרים כאן לדוגמה. העסק קובע אותם.', sets: [{ name: 'גודל', on: 1, items: [['קטן', .6], ['בינוני', 1], ['גדול', 1.8]] }, { name: 'גימור', on: 0, items: [['יפה', 1], ['מושלם', 1.35], ['נדיר', 1.9]] }, { name: 'קצב', on: 0, items: [['רגוע', 1], ['מהיר', 1.2]] }] },
+    { kind: 'clock', dim: .46, h: 'עד חצות', line: 'ההטבה של היום נעלמת כשהשעון מתאפס. מחר מחכה כאן אחרת.', act: 'שמרו לי אותה', done: 'שמורה לכם עד חצות' },
+    { kind: 'stars', dim: .56, h: 'שאלתם את השמיים', at: [[12, 62], [32, 22], [52, 54], [72, 16], [90, 58]], items: [['כמה זמן זה לוקח?', 'תאריך אחד, בכתב, לפני שמתחילים. ואנחנו עומדים בו.'], ['ומה אם אשנה את דעתי?', 'בשלב התכנון משנים כמה שרוצים, בלי לשלם על זה.'], ['אתם מגיעים עד אליי?', 'כן. הפגישה הראשונה יכולה להיות גם אצלכם.'], ['יש אחריות?', 'יש, והיא כתובה בעברית פשוטה, בלי אותיות קטנות.'], ['איך מתחילים?', 'בהודעה אחת. אנחנו חוזרים באותו היום.']] },
+    { kind: 'path', fix: 1, at: [[.596, .712], [.396, .656], [.585, .624]], dim: .60, h: 'בואו אלינו', label: 'שלבי הדרך', address: '', noAddress: 'כאן ייפתח הניווט, ישר לדלת של העסק.', open: 'פתוח עכשיו, עד %', closed: 'סגור עכשיו. אפשר לקבוע בהודעה.', hours: [[9, 19], [9, 19], [9, 19], [9, 19], [9, 19], [9, 13], null], nav: [['Waze', 'https://waze.com/ul?navigate=yes&q='], ['מפות Google', 'https://www.google.com/maps/dir/?api=1&destination=']], items: [['יוצאים', 'הכתובת נפתחת בטלפון שלכם בנגיעה אחת.'], ['חונים', 'שומרים לכם מקום, ממש ליד הכניסה.'], ['נכנסים', 'הקפה כבר מוכן.']] },
+    { kind: 'letter', dim: .56, h: 'כתבו, ואנחנו בדרך', name: 'איך קוראים לכם', phone: 'טלפון', text: 'מה תרצו לספר לנו', send: 'שלחו עם היונה', eName: 'כתבו שם, כדי שנדע אל מי לחזור.', ePhone: 'חסרות ספרות במספר הטלפון.', sent: '% תודה. היונה כבר בדרך.', foot: 'כאן יתחבר הטלפון של העסק. בינתיים שום פרט לא נשמר ולא נשלח.' }
+  ]
+});
+
+HALL.films={"0": {"from": 2.95, "to": 7.45}, "2": {"from": 2.9, "to": 6.5}, "3": {"from": 3.0, "to": 7.7}, "4": {"from": 2.7, "to": 6.61}, "5": {"from": 2.65, "to": 7.15}, "6": {"from": 2.75, "to": 7.2}, "7": {"from": 2.95, "to": 7.05}, "8": {"from": 3.0, "to": 7.3}, "9": {"from": 2.75, "to": 7.42}, "10": {"from": 3.2, "to": 6.72}, "11": {"from": 3.1, "to": 6.45}, "1": {"from": 2.95, "to": 7.72}};Object.entries(HALL.films).forEach(([i,f])=>{HALL.doors[i].film=Object.assign({src:`media/film/${String(i).padStart(2,"0")}.mp4`},f)});HALL.worlds={"9": {}, "11": {}, "5": {}, "6": {}, "7": {}, "8": {}, "10": {}, "1": {}, "2": {}, "3": {}, "4": {}, "0": {}};Object.entries(HALL.worlds).forEach(([i,f])=>{Object.assign(HALL.doors[i].room,{film:`media/live/${String(i).padStart(2,"0")}.mp4`},f)});
+HALL.crystals=[[0.3375, 0.2311], [0.6306, 0.2233], [0.7594, 0.27], [0.175, 0.3167], [0.2431, 0.3056], [0.1575, 0.3667], [0.3075, 0.2389], [0.4994, 0.44], [0.5394, 0.21], [0.4056, 0.2556], [0.2194, 0.3167], [0.5938, 0.2156], [0.1369, 0.3889], [0.3038, 0.72], [0.4494, 0.21], [0.3638, 0.2222], [0.7887, 0.2867], [0.1025, 0.4411], [0.24, 0.27], [0.3519, 0.4767], [0.43, 0.78], [0.3419, 0.7633], [0.1969, 0.6633], [0.8944, 0.5756], [0.6125, 0.4611], [0.1056, 0.5822], [0.4025, 0.2167], [0.6475, 0.7678], [0.6206, 0.74], [0.2831, 0.2489], [0.6631, 0.4889], [0.6762, 0.2344], [0.7106, 0.7478], [0.4112, 0.7789], [0.4406, 0.4444], [0.5681, 0.4478], [0.3306, 0.2711], [0.3088, 0.5178], [0.2606, 0.7011], [0.7919, 0.67], [0.6769, 0.76], [0.54, 0.66], [0.7356, 0.7033], [0.4956, 0.2478], [0.1781, 0.6822], [0.6056, 0.7767], [0.8469, 0.3733], [0.2006, 0.2933], [0.8138, 0.3033], [0.4131, 0.6511], [0.5012, 0.7867], [0.8825, 0.4567], [0.6931, 0.2433], [0.765, 0.6878], [0.5381, 0.7511], [0.4656, 0.7856], [0.3581, 0.6267], [0.8769, 0.6156], [0.5656, 0.6333], [0.27, 0.2933], [0.8275, 0.6767], [0.7288, 0.2533], [0.2206, 0.6789], [0.4456, 0.6589], [0.4931, 0.6633], [0.5925, 0.65], [0.1725, 0.64], [0.4069, 0.46], [0.6812, 0.5589], [0.8269, 0.6411], [0.3094, 0.5778], [0.5619, 0.2511], [0.3862, 0.7411], [0.3787, 0.47], [0.8069, 0.6944], [0.5712, 0.7822], [0.2806, 0.7433], [0.7881, 0.7078], [0.0988, 0.4944], [0.6625, 0.2711], [0.1231, 0.6178], [0.4781, 0.7522], [0.3356, 0.5844], [0.5188, 0.45], [0.1369, 0.6389], [0.6031, 0.2578], [0.4475, 0.75], [0.4638, 0.45], [0.6456, 0.6244], [0.9056, 0.4656], [0.88, 0.4156], [0.4275, 0.2533], [0.6119, 0.6433], [0.0938, 0.5389], [0.3831, 0.64], [0.5819, 0.7456], [0.8588, 0.6433], [0.4831, 0.42], [0.7612, 0.7256], [0.3369, 0.6622], [0.9062, 0.5222], [0.7744, 0.3167], [0.4181, 0.4322], [0.6312, 0.2633], [0.91, 0.6033], [0.6862, 0.3756], [0.5019, 0.5289], [0.3137, 0.4133], [0.2281, 0.7789], [0.7925, 0.43]];
+/* עולם המראות · hall12 · gl.js · v2
+   WebGL2 helpers: programs, textures, matrices. No dependencies. */
+'use strict';
+const GLX = (() => {
+  function prog(gl, vs, fs, name) {
+    const mk = (type, src) => {
+      const s = gl.createShader(type);
+      gl.shaderSource(s, '#version 300 es\nprecision highp float;\n' + src);
+      gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS) && !gl.isContextLost())
+        throw new Error('shader ' + name + ': ' + gl.getShaderInfoLog(s));
+      return s;
+    };
+    const p = gl.createProgram();
+    gl.attachShader(p, mk(gl.VERTEX_SHADER, vs));
+    gl.attachShader(p, mk(gl.FRAGMENT_SHADER, fs));
+    gl.bindAttribLocation(p, 0, 'aP');
+    gl.bindAttribLocation(p, 1, 'aT');
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS) && !gl.isContextLost())
+      throw new Error('link ' + name + ': ' + gl.getProgramInfoLog(p));
+    const u = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS) || 0;
+    for (let i = 0; i < n; i++) {
+      const nm = gl.getActiveUniform(p, i).name;
+      u[nm.replace('[0]', '')] = gl.getUniformLocation(p, nm);
+    }
+    return { p, u };
+  }
+
+  /* a heavy program is prepared on the side, so the page never freezes while it waits */
+  function later(gl, vs, fs, name) {
+    const x = gl.getExtension('KHR_parallel_shader_compile'), H = '#version 300 es\nprecision highp float;\n', mk = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, H + s); gl.compileShader(o); return o; };
+    const p = gl.createProgram(), v = mk(gl.VERTEX_SHADER, vs), f = mk(gl.FRAGMENT_SHADER, fs), o = { p, u: null, bad: false };
+    gl.attachShader(p, v); gl.attachShader(p, f); gl.bindAttribLocation(p, 0, 'aP'); gl.bindAttribLocation(p, 1, 'aT'); gl.linkProgram(p);
+    o.ready = () => {
+      if (o.u) return true; if (o.bad || gl.isContextLost() || (x && !gl.getProgramParameter(p, x.COMPLETION_STATUS_KHR))) return false;
+      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) { o.bad = true; throw new Error('shader ' + name + ': ' + (gl.getShaderInfoLog(f) || gl.getShaderInfoLog(v) || gl.getProgramInfoLog(p))); }
+      const u = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS) || 0; for (let i = 0; i < n; i++) { const nm = gl.getActiveUniform(p, i).name; u[nm.replace('[0]', '')] = gl.getUniformLocation(p, nm); } o.u = u; return true;
+    };
+    return o;
+  }
+
+  /* interleaved position(3) + texture(2) */
+  function mesh(gl, data, idx) {
+    const vao = gl.createVertexArray();
+    gl.bindVertexArray(vao);
+    const vb = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, vb);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 20, 0);
+    gl.enableVertexAttribArray(1);
+    gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 20, 12);
+    let n = data.length / 5, ib = null;
+    if (idx) {
+      ib = gl.createBuffer();
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib);
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(idx), gl.STATIC_DRAW);
+      n = idx.length;
+    }
+    gl.bindVertexArray(null);
+    return {
+      draw(mode) {
+        gl.bindVertexArray(vao);
+        if (ib) gl.drawElements(mode === undefined ? gl.TRIANGLES : mode, n, gl.UNSIGNED_SHORT, 0);
+        else gl.drawArrays(mode === undefined ? gl.TRIANGLES : mode, 0, n);
+      }
+    };
+  }
+
+  function tex(gl, o) {
+    o = o || {};
+    const t = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE,
+      new Uint8Array(o.px || [228, 222, 210, 255]));
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    const w = o.repeat ? gl.REPEAT : gl.CLAMP_TO_EDGE;
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, w);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, o.repeatY ? gl.REPEAT : gl.CLAMP_TO_EDGE);
+    return t;
+  }
+
+  let aniso;
+  function upload(gl, t, src, o) {
+    o = o || {};
+    gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, !!o.alpha && !o.straight);
+    gl.texImage2D(gl.TEXTURE_2D, 0, o.alpha ? gl.RGBA : gl.RGB8, o.alpha ? gl.RGBA : gl.RGB, gl.UNSIGNED_BYTE, src);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+    if (o.mip) { gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); }
+    if (!o.live) {
+      gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      if (aniso === undefined) aniso = gl.getExtension('EXT_texture_filter_anisotropic') || null;
+      if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, 4);
+    }
+  }
+
+  /* column-major 4x4 */
+  const M = {
+    persp(fy, a, n, f) {
+      const t = 1 / Math.tan(fy / 2);
+      return new Float32Array([t / a, 0, 0, 0, 0, t, 0, 0, 0, 0, (f + n) / (n - f), -1, 0, 0, 2 * f * n / (n - f), 0]);
+    },
+    mul(a, b) {
+      const o = new Float32Array(16);
+      for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++)
+        o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3];
+      return o;
+    },
+    /* yaw 0 looks at -z and grows to the right; pitch grows upwards; roll in radians */
+    view(p, yaw, pitch, roll) {
+      const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+      const f = [sy * cp, sp, -cy * cp];
+      let r = [cy, 0, sy];
+      let u = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]];
+      if (roll) {
+        const cr = Math.cos(roll), sr = Math.sin(roll);
+        const r2 = [0, 1, 2].map(i => r[i] * cr + u[i] * sr), u2 = [0, 1, 2].map(i => u[i] * cr - r[i] * sr);
+        r = r2; u = u2;
+      }
+      const d = (v) => -(v[0] * p[0] + v[1] * p[1] + v[2] * p[2]);
+      return new Float32Array([r[0], u[0], -f[0], 0, r[1], u[1], -f[1], 0, r[2], u[2], -f[2], 0, d(r), d(u), -d(f), 1]);
+    },
+    project(m, x, y, z) {
+      const w = m[3] * x + m[7] * y + m[11] * z + m[15];
+      return [(m[0] * x + m[4] * y + m[8] * z + m[12]) / w, (m[1] * x + m[5] * y + m[9] * z + m[13]) / w, w];
+    }
+  };
+  return { prog, later, mesh, tex, upload, M };
+})();
+
+/* עולם המראות · hall12 · shaders.js · v2
+   What is not in the photograph: dust, stone crumbs, a veil, and the world on the whole screen. */
+'use strict';
+const SH = {};
+SH.noise = `
+float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+  return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*vn(p);p=p*2.03+vec2(17.1,9.2);a*=.5;}return s;}
+`;
+SH.domeV = `in vec3 aP;in vec2 aT;out vec2 vS;void main(){vS=aP.xy;gl_Position=vec4(aP.xy,.99999,1.);}`;
+SH.moteV = `in vec3 aP;in vec2 aT;uniform mat4 uVP;uniform float uT,uPx,uFlip;out float vA;
+void main(){vec3 p=aP;float s=aT.x;
+  p.y=mod(p.y-uT*(.025+.05*s),5.6)+.1;
+  p.x+=sin(uT*.16+s*40.)*.35;p.z+=cos(uT*.13+s*57.)*.35;p.y*=uFlip;
+  gl_Position=uVP*vec4(p,1.);
+  vA=(.35+.65*pow(.5+.5*sin(uT*(.5+s)+s*60.),3.))*smoothstep(.35,1.1,length(p.xz));
+  gl_PointSize=clamp(uPx*(.010+.018*aT.y)/gl_Position.w,1.,26.);}`;
+SH.moteF = `in float vA;out vec4 o;uniform vec3 uC;uniform float uA;
+void main(){float d=length(gl_PointCoord-.5)*2.;float a=exp(-d*d*5.)*vA*uA;o=vec4(uC*a,0.);}`;
+SH.veilF = `in vec2 vS;out vec4 o;uniform vec3 uC;uniform float uA,uEdge;
+void main(){float v=dot(vS,vS);float a=clamp(uA+uEdge*v,0.,1.);o=vec4(uC*a,a);}`;
+/* a world on the whole screen. the film stands in the middle, upright, as it was filmed. on a wide screen the same world goes on to both sides
+   in its own wide picture; until that picture is here, the edges of the film melt into their own light. nothing is ever repeated */
+SH.wide = `
+const float WID=3.1605;                                     /* a wide picture is this many film widths across */
+/* w: where the water of this world begins, and how much it moves. t: the time. the water beside the film moves with it, and every lamp and star flickers for itself */
+vec3 sides(sampler2D W,sampler2DArray S,float has,int i,vec2 q,vec2 w,float t){
+  vec2 u=vec2(q.x/WID+.5,.5-q.y);
+  float e=max(abs(q.x)-.40,0.),x=.5+sign(q.x)*(.40-.30*(1.-exp(-e*1.5)));vec3 b=vec3(0.);                     /* the soft light of the edge */
+  if(has<.999){for(int k=0;k<5;k++){float y=float(k)-2.;b+=textureLod(S,vec3(clamp(vec2(x+y*.012,.5-q.y+y*.018),vec2(.01),vec2(.99)),float(i)),4.6).rgb;}b*=.2*mix(1.,.34,smoothstep(0.,1.5,e));}
+  if(has<.001)return b;
+  if(w.y>0.&&u.y>w.x){float z=(u.y-w.x)/(1.-w.x),f=smoothstep(0.,.10,z)*w.y;u.x+=sin(u.y*mix(520.,150.,z)+t*2.1+sin(u.x*24.+t*.7)*1.8)*.0026*(.35+z)*f;u.y+=(sin(u.x*62.+t*1.2+u.y*70.)+sin(u.x*113.-t*1.7+u.y*40.)*.6)*.0036*z*f;}
+  u=clamp(u,vec2(.001),vec2(.999));vec3 c=texture(W,u).rgb,m=textureLod(W,u,4.6).rgb;float l=max(c.r,max(c.g,c.b))-max(m.r,max(m.g,m.b)),ph=u.x*61.+u.y*43.+sin(u.x*23.+u.y*31.)*2.6;
+  c*=1.+smoothstep(.10,.42,l)*(.13*sin(t*1.9+ph)+.08*sin(t*4.3+ph*1.7));                                       /* only what is small and bright: a lamp, a star, a spark. never the sky */
+  return mix(b,c,has);
+}`;
+SH.coverF = `
+precision highp sampler2DArray;
+in vec2 vS;out vec4 o;uniform sampler2D uTex,uWide;uniform sampler2DArray uRoo;uniform float uA,uZoom,uSAsp,uTAsp,uDim,uHasWide,uI,uFit,uT;uniform vec2 uWat;uniform vec2 uPan;uniform vec3 uCol;
+${SH.wide}
+void main(){
+  float w=uSAsp/uTAsp,fit=uFit;                                          /* the screen, in film widths */
+  vec2 q=vec2(vS.x*.5*max(w,1.)/fit*(w<1.?w:1.),vS.y*.5/fit)/uZoom+uPan;
+  float f=.10,a=w>1.02?smoothstep(.5,.5-f,abs(q.x)):1.;vec3 c=texture(uTex,clamp(vec2(q.x+.5,.5-q.y),vec2(.002),vec2(.998))).rgb;
+  if(a<.999)c=mix(sides(uWide,uRoo,uHasWide,int(uI+.5),q,uWat,uT),c,a);
+  /* the words stand in the middle: there it is quiet, and to the sides the world keeps its light */
+  float dm=mix(uDim,min(1.,uDim*1.55),smoothstep(.55,1.25,abs(q.x)));o=vec4(c*dm*uA,uA);}`;
+
+/* a filmed frame of the hall, laid exactly over the hall */
+SH.plateF = `in vec2 vS;out vec4 o;uniform sampler2D uTex;uniform float uA,uDim,uZone;uniform vec2 uS;uniform vec4 uCrop;
+void main(){vec2 q=vS*.5*uS+.5;q.y=1.-q.y;vec3 c=texture(uTex,clamp((q-uCrop.xy)/uCrop.zw,vec2(.001),vec2(.999))).rgb;vec2 v=vS*.5;c*=1.-.10*dot(v,v)*(1.-uZone);
+/* of the ceiling only the lamp is film: the dome around it is the hall itself, and stands still */
+float a=uA;if(uZone>.5)a*=1.-smoothstep(.86,1.,length((q-vec2(.505,.545))/vec2(.215,.345)));o=vec4(c*uDim*a,a);}`;
+
+/* עולם המראות · hall12 · stage.js · v4
+   The palace. A round wall of twelve photographed arches, a real dome of photographed glass, a ring of light under it,
+   and a glass floor: every door that is closed above stands open below, and its world is seen through it.
+   Nothing here is drawn: stone, gold, glass, floor and lamp are photographs, the animals and the worlds are films. */
+'use strict';
+Object.assign(SH, {
+  stageV: `in vec3 aP;in vec2 aT;out vec2 vS;void main(){vS=vec2(aP.x*.5+.5,.5-aP.y*.5);gl_Position=vec4(aP.xy,0.,1.);}`,
+  stageF: `
+precision highp sampler2DArray;
+in vec2 vS;out vec4 o;
+uniform sampler2D uWall,uDome,uOcu,uVein,uSky,uA,uW,uLamp,uLady,uCol,uAll,uWide,uCau;uniform float uHasWide;uniform vec2 uWat;
+uniform vec4 uAir;                                                   /* the wind: how strong, where the lamp has swung to (right, forward), how strong in the dome */
+uniform vec4 uEy[12],uBr[12];uniform float uBl[12];
+uniform vec4 uTc;uniform vec3 uTk;                                  /* the light of the finger: where it meets the hall, how strong, its colour */                          /* the eyes of every animal, and how closed they are */uniform sampler2DArray uSto,uAni,uRoo;
+uniform vec3 uCam;            /* where the eye is: right, up, forward. the floor is 0, the middle of the hall is 0 */
+uniform vec3 uLens;           /* focal length in screen heights, the horizon, how far the head is lifted */
+uniform vec4 uGeo;            /* radius, height of the wall picture, half width of a door, top of a door */
+uniform vec4 uTop;            /* where the dome springs, how high it is, radius of the oculus, plane of the doors */
+uniform float uAsp,uYaw,uYaw0,uN0,uT,uLight,uPx,uDim;
+uniform vec3 uC2,uCa[12];uniform vec4 uLit[12];                     /* glow, path on, how far its light has run, how far the animal is out */
+uniform vec4 uQ;uniform float uTd,uAlive,uMir,uMe,uFilm,uOpen,uCrack,uHaze,uHasW,uIdle,uK,uLive;uniform vec2 uPan;uniform vec3 uWin;uniform vec4 uFace;
+uniform vec4 uHer,uL;uniform vec2 uSw;uniform vec2 uLook;uniform vec4 uStep[5];uniform vec3 uPa[12];uniform vec2 uCo[12];   /* her; the lamp; her steps; from her feet to every door */
+${SH.noise}
+${SH.wide}
+const float PA=.5625,TAU=6.2831853,SECT=.52359878;
+float gFP;                                                           /* how much one screen pixel covers, a metre away */
+int door(float n){return int(mod(uN0+n+24.,12.)+.5)%12;}
+float jag(float y){return (vn(vec2(y*7.,3.))-.5)*.085+(vn(vec2(y*23.,9.))-.5)*.036+(vn(vec2(y*71.,1.))-.5)*.012;}
+float rnd(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+/* a door is 3.5 m of film wide: from the place on the door to the place in the picture */
+vec2 film(float x,float y){return vec2(x/3.5+.5,.055+(uGeo.w-y)/3.5*PA);}
+
+vec4 wallT(float th,float y,float fp,float graze,out float n){
+  n=floor(th/SECT+.5);float u=th/SECT-n+.5;if(mod(n+uN0+24.,2.)>.5)u=1.-u;
+  return textureGrad(uWall,vec2(clamp(u,.0012,.9988),1.-y/uGeo.y),vec2(fp*.72/graze/(uGeo.x*SECT),0.),vec2(0.,fp*.72/uGeo.y));
+}
+vec3 wand(vec3 c,vec3 p){if(uTc.w<.004)return c;vec3 q=p-uTc.xyz;float d=dot(q,q),k=uTc.w*(.75*exp(-d*.42)+.60*exp(-d*3.2));return c+c*uTk*k*1.5+uTk*k*.055;}
+/* the light of the glass wanders on the stone, like the light of water on the wall beside it. two webs of light, each going its own way */
+float shim(float th,float y){float t=uT*.026;th=(th+uYaw0)/TAU;float a=textureLod(uCau,vec2(th*14.+t,y*.214-t*1.4),2.).r,b=textureLod(uCau,vec2(th*19.-t*.9+.37,y*.291-t*.8+.2),2.).r;return min(a,b)*2.4+a*b*1.6;}
+/* the crystals throw small spots of light on the walls. when the lamp swings, all of them slide. n: where on the ring, right and forward */
+vec3 spots(float th,float y,vec2 n){vec2 q=textureLod(uCau,vec2((th+uYaw0)/TAU*10.+dot(uAir.yz,vec2(n.y,-n.x))*.55+uT*.0024,y*.153+dot(uAir.yz,n)*.38),0.).gb;return vec3(q.x,(q.x+q.y)*.47,q.y*.86);}
+/* nothing that lives stands quite still: a breath, a small turn of the head. uBr: the breath, the turn, where the light lies on the polished stone */
+vec2 breath(vec2 t,int i){vec2 q=(t-vec2(.5,.47))*vec2(1.,1.7778);float b=max(0.,1.-dot(q,q)*2.6);b*=b;vec4 B=uBr[i];return t-(q*vec2(1.,.5625)*B.x+B.yz)*b;}
+/* the lids: the brow slides over the eye, and back */
+vec2 lids(vec2 t,int i){float k=uBl[i];if(k<.004)return t;vec4 e=uEy[i];if(e.x+e.z<.01)return t;for(int n=0;n<2;n++){vec2 c=vec2(n==0?e.x:e.z,e.y),q=(t-c)/(vec2(.062,.030)*e.w);float m=exp(-dot(q,q)*1.1);t.y-=m*k*.036*e.w;}return t;}
+vec3 stone(vec2 t,int i,bool me,float lod){
+  vec4 L=uLit[i];vec3 a=textureLod(uSto,vec3(t,float(i)),max(lod-1.,0.)).rgb;float k=0.;
+  if(L.w>.002){vec2 q=(t-vec2(.5,.46))*vec2(1.,1.7778);float fld=length(q)/.68+(.5-fbm(t*vec2(1.,1.7778)*8.))*.6;k=smoothstep(0.,.20,L.w*2.35-fld-.02);
+    a=mix(a,textureLod(uAni,vec3(t,float(i)),lod).rgb,k);a+=mix(uCa[i],vec3(1.,.93,.8),.45)*k*(1.-k)*4.*(.25+.9*step(.80,vn(t*vec2(380.,676.))));}
+  if(me&&uFilm>.002){vec2 q=(t-uFace.xy)*vec2(1.,1.7778);float b=exp(-dot(q,q)/(uFace.z*uFace.z));a=mix(a,textureLod(uA,clamp(t-uLook*b,vec2(.003),vec2(.997)),0.).rgb,uFilm);}
+  return a;
+}
+vec3 light(vec3 c,vec2 t,vec3 col,float g){float low=exp(-(1.-t.y)*3.4);float y=dot(c,vec3(.3,.5,.2));c=max(mix(vec3(y),c,1.15),0.);c=mix(c,c*c*(3.-2.*c),.34);return c*(1.08+.16*g)+c*col*low*.55*g+mix(col,vec3(1.,.95,.86),.7)*exp(-(1.-t.y)*46.)*.55;}
+/* the world behind. it stands in the doorway, and as she walks it only grows, until it is the whole screen. on a wide screen it goes on to both sides */
+vec3 world(vec2 at){
+  float w=uAsp/PA;vec2 q=vec2((at.x-.5)*w,uWin.x-at.y)/uWin.y+uPan*uK;
+  float a=w>1.02?smoothstep(.5,.40,abs(q.x)):1.;vec3 c=textureLod(uW,clamp(vec2(q.x+.5,.5-q.y),vec2(.002),vec2(.998)),0.).rgb*uHasW;
+  if(a<.999)c=mix(sides(uWide,uRoo,uHasWide,int(uMe+.5),q,uWat,uT),c,a);
+  vec2 o2=(q+vec2(0.,.05))*vec2(1.,1.78);float r=length(o2),an=atan(o2.y,o2.x),ry=.5+.5*sin(an*17.+sin(an*5.)*2.3);ry=mix(.5,1.,ry*ry);
+  vec3 l=mix(uC2,vec3(1.,.95,.86),.62);
+  c+=l*uHaze*(.80*exp(-r*r*5.5)+.42*ry*exp(-r*1.7));
+  return mix(c,l,uHaze*uHaze*.22*exp(-r*1.2));
+}
+/* what stands in an arch: closed, breaking, or open */
+vec3 inArch(vec3 e,vec3 d,float n,float fp){
+  float a=n*SECT,ca=cos(a),sa=sin(a);vec3 E=vec3(e.x*ca-e.z*sa,e.y,e.z*ca+e.x*sa),V=vec3(d.x*ca-d.z*sa,d.y,d.z*ca+d.x*sa);
+  int i=door(n);bool me=door(n)==int(uMe+.5);vec3 col=uCa[i];float Z=uTop.w,hw=1.75,lod=max(0.,log2(max(1.,164.*fp))-.45),g=uLit[i].x;if(V.z<.02)V.z=.02;
+  if(me&&uOpen>.003){
+    float al=uOpen*1.60,cc=cos(al),ss=sin(al);
+    for(int sd=0;sd<2;sd++){                                                  /* two halves on their hinges, they fall inwards */
+      float m=sd==0?1.:-1.,ex=E.x*m+hw,dx=V.x*m,ez=Z-E.z;                       /* hinge at x=0,z=0; the leaf points to +x when closed */
+      float den=dx*ss-V.z*cc;if(abs(den)<1e-5)continue;float tt=-(ex*ss+ez*cc)/den;if(tt<0.)continue;
+      float hx=ex+dx*tt,hz=V.z*tt-ez,u=hx*cc+hz*ss,yy=E.y+V.y*tt;if(u<0.||u>hw*1.1||yy<0.)continue;
+      float dum;float sh=1.-wallT(asin(clamp((u-hw)/uGeo.x,-1.,1.)),yy,fp,1.,dum).a;if(sh<.5||yy>uGeo.w+.05)continue;
+      vec2 q=film((u-hw)*m,yy);float fx=u/(2.*hw),jj=.5+jag(q.y)*m;if(fx>jj-.004-.01*uOpen)continue;
+      float ed=exp(-(jj-.004-fx)*60.);
+      return light(stone(q,i,true,lod),q,col,1.)*mix(1.,.40,uOpen)+mix(col,vec3(1.,.95,.84),.6)*ed*(.5+.7*uHaze);
+    }
+    return world(vS);
+  }
+  float t=(Z-E.z)/V.z;vec3 p=E+V*t;if(abs(p.x)>1.72){float k=clamp((abs(p.x)-1.72)*2.4,0.,1.);return mix(vec3(.20,.17,.14),vec3(.60,.55,.48),k)*(.55+.45*smoothstep(0.,1.5,p.y))+col*.10*g;}vec2 q=film(p.x,p.y);vec3 c=light(stone(lids(breath(q,i),i),i,me,lod),q,col,g);
+  {float w=(q.x-.5)*1.5+(q.y-.45)*.55-uBr[i].w;w=max(0.,1.-w*w*4.);c*=1.+.30*w*w*min(1.,(c.r+c.g+c.b)*.8);}
+  float dep=abs(p.x)-uGeo.z;c*=1.-.45*exp(min(dep,0.)*9.)-.30*exp(-max(uGeo.w-p.y,0.)*3.)*smoothstep(.0,1.6,abs(p.x));     /* the door stands a little inside the stone */
+  if(me&&uCrack>0.){float jx=p.x/(2.*hw)-jag(q.y),up=smoothstep(0.,.10,uCrack*1.35-(1.-q.y));
+    c*=1.-.55*exp(-abs(jx)*70.)*up*(1.-uCrack*.6);
+    c+=(uC2*.45+vec3(.75,.70,.60))*exp(-abs(jx)*mix(420.,120.,uCrack))*up*(1.2+1.4*uCrack)+(uC2*.7+.25)*exp(-abs(jx)*mix(40.,9.,uCrack))*up*uCrack*.75;}
+  return c;
+}
+/* a ray on the wall. mode 0: seen by the eye. 1: seen through the floor, where every door is open. 2: seen in the mirrors. alpha 0 where there is only sky */
+vec4 onWall(vec3 e,vec3 d,float t,int mode,float t0){
+  float A=dot(d.xz,d.xz);vec3 p=e+d*t;float fp=gFP*(t+t0)*(mode==2?1.:length(d)),graze=max(abs(dot(normalize(p.xz),d.xz/sqrt(A))),.06),th=atan(p.x,p.z),n;
+  vec4 w=wallT(th,p.y,fp,graze,n);vec3 c=w.rgb;float wy=dot(c,vec3(.3,.5,.2)),ws=smoothstep(.22,.48,(c.r-c.b)/max(c.r,.05));c=max(mix(vec3(wy),c,mix(.80,1.30,ws)),0.);c=mix(c,c*c*(3.-2.*c),.46)*mix(vec3(1.10,1.10,1.10),vec3(1.14,1.08,1.),ws);int i=door(n);vec4 L=uLit[i];bool me=i==int(uMe+.5);
+  float ax=abs(sin(th-n*SECT)*uGeo.x),dd=length(max(vec2(ax-uGeo.z,p.y-uGeo.w+.9),0.));
+  {float sm=(abs(th/SECT-n)-.5)*SECT*uGeo.x;c*=1.-.46*exp(-sm*sm*1.9)*step(p.y,uGeo.y*.83);}
+  c*=1.+uCa[i]*L.x*exp(-dd*1.5)*.55;                                          /* the colour of an awake door lies on its arch */
+  if(me)c+=c*(uC2*.7+.4)*uOpen*uHaze*exp(-dd*.9)*1.1;
+  float sh=0.;vec3 sp=vec3(0.);if(mode==0&&uQ.w>.5){sh=shim(th,p.y);sp=spots(th,p.y,p.xz/uGeo.x)*(.35+.9*sh+.45*uAir.x);c*=.985+sh*(.085+.20*exp(-p.y*.38))*(1.+.8*uAir.x);c+=c*sp*.46+sp*.030;}
+  if(mode==0)c=wand(c,p);
+  if(w.a>.996)return vec4(mode==1?c*.66:c,1.);
+  if(p.y>uGeo.w+1.)return vec4(c,w.a);
+  vec3 b;
+  if(mode==0){b=inArch(e,d,n,fp);if(!(me&&uOpen>.003)){vec3 b0=b*(.985+sh*.13*(1.+.7*uAir.x)+sp*.30);b=mix(b0,wand(b0,p),.52);}}
+  else{float a=n*SECT,ca=cos(a),sa=sin(a),ez=e.z*ca+e.x*sa,vz=max(d.z*ca+d.x*sa,.02),tt=(uTop.w-ez)/vz,x=(e.x*ca-e.z*sa)+(d.x*ca-d.z*sa)*tt,y=e.y+d.y*tt;
+    if(me&&uOpen>.35){vec2 q=vec2(x/3.5+.5,film(x,y).y);b=textureLod(uRoo,vec3(clamp(q,vec2(.002),vec2(.998)),float(i)),max(0.,log2(max(1.,123.*fp))-.4)).rgb;if(me&&uLive>.01)b=mix(b,textureLod(uW,clamp(q,vec2(.002),vec2(.998)),0.).rgb,uLive);
+      b*=mix(1.45,1.7,L.x)*(1.-.5*exp(-max(uGeo.z-abs(x),0.)*8.));b*=.9+uHaze;}
+    else{vec2 q=film(x,y);if(mode==1)q=breath(q,i);b=light(stone(clamp(q,vec2(.002),vec2(.998)),i,me,max(0.,log2(max(1.,164.*fp))-.3)),q,uCa[i],L.x);}}
+  if(mode==1){c*=.66;b*=1.5;}                                                  /* in the glass the doors glow and the stone is quiet */
+  return vec4(c+b*(1.-w.a),1.);
+}
+/* the paths of light: from her feet, wherever she stands, to all twelve doors. cov is how much of the glass they cover */
+vec3 paths(vec2 G,float pg,float mb,bool fine,out float cov){
+  vec3 c=vec3(0.);cov=0.;vec2 g=G-uHer.xy;float gl=max(length(g),1e-3);vec2 u=g/gl;float bh=dot(uHer.xy,u);vec2 w0=uHer.xy+u*(-bh+sqrt(max(bh*bh-dot(uHer.xy,uHer.xy)+uGeo.x*uGeo.x,0.)));
+  float k0=floor(atan(w0.x,w0.y)/SECT)+uN0+24.;
+  for(int j=0;j<2;j++){int i=int(mod(k0+float(j),12.)+.5)%12;vec3 q=uPa[i];float z=dot(g,q.xy);if(z<.02||z>q.z)continue;float xx=g.x*q.y-g.y*q.x,ax=abs(xx);
+    vec3 pc=uCa[i],pv=pow(pc,vec3(1.2))*1.15;vec4 lt=uLit[i];float fr=lt.z*q.z/uGeo.x;
+    float w=mix(.17,.28,smoothstep(0.,2.2,z))*mix(.60,1.,smoothstep(0.,.03,1.-dot(q.xy,vec2(sin(uYaw),cos(uYaw))))),fd=smoothstep(.02,.35,z),cv=smoothstep(w+pg,w-pg,ax)*fd;
+    float run=smoothstep(fr+.3,fr-1.6,z)*lt.y,head=exp(-pow((z-fr)*1.1,2.))*lt.y*step(lt.z,uGeo.x+.4),lv=uIdle*(.92+.16*sin(z*1.1-uT*1.3+float(i)*2.1));lv=mix(lv,1.22,run)+head*.8;
+    cov=max(cov,cv*min(lv,1.));
+    if(!fine){c+=(pv*.9+.12)*cv*lv;continue;}
+    {float fl=textureLod(uCau,vec2(z*.105-uT*.120+float(i)*.37,xx*.55+float(i)*.21),max(0.,log2(max(1.,pg*30.)))).r,wv=fract(z*.085-uT*.145+float(i)*.29)-.5;lv*=.86+.62*fl+.42*exp(-wv*wv*60.)*(1.+.5*uAir.x);}
+    float ed=exp(-pow((ax-w)/(.022+pg*1.2),2.))*fd,core=exp(-pow(xx/(w*.62),2.))*fd;cv=smoothstep(w+pg+.015,w-pg-.075,ax)*fd;
+    c+=(mix(pv,vec3(1.),.16+.12*run)*core*.62+mix(pv,vec3(1.),.30)*cv*.56)*lv*mb+mix(pc,vec3(1.),.55)*ed*lv*.30+pv*exp(-max(ax-w,0.)*3.4)*lv*.20*smoothstep(.1,1.2,z);}
+  return c;
+}
+/* the lamp, a double ring of crystal: the same photograph for the eye, for the floor and for the mirrors */
+vec4 lamp(vec3 e,vec3 d,float tmax){
+  vec3 L=vec3(uSw.x,uL.x+dot(uSw,uSw)*.10,uSw.y),v=L-e;float D=length(v);vec3 n=v/D;float dn=dot(d,n);if(dn<1e-3||uL.z<.004)return vec4(0.);float t=D/dn;if(t>tmax)return vec4(0.);
+  vec3 p=e+d*t-L,r=normalize(vec3(n.z,0.,-n.x)+vec3(1e-5,0.,0.)),u=cross(n,r);float el=clamp(abs(n.y)/.37,.28,2.7);
+  vec2 q=vec2(dot(p,r)/uL.y+.5,.48-dot(p,u)/(uL.y*.5625*el));if(q.x<.02||q.x>.98||q.y<.02||q.y>.98)return vec4(0.);
+  vec3 c=textureLod(uLamp,q,log2(max(1.,1400./uL.y*gFP*t*length(d)))).rgb;float l=max(c.r,max(c.g,c.b)),a=smoothstep(.02,.34,l)*smoothstep(.02,.16,q.y);
+  {vec2 z=floor(q*vec2(150.,84.));float h=rnd(z);c*=1.12+.70*smoothstep(.45,.8,l)*pow(.5+.5*sin(uT*(1.6+2.8*h)+h*50.),6.)*(1.+.8*uAir.x);}return vec4(c*a,a*.86)*uL.z;
+}
+/* she, small, in the mirrors */
+vec4 lady(vec3 e,vec3 d){
+  vec2 v=uHer.xy-e.xz;float D=length(v);if(D<.05||uHer.z<.01)return vec4(0.);vec2 n=v/D;float dn=dot(d.xz,n);if(dn<1e-3)return vec4(0.);float t=D/dn;vec3 p=e+d*t;float y=p.y/1.76+.043,x=dot(p.xz-uHer.xy,vec2(n.y,-n.x))/(1.76*uHer.w)+.5;
+  if(y<0.||y>1.||x<0.||x>1.)return vec4(0.);vec3 c=textureLod(uLady,vec2(x,1.-y),2.).rgb;float a=(1.-smoothstep(.06,.30,c.g-max(c.r,c.b)))*uHer.z,l=dot(c,vec3(.3,.5,.2));return vec4(vec3(.86,.89,1.)*l*1.25*a,a);
+}
+/* the dome of mirrors: every pane between the golden ribs is a flat mirror of its own, tilted like the glass it sits in.
+   it gives back the hall, the twelve animals, the paths and her, broken into hundreds of pieces, over the stars */
+vec4 mirror(vec3 p,vec3 r,float t0){
+  float A=dot(r.xz,r.xz),B=dot(p.xz,r.xz),C=dot(p.xz,p.xz)-uGeo.x*uGeo.x,t=(-B+sqrt(max(B*B-A*C,0.)))/max(A,1e-6);vec3 c;
+  if(r.y<0.&&-p.y/r.y<t){t=-p.y/r.y;vec2 G=p.xz+r.xz*t;float cov,k=length(G)/uGeo.x;c=mix(vec3(.050,.085,.180),vec3(.16,.17,.21),k*k);vec3 q=paths(G,gFP*(t+t0),1.,false,cov);c=c*(1.-cov*.6)+q*1.15;vec2 h=G-uHer.xy;c+=vec3(1.,.95,.86)*exp(-dot(h,h)*1.6)*.7;
+    vec4 w=lady(p,r);c=c*(1.-w.a)+w.rgb;}
+  else{vec3 q=p+r*t;if(q.y>=uGeo.y*.955)return vec4(0.);c=onWall(p,r,t,2,t0).rgb;}
+  vec4 l=lamp(p,r,t);return vec4(c*(1.-l.a)+l.rgb,1.);
+}
+vec3 dome(vec3 e,vec3 d,float t0){
+  float R=uGeo.x,k=R/uTop.y;vec3 a=vec3(e.x,(e.y-uTop.x)*k,e.z),b=vec3(d.x,d.y*k,d.z);
+  float A=dot(b,b),B=dot(a,b),C=dot(a,a)-R*R,t=(-B+sqrt(max(B*B-A*C,0.)))/A;vec3 p=a+b*t;
+  float r=length(p.xz),yo=uTop.x+uTop.y*sqrt(1.-uTop.z*uTop.z/(R*R)),ld=length(d),fp=gFP*(t+t0)*ld;
+  float ph=asin(clamp(p.y/R,0.,1.)),pm=acos(uTop.z*1.02/R),th=atan(p.x,p.z),n=floor(th/SECT+.5),u=th/SECT-n+.5,v=ph/pm;
+  vec3 c=textureGrad(uDome,vec2(u,1.-v),vec2(fp*.7/max(r*SECT,.3),0.),vec2(0.,fp*.9/(R*pm))).rgb;
+  float gold=smoothstep(.00,.10,c.r-c.b+.04),up=1.05+.22*vn(vec2(th*40.,ph*70.)+uTd*.35)*smoothstep(.42,.8,max(c.r,c.b));c*=up;
+  /* every pane is a small round mirror hung in the glass, and each is turned to one of the animals, or to her: from wherever you stand
+     the faces look back at you. they wake and fade slowly, so there are always stars between them */
+  if(v<1.02&&gold<.99&&uMir>.01&&t0==0.){
+    vec2 id=vec2(clamp(floor((u-.08)/.21),0.,3.),clamp(floor(v*6.),0.,5.));float dn=float(door(n)),s1=rnd(id+vec2(dn*7.,3.)),s2=rnd(id*3.1+vec2(1.,dn*5.)),s3=rnd(id*1.7+vec2(dn*2.3,9.));
+    float on=smoothstep(-.35,.25,sin(uTd*.16+s1*TAU)+.30);
+    if(on>.01){float tc=(n-.5+.08+.21*(id.x+.5))*SECT,pc=(id.y+.5)/6.*pm;vec3 Cs=vec3(cos(pc)*sin(tc),sin(pc),cos(pc)*cos(tc))*R,Cr=vec3(Cs.x,uTop.x+Cs.y/k,Cs.z),pr=vec3(p.x,uTop.x+p.y/k,p.z);
+      float td=(n+6.+floor(s2*5.)-2.)*SECT;vec3 tg=s3<.16?vec3(uHer.x,.9,uHer.y):vec3(sin(td)*R,2.75,cos(td)*R);
+      vec3 to=normalize(tg-Cr),ey=normalize(e-Cr);ey.y=-abs(ey.y);vec3 N=normalize(to+ey);vec3 off=pr-Cr;off-=N*dot(off,N);
+      N=normalize(N+off*mix(.070,.105,s2)+vec3(sin(uTd*.62+s1*TAU*2.),.4*sin(uTd*.5+s3*TAU),cos(uTd*.53+s2*TAU*2.))*(.012+.022*uAir.w));vec3 dr=d/ld;if(t0>0.)dr=normalize(pr-e);vec4 mm=mirror(pr+N*.02,reflect(dr,N),(t+t0)*ld);
+      vec2 cu=fract(vec2((u-.08)/.21,v*6.));float rim=smoothstep(.0,.10,min(min(cu.x,1.-cu.x),min(cu.y,1.-cu.y)));
+      vec3 m=mm.rgb*vec3(.86,.93,1.06)*mix(.55,1.,rim);c=mix(c,mix(c*(1.-.80*mm.a)+m*.94,c,gold),on*uMir);c+=vec3(.55,.70,1.)*(1.-rim)*.10*on*(1.-gold);}}
+  if(d.y>0.){float t2=(yo-e.y)/d.y;vec2 q=(e+d*t2).xz;float rr=length(q)/uTop.z;if(rr<1.16){vec2 w=q/uTop.z*.448;float f2=gFP*(t2+t0)*ld/uTop.z*.448;
+    vec3 k3=textureGrad(uOcu,w+.5,vec2(f2*.7,0.),vec2(0.,f2*1.2)).rgb;k3=k3*.90+vec3(1.,.93,.80)*.10*smoothstep(.62,.3,rr);c=mix(c,k3,smoothstep(1.005,.992,rr));}
+    c+=vec3(1.,.90,.70)*.16*exp(-max(rr-.9,0.)*2.2);}
+  return c;
+}
+/* twelve columns, round: each is the photographed column, and it turns the same side to every eye */
+vec4 column(vec3 e,vec3 d,inout float tw,float t0){
+  if(e.y+d.y*tw>uGeo.y*1.35)return vec4(0.);
+  float dl=length(d.xz);vec2 f=d.xz/dl;float best=tw,X=0.;vec2 Cb=vec2(0.);
+  float bb=dot(e.xz,f),rc=uGeo.x-.5;vec2 hc=e.xz+f*(-bb+sqrt(max(bb*bb-dot(e.xz,e.xz)+rc*rc,0.)));float k0=floor(atan(hc.x,hc.y)/SECT)+23.;
+  for(int j=0;j<3;j++){vec2 C=uCo[int(mod(k0+float(j),12.)+.5)%12],v=C-e.xz;float al=dot(v,f),x=v.x*f.y-v.y*f.x,t=al/dl,y=e.y+d.y*t,ay=1.-y/uGeo.y,ww=ay>.945?.68:ay>.905?.62:ay>.292?.46:ay>.183?.92:.80;
+    if(al>.3&&abs(x)<ww&&t<best&&y>0.&&ay>.022){best=t;X=x;Cb=C;}}
+  if(best>=tw)return vec4(0.);
+  float y=e.y+d.y*best,fp=gFP*(best+t0)*length(d);vec2 q=vec2(.5-X/(.92*112./97.)*.5,1.-y/uGeo.y);vec4 c=textureGrad(uCol,q,vec2(fp*.72/2.1,0.),vec2(0.,fp*.72/uGeo.y));
+  float wy=dot(c.rgb,vec3(.3,.5,.2)),ws=smoothstep(.22,.48,(c.r-c.b)/max(c.r,.05));c.rgb=max(mix(vec3(wy),c.rgb,mix(.80,1.30,ws)),0.);c.rgb=mix(c.rgb,c.rgb*c.rgb*(3.-2.*c.rgb),.46)*mix(vec3(1.10),vec3(1.14,1.08,1.),ws);
+  float nx=clamp(X/.46,-1.,1.),nz=sqrt(1.-nx*nx);vec2 N=-f*nz-vec2(f.y,-f.x)*nx,In=-normalize(Cb);{float rd=smoothstep(.185,.200,1.-y/uGeo.y)*smoothstep(.945,.935,1.-y/uGeo.y);c.rgb*=mix(1.,.50+.66*clamp(dot(N,In)*.6+.5,0.,1.)-.18*nx*nx,.9*rd);}
+  /* the two doors beside it lay their colours on it */
+  float a=atan(Cb.x,Cb.y)/SECT;vec2 rt=vec2(-In.y,In.x);float sd=dot(N,rt);int i0=door(floor(a)),i1=door(floor(a)+1.);c.rgb+=c.rgb*(uCa[i0]*uLit[i0].x*max(-sd,0.)+uCa[i1]*uLit[i1].x*max(sd,0.))*.8*exp(-max(y-3.,0.)*.5);
+  if(t0<=0.&&uQ.w>.5){float at=atan(Cb.x,Cb.y)+X*.085;c.rgb*=.985+shim(at,y)*(.085+.20*exp(-y*.38))*(1.+.8*uAir.x);vec3 sp=spots(at,y,Cb/uGeo.x)*(.70+.45*uAir.x);c.rgb+=c.rgb*sp*.46;c.rgb=wand(c.rgb,e+d*best);}
+  c.rgb*=c.a;tw=best;return c;
+}
+/* a ray of the eye, or of the floor: the wall, the dome over it, the lamp before them */
+vec3 look(vec3 e,vec3 d,bool below,float t0){
+  float A=dot(d.xz,d.xz),B=dot(e.xz,d.xz),C=dot(e.xz,e.xz)-uGeo.x*uGeo.x,t=(-B+sqrt(max(B*B-A*C,0.)))/max(A,1e-6);vec3 c;
+  if(e.y+d.y*t>=uGeo.y)c=dome(e,d,t0);else{vec4 w=onWall(e,d,t,below?1:0,t0);c=w.rgb;if(w.a<.996)c+=dome(e,d,t0)*(1.-w.a);}
+  float tc=t;vec4 k=vec4(0.);if(uQ.z>.5)k=column(e,d,tc,t0);if(k.a>.004)c=c*(1.-k.a)+k.rgb;else tc=t;
+  vec4 l=lamp(e,d,tc);return c*(1.-l.a)+l.rgb;
+}
+/* what is under the glass: twelve worlds, each under its own door, standing in a sea of night clouds far below */
+vec3 worldAt(int i,vec2 q,float lod){
+  vec3 a=textureLod(uRoo,vec3(q,float(i)),lod).rgb;
+  if(uAlive>.004){vec2 c=vec2(float(i%4),float(i/4));q=clamp(q,vec2(.008,.005),vec2(.992,.995));a=mix(a,textureLod(uAll,(c+q)/vec2(4.,3.),max(lod-.4,0.)).rgb,uAlive);}
+  if(i==int(uMe+.5)&&uLive>.01)a=mix(a,textureLod(uW,q,0.).rgb,uLive);
+  return a;
+}
+vec3 under(vec3 g,vec3 d,float t0){
+  float A=dot(d.xz,d.xz),B=dot(g.xz,d.xz),R=uGeo.x+1.6,C=dot(g.xz,g.xz)-R*R,t=(-B+sqrt(max(B*B-A*C,0.)))/max(A,1e-6),ld=length(d),deep=11.5,tp=deep/max(-d.y,1e-4);
+  vec3 p=g+d*min(t,tp);float y=-p.y,HB=R*SECT/PA,fp=gFP*(min(t,tp)+t0)*ld;
+  /* the clouds */
+  vec3 q=g+d*tp;vec2 cu=q.xz/19.+vec2(uT*.0125,uT*.0070);float cl=log2(max(1.,97.*gFP*(tp+t0)*ld/19.*14.));vec3 sky=textureLod(uSky,cu,min(cl,5.)).rgb;sky=mix(sky,textureLod(uSky,cu*.53+vec2(.37-uT*.0066,.61),min(cl,5.)).rgb,.35);
+  sky=pow(sky,vec3(.86))*vec3(1.05,1.12,1.30);
+  float w=t<tp+4.?smoothstep(deep+.2,deep-4.6,y):0.;if(w<.004)return sky;
+  float th=atan(p.x,p.z)/SECT,n=floor(th+.5),u=th-n+.5,ty=y/HB+.012,lod=max(0.,log2(max(1.,432./(R*SECT)*fp))-.5);
+  int i=door(n);vec3 a=worldAt(i,vec2(u,ty),lod);
+  /* one world melts into the next */
+  float e=min(u,1.-u),k=smoothstep(.13,0.,e)*.5;if(k>.002){int o=door(n+(u<.5?-1.:1.));a=mix(a,worldAt(o,vec2(u<.5?.002+.996*(1.-e):.002+.996*e,ty),lod),k);}
+  a=a*1.16+uCa[i]*uLit[i].x*.05;
+  return mix(sky,a,w);
+}
+/* the floor is clear glass. the hall only gleams on it, and far below it the worlds go on */
+vec3 glass(vec3 e,vec3 d,float tg){
+  vec3 g=e+d*tg;vec2 G=g.xz;float R=uGeo.x,len=length(d),s=-d.y/len,pg=gFP*tg*len,r=length(G);
+  vec3 c=under(vec3(G.x,0.,G.y),d,tg),rf=vec3(.2);if(uQ.x>.5)rf=look(vec3(G.x,0.,G.y),vec3(d.x,-d.y,d.z),true,tg);
+  float fr=.12+.62*pow(1.-s,4.6);c=c*vec3(.93,.98,1.)*(1.-fr*.82)+rf*fr;
+  vec2 vt=G/3.1;float ve=textureGrad(uVein,vt,vec2(pg/3.1,0.),vec2(0.,pg/max(s,.05)/3.1)).r;c+=vec3(.75,.86,1.)*max(ve-.10,0.)*.16;
+  float a0=floor(atan(G.x,G.y)/SECT+.5);
+  float na=a0,cov=0.;vec3 pl=vec3(0.);if(uQ.y>.5)pl=paths(G,pg,.72+1.9*max(ve-.06,0.),true,cov);vec2 hb=G-uHer.xy;r=length(hb);c=c*(1.-cov*.50)+pl*(1.-.62*exp(-r*r*1.0));
+  c+=vec3(1.,.96,.90)*(exp(-r*r*2.6)*.55+exp(-r*r*.45)*.10);
+  /* a line of light under every door */
+  {float b=na*SECT,xx=dot(G,vec2(cos(b),-sin(b))),z=dot(G,vec2(sin(b),cos(b))),ins=smoothstep(uGeo.z+.10,uGeo.z-.10,abs(xx));int i=door(na);
+   c+=mix(uCa[i],vec3(1.,.95,.86),.72)*ins*(exp(-abs(R-.06-z)*8.)*1.35+exp(-max(R-z,0.)*1.5)*.20)*(.85+.5*uLit[i].x);
+   if(door(na)==int(uMe+.5))c+=(uC2*.42+vec3(.56,.50,.42))*min(1.,uOpen*1.6)*exp(-abs(R-z)*.36)*exp(-xx*xx*.16)*(.34+.62*uHaze)*.42;}
+  {float b=(floor(atan(G.x,G.y)/SECT)+.5)*SECT;vec2 q=G-vec2(sin(b),cos(b))*(R-.50);c*=1.-.32*exp(-dot(q,q)*2.2);}
+  if(uTc.w>.004){vec3 q=vec3(G.x,0.,G.y)-uTc.xyz;float dd=dot(q,q);c+=uTk*uTc.w*(exp(-dd*1.1)*.20+exp(-dd*9.)*.35)+c*uTk*uTc.w*exp(-dd*.5)*.6;}
+  vec2 hd=(G-uHer.xy)*vec2(1.,1.7);c*=1.-.28*uHer.z*exp(-dot(hd,hd)*8.);
+  for(int i=0;i<5;i++){vec4 q4=uStep[i];if(q4.z<0.)continue;float dd=length(G-q4.xy),ag=q4.z;c+=(uC2*.85+.15)*(exp(-pow((dd-ag*1.5)*4.6,2.))*exp(-ag*1.6)*.42+exp(-dd*dd*14.)*exp(-ag*2.8)*.35);}
+  return c;
+}
+
+void main(){
+  vec2 s=vec2((vS.x-.5)*uAsp/uLens.x,(uLens.y-vS.y)/uLens.x);gFP=1./uPx;
+  float cy=cos(uYaw),sy=sin(uYaw),cp=cos(uLens.z),sp=sin(uLens.z),fw=cp-s.y*sp;vec3 d=vec3(s.x*cy+sy*fw,s.y*cp+sp,cy*fw-s.x*sy),e=uCam;vec3 c;
+  float A=max(dot(d.xz,d.xz),1e-6),B=dot(e.xz,d.xz),C=dot(e.xz,e.xz)-uGeo.x*uGeo.x,tw=(-B+sqrt(max(B*B-A*C,0.)))/A,tg=d.y<-1e-4?-e.y/d.y:1e6;
+  float ed=clamp((e.y+d.y*tw)/(gFP*tw*length(d))+.5,0.,1.);
+  if(ed>0.)c=look(e,d,false,0.);if(ed<1.){float t3=min(tg,tw);vec3 g=glass(e,vec3(d.x,min(d.y,-e.y/t3),d.z),t3);vec4 l=lamp(e,d,t3);g=g*(1.-l.a)+l.rgb;c=ed>0.?mix(g,c,ed):g;tw=t3;}
+  /* the shaft of light from the eye of the dome */
+  float tm=clamp(-B/A,0.,tw);vec3 m=e+d*tm;float dm=length(m.xz);c+=vec3(1.,.95,.86)*(.085*exp(-dm*dm*.22)+.05*exp(-dm*dm*1.6))*(1.+.22*sin(uT*.31)+.10*sin(uT*.83+1.))*smoothstep(0.,7.,m.y+1.5)*smoothstep(20.,11.,m.y)*(1.-uK);
+  c*=mix(.34,1.,uLight);
+  vec2 vq=(vS-.5)*vec2(min(uAsp,1.),1.);c*=1.-.40*dot(vq,vq)*(1.-uK);c*=1.-.40*smoothstep(.88,1.,vS.y)*(1.-uK);
+  c+=(rnd(vS*913.)-.5)*.007*(1.-uK);
+  /* light that is too strong rolls off softly, it never burns the picture */
+  {vec3 h=max(c-.74,0.);c=min(c,.74)+.26*(1.-exp(-h/.34));}
+  o=vec4(c*uDim,1.);}`,
+  /* her: filmed on green, walking. the light of the path climbs her gown */
+  herV: `in vec3 aP;in vec2 aT;uniform mat4 uVP;uniform vec4 uB;uniform float uFl,uYaw;out vec2 vT;out float vH;void main(){vT=aT;vH=1.-aT.y;
+  gl_Position=uVP*vec4(uB.x+cos(uYaw)*aP.x*uB.z,(uFl<0.?-1.:1.)*(vH-.043)*uB.w,uB.y+sin(uYaw)*aP.x*uB.z,1.);}`,
+  herF: `in vec2 vT;in float vH;out vec4 o;uniform sampler2D uTex;uniform vec3 uC;uniform vec2 uWi;uniform float uA,uK,uFl,uBack,uLight,uT,uDim;
+float h2(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+void main(){vec2 t=vT;if(uFl<0.)t.x+=sin(vH*60.+uT)*.004*vH;
+  {float w=smoothstep(.46,.0,vH),g=.30+1.5*uWi.x,x=t.x-.5;w*=w;t.x+=w*(sin(uT*1.55+vH*10.)*.013+sin(uT*2.6-vH*17.+x*9.)*.010)*g-w*uWi.y*.060;t.x+=(sin(uT*.55)*.0045+sin(uT*.31+1.)*.003)*smoothstep(.0,.8,vH);t.y+=sin(uT*1.25)*.0011*smoothstep(.55,.85,vH);}vec3 c=texture(uTex,t).rgb;
+  float g=c.g-max(c.r,c.b),a=1.-smoothstep(.06,.30,g);c.g=min(c.g,max(c.r,c.b)*1.02);
+  float l=dot(c,vec3(.3,.5,.2)),mx=max(c.r,max(c.g,c.b)),sat=(mx-min(c.r,min(c.g,c.b)))/max(mx,.03),gown=smoothstep(.34,.14,sat)*smoothstep(.70,.62,vH);
+  float up=exp(-vH*1.9);l=pow(l,1.02)*1.22+.34*smoothstep(.55,.90,l);
+  vec3 lit=l*mix(vec3(.80,.84,.95),uC*1.42+.12,uK*(.26+.56*up))*(.62+.75*up*uK);
+  lit+=mix(uC,vec3(1.),.35)*smoothstep(.62,.95,l)*(.30+.45*uK);
+  {vec2 z=floor(vT*vec2(74.,164.));float h=h2(z),b=pow(.5+.5*sin(uT*(1.4+2.6*h)+h*70.+uWi.x*3.),26.);lit+=mix(uC,vec3(1.),.6)*b*step(.45,h)*smoothstep(.20,.55,l)*(.9+.9*uWi.x);}
+  c=mix(c*mix(vec3(.62,.60,.60),uC*.7+.38,uK*.45),lit,gown);
+  c*=mix(.34,1.,uLight);
+  /* the light of the open world: she becomes a shape with a burning rim */
+  float rim=smoothstep(0.,.5,a)*(1.-smoothstep(.55,1.,a));c=mix(c,c*.16+uC*.10,uBack);c+=(uC*.6+.4)*rim*uBack*1.4;
+  if(uFl<0.)a*=.26*exp(-vH*2.2);
+  c=mix(c,uC*.5+vec3(.52,.48,.40),smoothstep(1.,.2,uA)*uBack*.55);
+  a*=mix(uA,smoothstep(0.,.85,uA),uBack);o=vec4(c*a*uDim,a);}`
+});
+
+/* עולם המראות · hall12 · sound.js · v1
+   Every sound comes from the place where it happens. The doors are tuned: looking round the hall plays it. */
+'use strict';
+window.HallSound = (() => {
+  const C = window.HALL.sound || {}, TAU = Math.PI * 2;
+  let ac, master, hall, musicG, sfx, voiceG, duckT = 1, on = true, music, started = false; const buf = {}, last = {};
+  const NOTES = C.notes || [329.6, 392, 440, 493.9, 587.3, 659.3, 784, 880, 987.8, 1174.7, 1318.5, 1568], BASE = C.noteBase || 1140;
+  const AC = window.AudioContext || window.webkitAudioContext;
+  function init() {                                       /* inside the first touch */
+    if (ac || !AC) { if (ac && ac.state !== 'running') ac.resume(); return; }
+    ac = new AC({ latencyHint: 'interactive' }); if (ac.state !== 'running') ac.resume();
+    const comp = ac.createDynamicsCompressor(); comp.threshold.value = -9; comp.ratio.value = 5; comp.attack.value = .004; comp.release.value = .22; comp.connect(ac.destination);
+    master = ac.createGain(); master.gain.value = on ? 1 : 0; master.connect(comp);
+    sfx = ac.createGain(); sfx.connect(master); voiceG = ac.createGain(); voiceG.connect(master);
+    musicG = ac.createGain(); musicG.gain.value = 0; musicG.connect(master);
+    /* the hall answers: two long echoes that cross from ear to ear */
+    hall = ac.createGain(); hall.gain.value = .34; const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2600;
+    const a = ac.createDelay(1), b = ac.createDelay(1), fa = ac.createGain(), fb = ac.createGain(), m = ac.createChannelMerger(2); a.delayTime.value = .137; b.delayTime.value = .211; fa.gain.value = fb.gain.value = .46;
+    hall.connect(lp); lp.connect(a); a.connect(fa); fa.connect(b); b.connect(fb); fb.connect(a); a.connect(m, 0, 0); b.connect(m, 0, 1); m.connect(master);
+    for (const k in C.files || {}) if (k !== 'music') load(k);
+    if (C.files && C.files.music) {
+      music = new Audio(); music.src = C.files.music; music.loop = true; music.preload = 'auto'; music.playsInline = true;
+      try { ac.createMediaElementSource(music).connect(musicG); } catch (e) { music = null; }
+    }
+    document.addEventListener('visibilitychange', () => { if (!ac) return; if (document.hidden) { ac.suspend(); } else ac.resume(); });
+  }
+  const load = k => fetch(C.files[k]).then(r => r.arrayBuffer()).then(b => new Promise((ok, no) => ac.decodeAudioData(b, ok, no))).then(b => { buf[k] = b; }).catch(() => { });
+  function begin() {                                      /* the music rises out of the dark */
+    if (!music || started) return; started = true; const p = music.play(); if (p) p.catch(() => { started = false; });
+    level(.62, 5);
+  }
+  function level(v, s) { if (!ac) return; duckT = v; const g = musicG.gain, t = ac.currentTime; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(v, t + (s || .5)); }
+  /* a point in the hall: angle from the north door, distance in metres */
+  function place(th, r, y) {
+    const p = ac.createPanner(); p.panningModel = 'HRTF'; p.distanceModel = 'inverse'; p.refDistance = 4; p.rolloffFactor = .55; move(p, th, r, y); return p;
+  }
+  function move(p, th, r, y) { const x = Math.sin(th) * r, z = -Math.cos(th) * r; if (p.positionX) { p.positionX.value = x; p.positionY.value = y || 0; p.positionZ.value = z; } else p.setPosition(x, y || 0, z); }
+  function play(k, o) {
+    if (!ac || !on || !buf[k]) return null; o = o || {};
+    const now = ac.currentTime, gap = o.gap || .03; if (last[k] && now - last[k] < gap) return null; last[k] = now;
+    const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = buf[k]; s.playbackRate.value = o.rate || 1; g.gain.value = o.vol === undefined ? 1 : o.vol; s.connect(g);
+    let out = g; if (o.th !== undefined) { const p = place(o.th, o.r || 6, o.y || 0); g.connect(p); out = p; }
+    out.connect(sfx); if (o.echo) { const e = ac.createGain(); e.gain.value = o.echo; g.connect(e); e.connect(hall); }
+    if (o.off !== undefined) s.start(now + (o.wait || 0), o.off, o.dur || 1); else s.start(now + (o.wait || 0)); return s;
+  }
+  const note = (i, th, vol, wait) => { last.note = 0; return play('note', { rate: NOTES[i % NOTES.length] / BASE, vol: vol || .2, th, r: 6.5, y: 1, echo: .8, wait }); };
+  let stepN = 0;
+  function step(side) { stepN = (stepN + 1 + Math.floor(Math.random() * 2)) % 6; play('steps', { off: stepN * .5, dur: .46, vol: .5, th: side > 0 ? 1.2 : -1.2, r: 1, y: -1.6, echo: 1.1, rate: .94 + Math.random() * .1 }); }
+  /* the voice of a figure stays on its own door while she turns her head */
+  function voice(video, th) {
+    if (!ac) return null;
+    if (!video._src) { try { video._src = ac.createMediaElementSource(video); video._g = ac.createGain(); video._p = place(th, 6, .6); video._src.connect(video._g); video._g.connect(video._p); video._p.connect(voiceG); const e = ac.createGain(); e.gain.value = .22; video._g.connect(e); e.connect(hall); video._g.gain.value = 1.35; } catch (e) { return null; } }
+    move(video._p, th, 6, .6); return video._g;
+  }
+  function look(yaw, pitch, x, z) {
+    if (!ac) return; const l = ac.listener, fx = Math.sin(yaw), fz = -Math.cos(yaw);
+    if (l.forwardX) { l.forwardX.value = fx; l.forwardY.value = 0; l.forwardZ.value = fz; l.upX.value = 0; l.upY.value = 1; l.upZ.value = 0; l.positionX.value = x || 0; l.positionY.value = 0; l.positionZ.value = z || 0; }
+    else { l.setOrientation(fx, 0, fz, 0, 1, 0); l.setPosition(x || 0, 0, z || 0); }
+  }
+  function mute(m) { on = !m; if (!ac) return; const g = master.gain, t = ac.currentTime; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(on ? 1 : 0, t + .25); }
+  return { init, begin, level, play, note, step, voice, look, mute, get on() { return on; }, get ready() { return !!ac; }, get ctx() { return ac; }, buf };
+})();
+
+/* עולם המראות · hall12 · air.js · v1
+   One wind for the whole hall. Every few seconds a breath of air goes round it, and everything answers it together: the snow that comes in
+   through the eye of the dome, the gold dust, the lamp and its crystals, the light on the marble, her gown. The hand is a wind too. */
+'use strict';
+window.HallAir = (() => {
+  const TAU = Math.PI * 2, clamp = (v, a, b) => v < a ? a : v > b ? b : v, lerp = (a, b, t) => a + (b - a) * t, soft = t => t * t * (3 - 2 * t);
+  let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+  /* ---------- the wind ---------- */
+  const W = { t: 0, g: 0, om: .02, th: 0, next: 3.2, t0: -99, len: 5, pow: 1, dir: 1, hand: 0, hx: 0, hz: 0, sx: 0, sz: 0, vx: 0, vz: 0, nx: 0, ny: 0, nz: 0, gusts: 0 };
+  const STEP = .125, LONG = 280, buf = new Float32Array(LONG), H = new Float32Array(64); let head = 0, tb = 0;
+  /* how far the air had turned at a moment in the past */
+  function was(t) {
+    const x = (t - tb) / STEP + head; if (x >= head) return lerp(buf[head % LONG], W.th, clamp((t - tb) / Math.max(1e-3, W.t - tb), 0, 1));
+    if (x <= Math.max(0, head - LONG + 2)) return buf[Math.max(0, head - LONG + 2) % LONG]; const i = Math.floor(x); return lerp(buf[i % LONG], buf[(i + 1) % LONG], x - i);
+  }
+  function blow(p, dir) { W.t0 = W.t; W.len = 4.8 + 1.8 * rnd(); W.pow = p || .8 + .35 * rnd(); W.dir = dir || (rnd() < .7 ? W.dir : -W.dir); W.next = W.t + W.len + 2 + 3.4 * rnd(); W.gusts++; if (W.on) W.on(W.pow); }
+  function update(dt, o) {
+    W.t += dt; if (W.t >= W.next) blow();
+    const u = (W.t - W.t0) / W.len, e = u < 0 || u > 1 ? 0 : soft(clamp(u / .24, 0, 1)) * (1 - soft(clamp((u - .24) / .76, 0, 1)));
+    const want = e * W.pow * (1 + .15 * Math.sin(W.t * 2.7) + .08 * Math.sin(W.t * 4.9 + 1)); W.g += (want - W.g) * (1 - Math.exp(-dt * 5));
+    W.hand *= Math.exp(-dt * 1.5); const om = .022 + W.dir * W.g * .21 + W.hand; W.om += (om - W.om) * (1 - Math.exp(-dt * 2.6)); W.th += W.om * dt;
+    while (W.t - tb >= STEP) { tb += STEP; head++; buf[head % LONG] = lerp(buf[(head - 1) % LONG], W.th, clamp(STEP / Math.max(STEP, W.t - tb + STEP), 0, 1)); }
+    for (let j = 0; j < 64; j++) H[j] = was(W.t - j * .5);
+    /* the lamp hangs on long cables: a pendulum, 4.2 seconds, pushed by the same wind */
+    const w0 = TAU / 4.2, a = W.t * .11 + .6, push = W.g * .30 * W.dir + W.hand * .5, n = Math.max(1, Math.ceil(dt / .02)), h = dt / n;
+    for (let i = 0; i < n; i++) {
+      const fx = Math.cos(a) * push + .009 * Math.sin(W.t * w0 * .97), fz = Math.sin(a) * push + .007 * Math.sin(W.t * w0 * 1.04 + 1.1);
+      W.vx += ((fx - W.sx) * w0 * w0 - 2 * .085 * w0 * W.vx) * h; W.vz += ((fz - W.sz) * w0 * w0 - 2 * .085 * w0 * W.vz) * h; W.sx += W.vx * h; W.sz += W.vz * h;
+    }
+    /* the air right in front of the eye moves the way the ring of air moves where the eye stands */
+    const x = o.x, z = o.z, v = W.om * 1.1; W.nx += -z * v * dt; W.nz += x * v * dt; W.ny += dt * (.46 - .22 * W.g);
+  }
+
+  /* ---------- what is carried by it ---------- */
+  const SNOWV = `in vec3 aP;in vec2 aT;uniform mat4 uVP;uniform vec3 uEye,uGo;uniform float uT,uPx,uA,uG,uMin,uMax,uFlip,uKind,uH[64];uniform vec3 uDir[12],uCol[12];uniform vec4 uHer;uniform vec3 uTint;out vec4 vC;out vec2 vB;
+  float past(float a){float x=min(a*2.,62.);int i=int(x);return mix(uH[i],uH[i+1],x-float(i));}
+  void main(){
+    float r1=aP.x,r2=aP.y,r3=aP.z,r4=aT.x,r5=aT.y,al=1.,sz,blur=0.;vec3 p,c=vec3(.93,.96,1.);const float TAU=6.2831853;
+    float w1=.55+.75*r5;vec2 fl=vec2(sin(uT*w1+r1*50.),cos(uT*w1*.83+r2*50.))*(.09+.15*r4);
+    if(uKind<.5){                                             /* through the eye of the dome, and out over the whole floor */
+      float L=mix(15.,25.,r4),a=mod(uT+r3*L,L),k=a/L,r=sqrt(r1)*mix(2.9,9.3,pow(k,.62));
+      float th=r2*TAU+(uH[0]-past(a))*(1.3-.5*r/9.3)*(.75+.5*r5);
+      p=vec3(sin(th)*r+fl.x,10.9*(1.-k),-cos(th)*r+fl.y);p.y+=uG*.35*sin(uT*1.3+r1*20.)*smoothstep(0.,1.,p.y);
+      al=smoothstep(0.,.07,k)*smoothstep(0.,.03,1.-k);sz=mix(.036,.086,r5*r5);
+    }else if(uKind<1.5){                                      /* right in front of the eye */
+      const float B=6.4;vec3 q=vec3(r1,r2,r3)*B+vec3(uGo.x*(.8+.4*r5)+fl.x,-uGo.y*(.75+.6*r4),uGo.z*(.8+.4*r5)+fl.y);
+      p=mod(q-uEye+.5*B,B)-.5*B;vec3 m=abs(p)/(.5*B);al=(1.-smoothstep(.72,1.,m.x))*(1.-smoothstep(.72,1.,m.y))*(1.-smoothstep(.72,1.,m.z));p+=uEye;
+      al*=smoothstep(9.7,9.1,length(p.xz))*smoothstep(0.,.25,p.y);sz=mix(.013,.032,r5*r5);float d=distance(p,uEye);blur=smoothstep(1.9,.45,d);sz*=1.+1.5*blur;al*=mix(1.,.34,blur)*smoothstep(.22,.45,d);
+    }else if(uKind<2.5){                                      /* gold dust: it is seen only when the wind takes it */
+      float r=mix(1.4,9.2,sqrt(r1)),th=r2*TAU+uH[0]*(1.7+r4)*(1.35-.65*r/9.2);p=vec3(sin(th)*r,.25+5.8*r3*r3+.5*sin(uT*.7+r4*30.)*uG,-cos(th)*r);
+      al=smoothstep(.10,.55,uG)*(.30+.90*pow(.5+.5*sin(uT*(3.+4.*r5)+r1*60.),4.));sz=.020+.026*r5;c=vec3(1.,.78,.36)*1.6;
+    }else{                                                    /* inside a world: a few lights in the air, in its own colour */
+      p=vec3((fract(r1+sin(uT*.05+r2*9.)*.05+uT*.006*(r5-.5))-.5)*2.4,(fract(r2-uT*(.010+.014*r4))-.5)*2.4,0.);
+      vC=vec4(uTint,uA*(.25+.75*pow(.5+.5*sin(uT*(.5+r4)+r3*50.),2.))*(.25+.75*r5));vB=vec2(.8,0.);gl_Position=vec4(p.xy,0.,1.);gl_PointSize=uMin*mix(1.6,9.,r5*r5*r5);return;
+    }
+    vec3 P=vec3(p.x,p.y*uFlip,p.z);gl_Position=uVP*vec4(P,1.);float w=max(gl_Position.w,.02),ps=uPx*sz/w;
+    if(ps<uMin){al*=pow(ps/uMin,1.25);ps=uMin;}
+    if(uKind<1.5){
+      c+=vec3(1.,.93,.80)*.22*exp(-dot(p.xz,p.xz)*.10)*smoothstep(-2.,7.,p.y);                     /* the light that falls from the eye */
+      vec2 dl=vec2(length(p.xz)-2.8,(p.y-7.)*1.2);c+=vec3(1.,.70,.34)*.55*exp(-dot(dl,dl)*.55);     /* the warm ring of the lamp */
+      vec3 tn=vec3(0.);vec2 g=p.xz-uHer.xy;for(int i=0;i<12;i++){vec2 d=uDir[i].xy;float z=dot(g,d),x=g.x*d.y-g.y*d.x;tn+=uCol[i]*exp(-x*x*5.)*smoothstep(.1,.8,z)*step(z,uDir[i].z);}
+      float m=max(tn.r,max(tn.g,tn.b))*exp(-p.y*.62);c=mix(c,tn*1.15+.30,clamp(m*1.15,0.,.82));      /* over a path it takes the colour of the path */
+    }
+    /* what is behind her is hidden by her */
+    {vec2 e=uEye.xz,h=uHer.xy-e,q=p.xz-e;float dh=length(h),df=length(q);if(df>dh+.05&&uHer.z>.5){vec3 m=uEye+(p-uEye)*(dh/df);float x=length(m.xz-uHer.xy);al*=1.-smoothstep(.26,.17,x)*smoothstep(1.76,1.70,m.y)*step(0.,m.y);}}
+    vC=vec4(c,al*uA);vB=vec2(blur,uKind>1.5&&uKind<2.5?1.:0.);gl_PointSize=min(ps*(1.+.35*step(1.5,uKind)),uMax);}`;
+  const SNOWF = `in vec4 vC;in vec2 vB;out vec4 o;void main(){float d=length(gl_PointCoord-.5)*2.;if(d>1.)discard;
+    if(vB.y>.5){float a=exp(-d*d*5.)*vC.a;o=vec4(vC.rgb*a,a*.30);return;}
+    float k=smoothstep(1.,mix(.30,.05,vB.x),d),sh=smoothstep(1.,.25,d)*.20*(1.-vB.x);o=vec4(vC.rgb*k*vC.a,(k*.90+sh*(1.-k))*vC.a);}`;
+  /* a crystal that catches the light, a mirror that turns to it, a leaf of gold */
+  const GLV = `in vec3 aP;in vec2 aT;uniform mat4 uVP;uniform vec3 uEye;uniform vec4 uLamp;uniform vec2 uSw;uniform float uT,uG,uA,uS,uDome;out vec4 vC;out float vR;
+  void main(){float kind=floor(aT.x),r=fract(aT.x),r2=aT.y;vec3 p=aP;
+    if(kind<.5){vec3 L=vec3(uSw.x,uLamp.x+dot(uSw,uSw)*.10,uSw.y),n=normalize(L-uEye),R=normalize(vec3(-n.z,0.,n.x)+vec3(1e-5,0.,0.)),U=cross(R,n);float el=clamp(abs(n.y)/.37,.28,2.7);p=L+R*(aP.x-.5)*uLamp.y+U*(.48-aP.y)*(uLamp.y*.5625*el);}
+    float T=1.5+2.6*r,ph=fract(uT/T+r2),f=max(0.,1.-abs(ph-.5)*2.*T/(.30+.30*r2));f=f*f*(3.-2.*f);float lot=kind<.5?.42+.6*uG:kind<1.5?(.16+.42*uG)*uDome:.10+.40*uG;
+    float cyc=floor(uT/T+r2),pick=fract(sin(cyc*12.9898+r*78.233+r2*37.7)*43758.5453);f*=step(pick,lot)*(.55+.45*r2);
+    gl_Position=uVP*vec4(p,1.);if(f<.01||gl_Position.w<.1){gl_Position=vec4(3.,3.,0.,1.);gl_PointSize=1.;return;}
+    vec3 c=kind<.5?vec3(1.,.93,.80):kind<1.5?vec3(.86,.93,1.):vec3(1.,.84,.50);vC=vec4(c,f*uA*uLamp.w);vR=r2;gl_PointSize=uS*mix(.45,1.,r)*(.55+.45*f)*clamp(9./gl_Position.w,.7,1.7);}`;
+  const GLF = `in vec4 vC;in float vR;out vec4 o;void main(){vec2 q=(gl_PointCoord-.5)*2.;float a=.18+vR*.5,s=sin(a),c=cos(a);vec2 u=vec2(q.x*c-q.y*s,q.x*s+q.y*c);float d=dot(q,q),e=clamp(1.-d,0.,1.);
+    float st=exp(-abs(u.x)*26.)*exp(-abs(u.y)*3.4)+exp(-abs(u.y)*26.)*exp(-abs(u.x)*3.4),k=exp(-d*34.)*1.5+exp(-d*6.)*.10;vec3 rb=.5+.5*cos(6.2831*(sqrt(d)*1.3+vec3(0.,.33,.67)));
+    vec3 l=(vC.rgb*(k+st*.8)+rb*st*.35*smoothstep(.08,.5,sqrt(d)))*e*vC.a;o=vec4(l,0.);}`;
+  /* where a flake touches the glass it leaves a small circle of light */
+  const RGV = `in vec3 aP;in vec2 aT;uniform mat4 uVP;uniform vec3 uEye;uniform float uPx,uA;uniform vec4 uR[24];out vec3 vQ;
+  void main(){vec4 r=uR[int(aP.x+.5)];vec3 p=vec3(r.x,.004,r.y);gl_Position=uVP*vec4(p,1.);if(r.z<0.||r.z>1.||gl_Position.w<.1){gl_Position=vec4(3.,3.,0.,1.);gl_PointSize=1.;return;}
+    float e=1.-pow(1.-r.z,2.4);vQ=vec3(clamp(uEye.y/distance(p,uEye),.08,1.),pow(1.-r.z,1.6)*uA,mix(.35,.92,e));gl_PointSize=clamp(uPx*2.*r.w/gl_Position.w,3.,150.);}`;
+  const RGF = `in vec3 vQ;out vec4 o;void main(){vec2 q=(gl_PointCoord-.5)*2.;q.y/=vQ.x;float l=length(q);if(l>1.)discard;float k=exp(-pow((l-vQ.z)*8.,2.))*.55+exp(-l*l*30.)*.5*(1.-vQ.z);o=vec4(vec3(.86,.94,1.)*k*vQ.y,0.);}`;
+
+  let P = null, M = {}, drops = [], dT = 0;
+  function build(gl, C, geo) {
+    P = { snow: GLX.prog(gl, SNOWV, SNOWF, 'snow'), glint: GLX.prog(gl, GLV, GLF, 'glint'), ring: GLX.prog(gl, RGV, RGF, 'ring') };
+    seed = 23; const five = n => { const a = []; for (let i = 0; i < n * 5; i++) a.push(rnd()); return GLX.mesh(gl, a); };
+    M = { hall: five(1100), near: five(210), gold: five(260), room: five(60) };
+    const g = []; (C.crystals || []).forEach(q => g.push(q[0], q[1], 0, rnd() * .999, rnd()));
+    const { R, top, high, ocu } = geo, k = R / high, pm = Math.acos(ocu * 1.02 / R), SECT = TAU / 12;                      /* the panes of the dome */
+    for (let i = 0; i < 76; i++) { const n = Math.floor(rnd() * 12), x = Math.floor(rnd() * 4), y = Math.floor(rnd() * 5), t = (n - .5 + .08 + .21 * (x + .5)) * SECT, p = (y + .5) / 6 * pm; g.push(Math.cos(p) * Math.sin(t) * R * .985, top + Math.sin(p) * R / k * .985, -Math.cos(p) * Math.cos(t) * R * .985, 1 + rnd() * .999, rnd()); }
+    for (let i = 0; i < 30; i++) { const t = (Math.floor(rnd() * 12) + .5) * SECT + (rnd() - .5) * .07; g.push(Math.sin(t) * (R - .95), 6.35 + rnd() * .5, -Math.cos(t) * (R - .95), 2 + rnd() * .999, rnd()); }
+    M.glint = GLX.mesh(gl, g); const r = []; for (let i = 0; i < 24; i++) r.push(i, 0, 0, 0, 0); M.ring = GLX.mesh(gl, r); drops = []; for (let i = 0; i < 24; i++) drops.push({ x: 0, z: 0, t: -9, l: 1, s: .2 });
+  }
+  const U = p => { return p.u; }, rg = new Float32Array(96), dir = new Float32Array(36);
+  /* o: vp, eye, t, px (pixels in a metre, a metre away), h (height of the canvas), alpha, her [x,z,seen], doors, col, dome */
+  function draw(gl, o) {
+    if (!P || o.a <= .003) return; const u = U(P.snow);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    for (let i = 0; i < 12; i++) { const d = o.doors[i % o.doors.length], x = d[0] - o.her[0], z = d[1] - o.her[1], l = Math.max(.01, Math.hypot(x, z)); dir[i * 3] = x / l; dir[i * 3 + 1] = z / l; dir[i * 3 + 2] = l; }
+    /* circles on the glass */
+    if (o.glass > .01) {
+      if (o.t > dT) { dT = o.t + .10 + Math.random() * .22; const d = drops.reduce((a, b) => b.t < a.t ? b : a), a = Math.random() * TAU, r = Math.sqrt(Math.random()) * 7.4; d.x = o.her[0] * .5 + Math.sin(a) * r; d.z = o.her[1] * .5 + Math.cos(a) * r; d.t = o.t; d.l = 1.1 + Math.random() * .7; d.s = .12 + Math.random() * .16; }
+      drops.forEach((d, i) => { rg[i * 4] = d.x; rg[i * 4 + 1] = d.z; rg[i * 4 + 2] = (o.t - d.t) / d.l; rg[i * 4 + 3] = d.s; });
+      const r = U(P.ring); gl.useProgram(P.ring.p); gl.uniformMatrix4fv(r.uVP, false, o.vp); gl.uniform3fv(r.uEye, o.eye); gl.uniform1f(r.uPx, o.px); gl.uniform1f(r.uA, .75 * o.a * o.glass); gl.uniform4fv(r.uR, rg); M.ring.draw(gl.POINTS);
+    }
+    gl.useProgram(P.snow.p); gl.uniformMatrix4fv(u.uVP, false, o.vp); gl.uniform3fv(u.uEye, o.eye); gl.uniform3f(u.uGo, W.nx, W.ny, W.nz); gl.uniform1f(u.uT, o.t); gl.uniform1f(u.uPx, o.px); gl.uniform1f(u.uG, clamp(W.g + Math.abs(W.hand) * 1.6, 0, 1.2)); gl.uniform1f(u.uMin, o.min); gl.uniform1f(u.uMax, Math.max(12, o.h * .050));
+    gl.uniform1fv(u.uH, H); gl.uniform3fv(u.uDir, dir); gl.uniform3fv(u.uCol, o.col); gl.uniform4f(u.uHer, o.her[0], o.her[1], o.her[2], 0);
+    const go = (m, kind, a, flip) => { gl.uniform1f(u.uKind, kind); gl.uniform1f(u.uA, a * o.a); gl.uniform1f(u.uFlip, flip || 1); m.draw(gl.POINTS); };
+    if (o.glass > .01) go(M.hall, 0, .22 * o.glass, -1);            /* the snow meets itself in the glass */
+    go(M.hall, 0, .95); go(M.gold, 2, .9); go(M.near, 1, .85);
+    /* sparks of light */
+    gl.blendFunc(gl.ONE, gl.ONE); const g = U(P.glint); gl.useProgram(P.glint.p); gl.uniformMatrix4fv(g.uVP, false, o.vp); gl.uniform3fv(g.uEye, o.eye); gl.uniform4f(g.uLamp, o.lamp[0], o.lamp[1], 0, 1); gl.uniform2f(g.uSw, o.sw[0], o.sw[1]); gl.uniform1f(g.uT, o.t); gl.uniform1f(g.uG, clamp(W.g, 0, 1.2)); gl.uniform1f(g.uA, o.a * o.spark); gl.uniform1f(g.uS, o.h * .040 * (o.big || 1)); gl.uniform1f(g.uDome, o.dome); M.glint.draw(gl.POINTS);
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  }
+  /* inside a world */
+  function room(gl, o) {
+    if (!P || o.a <= .003) return; const u = U(P.snow); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.useProgram(P.snow.p);
+    gl.uniform1f(u.uKind, 3); gl.uniform1f(u.uA, o.a); gl.uniform1f(u.uT, o.t); gl.uniform1f(u.uMin, o.min); gl.uniform3fv(u.uTint, o.col); gl.uniform1f(u.uFlip, 1); M.room.draw(gl.POINTS); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  }
+  return { W, H, build, update, draw, room, blow, hand(v) { W.hand = clamp(W.hand + v, -.75, .75); }, was };
+})();
+
+/* עולם המראות · hall12 · hall.js · v6
+   The palace: a photographed ring of twelve arches. She walks ahead on the path of light,
+   the figures come out of the stone and speak, the stone breaks and the camera follows her in. */
+'use strict';
+window.Hall = (() => {
+  const C = window.HALL, D = document, AIR = window.HallAir;
+  const N = C.doors.length, TAU = Math.PI * 2, SECT = TAU / N;
+  const M = GLX.M, clamp = (v, a, b) => v < a ? a : v > b ? b : v, lerp = (a, b, t) => a + (b - a) * t;
+  const wrap = a => { a %= TAU; return a > Math.PI ? a - TAU : a < -Math.PI ? a + TAU : a; };
+  const hex = h => [1, 3, 5].map(i => Math.pow(parseInt(h.slice(i, i + 2), 16) / 255, 1.0));
+  const E = {                                   /* the same curves as the interface */
+    out: t => 1 - Math.pow(1 - t, 4), inout: t => t < .5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2,
+    soft: t => t * t * (3 - 2 * t), burst: t => { const c = 1.35; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); }, lin: t => t
+  };
+  /* the palace in metres: its radius, its wall, its arches (all of them measured on the photograph) */
+  const PL = Object.assign({ HT: .7152, top: .5039, half: 9.316 }, C.palace), PA = 9 / 16, R = 10.4, HT = PL.HT * R, DH = PL.top * R, DW = 2 * R * Math.sin(PL.half * Math.PI / 180), HW = 6.9;
+  const DOME = [HT * .955, 4.35, 3.4, R + .13], LAMP = [7.0, 6.2];       /* where the dome springs, its height, its eye; the lamp: height, width */
+  const near = 2.4, close = 7.0, HH = 1.76;      /* the eye and she, when the stone breaks. at rest she stands in the very middle and the eye behind her */
+
+  const POSE = { ceil: { y: .9, back: 3.4, pitch: 1.24, f: .40, hz: .5 }, high: { y: 6.2, back: 8.2, pitch: -.60, f: .79, hz: .5 }, rest: { y: 2.64, back: 9.6, pitch: 0, f: .79, hz: .593 } }, FA = 16 / 9;
+
+  let gl, cv, P = {}, Q = {}, T = {}, ok = false, lost = false;
+  const S = {
+    w: 1, h: 1, asp: 1, q: 1, t: 0, x: 0, y: 0, z: 0, yaw: 0, pitch: 0, roll: 0, vy: 0, vp: 0, dp: 0, shake: 0,
+    mode: 'sleep', side: 0, focus: -1, still: 0, veil: 1, edge: 0, day: 0, light: 1, room: -1, roomK: 0, top: 0,
+    gyro: 0, dim: 1, lampK: 1, pa: 0, lk: 0, hold: 0, td: 5, fk: 0, fa: 0, fyy: 2.9, fon: 0, fp: null, bloom: 1, px: 0, py: 0, hover: -1, drag: null, steps: [], dust: [], first: true
+  };
+  const doors = C.doors.map((d, i) => ({
+    i, d, th: i * SECT, col: hex(d.color), wake: 0, glow: 0, front: 0, on: 0, open: 0, far: 1, film: 0, said: false, visited: false,
+    tx: {}, state: 'calm', want: 0, haze: 0, out: 0, filmK: 0
+  }));
+  const cb = { focus() { }, tap() { }, crack() { }, boom() { }, say() { }, wake() { }, sleep() { }, step() { }, frame() { } };
+
+  /* free: she stands anywhere (her.x, her.z) and the eye goes round her. on the way into a door both move on the axis of that door (s along it, lat beside it) */
+  const walk = { s: 0, lat: 0, k: 0, y: 2.64, back: 9.6 }, her = { s: 0, lat: 0, x: 0, z: 0, a: 1, back: 0, k: 0, go: 0 }, rest = () => -S.back, FAR = 7.7;
+  const onAxis = () => S.mode === 'walk' && walk.d;
+  const fwd = a => [Math.sin(a), -Math.cos(a)], side = a => [Math.cos(a), Math.sin(a)];
+
+  /* ---------- tweens: every one can be caught mid-way ---------- */
+  const tw = new Map();
+  function to(key, obj, prop, target, ms, ease, done) {
+    if (!Number.isFinite(obj[prop])) obj[prop] = target;                 /* a value nobody has set yet starts where it is going */
+    if (ms <= 0) { obj[prop] = target; tw.delete(key); if (done) done(); return; }
+    tw.set(key, { obj, prop, a: obj[prop], b: target, t0: performance.now(), ms, e: ease || E.inout, done });
+  }
+  function runTweens(now) {
+    for (const [k, w] of tw) {
+      const p = clamp((now - w.t0) / w.ms, 0, 1);
+      w.obj[w.prop] = w.a + (w.b - w.a) * w.e(p);
+      if (p >= 1) { if (tw.get(k) === w) tw.delete(k); if (w.done) w.done(); }
+    }
+  }
+  const stop = (...k) => k.forEach(x => tw.delete(x));
+
+  /* ---------- setting up ---------- */
+  function init(canvas) {
+    cv = canvas;
+    gl = cv.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: !!C.debug });
+    if (!gl) return false;
+    cv.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; });
+    cv.addEventListener('webglcontextrestored', () => { lost = false; build(); doors.forEach(d => { d.tx = {}; d.loaded = 0; }); loadAround(0, true); });
+    build(); size(); ok = true;
+    return true;
+  }
+  function build() {
+    P = {
+      stage: GLX.later(gl, SH.stageV, SH.stageF, 'stage'), her: GLX.prog(gl, SH.herV, SH.herF, 'her'), mote: GLX.prog(gl, SH.moteV, SH.moteF, 'mote'),
+      veil: GLX.prog(gl, SH.domeV, SH.veilF, 'veil'), dust: GLX.prog(gl, DUSTV, DUSTF, 'dust'), cover: GLX.prog(gl, SH.domeV, SH.coverF, 'cover'), plate: GLX.prog(gl, SH.domeV, SH.plateF, 'plate')
+    };
+    const q = (x0, y0, x1, y1, u0, v0, u1, v1) => [x0, y0, 0, u0, v0, x1, y0, 0, u1, v0, x1, y1, 0, u1, v1, x0, y1, 0, u0, v1], I = [0, 1, 2, 0, 2, 3];
+    Q.full = GLX.mesh(gl, q(-1, -1, 1, 1, 0, 0, 1, 1), I); Q.unit = GLX.mesh(gl, q(-.5, 0, .5, 1, 0, 1, 1, 0), I);
+    const m = []; let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < 170; i++) { const a = rnd() * TAU, r = 1.6 + Math.pow(rnd(), .7) * (R - 3); m.push(Math.sin(a) * r, rnd() * 5.6, -Math.cos(a) * r, rnd(), rnd()); }
+    Q.mote = GLX.mesh(gl, m);
+    const ds = []; for (let i = 0; i < 260; i++) ds.push(rnd(), rnd(), rnd(), rnd(), rnd()); Q.dust = GLX.mesh(gl, ds);
+    T = { blank: GLX.tex(gl, { px: [12, 13, 18, 255] }), sky: GLX.tex(gl, { px: [16, 26, 54, 255] }), her: null, sto: layers(432, 768), ani: layers(576, 1024), roo: layers(432, 768) };
+    S.lit = 0; S.plate = 0; T.light = GLX.tex(gl, { px: [40, 40, 40, 255] }); AIR.build(gl, C, { R, top: DOME[0], high: DOME[1], ocu: DOME[2] }); ['wall', 'dome', 'col', 'oculus', 'lamp', 'vein', 'sky', 'light'].forEach(k => { if (!T[k]) T[k] = GLX.tex(gl, { px: [30, 34, 48, 255] }); img('media/ui/' + k + '.webp').then(i => {
+      GLX.upload(gl, T[k], i, k === 'wall' ? { alpha: true } : k === 'col' ? { alpha: true, straight: true } : null); if (k === 'light') { gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT); } if (k === 'sky' || k === 'vein') { gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.MIRRORED_REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.MIRRORED_REPEAT); } if (k === 'wall' || k === 'dome' || k === 'col') S.plate++;
+    }).catch(() => { }); });
+    if (hv) hv.last = -1; if (C.her) { T.her = GLX.tex(gl); img(C.her.pic).then(i => { if (!hv || hv.last < 0) { GLX.upload(gl, T.her, i, { live: true, mip: true }); S.herOn = 1; } }).catch(() => { }); }
+  }
+  const DUSTV = `in vec3 aP;in vec2 aT;uniform mat4 uVP;uniform vec4 uO;uniform vec3 uX,uZ;uniform float uAge,uPx,uW,uH;out float vA;
+  void main(){ /* crumbs of stone thrown out of the doorway */
+    float s=aP.x*2.-1.,y=aP.y*uH;vec3 p=uO.xyz+uX*s*uW+vec3(0.,y,0.);
+    float t=uAge*(.55+aP.z*.75);vec3 v=uX*s*(1.2+aT.x*2.2)+vec3(0.,.6+aT.y*2.6,0.)+uZ*(1.6+aT.x*4.6);
+    p+=v*t+vec3(0.,-3.4*t*t,0.);p.y=max(p.y,uO.y+.02+aT.x*.02);
+    gl_Position=uVP*vec4(p,1.);vA=smoothstep(1.9,.9,uAge)*smoothstep(0.,.05,uAge);
+    gl_PointSize=clamp(uPx*(.010+.075*aT.y*aT.x*aT.x)/gl_Position.w,1.,90.);}`;
+  const DUSTF = `in float vA;out vec4 o;uniform vec3 uC;void main(){vec2 q=gl_PointCoord-.5;float d=max(abs(q.x*1.2+q.y*.5),abs(q.y));
+    if(d>.42)discard;float l=.55+.6*(q.y*-1.+.4);o=vec4(uC*l*vA,vA);}`;
+
+  /* twelve pictures in one: every door can be seen at once, on any phone */
+  let pen = null; const stale = new Set();
+  function layers(w, h) {
+    const t = gl.createTexture(), A = gl.TEXTURE_2D_ARRAY, x = gl.getExtension('EXT_texture_filter_anisotropic'); gl.bindTexture(A, t); gl.texStorage3D(A, Math.floor(Math.log2(Math.max(w, h))) + 1, gl.RGB8, w, h, 12);
+    gl.texParameteri(A, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(A, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(A, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(A, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); if (x) gl.texParameterf(A, x.TEXTURE_MAX_ANISOTROPY_EXT, 4);
+    return { t, w, h, on: [] };
+  }
+  function lay(L, i, src) {
+    if (L.on[i]) return L.on[i];
+    return L.on[i] = img(src).then(im => {
+      if (!pen) { pen = D.createElement('canvas'); } pen.width = L.w; pen.height = L.h; const x = pen.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(im, 0, 0, L.w, L.h);
+      for (let k = i; k < 12; k += N) { gl.bindTexture(gl.TEXTURE_2D_ARRAY, L.t); gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, k, L.w, L.h, 1, gl.RGB, gl.UNSIGNED_BYTE, pen); } stale.add(L); dirty();
+    }).catch(() => { L.on[i] = null; });
+  }
+  const fresh = () => { stale.forEach(L => { gl.bindTexture(gl.TEXTURE_2D_ARRAY, L.t); gl.generateMipmap(gl.TEXTURE_2D_ARRAY); }); stale.clear(); };
+
+  function size() {
+    const r = cv.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, C.maxDpr || 2);
+    S.cw = Math.max(1, r.width); S.ch = Math.max(1, r.height);
+    const w = Math.round(S.cw * dpr * S.q), h = Math.round(S.ch * dpr * S.q);
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+    S.w = w; S.h = h; S.asp = w / h;
+    const a = S.asp, wd = clamp((a - .56) / .9, 0, 1); S.back = 9.6; S.f0 = lerp(.86, .79, wd); S.f1 = lerp(1.12, .98, wd); S.hz0 = lerp(.565, .593, wd); S.up0 = 2.64; place(0); if (S.room >= 0) widen(doors[S.room]);
+  }
+
+  /* where the eye is, and through which lens. looking up she stays below and the dome of mirrors opens; looking down the eye rises over the glass */
+  /* a filmed frame covers the screen: the lens of the hall follows the same crop */
+  const crop = () => Math.max(1, S.asp / FA), lensOf = p => ({ f: p.f * crop(), hz: .5 + (p.hz - .5) * crop() });
+  function place(dt) {
+    if (S.pose) {
+      const p = S.pose, L = lensOf(p), f = fwd(S.yaw); S.hx = her.x; S.hz2 = her.z; S.x = her.x - f[0] * p.back; S.z = her.z - f[1] * p.back; S.pitch = p.pitch; S.f = L.f; S.hz = L.hz; S.up = p.y; walk.back = p.back;
+      S.hfov = 2 * Math.atan(S.asp * .5 / S.f); S.fov = 2 * Math.atan(.5 / S.f); S.rest = 0; return;
+    }
+    const up = E.soft(clamp(S.pitch / 1.05, 0, 1)), dn = E.soft(clamp(-S.pitch / .62, 0, 1));
+    if (onAxis()) {
+      const d = walk.d, f = fwd(d.th), r = side(d.th), k = clamp(walk.k, 0, 1), k2 = E.soft(clamp((walk.s - near) / (R - .8 - near), 0, 1));
+      S.x = f[0] * walk.s + r[0] * walk.lat; S.z = f[1] * walk.s + r[1] * walk.lat; S.hx = f[0] * her.s + r[0] * her.lat; S.hz2 = f[1] * her.s + r[1] * her.lat;
+      S.f = lerp(walk.f0 || S.f0, S.f1, k); S.hz = lerp(lerp(walk.h0 || S.hz0, .60, k), .56, k2); S.up = lerp(lerp(walk.y, 1.78, k), 1.7, k2);
+    } else {
+      const f = fwd(S.yaw), rr = Math.hypot(her.x, her.z), b = her.x * f[0] + her.z * f[1], q = Math.sqrt(Math.max(0, b * b - rr * rr + (R - .75) * (R - .75)));
+      let want = lerp(9.6, 6.4, E.soft(clamp(rr / 5, 0, 1))); want = lerp(lerp(want, 4.4, up), 8.2, dn); const room = Math.max(1.2, b + q);
+      walk.back = dt ? lerp(walk.back, want, 1 - Math.pow(.02, dt)) : want; const t = Math.min(walk.back, room);
+      S.hx = her.x; S.hz2 = her.z; S.x = her.x - f[0] * t; S.z = her.z - f[1] * t;
+      S.f = lerp(S.f0, S.f0 * .88, up); S.hz = lerp(S.hz0, .5, Math.max(up, dn)); S.up = lerp(lerp(S.up0, 1.0, up), 6.2, dn);
+      if (S.flo > .002) { const q = side(S.yaw), a = S.t * .33, k = S.flo * (1 - .6 * up), m = .085 * Math.sin(a) * k; S.x += q[0] * m; S.z += q[1] * m; S.up += .040 * Math.sin(a * 1.27 + 1.2) * k; }
+      if (S.lk > .001) { const L = lensOf(POSE.rest); S.f = lerp(S.f, L.f, S.lk); S.hz = lerp(S.hz, L.hz, S.lk); }
+    }
+    S.hfov = 2 * Math.atan(S.asp * .5 / S.f); S.fov = 2 * Math.atan(.5 / S.f); S.rest = 0;
+  }
+  /* what the eye is turned to: the door its middle ray meets */
+  function hit(x, z, dx, dz) { const b = x * dx + z * dz, t = -b + Math.sqrt(Math.max(0, b * b - x * x - z * z + R * R)); return { a: Math.atan2(x + dx * t, -(z + dz * t)), t }; }
+  const idx = a => ((Math.round(a / SECT) % N) + N) % N;
+  function aim() { const f = fwd(S.yaw), a = hit(S.x, S.z, f[0], f[1]).a, i = idx(a); return { i, off: Math.abs(wrap(a - doors[i].th)) }; }
+
+  /* ---------- pictures, words, films ---------- */
+  const imgs = new Map();
+  function img(src) {
+    if (!imgs.has(src)) imgs.set(src, new Promise((res, rej) => { const i = new Image(); i.decoding = 'async'; i.onload = () => (i.decode ? i.decode().catch(() => { }) : Promise.resolve()).then(() => res(i)); i.onerror = rej; i.src = src; }));
+    return imgs.get(src);
+  }
+  function put(d, key, src, now) {
+    if (d.tx[key] !== undefined) return Promise.resolve();
+    d.tx[key] = null;
+    return img(src).then(i => { const t = GLX.tex(gl); GLX.upload(gl, t, i); d.tx[key] = t; d[key + 'In'] = now ? 1 : 0; dirty(); }).catch(() => { d.tx[key] = undefined; });
+  }
+  /* what is in front of the viewer first, then the rest of the ring */
+  function loadAround(i, all) {
+    const order = [0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6].slice(0, all ? N : 5).map(k => doors[(i + k + N * 2) % N]);
+    /* every stone and every animal first, so no arch is ever empty; then the worlds under the floor */
+    const stones = order.map(d => lay(T.sto, d.i, d.d.calm)), faces = order.map(d => lay(T.ani, d.i, d.d.ani || d.d.awake)), rooms = order.map(d => lay(T.roo, d.i, d.d.room.v));
+    faces.slice(0, 5).length && Promise.all([...stones.slice(0, 3), ...faces.slice(0, 5)]).then(() => { S.first3 = 1; });
+    return all ? Promise.all([...stones, ...faces, ...rooms]).then(() => ready()) : Promise.all([...stones.slice(0, 5), ...faces.slice(0, 5)]);
+  }
+
+  /* a film frame goes to the card once, when it is new, and never again */
+  function isNew(p) {
+    const v = p.v; if (v.readyState < 2 || v.seeking) return false; const c = v.currentTime;
+    if (p.rv) { if (!p.now && Math.abs(c - p.last) < .16) return false; } else if (!p.now && Math.floor(c * (p.fps || 24) + .01) === Math.floor(p.last * (p.fps || 24) + .01)) return false;
+    p.now = 0; p.last = c; return true;
+  }
+  const ready = () => new Promise(res => { const t0 = performance.now(), f = () => { let y = false; try { y = P.stage.ready() && S.plate >= 3; } catch (e) { console.warn(e); return res(false); } if (y || performance.now() - t0 > 25000) res(y); else setTimeout(f, 60); }; f(); });
+  const pool = []; let unlocked = false;
+  function mkVideo() {
+    const v = D.createElement('video'); v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.muted = true;
+    v.className = 'hv'; v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1; D.body.appendChild(v);
+    const p = { v, d: null, tex: null, last: -1, now: 0 }, mark = () => { p.now = 1; }; v.addEventListener('loadeddata', mark); v.addEventListener('seeked', mark);
+    if (v.requestVideoFrameCallback) { p.rv = 1; const f = () => { p.now = 1; v.requestVideoFrameCallback(f); }; v.requestVideoFrameCallback(f); }
+    return p;
+  }
+  function unlock() {                              /* once, inside the first touch */
+    if (unlocked) return; unlocked = true;
+    for (let i = 0; i < 2; i++) pool.push(mkVideo());
+    wv = mkVideo(); wv.v.loop = true;
+    if (C.her) { hv = mkVideo(); hv.d = 1; hv.v.loop = true; film(C.her.src).then(u => { hv.v.muted = true; hv.v.src = u; hv.v.load(); hv.v.onloadeddata = () => { hv.ok = 1; hv.v.currentTime = C.her.still || 0; }; }); }
+    /* the twelve worlds, all alive in one film, under the glass */
+    if (C.under && !S.reduce) { av = mkVideo(); av.d = 1; av.v.loop = true; av.tex = GLX.tex(gl); film(C.under).then(u => { av.v.muted = true; av.v.onloadeddata = () => { av.ok = 1; }; av.v.src = u; const r = av.v.play(); if (r) r.catch(() => { }); }); }
+    if (C.lamp && !S.reduce) { lv = mkVideo(); lv.d = 1; lv.tex = GLX.tex(gl); lv.next = 1e9; AIR.W.on = () => { if (!lv.on) lv.next = S.t; }; film(C.lamp).then(u => { lv.v.muted = true; lv.v.onloadeddata = () => { lv.ok = 1; }; lv.v.src = u; lv.v.load(); }); }
+    [...pool, wv, hv, av, lv].filter(Boolean).forEach(p => { p.v.src = C.silent; const r = p.v.play(); if (r) r.then(() => { if (!p.d) p.v.pause(); }).catch(() => { }); });
+  }
+  /* the world behind the door she is at: starts to live before the door opens */
+  let wv = null, hv = null, av = null, lv = null;
+  /* the wide picture of a world: only on a wide screen, and only of the world she goes to */
+  function widen(d) { if (!d.d.room.wide || S.asp < .6) return; doors.forEach(o => { if (o !== d && o.tx.wide) { gl.deleteTexture(o.tx.wide); o.tx.wide = undefined; o.wideIn = 0; } }); put(d, 'wide', d.d.room.wide); }
+  function bring(d) {
+    put(d, 'room', d.d.room.v, true); widen(d);
+    const src = d.d.room.film; if (!src || !wv || S.reduce || wv.d === d) return;
+    if (wv.d) wv.d.world = null; wv.v.pause(); wv.d = d; wv.last = -1; wv.now = 0; wv.ok = false; if (!wv.tex) wv.tex = GLX.tex(gl); d.world = { tex: wv.tex, ready: false };
+    film(src).then(u => { if (wv.d !== d) return; wv.v.onloadeddata = () => { if (wv.d === d) wv.ok = true; }; wv.v.src = u; wv.v.muted = false; wv.g = window.HallSound.voice(wv.v, d.th); if (wv.g) wv.g.gain.value = 0; else wv.v.muted = true; const r = wv.v.play(); if (r) r.catch(() => { wv.v.muted = true; wv.v.play().catch(() => { }); }); });
+  }
+  /* the filmed shots of the hall itself: the ceiling in the wind, the way down over the glass */
+  const reels = {};
+  function reel(name, src) {
+    if (reels[name]) return reels[name]; const r = reels[name] = mkVideo(); r.d = 1; r.fps = 60; r.zone = name === 'ceil'; r.v.loop = false; r.tex = GLX.tex(gl); r.v.muted = true; r.v.setAttribute('muted', ''); r.v.onloadeddata = () => { r.ok = 1; dirty(); };
+    film(src).then(u => { if (r.gone) return; r.v.src = u; r.v.load(); }); return r;
+  }
+  function drop(name) { const r = reels[name]; if (!r) return; r.gone = 1; delete reels[name]; if (S.plateR === r) { S.plateR = null; S.pa = 0; } r.v.pause(); r.v.removeAttribute('src'); r.v.load(); r.v.remove(); if (r.tex) gl.deleteTexture(r.tex); }
+  function runReel(r, at, rate, loop) { if (!r || !r.ok) return Promise.resolve(false); r.v.loop = !!loop; r.v.playbackRate = rate || 1; if (at !== undefined) r.v.currentTime = at; const p = r.v.play(); return p ? p.then(() => true).catch(() => false) : Promise.resolve(true); }
+  function glide(to1, ms, ease, done) { const a = Object.assign({}, S.pose), b = POSE[to1], q = { k: 0 }; S.pose = Object.assign({}, a); const step1 = () => { for (const n in b) S.pose[n] = lerp(a[n], b[n], q.k); }; S.glide = step1; to('pose', q, 'k', 1, ms, ease || E.inout, () => { step1(); S.glide = null; if (done) done(); }); }
+  const blobs = new Map();
+  function film(src) {
+    if (C.capture || self.__cap) return Promise.resolve(src);
+    if (!blobs.has(src)) blobs.set(src, fetch(src).then(r => { if (!r.ok) throw 0; return r.blob(); }).then(b => URL.createObjectURL(b.type ? b : new Blob([b], { type: 'video/mp4' }))).catch(() => src));
+    return blobs.get(src);
+  }
+  /* while she looks at one door, its world and the doors beside it are already on their way */
+  let ahead0 = 0;
+  function ahead(i) {
+    const me = ++ahead0, L = [doors[i].d.film, doors[i].d.room.film, doors[(i + 1) % N].d.film, doors[(i + N - 1) % N].d.film].map(x => x && (x.src || x)).filter(Boolean);
+    const wide = S.asp > .6 && doors[i].d.room.wide; if (wide) img(wide).catch(() => { });
+    (async () => { for (const s of L) { if (me !== ahead0) return; await film(s); } })();
+  }
+  function takeFilm(d) {
+    if (!d.d.film || !pool.length) return null;
+    let p = pool.find(x => x.d === d);
+    if (p) return p;
+    p = pool.find(x => !x.d) || pool.find(x => x.d && x.d.want === 0 && x.d.wake < .02) || pool.find(x => x.d && x.d.i !== S.focus);
+    if (!p) return null;
+    if (p.d) { p.d.film = 0; p.d.slot = null; p.d.filmReady = false; }
+    p.v.pause(); p.d = d; d.slot = p; d.filmReady = false; p.last = -1; p.shown = 0;
+    if (!p.tex) p.tex = GLX.tex(gl);
+    film(d.d.film.src).then(u => { if (p.d !== d) return; p.v.src = u; p.v.load(); p.v.onseeked = p.v.onloadeddata = () => { if (p.d === d) { d.filmReady = true; dirty(); } }; });
+    return p;
+  }
+
+  /* ---------- the figure comes out, sinks back ---------- */
+  function wake(d) {
+    if (d.want === 1) return; d.want = 1;
+    const F = d.d.film, p = F && takeFilm(d), dur = S.reduce ? 260 : 1500; cb.wake(d);
+    d.birth = performance.now();
+    if (p) {
+      const go = () => {
+        if (d.want !== 1 || p.d !== d) return;
+        p.v.muted = false; const g = window.HallSound.voice(p.v, d.th); if (!g) p.v.muted = S.mute; p.v.currentTime = d.out < .5 ? 0 : Math.max(0, (F.hold || F.from - .3) - .55); if (F.level && g) g.gain.value = 1.35 * F.level; d.film = 1; d.wake = 1; d.phase = 'birth'; if (d.out < .5) d.filmK = 1; d.out = 1;
+        const r = p.v.play(); if (r) r.catch(() => { p.v.muted = true; p.v.play().catch(() => { d.film = 0; to('wk' + d.i, d, 'wake', 1, dur, E.soft); }); });
+      };
+      stop('wk' + d.i);
+      if (S.reduce) { d.film = 0; to('wk' + d.i, d, 'wake', 1, dur, E.soft); return; }
+      if (d.filmReady && p.v.readyState >= 2) go(); else {
+        let n = 0; const w = setInterval(() => { if (d.want !== 1 || p.d !== d) return clearInterval(w); if (d.filmReady && p.v.readyState >= 2) { clearInterval(w); go(); } else if (++n > 40) { clearInterval(w); d.film = 0; to('wk' + d.i, d, 'wake', 1, dur, E.soft); } }, 60);
+      }
+    } else { d.film = 0; to('wk' + d.i, d, 'wake', 1, dur * (1 - d.wake * .6), E.soft); }
+  }
+  function sleep(d, fast) {
+    if (d.want === 0 && d.wake === 0) return; if (d.want === 1) cb.sleep(d); d.want = 0; d.phase = '';
+    if (d.slot) d.slot.v.pause();
+    if (d.film) { d.film = .001; }
+    to('wk' + d.i, d, 'wake', 0, fast ? 200 : S.reduce ? 200 : 620, E.soft, () => { d.film = 0; });
+  }
+  /* the sentence. resolves when it has been said, or skipped */
+  function speak(d) {
+    return new Promise(res => {
+      const F = d.d.film, p = d.slot; let done = false, tm;
+      const end = () => { if (done) return; done = true; clearTimeout(tm); d.skip = null; if (p && p.d === d) p.v.pause(); res(); };
+      d.skip = end;
+      if (F && p && p.d === d && d.film === 1) {
+        const v = p.v; d.phase = 'speak';
+        if (v.currentTime < F.from - .4 || v.currentTime > F.to) v.currentTime = F.from;
+        const r = v.play(); if (r) r.catch(() => { v.muted = true; v.play().catch(end); });
+        const chk = () => { if (done) return; if (v.currentTime >= F.to || v.ended) end(); else setTimeout(chk, 40); }; chk();
+        tm = setTimeout(end, (F.to - Math.min(F.from, v.currentTime) + 3) * 1000);
+      } else tm = setTimeout(end, S.reduce ? 200 : 900);
+    });
+  }
+
+  /* ---------- walking ---------- */
+  function step() {
+    const k = S.steps.length ? S.steps[S.steps.length - 1].side * -1 : 1, r = side(S.yaw);
+    S.steps.push({ x: S.hx + r[0] * k * .13, z: S.hz2 + r[1] * k * .13, t: S.t, side: k }); if (S.steps.length > 5) S.steps.shift(); cb.step(k);
+  }
+  /* she walks to a place on the glass, or on and on, wherever the eye is turned */
+  function goTo(x, z) { const r = Math.hypot(x, z); if (r > FAR) { x *= FAR / r; z *= FAR / r; } if (Math.hypot(x - her.x, z - her.z) < .35) return; S.goal = { x, z }; stop('yaw', 'pitch'); S.vy = 0; to('pitch', S, 'pitch', 0, 900, E.soft); }
+  const push = v => { if (S.mode !== 'hall') v = 0; S.push = v; if (v) { S.goal = null; S.still = 0; } };
+  function roam(dt) {
+    let vx = 0, vz = 0; const sp = S.reduce ? 3.2 : 2.3;
+    if (S.goal) {
+      const dx = S.goal.x - her.x, dz = S.goal.z - her.z, l = Math.hypot(dx, dz);
+      if (S.drag && S.drag.moved) { const f = fwd(S.yaw); S.goal = { x: her.x + f[0] * l, z: her.z + f[1] * l }; const r = Math.hypot(S.goal.x, S.goal.z); if (r > FAR) { S.goal.x *= FAR / r; S.goal.z *= FAR / r; } }
+      else S.yaw += wrap(Math.atan2(dx, -dz) - S.yaw) * (1 - Math.pow(.06, dt));
+      if (l < .12) S.goal = null; else { const face = Math.max(0, Math.cos(wrap(Math.atan2(dx, -dz) - S.yaw))), v = sp * Math.min(1, l / .9) * face * face; vx = dx / l * v; vz = dz / l * v; }
+    } else if (S.push) { const f = fwd(S.yaw); vx = f[0] * sp * S.push; vz = f[1] * sp * S.push; }
+    const k = 1 - Math.pow(.004, dt); her.vx = lerp(her.vx || 0, vx, k); her.vz = lerp(her.vz || 0, vz, k); if (!S.goal && !S.push && Math.hypot(her.vx, her.vz) < .02) her.vx = her.vz = 0;
+    const ox = her.x, oz = her.z; her.x += her.vx * dt; her.z += her.vz * dt; const r = Math.hypot(her.x, her.z); if (r > FAR) { her.x *= FAR / r; her.z *= FAR / r; }
+    her.len = (her.len || 0) + Math.hypot(her.x - ox, her.z - oz); her.v = Math.hypot(her.vx, her.vz); if (her.len > .78) { her.len = 0; S.hx = her.x; S.hz2 = her.z; step(); }
+    /* walking right up to a door is asking to go in */
+    if (S.push > 0 && r > FAR - .25) { const a = aim(); if (Math.abs(wrap(Math.atan2(her.x, -her.z) - doors[a.i].th)) < .2 && a.off < .2) { push(0); her.vx = her.vz = 0; cb.tap(a.i, true); } }
+  }
+  function turnTo(d, ms, done) {
+    const b = S.yaw + wrap(d.th - S.yaw); S.vy = 0; S.gyro = 0;
+    to('yaw', S, 'yaw', b, S.reduce ? 0 : ms, E.inout, () => { S.yaw = wrap(S.yaw); if (done) done(); });
+    to('pitch', S, 'pitch', 0, S.reduce ? 0 : ms, E.inout);
+  }
+  function stride(d, from, target, ms, ease, done) { walk.d = d; walk.s = from; to('walk', walk, 's', target, ms, ease, done); }
+  /* from wherever she stands to the axis of the door, in one line */
+  function align(d, ms, ease) {
+    const f = fwd(d.th), r = side(d.th), x = S.x, z = S.z; walk.y = S.up; walk.f0 = S.f; walk.h0 = S.hz; walk.s = x * f[0] + z * f[1]; walk.lat = x * r[0] + z * r[1]; her.s = her.x * f[0] + her.z * f[1]; her.lat = her.x * r[0] + her.z * r[1]; walk.k = 0; walk.d = d; S.mode = 'walk';
+    to('lat', walk, 'lat', 0, ms, ease); to('hl', her, 'lat', 0, ms, ease); to('wk', walk, 'k', 1, ms, ease); to('yaw', S, 'yaw', S.yaw + wrap(d.th - S.yaw), ms, ease, () => { S.yaw = wrap(S.yaw); }); to('pitch', S, 'pitch', 0, Math.min(ms, 700), E.soft);
+  }
+  function herTo(target, ms, ease) { her.step = Math.floor(her.s / .78); to('her', her, 's', target, ms, ease || E.lin); }
+
+  /* enter(i): one movement. the hall turns, she walks, it speaks, the stone breaks, the camera follows her through */
+  async function enter(i, o) {
+    o = o || {}; const d = doors[i], again = (d.visited || o.fast) && !o.full, me = S.token = {};
+    S.mode = 'turn'; S.target = i; stop('walk', 'mag', 'her', 'lat', 'hl', 'wk'); S.vy = 0; S.goal = null; S.push = 0; her.vx = her.vz = her.v = 0; S.drag = null;
+    const alive = () => S.token === me;
+    if (S.reduce) {
+      turnTo(d, 0); S.mode = 'walk'; walk.d = d; walk.k = 1; walk.lat = her.lat = 0; walk.s = near; her.s = close; d.want = 1; d.wake = 1; d.on = 1; d.front = R; focusOn(i);
+      if (!again) await speak(d); if (!alive()) return false;
+      d.open = 1; S.roomK = 1; S.room = i; d.visited = true; return true;
+    }
+    /* first the hall goes round her until she faces the door, then she walks */
+    const hd = Math.atan2(fwd(d.th)[0] * R - her.x, -(fwd(d.th)[1] * R - her.z)), a = Math.abs(wrap(hd - S.yaw)), tm = clamp(240 + a * 460, 240, 1200);
+    to('yaw', S, 'yaw', S.yaw + wrap(hd - S.yaw), tm, E.inout, () => { S.yaw = wrap(S.yaw); }); to('pitch', S, 'pitch', 0, tm, E.inout); focusOn(i, true); wake(d); bring(d); her.go = 1; her.back = 0; her.a = 1;
+    if (a > .10 || Math.abs(S.pitch) > .06) { await wait(tm * .86); if (!alive()) return false; }
+    const FD = d.d.film; let ms;
+    if (again) { ms = 1300; align(d, ms, E.inout); stride(d, walk.s, near, ms, E.inout); herTo(Math.max(close, her.s), ms, E.inout); await wait(1120); }
+    else {
+      /* she sets out at the touch; the animal opens its mouth while she is already on her way */
+      const t0 = performance.now(), len = FD ? (FD.to - FD.from) * 1000 : 1900, lead = FD ? 560 : 500; ms = Math.max(2300, len + lead + 250);
+      align(d, ms, E.soft); stride(d, walk.s, near, ms, E.soft); herTo(Math.max(close, her.s), ms, t => t * t * (1.6 - .6 * t));
+      while (alive() && FD && !(d.film === 1 && d.slot && d.slot.v.currentTime > (FD.hold || FD.from - .3) - .25) && performance.now() - t0 < 4200) await wait(40);
+      if (!FD) await wait(500);
+      if (!alive()) return false;
+      cb.say && cb.say(d, len);
+      await speak(d);
+    }
+    if (!alive()) return false;
+    /* the stone splits, from the floor up */
+    cb.crack && cb.crack(d); d.crack = .02; S.shake = .3; to('ck' + i, d, 'crack', 1, 420, t => t * t); to('sh', S, 'shake', .5, 420, E.lin);
+    await wait(400); if (!alive()) { d.crack = 0; return false; }
+    /* boom. she goes on into the light and becomes a shape in it */
+    d.haze = 1; S.dust = [{ d, t: S.t }]; S.shake = 1;
+    to('sh', S, 'shake', 0, 760, E.out);
+    to('op' + i, d, 'open', 1, 1250, E.out);
+    to('ck' + i, d, 'crack', 0, 700, E.out);
+    to('hz' + i, d, 'haze', .0, 2100, E.soft);
+    to('hb', her, 'back', 1, 460, E.out); herTo(Math.max(close, her.s) + 3.4, 1500, E.soft);
+    cb.boom && cb.boom(d);
+    await wait(300); if (!alive()) return false;
+    to('ha', her, 'a', 0, 820, E.soft);
+    await wait(220); if (!alive()) return false;
+    S.room = i; S.roomK = 0;
+    stride(d, walk.s, R - .9, 1750, E.inout);
+    await wait(430); if (!alive()) return false;
+    to('rk', S, 'roomK', 1, 1350, E.inout);
+    d.visited = true;
+    await wait(1360); if (!alive()) return false;
+    her.go = 0;
+    return true;
+  }
+  /* one step back: out of the world, through the doorway, to the middle of the hall */
+  async function leave(quick) {
+    const i = S.room; if (i < 0) return; const d = doors[i], me = S.token = {};
+    S.mode = 'walk'; if (d.slot) d.slot.v.pause(); S.yaw = d.th; S.pitch = 0; d.open = 1; d.haze = 0; d.crack = 0; focusOn(i, true); d.front = R + .6; d.wake = 1; d.want = 1; walk.d = d; walk.s = R - .9; walk.lat = 0; walk.k = 1; walk.y = S.up0; walk.f0 = S.f0; walk.h0 = S.hz0; stop('lat', 'hl', 'wk', 'her', 'ha'); her.lat = 0; her.x = her.z = 0; walk.back = S.back; S.goal = null; S.push = 0; her.s = 0; her.back = 0; her.a = 1; her.go = 0;
+    if (quick || S.reduce) { S.roomK = 0; d.open = 0; S.room = -1; S.mode = 'hall'; walk.s = rest(); if (quick) sleep(d, true); S.tx = S.ty = 0; if (wv) { wv.v.pause(); wv.d = null; d.world = null; } return; }
+    d.film = 0;
+    to('rk', S, 'roomK', 0, 1050, E.inout);
+    stride(d, R - .9, rest(), 2300, E.inout); setTimeout(() => { if (S.token === me) to('wk', walk, 'k', 0, 1500, E.soft); }, 800);
+    await wait(900); if (S.token !== me) return;
+    to('op' + i, d, 'open', 0, 900, E.inout);
+    await wait(1420); if (S.token !== me) return;
+    S.room = -1; S.mode = 'hall'; walk.s = rest(); if (wv && wv.d === d) { wv.v.pause(); wv.d = null; d.world = null; } sleep(d);
+  }
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+
+  /* the menu: the hall goes dark behind the twelve stones */
+  async function flip(up) {
+    const me = S.token = {}; stop('walk', 'mag', 'her'); doors.forEach(d => sleep(d, true));
+    to('dim', S, 'dim', up ? .30 : 1, S.reduce ? 0 : 420, E.out); S.mode = up ? 'star' : 'walk'; her.s = 0; her.a = 1; her.back = 0; S.goal = null; S.push = 0; if (S.room >= 0) { doors[S.room].open = 0; S.room = -1; S.roomK = 0; }
+    await wait(up ? 160 : 260); if (S.token !== me) return; S.mode = up ? 'star' : 'hall'; S.still = 0;
+  }
+  /* from a stone in the menu straight into its world */
+  function dive(i) { const d = doors[i]; S.token = {}; S.room = i; S.roomK = 1; bring(d); put(d, 'room', d.d.room.v, true); d.visited = true; d.open = 1; S.dim = 1; walk.s = R - .9; walk.d = d; walk.k = 1; walk.lat = her.lat = 0; her.s = 0; her.x = her.z = 0; S.yaw = d.th; S.pitch = 0; S.mode = 'walk'; return Promise.resolve(true); }
+
+  /* ---------- gaze ---------- */
+  function focusOn(i, quiet) {
+    if (S.focus === i) return;
+    if (S.focus >= 0) { const o = doors[S.focus]; sleep(o); to('on' + o.i, o, 'on', 0, 420, E.out); }
+    S.focus = i;
+    if (i >= 0) { S.last = i; const d = doors[i]; d.front = .9; d.on = 1; to('fr' + i, d, 'front', R + .6, S.reduce ? 0 : 780, E.soft); loadAround(i); if (pool.length && d.d.film) takeFilm(d); ahead(i); }
+    cb.focus(i, quiet);
+  }
+  const nearest = () => aim().i;
+
+  /* ---------- touch ---------- */
+  /* a finger that slides turns the hall, all the way round, up to the mirrors and down through the glass. a finger that rests makes her walk */
+  function bind(el) {
+    let rest0 = 0;
+    el.addEventListener('pointerdown', e => {
+      if (S.mode !== 'hall' || S.drag || (e.pointerType === 'mouse' && e.button)) return;
+      try { el.setPointerCapture(e.pointerId); } catch (_) { }
+      const g = S.drag = { id: e.pointerId, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t: performance.now(), vx: 0, vy: 0, moved: false };
+      stop('yaw', 'mag', 'pitch'); S.vy = S.vp = 0; S.still = 0; clearTimeout(rest0); rest0 = setTimeout(() => { if (S.drag === g && !g.moved && S.mode === 'hall') { g.held = true; push(1); } }, 300);
+    });
+    el.addEventListener('pointermove', e => {
+      const g = S.drag; if (!g || e.pointerId !== g.id) return;
+      const now = performance.now(), dx = e.clientX - g.x, dy = e.clientY - g.y, dt = Math.max(1, now - g.t);
+      if (!g.moved && Math.hypot(e.clientX - g.x0, e.clientY - g.y0) > 7) { g.moved = true; if (S.dragged) S.dragged(); }
+      if (g.moved) {
+        const k = S.hfov / S.cw * 1.25, over = S.pitch > HI ? S.pitch - HI : S.pitch < LO ? LO - S.pitch : 0, py = dy * S.fov / S.ch * 1.15 / (1 + over * 26);
+        S.yaw -= dx * k; S.pitch += py;
+        AIR.hand(dx * k * .55); g.vx = lerp(g.vx, -dx * k / dt, .4); g.vy = lerp(g.vy, py / dt, .4);
+      }
+      g.x = e.clientX; g.y = e.clientY; g.t = now;
+    });
+    const up = e => {
+      const g = S.drag; if (!g || e.pointerId !== g.id) return; S.drag = null; clearTimeout(rest0); S.still = 0; if (g.held) push(0);
+      if (!g.moved) { if (e.type === 'pointerup' && !g.held) pick(e.clientX, e.clientY); return; }
+      const idle = performance.now() - g.t > 80;
+      S.vy = S.reduce || idle ? 0 : clamp(g.vx * 16, -.10, .10); S.vp = S.reduce || idle ? 0 : clamp(g.vy * 16, -.05, .05); if (S.pitch > HI || S.pitch < LO) S.vp = 0;
+    };
+    el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+    let wt = 0; el.addEventListener('wheel', e => { if (S.mode !== 'hall') return; e.preventDefault(); S.still = 0; if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { S.vy = clamp(S.vy + e.deltaX * .00016, -.08, .08); return; } push(e.deltaY < 0 ? 1 : -1); clearTimeout(wt); wt = setTimeout(() => push(0), 170); }, { passive: false });
+  }
+  const HI = 1.12, LO = -.66;
+  /* what was touched: a door opens, the glass calls her to come */
+  function ray(cx, cy) {
+    const r = cv.getBoundingClientRect(), sx = ((cx - r.left) / r.width - .5) * S.asp / S.f, sy = (S.hz - (cy - r.top) / r.height) / S.f, cp = Math.cos(S.pitch), sp = Math.sin(S.pitch), w = cp - sy * sp, f = fwd(S.yaw), q = side(S.yaw);
+    return [f[0] * w + q[0] * sx, sy * cp + sp, f[1] * w + q[1] * sx];
+  }
+  function pick(cx, cy) {
+    const d = ray(cx, cy), l = Math.hypot(d[0], d[2]), h = hit(S.x, S.z, d[0] / l, d[2] / l), y = S.y + d[1] * h.t / l;
+    if (y < 0) { const t = -S.y / d[1], x = S.x + d[0] * t, z = S.z + d[2] * t; if (Math.hypot(x, z) < R - 1.5) return goTo(x, z); }
+    else if (y > HT) return;
+    const i = idx(h.a); cb.tap(i, i === S.focus);
+  }
+
+  /* the light of the finger: where it meets the hall. it stays there for a moment after the finger is gone */
+  function touch(x, y, on) { S.fx = x; S.fy = y; S.fon = on; }
+  /* where every door stands on the screen now, for the lights that fly home */
+  const homes = () => doors.map(d => { const o = [Math.sin(d.th) * R, -Math.cos(d.th) * R], p = S.mat ? screen(o[0], DH * .56, o[1]) : null, f = fwd(S.yaw), dx = o[0] - S.x, dz = o[1] - S.z, front = dx * f[0] + dz * f[1]; if (p && front > .6) { const q = screen(o[0], DH, o[1]), on = p.x > -20 && p.x < S.cw + 20 && p.y > -20 && p.y < S.ch + 20; return { x: p.x, y: p.y, on, r: clamp(Math.abs(p.y - q.y) * 1.1, 30, 150) }; } const side = dx * -f[1] + dz * f[0]; return { x: side > 0 ? S.cw + 120 : -120, y: S.ch * .5, on: false }; });
+  const bless = i => { const d = doors[i]; if (d) d.hit = 1; };
+  function lit(dt) {
+    S.fk = lerp(S.fk, S.fon ? 1 : 0, 1 - Math.exp(-dt * (S.fon ? 9 : 2.4))); const look = S.lx || (S.lx = doors.map(() => [0, 0]));
+    if (S.fon && S.fx !== undefined) {
+      const d = ray(S.fx, S.fy), l = Math.hypot(d[0], d[2]), h = hit(S.x, S.z, d[0] / l, d[2] / l); let t = h.t / l, y = S.y + d[1] * t; if (y < 0) { t = -S.y / d[1]; y = 0; } else if (y > HT + 1.6) y = HT + 1.6;
+      const P = [S.x + d[0] * t, y, S.z + d[2] * t], q = S.fp || (S.fp = P), e = 1 - Math.exp(-dt * 14); for (let i = 0; i < 3; i++) q[i] = lerp(q[i], P[i], e); S.fa = Math.atan2(q[0], -q[2]); S.fyy = Math.max(q[1], .8);
+    } else if (!S.fon && S.fk < .02) S.fp = null;
+    const e = 1 - Math.exp(-dt * (S.fon ? 5 : 1.6)); doors.forEach((d, i) => { const a = S.fp ? wrap(S.fa - d.th) : 0, k = S.fon && S.fp ? 1 : 0; look[i][0] = lerp(look[i][0], k * clamp(a * 1.1, -1, 1) * .0185, e); look[i][1] = lerp(look[i][1], k * -clamp((S.fyy - 2.9) * .24, -1, 1) * .0105, e); });
+  }
+
+  /* ---------- one frame ---------- */
+  let last = 0, rafId = 0, need = true, good = 0, cap = 9, capT = 0; const beat = [];
+  const dirty = () => { need = true; };
+  function tick(now) {
+    rafId = requestAnimationFrame(tick);
+    if (lost || D.hidden) { last = now; return; }
+    { const g = now - (tick.p || now); tick.p = now; if (g > 0 && g < 40) tick.r = lerp(tick.r || g, g, .05); if (tick.r < 9.4 && (tick.n = !tick.n)) return; }
+    const dt = Math.min(.05, (now - (last || now)) / 1000); last = now;
+    update(now, dt); if (S.perf) S.perf(0); draw(); if (S.perf) S.perf(1); cb.frame(S);
+    /* keep it smooth on weak phones by drawing fewer pixels, never by dropping effects */
+    /* only the hall itself is measured: while films are still arriving a slow moment says nothing about the machine */
+    if (!C.fixedQ && S.lit && !C.capture && S.mode === 'hall' && (tick.h = (tick.h || 0) + 1) > 90) {
+      if (dt > .001 && dt < .049) beat.push(dt); else if (dt >= .049) beat.push(.05);
+      if (beat.length >= 40) {
+        const m = beat.reduce((a, b) => a + b, 0) / beat.length; beat.length = 0;
+        if (m > .0192 && S.q > .6) { cap = S.q - .02; capT = now; S.q = Math.max(.6, S.q * (m > .030 ? .80 : .90)); good = 0; size(); }
+        else if (m < .0174) { if (now - capT > 30000) cap = 9; if (++good > 2 && S.q < 1 && S.q + .07 < cap) { S.q = Math.min(1, S.q + .07); good = 0; size(); } } else good = 0;
+      }
+    }
+  }
+  function update(now, dt) {
+    S.t += dt; if (S.td === undefined) S.td = 5; if (!S.hold && !S.reduce) S.td += dt; runTweens(now); if (!S.reduce) { AIR.update(dt, { x: S.x, z: S.z }); if (S.hold) { const W = AIR.W; W.sx = W.sz = W.vx = W.vz = 0; } } S.flo = lerp(S.flo || 0, S.mode === 'hall' && !S.reduce && !S.drag ? 1 : S.mode === 'hall' && !S.reduce ? S.flo : 0, .02);
+    if (S.mode === 'hall' && !S.drag) {
+      if (Math.abs(S.vy) > .00008 || Math.abs(S.vp) > .00008) { S.yaw += S.vy * dt * 60; S.pitch += S.vp * dt * 60; const k = Math.pow(.945, dt * 60); S.vy *= k; S.vp *= k; }
+      if (S.pitch > HI || S.pitch < LO) { S.vp = 0; S.pitch = lerp(S.pitch, clamp(S.pitch, LO, HI), 1 - Math.pow(.0008, dt)); }
+      /* left alone, the hall goes round slowly */
+      S.still += dt; if (S.turnKey) { S.still = 0; S.vy = lerp(S.vy, S.turnKey * .024, .16); } if (S.goal || S.push) S.still = 0;
+      if (S.still > 7 && !S.reduce && !C.capture) S.yaw += .055 * dt * E.soft(clamp((S.still - 7) / 3, 0, 1));
+    }
+    if (S.mode === 'entry' && !S.reduce && !S.pose) S.yaw += .035 * dt;
+    if (S.mode === 'hall') roam(dt); else her.v = 0; if (S.mode !== 'hall') S.fon = 0; lit(dt); for (const d of doors) if (d.hit) d.hit = d.hit < .01 ? 0 : d.hit * Math.pow(.10, dt);
+    if (Math.abs(S.yaw) > 40) S.yaw = wrap(S.yaw);
+    place(dt);
+    if (S.mode === 'hall') {
+      const a = aim(), i = a.i, quick = Math.abs(S.vy) > .02 || (S.drag && Math.abs(S.drag.vx) > .0026) || Math.abs(S.pitch) > .42;
+      if (a.off < SECT * .40 && !quick) focusOn(i); else if (S.focus >= 0 && (a.off > SECT * .47 || S.focus !== i || Math.abs(S.pitch) > .5)) focusOn(-1);
+      if (S.focus >= 0) { const d = doors[S.focus]; if (d.front > R * .80 && d.want !== 1 && !quick && S.still < 7) wake(d); }
+    }
+    if (tw.has('her') && walk.d && S.room < 0) { const n = Math.floor(her.s / .78); if (n !== her.step) { her.step = n; if (her.s < R - .4) step(); } }
+    /* the head moves a little with every step */
+    S.bob = S.reduce || !(tw.has('walk') || her.v > .4) ? lerp(S.bob || 0, 0, .1) : lerp(S.bob || 0, Math.sin(S.t * 8.4) * .012, .3); S.y = S.up + S.bob;
+    /* her film: still when she stands, walking when she walks or when the hall turns round her */
+    if (hv) {
+      const dy = Math.abs(wrap(S.yaw - (S.yaw0 === undefined ? S.yaw : S.yaw0))) / Math.max(dt, .001); S.yaw0 = S.yaw; const moving = !S.reduce && (tw.has('her') || her.v > .12 || dy > .22) && !(S.room >= 0 && S.roomK > .98), v = hv.v;
+      if (moving && !hv.on && S.t > (hv.no || 0)) { hv.on = 1; const r = v.play(); if (r) r.catch(() => { hv.on = 0; hv.no = S.t + 1.2; }); } else if (!moving && hv.on) { hv.off = (hv.off || 0) + dt; if (hv.off > .22) { hv.on = 0; hv.off = 0; v.pause(); } } else hv.off = 0;
+      if (hv.ok && isNew(hv)) { GLX.upload(gl, T.her, v, { live: true, mip: true }); S.herOn = 1; }
+    }
+    if (S.glide) S.glide();
+    /* a breath of wind now and then: the lamp sways, and comes to rest */
+    if (lv && lv.ok) {
+      const see = !(S.room >= 0 && S.roomK > .9) && S.mode !== 'star' && !S.reduce;
+      if (!lv.on && see && S.t > lv.next && !S.plateR) { lv.on = 1; lv.v.currentTime = 0; const r = lv.v.play(); if (r) r.catch(() => { lv.on = 0; lv.next = S.t + 3; }); }
+      if (lv.on && isNew(lv)) { GLX.upload(gl, lv.tex, lv.v, { live: true, mip: true }); lv.seen = 1; }
+/* the film of the lamp plays with every gust */
+      if (lv.on && (lv.v.ended || !see)) { lv.on = 0; lv.v.pause(); lv.next = 1e9; }
+    }
+    if (S.plateR && S.pa > .002) { const r = S.plateR; if (isNew(r)) { GLX.upload(gl, r.tex, r.v, { live: true }); r.seen = 1; } }
+    if (av && av.ok) {
+      const see = !(S.room >= 0 && S.roomK > .98) && S.mode !== 'star' && !S.reduce;
+      if (see && !av.on && S.t > (av.no || 0)) { av.on = 1; const r = av.v.play(); if (r) r.catch(() => { av.on = 0; av.no = S.t + 1.5; }); } else if (!see && av.on) { av.on = 0; av.v.pause(); }
+      if (see && isNew(av)) { GLX.upload(gl, av.tex, av.v, { live: true, mip: true }); av.seen = 1; }
+      S.alive = lerp(S.alive || 0, av.seen && !S.reduce ? 1 : 0, .03);
+    }
+    S.herA = lerp(S.herA || 0, S.herOn ? 1 : 0, .08);
+    for (const d of doors) {
+      const p = d.slot; if (d.want === 1 && p && d.film === 1) {
+        const F = d.d.film; if (d.phase === 'birth' && p.v.currentTime >= (F.hold || F.from - .3)) { p.v.pause(); d.phase = 'hold'; }
+        if (d.filmReady && isNew(p)) { p.shown = 1; GLX.upload(gl, p.tex, p.v, { live: true }); d.filmTex = p.tex; }
+      }
+      if (d.world && wv.d === d && wv.ok && S.mode !== 'star' && isNew(wv)) { GLX.upload(gl, wv.tex, wv.v, { live: true }); d.world.ready = true; }
+      d.live = lerp(d.live || 0, d.world && d.world.ready ? 1 : 0, .07);
+      if (d.world && wv.d === d && wv.g) wv.g.gain.value = lerp(wv.g.gain.value, d.open > .2 || S.room === d.i ? (d.d.room.level || .8) : 0, .06);
+      d.filmK = lerp(d.filmK, d.film === 1 && d.filmTex && d.slot && d.slot.shown ? 1 : 0, d.film === 1 ? .16 : .12); if (d.film === 0 && d.filmK < .01) d.filmK = 0;
+      const g = d.i === S.focus || S.room === d.i ? 1 : 0; d.glow = lerp(d.glow, g * clamp((d.front - R * .7) / (R * .3), 0, 1), .08);
+      for (const k of ['calm', 'awake', 'room', 'wide']) if (d.tx[k] && d[k + 'In'] < 1) d[k + 'In'] = Math.min(1, d[k + 'In'] + dt * 1.6);
+      d.far = lerp(d.far, 1, .1);
+    }
+  }
+  function use(p, vp) { gl.useProgram(p.p); if (vp && p.u.uVP) gl.uniformMatrix4fv(p.u.uVP, false, vp); return p.u; }
+  function bindTex(u, unit, t) { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t || T.blank); if (u) gl.uniform1i(u, unit); }
+  /* the same lens for whatever is not in the photograph: verticals stay vertical, looking up only slides the picture */
+  const lens = () => { const k = 1 - 2 * S.hy, n = .05, f = 60; return new Float32Array([2 * S.f / S.asp, 0, 0, 0, 0, 2 * S.f, 0, 0, 0, -k, (f + n) / (n - f), -1, 0, 0, 2 * f * n / (n - f), 0]); };
+  const project = () => { S.hy = S.hz; S.mat = M.mul(lens(), M.view([S.x, S.y, S.z], S.yaw, S.pitch, 0)); };
+  /* every few seconds, each in its own time, a pair of eyes closes and opens */
+  function blink(i) { const T0 = 3.6 + (i * 1.37 % 2.9), x = S.t / T0 + i * .37, u = (x - Math.floor(x)) * T0; return u < .09 ? u / .09 : u < .15 ? 1 : u < .33 ? 1 - (u - .15) / .18 : 0; }
+  const doorPos = d => [Math.sin(d.th) * R, -Math.cos(d.th) * R];
+  const live0 = d => d.world && d.world.ready ? d.live || 0 : 0;
+  function draw() {
+    if (!ok || lost) return; const ready = P.stage.ready() && S.plate >= 3;
+    if (!S.lit) { if (!(ready && T.sto.on.length && S.first3)) return; S.lit = 1; D.documentElement.classList.add('lit'); }
+    gl.viewport(0, 0, S.w, S.h); gl.disable(gl.DEPTH_TEST); gl.depthMask(false); gl.disable(gl.BLEND);
+    if (S.roomK >= 1 && S.room >= 0) { cover(1); return veil(); }
+    if (!ready) return; const pr = S.plateR && S.plateR.seen ? S.pa : 0; if (pr > .998 && !S.plateR.zone) { gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ZERO); plate(1); air(pr); return veil(); }
+    const jx = 0, jy = 0, ci = idx(S.yaw), cd = doors[ci];
+    S.hy = S.hz + jy; if (stale.size) fresh();
+    const yaw = S.yaw + jx * .8, ry = wrap(yaw - cd.th), c0 = Math.cos(cd.th), s0 = Math.sin(cd.th), fx = S.x * c0 + S.z * s0, fz = S.x * s0 - S.z * c0;
+    /* the door that is awake, or was a moment ago */
+    let ad = S.room >= 0 ? doors[S.room] : null; if (!ad) { ad = S.focus >= 0 && (doors[S.focus].wake > 0 || doors[S.focus].want) ? doors[S.focus] : null; if (!ad) ad = doors.reduce((a, d) => d.wake > (a ? a.wake : 0) ? d : a, null) || cd; }
+    const TA = gl.TEXTURE_2D_ARRAY, u = use(P.stage), arr = (loc, unit, L) => { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(TA, L.t); gl.uniform1i(loc, unit); };
+    gl.uniform3f(u.uCam, fx, S.y, fz); gl.uniform3f(u.uLens, S.f, S.hy, S.pitch); gl.uniform4f(u.uL, LAMP[0], LAMP[1] / .835, (S.room >= 0 ? 1 - S.roomK : 1) * lerp(.35, 1, S.light) * (S.lampK === undefined ? 1 : S.lampK), 0); gl.uniform1f(u.uTd, S.td === undefined ? 5 : S.td); gl.uniform1f(u.uMir, S.mir === undefined ? 1 : S.mir); gl.uniform4fv(u.uQ, S.Q || (S.Q = [1, 1, 1, 1])); { const W = AIR.W, x = S.reduce ? 0 : W.sx, z = S.reduce ? 0 : W.sz, X = x * c0 + z * s0, Z = x * s0 - z * c0; gl.uniform2f(u.uSw, X, Z); gl.uniform4f(u.uAir, S.reduce ? 0 : clamp(W.g + Math.abs(W.hand) * .8, 0, 1.2), X, Z, S.hold || S.reduce ? 0 : W.g); { const b = []; for (let i = 0; i < 12; i++) { const t = S.reduce ? 0 : S.t, a = doors[i % N].th - cd.th; b.push(S.reduce ? 0 : .0125 * Math.sin(t * (1.02 + .10 * Math.sin(i * 7)) + i * 2.1), S.reduce ? 0 : (S.lx ? S.lx[i % N][0] : 0) + Math.sin(t * .37 + i * 1.9) * .0078 + Math.sin(t * .19 + i * 4.1) * .0062, S.reduce ? 0 : (S.lx ? S.lx[i % N][1] : 0) + Math.sin(t * .29 + i * 2.7) * .0046, .95 * Math.sin(t * .21 + i * 1.7) + (X * Math.cos(a) - Z * Math.sin(a)) * 2.4); } gl.uniform4fv(u.uBr, b.map(v => v || 0)); } { const q = S.fp, k = q ? S.fk : 0; gl.uniform4f(u.uTc, q ? q[0] * c0 + q[2] * s0 : 0, q ? q[1] : 0, q ? q[0] * s0 - q[2] * c0 : 0, k); const c = S.focus >= 0 ? doors[S.focus].col : [1, .8, .45]; gl.uniform3f(u.uTk, c[0] * .45 + .60, c[1] * .45 + .46, c[2] * .45 + .30); } } gl.uniform4f(u.uGeo, R, HT, DW / 2, DH); gl.uniform4fv(u.uTop, DOME); gl.uniform1f(u.uAsp, S.asp); gl.uniform1f(u.uYaw, ry); gl.uniform1f(u.uYaw0, cd.th); gl.uniform1f(u.uN0, ci); gl.uniform1f(u.uT, S.reduce ? 3 : S.t);
+    gl.uniform1f(u.uLight, S.light * clamp(S.plate / 3, 0, 1)); gl.uniform1f(u.uPx, S.h * S.f); gl.uniform1f(u.uDim, S.room >= 0 ? 1 : S.dim === undefined ? 1 : S.dim);
+    if (!S.ca) { S.ca = []; for (let i = 0; i < 12; i++) S.ca.push(...doors[i % N].col); } const ls = []; for (let i = 0; i < 12; i++) { const d = doors[i % N]; ls.push(d.glow + (d.hit || 0) * 1.5, d.on, d.front, S.reduce ? 1 : d.out); }
+    gl.uniform3fv(u.uCa, S.ca); gl.uniform4fv(u.uLit, ls); gl.uniform3fv(u.uC2, ad.col); gl.uniform1f(u.uLive, live0(ad));
+    const live = ad.world && ad.world.ready, wt = live ? ad.world.tex : ad.tx.room, filmOn = ad.film === 1 && ad.filmTex, two = ad.film > 0 && ad.filmTex ? ad.filmTex : ad.tx.awake, K = S.room >= 0 ? E.soft(S.roomK) : 0, br = S.reduce ? 0 : 1;
+    S.px = lerp(S.px, S.tx || 0, .05); S.py = lerp(S.py, S.ty || 0, .05); const cw = coverWin(1);
+    gl.uniform1f(u.uMe, ad.i); gl.uniform1f(u.uFilm, ad.filmTex ? ad.filmK : 0); gl.uniform1f(u.uOpen, ad.open); gl.uniform1f(u.uCrack, ad.crack || 0); gl.uniform1f(u.uHaze, ad.haze || 0); gl.uniform1f(u.uHasW, wt ? 1 : 0); gl.uniform1f(u.uIdle, .86); gl.uniform1f(u.uK, K); gl.uniform2f(u.uPan, cw[1], cw[2]); gl.uniform1f(u.uHasWide, wideK(ad)); gl.uniform2fv(u.uWat, S.reduce ? [0, 0] : ad.d.room.water || [0, 0]); bindTex(u.uWide, 14, ad.tx.wide); bindTex(u.uCau, 15, T.light);
+    if (!S.ey) { S.ey = []; for (let i = 0; i < 12; i++) { const e = doors[i % N].d.lids || doors[i % N].d.eyes || [0, 0, 0, 0]; S.ey.push(e[0], e[1], e[2], e[4] || clamp((e[2] - e[0]) / .24, .26, 1)); } } gl.uniform4fv(u.uEy, S.ey); { const b = []; for (let i = 0; i < 12; i++) { const d = doors[i % N]; b.push(S.reduce || d.film === 1 ? 0 : blink(i)); } gl.uniform1fv(u.uBl, b); }
+    { /* the doorway on the screen, and the picture that fills it */
+const dz = Math.max(.4, R + .13 - fz), tp = S.hy - S.f * (DH - S.y) / dz, bt = S.hy + S.f * S.y / dz, sm = (a, b, k) => .5 * (a + b + Math.sqrt((a - b) * (a - b) + k)), T0 = sm(tp, -.018, .004), B0 = -sm(-bt, -1.018, .004), H1 = fitOf(ad) * cw[0], hh = Math.max(B0 - T0, .02), k = K;
+      gl.uniform3f(u.uWin, lerp((T0 + B0) / 2, .5, k), lerp(hh * 1.015, H1, k), bt);
+    }
+    gl.uniform4fv(u.uFace, ad.d.face || [.5, .46, .36, .7]); const la = clamp(wrap(Math.atan2(S.x, -S.z) + (Math.hypot(S.x, S.z) < .5 ? 0 : Math.PI) - ad.th), -.6, .6) * (onAxis() ? 0 : 1); gl.uniform2f(u.uLook, la * .030, br * Math.sin(S.t * 1.1) * .0012);
+    const hs = her.s, ax = onAxis(), X = S.hx, Z = S.hz2, dist = Math.hypot(X - S.x, Z - S.z), ha = S.herA * her.a * (ax && walk.s > hs ? 0 : 1) * clamp((dist - 1.5) / 1.2, 0, 1) * (S.room >= 0 && S.roomK > .9 ? 0 : 1), fr = (x, z) => [x * c0 + z * s0, x * s0 - z * c0], hf = fr(X, Z);
+    gl.uniform4f(u.uHer, hf[0], hf[1], ha, C.her ? C.her.asp || 432 / 964 : .45);
+    const pa = []; for (let i = 0; i < 12; i++) { const o = doorPos(doors[i % N]), q = i < N ? fr(o[0], o[1]) : [0, 0], dx = q[0] - hf[0], dz = q[1] - hf[1], l = Math.max(.01, Math.hypot(dx, dz)); pa.push(dx / l, dz / l, i < N ? l : 0); } gl.uniform3fv(u.uPa, pa); const co = []; for (let i = 0; i < 12; i++) { const b = (i + .5) * SECT; co.push(Math.sin(b) * (R - .50), Math.cos(b) * (R - .50)); } gl.uniform2fv(u.uCo, co);
+    const st = []; for (let i = 0; i < 5; i++) { const q = S.steps[i]; if (q && S.t - q.t < 2.4) { const w = fr(q.x, q.z); st.push(w[0], w[1], S.t - q.t, 1); } else st.push(0, 0, -1, 0); } gl.uniform4fv(u.uStep, st);
+    bindTex(u.uWall, 0, T.wall); bindTex(u.uDome, 1, T.dome); bindTex(u.uOcu, 2, T.oculus); bindTex(u.uVein, 3, T.vein); bindTex(u.uSky, 4, T.sky); bindTex(u.uA, 5, ad.filmTex || T.blank); bindTex(u.uW, 6, wt); bindTex(u.uLamp, 10, lv && lv.seen ? lv.tex : T.lamp); bindTex(u.uLady, 11, T.her); bindTex(u.uCol, 12, T.col); bindTex(u.uAll, 13, av && av.tex); gl.uniform1f(u.uAlive, S.alive || 0); arr(u.uSto, 7, T.sto); arr(u.uAni, 8, T.ani); arr(u.uRoo, 9, T.roo); gl.activeTexture(gl.TEXTURE0); Q.full.draw();
+    const vp = M.mul(lens(), M.view([S.x, S.y, S.z], yaw, S.pitch, 0)); S.mat = vp; gl.enable(gl.BLEND);
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    /* she */
+    if (ha > .004 && T.her && S.herOn) {
+      const hh = HH, hw = hh * (C.her.asp || 432 / 964), fd = doors[S.focus >= 0 ? S.focus : ci], lk = Math.max(fd.on * clamp((fd.front - .5) / 1.5, 0, 1), ad.open);
+      const h = use(P.her, vp); gl.uniform3fv(h.uC, fd.col); gl.uniform1f(h.uK, lk); gl.uniform1f(h.uBack, her.back); gl.uniform1f(h.uLight, S.light); gl.uniform1f(h.uT, S.t); gl.uniform1f(h.uYaw, yaw); gl.uniform2f(h.uWi, S.reduce ? 0 : clamp(AIR.W.g + Math.abs(AIR.W.hand), 0, 1.2), S.reduce ? 0 : clamp(AIR.W.om * 2.2, -.8, .8)); bindTex(h.uTex, 0, T.her); const dm = S.dim === undefined ? 1 : S.dim; gl.uniform1f(h.uDim, S.room >= 0 ? 1 : dm);
+      gl.uniform4f(h.uB, X, Z, hw, hh); gl.uniform1f(h.uFl, -1); gl.uniform1f(h.uA, ha); Q.unit.draw(); gl.uniform1f(h.uFl, 1); Q.unit.draw();
+    }
+    for (const q of S.dust) { const age = S.t - q.t; if (age > 1.8 || K > .6) continue; const d = q.d, o = doorPos(d), g = use(P.dust, vp); gl.uniform4f(g.uO, o[0], 0, o[1], 0); gl.uniform3f(g.uX, Math.cos(d.th), 0, Math.sin(d.th)); gl.uniform3f(g.uZ, -Math.sin(d.th), 0, Math.cos(d.th)); gl.uniform1f(g.uAge, age); gl.uniform1f(g.uPx, S.h * S.f); gl.uniform1f(g.uW, DW / 2); gl.uniform1f(g.uH, DH); gl.uniform3f(g.uC, d.col[0] * .6 + .34, d.col[1] * .6 + .30, d.col[2] * .6 + .24); Q.dust.draw(gl.POINTS); }
+    if (pr > .002) { gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); plate(pr); }
+    air(pr, K);
+    veil();
+  }
+  function air(pr, K) {
+    if (S.reduce) return; K = K || 0; const vp = M.mul(lens(), M.view([S.x, S.y, S.z], S.yaw, S.pitch, 0));
+    AIR.draw(gl, { vp, eye: [S.x, S.y, S.z], t: S.t, px: S.h * S.f, h: Math.min(S.w, S.h), min: Math.max(1.5, S.h / S.ch * 1.15), a: clamp(1 - K * 1.7, 0, 1) * lerp(.55, 1, S.light) * (S.dim === undefined ? 1 : S.dim), glass: 1 - pr, her: [S.hx || 0, S.hz2 || 0, S.herA * her.a > .5 ? 1 : 0], doors: doors.map(doorPos), col: S.ca, lamp: [LAMP[0], LAMP[1] / .835], sw: [AIR.W.sx, AIR.W.sz], spark: S.hold ? 0 : 1 - pr, dome: 1 });
+  }
+  function plate(a) { const u = use(P.plate), k = crop(); gl.uniform1f(u.uA, a); gl.uniform2f(u.uS, S.asp / FA / k, 1 / k); gl.uniform1f(u.uDim, lerp(.34, 1, S.light) * (S.dim === undefined ? 1 : S.dim)); gl.uniform1f(u.uZone, S.plateR.zone ? 1 : 0); gl.uniform4fv(u.uCrop, S.plateR.zone ? [536 / 1920, 196 / 1080, 864 / 1920, 784 / 1080] : [0, 0, 1, 1]); bindTex(u.uTex, 0, S.plateR.tex); Q.full.draw(); }
+  /* a wide screen: the film keeps its full height, and the world goes on beside it. wider still, the whole picture grows until it covers */
+  const WID = 3.1605, wideK = d => d.tx.wide ? E.soft(d.wideIn || 0) : 0, fitOf = d => { const w = S.asp / PA; return w > 1 && d.d.room.wide ? Math.max(1, w / WID) : 1; };
+  /* on a very wide screen a part of the height is hidden: every world says which part of it is the heart */
+  const panOf = d => { const k = fitOf(d); return k > 1 ? clamp(.5 - (d.d.room.eye || .5), -.5 + .5 / k, .5 - .5 / k) : 0; };
+  /* how the world sits on the whole screen: a slow breath, a little of the hand */
+  function coverWin() { S.fix = !!(C.rooms && S.room >= 0 && C.rooms[S.room] && C.rooms[S.room].fix); const br = S.reduce || S.fix ? 0 : 1; return [1.035 + br * .018 * Math.sin(S.t * .21), br * .008 * Math.sin(S.t * .13) + br * S.px * .010, br * .006 * Math.cos(S.t * .17) + br * S.py * .008 + (S.room >= 0 ? panOf(doors[S.room]) : 0)]; }
+  function veil() {
+    if (S.veil > .002 || S.edge > .002) { gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.disable(gl.DEPTH_TEST); const u = use(P.veil), v = S.veilC || [.012, .016, .040]; gl.uniform3fv(u.uC, v); gl.uniform1f(u.uA, S.veil); gl.uniform1f(u.uEdge, S.edge); Q.full.draw(); }
+    gl.disable(gl.BLEND);
+  }
+  /* inside a world: the film (or the picture, kept alive by a slow breath) fills the screen */
+  function cover(a) {
+    const d = doors[S.room], live = d.world && d.world.ready, t = live ? d.world.tex : d.tx.room; if (!t) { gl.clearColor(.02, .025, .05, 1); gl.clear(gl.COLOR_BUFFER_BIT); return; }
+    S.px = lerp(S.px, S.tx || 0, .05); S.py = lerp(S.py, S.ty || 0, .05); const w = coverWin(), u = use(P.cover);
+    gl.uniform1f(u.uA, a); gl.uniform1f(u.uZoom, w[0]); gl.uniform1f(u.uSAsp, S.asp); gl.uniform1f(u.uTAsp, PA); gl.uniform1f(u.uI, d.i); gl.uniform1f(u.uHasWide, wideK(d)); gl.uniform1f(u.uFit, fitOf(d)); gl.uniform1f(u.uT, S.reduce ? 3 : S.t); gl.uniform2fv(u.uWat, S.reduce ? [0, 0] : d.d.room.water || [0, 0]); bindTex(u.uWide, 14, d.tx.wide); gl.activeTexture(gl.TEXTURE9); gl.bindTexture(gl.TEXTURE_2D_ARRAY, T.roo.t); gl.uniform1i(u.uRoo, 9); gl.uniform1f(u.uDim, S.dim === undefined ? 1 : S.dim);
+    gl.uniform2f(u.uPan, w[1], w[2]); gl.uniform3fv(u.uCol, d.col); bindTex(u.uTex, 0, t); Q.full.draw();
+    if (!S.reduce) AIR.room(gl, { t: S.t, a: .55 * (S.dim === undefined ? 1 : S.dim), min: Math.max(1.5, S.h / S.ch), col: [d.col[0] * .5 + .5, d.col[1] * .5 + .46, d.col[2] * .5 + .40] });
+  }
+  const screen = (x, y, z) => { const p = M.project(S.mat, x, y, z); return { x: (p[0] * .5 + .5) * S.cw, y: (.5 - p[1] * .5) * S.ch, w: p[2] }; };
+
+  return {
+    S, doors, N, R, SECT, E, init, size, bind, enter, leave, flip, focusOn, turnTo, wake, sleep, unlock, loadAround, put, draw, update, to, stop, screen, fitOf: () => S.room >= 0 ? fitOf(doors[S.room]) : 1, panOf: () => S.room >= 0 ? panOf(doors[S.room]) : 0, wait, cb, wrap, step, takeFilm, her, walk,
+    start() { if (!rafId) { last = 0; rafId = requestAnimationFrame(tick); } }, halt() { cancelAnimationFrame(rafId); rafId = 0; },
+    next(k) { const i = ((nearest() + k) % N + N) % N; turnTo(doors[i], 620); return i; }, nearest, gl: () => gl, goTo, push, touch, homes, bless, place, aim, reel, drop, runReel, glide, POSE, get reels() { return reels; }, DW, DH, HW, PL, pool, project, dive, bring, film, ahead, get last() { return S.last || 0; }
+  };
+})();
+
+/* עולם המראות · hall12 · rooms.js · v1
+   Twelve rooms. Each one is the world itself, one large sentence, and one thing to touch. */
+'use strict';
+window.HallRooms = (() => {
+  const C = window.HALL, H = window.Hall, T = C.rooms || [], $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const snd = () => window.HallSound, p2 = n => String(n).padStart(2, '0');
+  const say = (el, html) => { el.classList.remove('in'); void el.offsetWidth; el.innerHTML = html; el.classList.add('in'); };
+  const ping = (i, v) => snd().note(i, undefined, v || .14);
+  const kinds = {};
+
+  /* a story, one line at a time */
+  kinds.story = (r, el) => {
+    el.innerHTML = `<h2>${esc(r.h)}</h2><button class="turn" type="button"><span class="say in" aria-live="polite">${esc(r.lines[0])}</span><span class="tick" aria-hidden="true">${r.lines.map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</span><span class="go">${esc(r.next)}</span></button>`;
+    let i = 0; const b = $('.turn', el);
+    b.onclick = () => { i = (i + 1) % r.lines.length; say($('.say', b), esc(r.lines[i])); $$('.tick i', b).forEach((x, k) => x.classList.toggle('on', k <= i)); $('.go', b).textContent = i === r.lines.length - 1 ? r.again : r.next; ping(i * 2 + 1); };
+  };
+  /* pictures, edge to edge */
+  kinds.gallery = (r, el) => {
+    /* standing: tall pictures. lying: every picture is the whole screen, one at a time; and four animals stand side by side like a wall */
+    const pic = (src, alt, y) => `<img src="${src}" alt="${esc(alt)}" loading="lazy" draggable="false"${y === undefined ? '' : ` style="object-position:50% ${Math.round(Math.max(0, Math.min(1, (y - .41) / .18)) * 100)}%"`}>`;
+    const strip = (k, inner) => `<div class="strip ${k}" tabindex="0" role="group" aria-label="${esc(r.label)}">${inner}</div>`;
+    el.innerHTML = `<h2>${esc(r.h)}</h2>${strip('up', r.pics.map(p => `<figure>${pic(p[0], p[1])}</figure>`).join(''))}${strip('lie', (r.wide || []).map(w => Array.isArray(w[0]) ? `<figure class="wall">${w[0].map((n, i) => pic(C.doors[n].awake.replace('/awake/', '/gal/'), i ? '' : w[1])).join('')}</figure>` : `<figure>${pic(C.doors[w[0]].room.wide, w[1], C.doors[w[0]].room.eye)}</figure>`).join(''))}<p class="foot">${esc(r.foot)}</p>`;
+    /* the screen stands still. a stroke to the side, a tap or an arrow melts the whole picture into the next one. two pictures are never side by side */
+    $$('.strip', el).forEach(s => {
+      const f = [...s.children], n = f.length; let now = 0, top = 1, d = null, turn = 0; f[0].classList.add('on');
+      const ready = i => Promise.all($$('img', f[i]).map(m => { m.loading = 'eager'; return m.decode ? m.decode().catch(() => { }) : 0; })), near = () => { ready((now + 1) % n); ready((now - 1 + n) % n); };
+      const go = k => {
+        const i = (now + k + n) % n, me = ++turn; now = i; ping(i, .10); el.classList.toggle('moved', i > 0); s.setAttribute('aria-label', `${r.label}. ${$('img', f[i]).alt}`);
+        Promise.race([ready(i), new Promise(ok => setTimeout(ok, 4000))]).then(() => {
+          if (me !== turn) return; const x = f[i]; x.style.zIndex = ++top; x.classList.add('on');
+          const a = x.animate([{ opacity: 0 }, { opacity: 1 }], { duration: H.S.reduce ? 160 : 620, easing: 'cubic-bezier(.45,.05,.35,1)' }); a.onfinish = () => { if (me === turn) f.forEach(q => q !== x && q.classList.remove('on')); }; near();
+        });
+      };
+      s.addEventListener('pointerdown', e => { if (e.button || d) return; d = { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp, done: 0 }; near(); });
+      s.addEventListener('pointermove', e => { if (!d || d.done || e.pointerId !== d.id) return; const x = e.clientX - d.x, y = e.clientY - d.y; if (Math.abs(x) > 26 && Math.abs(x) > Math.abs(y)) { d.done = 1; go(x > 0 ? 1 : -1); } });
+      const up = e => { if (!d || e.pointerId !== d.id) return; const tap = e.type === 'pointerup' && !d.done && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 10 && e.timeStamp - d.t < 400; d = null; if (tap) go(1); };
+      addEventListener('pointerup', up); addEventListener('pointercancel', up);
+      s.addEventListener('keydown', e => { const k = { ArrowLeft: 1, ArrowRight: -1 }[e.key]; if (!k) return; e.preventDefault(); e.stopPropagation(); if (!e.repeat) go(k); });
+    });
+  };
+  /* the film plays on the screen that hangs in the world */
+  kinds.film = (r, el) => {
+    el.innerHTML = `<h2>${esc(r.h)}</h2><button class="screen" type="button" aria-label="${esc(r.open)}"><video playsinline muted loop preload="metadata" src="${r.src}"></video><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 13.5v21L35 24z"/></svg></button><p class="foot">${esc(r.foot)}</p>`;
+    const b = $('.screen', el), v = $('video', b);
+    const fit = () => { if (el.classList.contains('big')) return; const m = map(r.screen); b.style.cssText = `left:${m.x}px;top:${m.y}px;width:${m.w}px;height:${m.h}px`; };
+    el._fit = fit; el._in = () => { fit(); v.play().catch(() => { }); }; el._out = () => { v.pause(); v.muted = true; el.classList.remove('big'); };
+    b.onclick = () => { const big = el.classList.toggle('big'); snd().level(big ? .12 : .4, .6); if (big) { b.style.cssText = ''; v.currentTime = 0; v.muted = !snd().on; v.play().catch(() => { v.muted = true; v.play(); }); b.setAttribute('aria-label', r.close); } else { v.muted = true; fit(); b.setAttribute('aria-label', r.open); } };
+    el._back = () => { if (el.classList.contains('big')) { b.click(); return true; } };
+  };
+  /* four words, each one opens */
+  kinds.forge = (r, el) => {
+    el.innerHTML = `<h2>${esc(r.h)}</h2><ul class="forge">${r.items.map((x, i) => `<li><button type="button" aria-expanded="false" aria-controls="fg${i}">${esc(x[0])}</button><div class="open" id="fg${i}"><p>${esc(x[1])}</p></div></li>`).join('')}</ul>`;
+    const L = $$('li', el); L.forEach((li, i) => $('button', li).onclick = () => { const on = !li.classList.contains('on'); L.forEach(o => { o.classList.toggle('on', o === li && on); $('button', o).setAttribute('aria-expanded', o === li && on); }); if (on) ping(i + 2); });
+  };
+  /* before and after: the hand decides where one ends */
+  kinds.reveal = (r, el) => {
+    el.innerHTML = `<h2>${esc(r.h)}</h2><div class="ba" role="slider" tabindex="0" aria-label="${esc(r.label)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><img class="b" alt="" draggable="false"><img class="a" alt="" draggable="false"><i class="cut"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M19 16l-8 8 8 8M29 16l8 8-8 8"/></svg></i><span class="t1">${esc(r.after)}</span><span class="t0">${esc(r.before)}</span></div><div class="pick" role="group" aria-label="${esc(r.pickLabel)}">${r.items.map((x, i) => `<button type="button" aria-pressed="${!i}">${esc(x.name)}</button>`).join('')}</div>`;
+    const ba = $('.ba', el), a = $('.a', ba), b = $('.b', ba), cut = $('.cut', ba); let v = .5, id = null, raf;
+    const set = n => { v = Math.max(.02, Math.min(.98, n)); a.style.clipPath = `inset(0 0 0 ${v * 100}%)`; b.style.clipPath = ba.classList.contains('live') ? `inset(0 ${100 - v * 100}% 0 0)` : ''; cut.style.transform = `translate3d(${v * ba.clientWidth}px,0,0)`; ba.setAttribute('aria-valuenow', Math.round(100 - v * 100)); $('.t1', ba).style.opacity = v < .80 ? 1 : 0; $('.t0', ba).style.opacity = v > .20 ? 1 : 0; };
+    const from = e => { const q = ba.getBoundingClientRect(); return (e.clientX - q.left) / q.width; };
+    ba.onpointerdown = e => { if (id !== null) return; id = e.pointerId; ba.setPointerCapture(id); cancelAnimationFrame(raf); set(from(e)); };
+    ba.onpointermove = e => { if (e.pointerId === id) set(from(e)); }; ba.onpointerup = ba.onpointercancel = e => { if (e.pointerId === id) id = null; };
+    ba.onkeydown = e => { const k = { ArrowLeft: -.05, ArrowRight: .05, Home: -1, End: 1 }[e.key]; if (k) { e.preventDefault(); e.stopPropagation(); set(v + k); } };
+    const wide = matchMedia('(min-aspect-ratio:4/5)'); let now = 0;
+    const lie = () => { const on = !r.items[now].after && wide.matches, src = on ? r.items[now].before.replace('/world/', '/wide/') : r.items[now].before; ba.classList.toggle('full', on); if (b.getAttribute('src') !== src) b.src = src; if (on) { const m = map([.5 - 1.58025, 0, .5 + 1.58025, 1]); b.style.cssText += `;left:${m.x}px;top:${m.y}px;width:${m.w}px;height:${m.h}px`; } else ['left', 'top', 'width', 'height'].forEach(k => b.style.removeProperty(k)); set(v); };
+    const show = i => { const x = r.items[i]; now = i; ba.classList.toggle('live', !x.after); if (x.after) a.src = x.after; a.hidden = !x.after; a.alt = x.alt; $$('.pick button', el).forEach((q, k) => q.setAttribute('aria-pressed', k === i)); lie(); };
+    $$('.pick button', el).forEach((q, i) => q.onclick = () => { show(i); sweep(); ping(i * 3 + 1); });
+    const sweep = () => { cancelAnimationFrame(raf); if (H.S.reduce) return set(.5); const t0 = performance.now(), f = t => { const k = Math.min(1, (t - t0) / 1500), e = 1 - Math.pow(1 - k, 4); set(.98 - .48 * e); if (k < 1 && id === null) raf = requestAnimationFrame(f); }; raf = requestAnimationFrame(f); };
+    show(0); el._in = () => { lie(); sweep(); }; el._fit = lie;
+  };
+  /* seats round the table */
+  kinds.table = (r, el) => {
+    el.innerHTML = `<h2>${esc(r.h)}</h2><div class="mid say in" aria-live="polite"></div><div class="ring" role="group" aria-label="${esc(r.label)}">${r.items.map((x, i) => `<button type="button" aria-pressed="${!i}" aria-label="${esc(x[0])}"></button>`).join('')}</div><p class="foot">${esc(r.foot)}</p>`;
+    const B = $$('.ring button', el), m = $('.mid', el), go = i => { B.forEach((b, k) => b.setAttribute('aria-pressed', k === i)); say(m, `<b>${esc(r.items[i][0])}</b><span>${esc(r.items[i][1])}</span>`); };
+    B.forEach((b, i) => b.onclick = () => { go(i); ping(i * 2); }); go(0); el._fit = () => pin(B, r.at); el._in = el._fit;
+  };
+  /* lanterns hold what people said */
+  kinds.lanterns = (r, el) => {
+    el.innerHTML = `<h2>${esc(r.h)}</h2><blockquote class="say in" aria-live="polite"></blockquote><div class="lamps" role="group" aria-label="${esc(r.label)}">${r.items.map((x, i) => `<button type="button" aria-pressed="${!i}" aria-label="${esc(x[1])}"><i></i></button>`).join('')}</div>`;
+    const B = $$('.lamps button', el), q = $('blockquote', el), go = i => { B.forEach((b, k) => b.setAttribute('aria-pressed', k === i)); say(q, `<p>${esc(r.items[i][0])}</p><cite>${esc(r.items[i][1])}</cite>`); };
+    B.forEach((b, i) => b.onclick = () => { go(i); ping(i * 3); }); go(0);
+  };
+  /* build your own price */
+  kinds.vault = (r, el) => {
+    const st = r.sets.map(s => s.on || 0);
+    el.innerHTML = `<h2>${esc(r.h)}</h2><div class="vault"><output class="sum" aria-live="polite"></output>${r.sets.map((s, a) => `<div class="seg" role="radiogroup" aria-label="${esc(s.name)}"><span>${esc(s.name)}</span>${s.items.map((x, b) => `<button type="button" role="radio" aria-checked="${b === st[a]}">${esc(x[0])}</button>`).join('')}</div>`).join('')}</div><p class="foot">${esc(r.foot)}</p>`;
+    const out = $('.sum', el); let cur = 0, raf; const sum = () => Math.round(r.base * r.sets.reduce((m, s, a) => m * s.items[st[a]][1], 1) / 100) * 100, put = v => { out.textContent = r.coin + Math.round(v).toLocaleString('he-IL'); };
+    const roll = () => { const a = cur, b = sum(), t0 = performance.now(); cancelAnimationFrame(raf); if (H.S.reduce) { cur = b; return put(b); } const f = t => { const k = Math.min(1, (t - t0) / 620), e = 1 - Math.pow(1 - k, 4); cur = a + (b - a) * e; put(cur); if (k < 1) raf = requestAnimationFrame(f); }; raf = requestAnimationFrame(f); };
+    $$('.seg', el).forEach((s, a) => $$('button', s).forEach((b, k) => b.onclick = () => { st[a] = k; $$('button', s).forEach((x, i) => x.setAttribute('aria-checked', i === k)); roll(); ping(a * 3 + k); }));
+    el._in = () => { cur = 0; roll(); }; put(sum());
+  };
+  /* the clock runs to midnight, for real */
+  kinds.clock = (r, el) => {
+    el.innerHTML = `<h2>${esc(r.h)}</h2><div class="clock"><time role="timer"></time><p>${esc(r.line)}</p><button class="main" type="button">${esc(r.act)}</button></div>`;
+    const t = $('time', el), b = $('.main', el); let iv;
+    const f = () => { const n = new Date(), e = new Date(n); e.setHours(24, 0, 0, 0); const s = Math.max(0, Math.floor((e - n) / 1000)), v = [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map(p2), k = v.join(''); if (t.dataset.v !== k) { t.dataset.v = k; t.innerHTML = v.map(q => `<b>${q}</b>`).join('<i>:</i>'); t.setAttribute('aria-label', `${+v[0]} שעות ו־${+v[1]} דקות`); } };
+    b.onclick = () => { b.textContent = r.done; b.disabled = true; ping(9, .2); snd().play('spark', { vol: .35 }); };
+    el._in = () => { f(); clearInterval(iv); iv = setInterval(f, 250); }; el._out = () => clearInterval(iv);
+  };
+  /* questions are stars. the line between them is what was already asked */
+  kinds.stars = (r, el) => {
+    const P = r.items.map((x, i) => r.at[i]);
+    el.innerHTML = `<h2>${esc(r.h)}</h2><div class="sky"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${P.slice(1).map((p, i) => `<line x1="${P[i][0]}" y1="${P[i][1]}" x2="${p[0]}" y2="${p[1]}" vector-effect="non-scaling-stroke"/>`).join('')}</svg>${r.items.map((x, i) => `<button type="button" aria-pressed="${!i}" aria-label="${esc(x[0])}" style="left:${P[i][0]}%;top:${P[i][1]}%"></button>`).join('')}</div><div class="qa say in" aria-live="polite"></div>`;
+    const B = $$('.sky button', el), L = $$('line', el), q = $('.qa', el), seen = new Set([0]);
+    const go = i => { seen.add(i); B.forEach((b, k) => { b.setAttribute('aria-pressed', k === i); b.classList.toggle('seen', seen.has(k)); }); L.forEach((l, k) => l.classList.toggle('on', seen.has(k) && seen.has(k + 1))); say(q, `<b>${esc(r.items[i][0])}</b><p>${esc(r.items[i][1])}</p>`); };
+    B.forEach((b, i) => b.onclick = () => { go(i); ping(i * 2 + 1); }); go(0);
+  };
+  /* stones on the water, one after another */
+  kinds.path = (r, el) => {
+    el.innerHTML = `<h2>${esc(r.h)}</h2><p class="now"></p><div class="qa say in" aria-live="polite"></div><div class="stones" role="group" aria-label="${esc(r.label)}">${r.items.map((x, i) => `<button type="button" aria-pressed="${!i}" aria-label="${esc(x[0])}"></button>`).join('')}</div><div class="two">${r.nav.map(n => `<a class="main" ${r.address ? `href="${n[1] + encodeURIComponent(r.address)}" target="_blank" rel="noopener"` : 'href="#" role="button"'}>${esc(n[0])}</a>`).join('')}</div>`;
+    const B = $$('.stones button', el), q = $('.qa', el), now = $('.now', el), go = i => { B.forEach((b, k) => { b.setAttribute('aria-pressed', k === i); b.classList.toggle('seen', k <= i); }); say(q, `<b>${esc(r.items[i][0])}</b><p>${esc(r.items[i][1])}</p>`); };
+    B.forEach((b, i) => b.onclick = () => { go(i); snd().step(i % 2 ? 1 : -1); ping(i * 2); }); go(0);
+    if (!r.address) $$('.two a', el).forEach(a => a.onclick = e => { e.preventDefault(); say(q, `<p>${esc(r.noAddress)}</p>`); });
+    el._fit = () => pin(B, r.at);
+    el._in = () => { el._fit(); const d = new Date(), h = d.getHours() + d.getMinutes() / 60, w = r.hours[d.getDay()], open = w && h >= w[0] && h < w[1]; now.textContent = open ? r.open.replace('%', p2(w[1]) + ':00') : r.closed; now.classList.toggle('yes', !!open); };
+  };
+  /* a letter that folds and flies */
+  kinds.letter = (r, el) => {
+    el.innerHTML = `<h2>${esc(r.h)}</h2><form class="letter" novalidate><label>${esc(r.name)}<input name="n" autocomplete="name" enterkeyhint="next" required></label><label>${esc(r.phone)}<input name="p" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" enterkeyhint="next" required></label><label>${esc(r.text)}<textarea name="t" rows="2" enterkeyhint="send"></textarea></label><p class="err" role="alert"></p><button class="main" type="submit">${esc(r.send)}</button></form><p class="sent" role="status" tabindex="-1"></p><p class="foot">${esc(r.foot)}</p>`;
+    const f = $('form', el), er = $('.err', el), ok = $('.sent', el);
+    f.onsubmit = e => {
+      e.preventDefault(); const n = f.n.value.trim(), p = f.p.value.replace(/\D/g, ''), bad = !n ? [f.n, r.eName] : p.length < 9 ? [f.p, r.ePhone] : null;
+      $$('[aria-invalid]', f).forEach(x => x.removeAttribute('aria-invalid'));
+      if (bad) { er.textContent = bad[1]; bad[0].setAttribute('aria-invalid', 'true'); bad[0].focus(); return; }
+      er.textContent = ''; document.activeElement.blur(); el.classList.add('fly'); snd().play('spark', { vol: .4 }); ping(11, .2);
+      setTimeout(() => { el.classList.add('flown'); ok.textContent = r.sent.replace('%', n); ok.focus(); }, H.S.reduce ? 50 : 1500);
+    };
+    el._out = () => el.classList.remove('fly', 'flown');
+  };
+
+  /* where a point of the picture lands on the glass. the same arithmetic as the cover shader */
+  function map(q) {
+    const w = innerWidth, h = innerHeight, ph = h * H.fitOf() * 1.035, pw = ph * 9 / 16, up = H.panOf();
+    return { x: w / 2 + (q[0] - .5) * pw, y: h / 2 + (q[1] - .5 + up) * ph, w: (q[2] - q[0]) * pw, h: (q[3] - q[1]) * ph };
+  }
+  /* lights that sit on things in the picture */
+  function pin(B, at) { B.forEach((b, i) => { const m = map([at[i][0], at[i][1], at[i][0], at[i][1]]), pad = 30; b.style.left = Math.max(pad, Math.min(innerWidth - pad, m.x)) + 'px'; b.style.top = m.y + 'px'; }); }
+  const made = [];
+  function open(i, box) {
+    if (!made[i]) { const r = T[i], el = document.createElement('section'); el.className = 'room k-' + r.kind; el.id = 'room' + i; el.tabIndex = -1; el.setAttribute('aria-label', C.doors[i].name); el.style.setProperty('--c', C.doors[i].color); kinds[r.kind](r, el); box.appendChild(el); made[i] = el; }
+    made.forEach((e, k) => { if (e && k !== i) { e.classList.remove('on'); e.hidden = true; } });
+    const el = made[i]; el.hidden = false; void el.offsetWidth; el.classList.add('on'); if (el._in) el._in(); return el;
+  }
+  function close(i) { const el = made[i]; if (!el) return; el.classList.remove('on'); if (el._out) el._out(); setTimeout(() => { if (!el.classList.contains('on')) el.hidden = true; }, 320); }
+  addEventListener('resize', () => { H.size(); made.forEach(e => e && e.classList.contains('on') && e._fit && e._fit()); });
+  return { open, close, map, get: i => made[i] };
+})();
+
+/* עולם המראות · hall12 · spell.js · v3
+   The finger is a wand. A touch throws sparks and wakes five small lights that circle the finger. A stroke leaves two threads of light
+   that wind around each other, and star dust that the wind takes. When a finger that rested lets go, twelve lights leave it, and every
+   one flies home, to its own door. (Ziv, 24.12.2026: no magic circle. Too childish.) It is drawn above everything, and only while something of it is alive. */
+'use strict';
+window.HallSpell = (() => {
+  const C = window.HALL, D = document, TAU = Math.PI * 2, rnd = (a, b) => a + (b - a) * Math.random(), clamp = (v, a, b) => v < a ? a : v > b ? b : v, out = t => 1 - Math.pow(1 - t, 3), soft = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const GOLD = '#FFC95E', WARM = '#FFE9BE', DOORS = C.doors.map(d => d.color), N = DOORS.length, LIFE = 900, REST = .5, MAX = 540;
+  let cv, g, W = 1, H = 1, R = 1, raf = 0, last = 0, calm = () => false, tone = () => GOLD, wind = () => 0, feel = () => { }, homes = () => null, home = () => { }, few = () => false;
+  const dust = [], rings = [], fly = [], fingers = new Map();
+
+  /* ---------- the pictures of light, painted once: a grain, a glow and a star in every colour, and the shade that lets them shine on white marble ---------- */
+  const rgb = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)), sprites = {};
+  const mix = (c, k) => rgb(c).map(v => Math.round(v + (255 - v) * k)).join(','), deep = c => (c === WARM ? [250, 186, 84] : rgb(c).map(v => Math.round(v * v / 255 * .42 + v * .55))).join(',');
+  function paint(kind, c) {
+    const key = kind + c; if (sprites[key]) return sprites[key]; const s = D.createElement('canvas'), Z = kind === 'star' ? 128 : kind === 'bit' ? 32 : 96, q = Z / 2; s.width = s.height = Z; const x = s.getContext('2d'); let r = x.createRadialGradient(q, q, 0, q, q, q); const st = (p, col, a) => r.addColorStop(p, `rgba(${col},${a})`);
+    if (kind === 'shade') { st(0, '14,8,34', 1); st(.35, '14,8,34', .62); st(.7, '14,8,34', .16); st(1, '14,8,34', 0); x.fillStyle = r; x.fillRect(0, 0, Z, Z); }
+    else if (kind === 'bit') { st(0, '255,255,255', 1); st(.24, mix(c, .86), 1); st(.40, mix(c, .20), 1); st(.60, deep(c), .72); st(.82, deep(c), .18); st(1, deep(c), 0); x.fillStyle = r; x.fillRect(0, 0, Z, Z); }
+    else if (kind === 'glow') { st(0, mix(c, .92), 1); st(.10, mix(c, .60), .92); st(.24, mix(c, .06), .58); st(.46, deep(c), .24); st(.74, deep(c), .06); st(1, deep(c), 0); x.fillStyle = r; x.fillRect(0, 0, Z, Z); }
+    else {
+      st(0, mix(c, .95), 1); st(.07, mix(c, .55), .75); st(.18, deep(c), .34); st(.42, deep(c), .08); st(1, deep(c), 0); x.fillStyle = r; x.fillRect(0, 0, Z, Z); x.translate(q, q);
+      for (let k = 0; k < 2; k++) { r = x.createLinearGradient(-q, 0, q, 0); st(0, deep(c), 0); st(.22, deep(c), .75); st(.40, mix(c, .45), 1); st(.5, '255,255,255', 1); st(.60, mix(c, .45), 1); st(.78, deep(c), .75); st(1, deep(c), 0); x.fillStyle = r; x.beginPath(); x.moveTo(-q, 0); x.quadraticCurveTo(0, -.8, 0, -4.2); x.quadraticCurveTo(0, -.8, q, 0); x.quadraticCurveTo(0, .8, 0, 4.2); x.quadraticCurveTo(0, .8, -q, 0); x.fill(); x.rotate(Math.PI / 2); }
+    }
+    return sprites[key] = s;
+  }
+  const put = (kind, c, x, y, z, a) => { if (a < .01) return; g.globalAlpha = a > 1 ? 1 : a; g.drawImage(paint(kind, c), x - z / 2, y - z / 2, z, z); };
+  const pick = () => { const r = Math.random(); return r < .42 ? GOLD : r < .60 ? WARM : r < .84 ? tone() : DOORS[Math.floor(Math.random() * N)]; };
+
+  function spark(x, y, vx, vy, o) {
+    if (dust.length >= MAX) dust.shift(); o = o || {}; const r = Math.random(), k = o.k || (r < .66 ? 'bit' : r < .84 ? 'glow' : 'star');
+    dust.push({ x, y, vx, vy, k, t: 0, l: o.l || (k === 'bit' ? rnd(1.1, 2.8) : rnd(.8, 1.7)), s: (k === 'bit' ? rnd(6, 12.5) : k === 'glow' ? rnd(18, 38) : rnd(26, 62)) * (o.s || 1), c: o.c || pick(), a: rnd(-.5, .5), w: rnd(-.7, .7), f: rnd(7, 18), p: rnd(0, TAU), g: o.g === undefined ? rnd(24, 90) : o.g });
+  }
+  function burst(x, y, n, v, o) { for (let i = 0; i < n; i++) { const a = rnd(0, TAU), s = v * (.2 + .8 * Math.random()); spark(x + Math.cos(a) * 6, y + Math.sin(a) * 6, Math.cos(a) * s, Math.sin(a) * s - 30, o); } }
+
+  /* ---------- the finger ---------- */
+  function down(id, x, y) {
+    const now = performance.now(); fingers.set(id, { x, y, vx: 0, vy: 0, tm: now, way: [{ x, y, t: now, s: 0 }], in: 0, a: rnd(0, TAU), rest: 0, on: 1, em: 0 }); feel(x, y, 1);
+    if (calm()) { rings.push({ x, y, t: 0, l: .5, r: 46, c: tone() }); return wake(); }
+    burst(x, y, few() ? 9 : 34, few() ? 220 : 380); for (let i = 0; i < (few() ? 1 : 4); i++) { const a = i * TAU / 4 + .5; spark(x + Math.cos(a) * 30, y + Math.sin(a) * 30, Math.cos(a) * 120, Math.sin(a) * 120 - 20, { k: 'star', l: rnd(.5, .9), s: 1.2 }); } wake();
+  }
+  function move(id, x, y) {
+    const f = fingers.get(id); if (!f || !f.on) return; const now = performance.now(), dt = Math.max(4, now - f.tm) / 1000, dx = x - f.x, dy = y - f.y, l = Math.hypot(dx, dy); if (l < .5) return;
+    f.vx += (dx / dt - f.vx) * .35; f.vy += (dy / dt - f.vy) * .35; f.tm = now; if (l > 2.2) f.rest = 0; feel(x, y, 1);
+    if (!calm()) {
+      f.em += l / (few() ? 9 : 3.4); const n = Math.min(18, Math.floor(f.em)); f.em = Math.min(1, f.em - n); for (let i = 0; i < n; i++) { const u = (i + Math.random()) / n, a = rnd(0, TAU), s = rnd(6, 74); spark(f.x + dx * u + rnd(-5, 5), f.y + dy * u + rnd(-5, 5), f.vx * .10 + Math.cos(a) * s, f.vy * .10 + Math.sin(a) * s - 14); }
+      const p = f.way[f.way.length - 1]; if (!p || Math.hypot(x - p.x, y - p.y) > 5) { f.way.push({ x, y, t: now, s: p ? p.s + Math.hypot(x - p.x, y - p.y) : 0 }); if (f.way.length > 110) f.way.shift(); }
+    }
+    f.x = x; f.y = y; wake();
+  }
+  function up(id) {
+    const f = fingers.get(id); if (!f || !f.on) return; f.on = 0; feel(f.x, f.y, 0); if (calm()) { fingers.delete(id); return; }
+    if (f.rest > REST) {                                    /* twelve lights leave the finger and fly home */
+      const at = homes(); for (let i = 0; i < N; i++) { const a = f.a + i / N * TAU, c = Math.cos(a), s = Math.sin(a), x = f.x + c * 10, y = f.y + s * 10; fly.push({ i, x0: x, y0: y, x, y, x1: x + (c - s * .9) * 210, y1: y + (s + c * .9) * 210, x2: x + (c - s * .5) * W * .5, y2: y + (s + c * .5) * W * .5, go: !!at, t: -i * .024, l: rnd(.9, 1.2), e: 0 }); }
+      burst(f.x, f.y, 30, 300);
+    } else burst(f.x, f.y, 10, 170);
+    wake();
+  }
+
+  /* ---------- one frame ---------- */
+  function wake() { if (raf || !g) return; cv.style.display = 'block'; last = performance.now(); raf = requestAnimationFrame(frame); }
+  function circle(x, y, r) { g.beginPath(); g.arc(x, y, Math.max(0, r), 0, TAU); g.stroke(); }
+  /* two threads that wind around the way of the finger, and open as they grow old */
+  function threads(f, now) {
+    const p = f.way, n = p.length; if (n < 3) return; g.lineCap = g.lineJoin = 'round'; g.globalAlpha = 1; const col = tone(), S = [];
+    for (let i = 0; i < n; i++) { const a = p[Math.max(0, i - 1)], b = p[Math.min(n - 1, i + 1)], dx = b.x - a.x, dy = b.y - a.y, l = Math.hypot(dx, dy) || 1, u = clamp((now - p[i].t) / LIFE, 0, 1), w = Math.sin(p[i].s * .048 - now * .005) * (2 + 15 * Math.sqrt(u)); S.push([p[i].x, p[i].y, -dy / l * w, dx / l * w, 1 - u]); }
+    const strand = (m, c, wide, core) => { for (let i = 1; i < n - 1; i++) { const q = S[i - 1], o = S[i], z = S[i + 1], k = o[4]; if (k <= .02) continue; const x = o[0] + o[2] * m, y = o[1] + o[3] * m; g.strokeStyle = core ? `rgba(${mix(c, .72)},${Math.min(1, k * 1.25)})` : `rgba(${deep(c)},${k * .34})`; g.lineWidth = wide * (core ? .35 + .65 * k : k); g.beginPath(); g.moveTo((q[0] + q[2] * m + x) / 2, (q[1] + q[3] * m + y) / 2); g.quadraticCurveTo(x, y, (z[0] + z[2] * m + x) / 2, (z[1] + z[3] * m + y) / 2); g.stroke(); } };
+    strand(0, col, 22, 0); strand(1, GOLD, 9, 0); strand(-1, col, 9, 0); strand(1, GOLD, 2.4, 1); strand(-1, col === GOLD ? WARM : col, 2.4, 1);
+  }
+  function frame(now) {
+    raf = 0; const dt = Math.min(.04, (now - last) / 1000); last = now; g.setTransform(R, 0, 0, R, 0, 0); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.clearRect(0, 0, W, H); const w = wind(), quiet = calm();
+    /* a little shade under the light, so that it shines on white marble too */
+    if (!quiet) for (const f of fingers.values()) { f.in = clamp(f.in + (f.on ? dt / .16 : -dt / .30), 0, 1); put('shade', GOLD, f.x, f.y, 250, .34 * f.in); let s = -99; for (const p of f.way) if (p.s - s > 26) { s = p.s; put('shade', GOLD, p.x, p.y, 96, .20 * (1 - (now - p.t) / LIFE)); } }
+    g.globalCompositeOperation = 'lighter';
+    for (const [id, f] of fingers) {
+      while (f.way.length && now - f.way[0].t > LIFE) f.way.shift(); if (!quiet) threads(f, now);
+      if (f.on) {
+        f.rest += dt; f.vx *= .86; f.vy *= .86; f.a += dt * .55;
+        put('glow', tone(), f.x, f.y, 164 + 12 * Math.sin(now * .007), quiet ? .5 : 1); if (!quiet) { put('glow', WARM, f.x, f.y, 74, 1); put('star', tone(), f.x, f.y, 96 + 22 * Math.sin(now * .011), .9); }
+        /* five small lights circle the finger */
+        if (!quiet) for (let i = 0; i < 5; i++) { const e = out(f.in), a = now * .0052 + i / 5 * TAU, r = 50 + 6 * Math.sin(now * .004 + i * 2.4), c = i % 2 ? GOLD : i ? tone() : WARM; for (let q = 5; q >= 0; q--) { const b = a - q * .13; put('glow', c, f.x + Math.cos(b) * r, f.y + Math.sin(b) * r * .92, 26 * (1 - q * .13), e * (1 - q * .165)); } if (Math.random() < dt * 9) spark(f.x + Math.cos(a) * r, f.y + Math.sin(a) * r, -Math.sin(a) * 60, Math.cos(a) * 60, { k: 'bit', l: rnd(.4, 1) }); }
+      } else if (!f.way.length && f.in <= 0) fingers.delete(id);
+    }
+    for (let i = rings.length - 1; i >= 0; i--) {
+      const q = rings[i]; q.t += dt; if (q.t < 0) continue; const u = q.t / q.l; if (u >= 1) { rings.splice(i, 1); continue; } const e = out(u), r = 6 + (q.r - 6) * e, a = (1 - u) * (1 - u); g.globalAlpha = 1;
+      g.strokeStyle = `rgba(${deep(q.c)},${.60 * a})`; g.lineWidth = 18 * (1 - u) + .4; circle(q.x, q.y, r); g.strokeStyle = `rgba(${mix(q.c, .75)},${Math.min(1, 1.4 * a)})`; g.lineWidth = 2.6; circle(q.x, q.y, r);
+    }
+    /* the lights that fly home */
+    if (fly.length) {
+      const at = homes(); for (let i = fly.length - 1; i >= 0; i--) {
+        const q = fly[i]; q.t += dt; if (q.t < 0) continue; const u = q.t / q.l, h = q.go && at && at[q.i]; if (h) { q.x2 = h.x; q.y2 = h.y; }
+        if (u >= 1) { if (h && h.on) { burst(q.x2, q.y2, 20, 230, { c: DOORS[q.i] }); home(q.i); } fly.splice(i, 1); continue; }
+        const e = soft(u) * .55 + u * .45, k = 1 - e; q.x = k * k * q.x0 + 2 * k * e * q.x1 + e * e * q.x2; q.y = k * k * q.y0 + 2 * k * e * q.y1 + e * e * q.y2; const fade = h ? 1 : Math.min(1, (1 - u) * 2.4);
+        q.e += dt; while (q.e > .011) { q.e -= .011; spark(q.x + rnd(-4, 4), q.y + rnd(-4, 4), rnd(-26, 26), rnd(-26, 26), { c: DOORS[q.i], l: rnd(.25, .75), g: 40, k: Math.random() < .7 ? 'bit' : 'glow', s: .9 }); }
+        put('glow', DOORS[q.i], q.x, q.y, 58, fade); put('star', DOORS[q.i], q.x, q.y, 58, fade);
+      }
+    }
+    for (let i = dust.length - 1; i >= 0; i--) {
+      const p = dust[i]; p.t += dt; const u = p.t / p.l; if (u >= 1) { dust.splice(i, 1); continue; } const dr = Math.pow(.075, dt); p.vx *= dr; p.vy *= dr; p.vy += p.g * dt;
+      p.vx += (Math.sin(p.y * .021 + now * .0021 + p.p) * 95 + w * 520) * dt; p.vy += Math.cos(p.x * .019 - now * .0017 + p.p) * 70 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+      const fade = Math.min(1, u * 9) * Math.pow(1 - u, .6);
+      if (p.k === 'star') { const z = p.s * (.25 + .75 * Math.sin(Math.min(1, u * 1.1) * Math.PI)); p.a += p.w * dt; g.globalAlpha = clamp(fade * 1.2, 0, 1); g.save(); g.translate(p.x, p.y); g.rotate(p.a); g.drawImage(paint('star', p.c), -z / 2, -z / 2, z, z); g.restore(); }
+      else put(p.k, p.c, p.x, p.y, p.s * (.55 + .45 * (1 - u)), fade * (p.k === 'bit' ? .55 + .45 * Math.sin(p.t * p.f + p.p) : .7));
+    }
+    g.globalAlpha = 1; if (fingers.size || dust.length || rings.length || fly.length) raf = requestAnimationFrame(frame); else { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); cv.style.display = 'none'; }
+  }
+  function size() { W = innerWidth; H = innerHeight; R = Math.min(1.6, window.devicePixelRatio || 1); cv.width = Math.round(W * R); cv.height = Math.round(H * R); }
+
+  function init(o) {
+    cv = D.createElement('canvas'); cv.id = 'spell'; cv.setAttribute('aria-hidden', 'true'); D.body.appendChild(cv); g = cv.getContext('2d'); if (!g) return; calm = o.calm; tone = o.tone; wind = o.wind; feel = o.feel; homes = o.homes || homes; home = o.home || home; few = o.few || few; size(); addEventListener('resize', size);
+    const all = [GOLD, WARM, ...DOORS], ks = ['bit', 'glow', 'star']; let n = 0; const next = () => { for (let i = 0; i < 6 && n < all.length * 3; i++, n++) paint(ks[n % 3], all[Math.floor(n / 3)]); if (n < all.length * 3) setTimeout(next, 30); }; paint('shade', GOLD); next();
+    const q = { passive: true, capture: true }, each = f => e => { for (const t of e.changedTouches) f(t.identifier, t.clientX, t.clientY); };
+    addEventListener('touchstart', each(down), q); addEventListener('touchmove', each(move), q); addEventListener('touchend', each(up), q); addEventListener('touchcancel', each(up), q);
+    addEventListener('pointerdown', e => { if (e.pointerType !== 'touch' && !e.button) down('m', e.clientX, e.clientY); }, q); addEventListener('pointermove', e => { if (e.pointerType !== 'touch' && fingers.has('m')) (e.getCoalescedEvents ? e.getCoalescedEvents() : [e]).forEach(k => move('m', k.clientX, k.clientY)); }, q);
+    const end = e => { if (e.pointerType !== 'touch') up('m'); }; addEventListener('pointerup', end, q); addEventListener('pointercancel', end, q); addEventListener('blur', () => [...fingers.keys()].forEach(up));
+  }
+  return { init, down, move, up, fingers, dust, fly };
+})();
+
+/* עולם המראות · hall12 · main.js · v2
+   The ritual at the entrance, the four small corners, the way in and the way back. */
+'use strict';
+(() => {
+  const C = window.HALL, H = window.Hall, A = window.HallSound, R = window.HallRooms, U = C.ui, D = document, S = H.S, N = H.N;
+  const $ = s => D.querySelector(s), root = D.documentElement, store = { get(k) { try { return localStorage.getItem('hall12.' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('hall12.' + k, v); } catch (e) { } } };
+  const cv = $('#hall'), entry = $('#entry'), hud = $('#hud'), rooms = $('#rooms'), star = $('#star'), cap = $('#cap'), hint = $('#hint'), live = $('#live'), bMenu = $('#bMenu'), bBack = $('#bBack'), bSnd = $('#bSnd'), bAcc = $('#bAcc'), sheet = $('#sheet');
+  const pref = { motion: store.get('motion') === '1' || (store.get('motion') === null && matchMedia('(prefers-reduced-motion: reduce)').matches), captions: store.get('captions') === '1', text: store.get('text') === '1', contrast: store.get('contrast') === '1' };
+  let state = 'entry', room = -1, busy = false, roomN = 0;
+  const wait = H.wait;
+
+  /* ---------- preferences ---------- */
+  function applyPref() {
+    S.reduce = pref.motion; root.classList.toggle('calm', pref.motion); root.classList.toggle('big', pref.text); root.classList.toggle('deep', pref.contrast);
+    if (room >= 0) S.dim = dimOf(room);
+  }
+  const dimOf = i => (C.rooms[i].dim || .6) * (pref.contrast ? .6 : 1);
+
+  /* ---------- no 3D: the same twelve rooms, straight from a list ---------- */
+  function flat() {
+    root.classList.add('flat'); D.body.style.setProperty('--w', `url(${C.doors[0].room.v})`); entry.hidden = true; hud.hidden = false; state = 'star'; star.hidden = false; star.classList.add('on');
+    H.dive = async i => { D.body.style.setProperty('--w', `url(${C.doors[i].room.v})`); return true; };
+  }
+
+  /* ---------- the menu: the twelve stones, awake, each with its name ---------- */
+  const tiles = C.doors.map((d, i) => { const b = D.createElement('button'); b.type = 'button'; b.innerHTML = `<span class="pic"><img src="${d.awake}" alt="" decoding="async" loading="lazy"></span><b>${d.name}</b>`; b.style.setProperty('--c', d.color); b.style.setProperty('--i', i); b.onclick = () => fromStar(i); b.onpointerenter = e => { if (e.pointerType === 'mouse') A.note(i, 0, .10); }; star.appendChild(b); return b; });
+
+  /* ---------- history: back is always one step ---------- */
+  const hash = () => { const s = location.hash.replace(/^#\/?/, ''); return s === 'menu' ? { k: 'star' } : C.slugs.includes(s) ? { k: 'room', i: C.slugs.indexOf(s) } : { k: 'hall' }; };
+  function mark(h, rep) { try { history[rep ? 'replaceState' : 'pushState']({ h }, '', '#' + (h || 'hall')); } catch (e) { } }
+  let depth = 0;
+  const goBack = () => { if (depth > 0 && history.state && history.state.h) { depth--; history.back(); } else { mark('', true); sync(); } };
+  addEventListener('popstate', () => sync());
+  async function sync() {
+    if (state === 'entry') return; const w = hash();
+    if (w.k === 'hall') { if (state === 'room') return outRoom(); if (state === 'star') return outStar(); }
+    if (w.k === 'star' && state !== 'star') { if (state === 'room') await outRoom(true); return inStar(true); }
+    if (w.k === 'room' && (state !== 'room' || room !== w.i)) { if (state === 'star') return fromStar(w.i, true); if (state === 'room') await outRoom(true); return inRoom(w.i, true); }
+  }
+  function show() {
+    root.dataset.state = state; bBack.hidden = state === 'hall' || state === 'entry'; bMenu.setAttribute('aria-expanded', state === 'star'); bMenu.classList.toggle('here', state === 'star');
+  }
+
+  /* ---------- the entrance ---------- */
+  /* full screen: at the first touch, and by itself whenever the phone is laid on its side */
+  let wantFull = false;
+  function goFull() {
+    const e = D.documentElement, f = e.requestFullscreen || e.webkitRequestFullscreen; if (!f || D.fullscreenElement || D.webkitFullscreenElement || matchMedia('(display-mode: standalone)').matches) return;
+    try { const p = f.call(e, { navigationUI: 'hide' }); wantFull = false; if (p && p.catch) p.catch(() => { wantFull = true; }); } catch (_) { wantFull = true; }
+  }
+  const lying = () => screen.orientation && screen.orientation.type ? /landscape/.test(screen.orientation.type) : innerWidth > innerHeight, coarse = matchMedia('(pointer: coarse)');
+  const laid = () => { if (coarse.matches && state !== 'entry' && lying()) { wantFull = true; goFull(); } };
+  if (screen.orientation && screen.orientation.addEventListener) screen.orientation.addEventListener('change', laid); addEventListener('orientationchange', laid);
+  addEventListener('pointerup', () => { if (wantFull && state !== 'entry') goFull(); }, true);
+  /* full screen by hand: the button in the corner. it stays away where the browser cannot (an iPhone) */
+  const bFull = $('#bFull'), isFull = () => !!(D.fullscreenElement || D.webkitFullscreenElement), canFull = !!(D.fullscreenEnabled || D.webkitFullscreenEnabled); let wasFull = false;
+  const paintFull = () => { const on = isFull(); bFull.classList.toggle('on', on); bFull.setAttribute('aria-label', on ? 'יציאה ממסך מלא' : 'מסך מלא'); };
+  bFull.hidden = !canFull; hud.classList.toggle('fs', canFull); paintFull(); ['fullscreenchange', 'webkitfullscreenchange'].forEach(n => D.addEventListener(n, () => { paintFull(); H.size(); }));
+  bFull.addEventListener('pointerdown', () => { wasFull = isFull(); }); bFull.onclick = e => { const was = e.detail ? wasFull : isFull(); if (was) { wantFull = false; if (isFull()) { const p = (D.exitFullscreen || D.webkitExitFullscreen).call(D); if (p && p.catch) p.catch(() => { }); } } else goFull(); };
+  async function begin() {
+    if (state !== 'entry') return; state = 'intro'; goFull(); H.unlock(); A.init(); A.mute(S.mute);
+    entry.classList.add('go'); show(); A.play('fall', { vol: .32, rate: .8 }); setTimeout(() => { entry.hidden = true; }, 900);
+    const w = hash(), quick = S.reduce || w.k !== 'hall';
+    H.to('light', S, 'light', 1, quick ? 500 : 1100, H.E.soft); if (quick) { S.pose = null; H.drop('ceil'); H.drop('floor'); S.pa = 0; }
+    await (loaded.catch ? loaded.catch(() => { }) : loaded);
+    setTimeout(() => A.begin(), quick ? 100 : 500);
+    if (!quick) await ceremony();
+    S.light = 1; H.stop('light'); H.doors.forEach(d => { d.on = 0; d.front = 0; d.out = 1; H.stop('fr' + d.i, 'gl' + d.i, 'on' + d.i, 'ou' + d.i); }); S.pitch = 0; S.still = 0; S.focus = -1; S.pose = null; S.mode = 'hall'; state = 'hall'; hud.hidden = false; requestAnimationFrame(() => hud.classList.add('on')); show();
+    if (w.k !== 'hall') { mark('', true); state = 'hall'; if (w.k === 'room') { depth++; mark(C.slugs[w.i]); inRoom(w.i, true); } else { depth++; mark('menu'); inStar(true); } }
+    else setTimeout(() => { if (state === 'hall' && !store.get('hint')) { hint.textContent = matchMedia('(pointer: fine)').matches ? U.hintMouse : U.hint; hint.classList.add('on'); } }, 5200);
+  }
+  /* the opening, in one movement. the filmed ceiling: a gust passes and the lamp sways. the eye comes down past the doors, each with its note.
+     then the filmed floor: over the clear glass, down behind her. and from there the hall is yours */
+  function ceremony() {
+    return new Promise(done => {
+      S.mode = 'intro'; const c = H.reels.ceil, f = H.reels.floor || H.reel('floor', C.floor), T0 = performance.now(); let over = false, part = 0, t1 = 0, k = 0, rang = 0; S.yaw = 0;
+      if (!S.pose) S.pose = Object.assign({}, H.POSE.ceil);
+      const now = () => performance.now(), listen = on => { const g = on ? addEventListener : removeEventListener; g('pointerdown', skip, true); g('keydown', skip, true); };
+      const end = () => { if (over) return; over = true; S.tick = null; listen(false); H.stop('pose', 'pa'); S.glide = null; S.pose = null; S.yaw = S.pitch = 0; S.lk = 1; S.hold = 0; S.lampK = 1; setTimeout(() => H.to('lk', S, 'lk', 0, 1700, H.E.soft), 480); H.to('pa', S, 'pa', 0, 520, H.E.soft, () => { H.drop('ceil'); H.drop('floor'); }); done(); };
+      S.bail = end; const skip = () => { if (over || part === 9) return; part = 9; S.hold = 0; H.stop('lampK'); S.lampK = 1; H.to('pa', S, 'pa', 0, 300, H.E.out); H.glide('rest', 760, H.E.inout, () => { S.pa = 0; end(); }); };
+      setTimeout(() => { if (!over) listen(true); }, 700);
+      const live = r => r && r.ok && r.v.readyState >= 2;
+      if (live(c)) { S.plateR = c; S.hold = 1; H.to('pa', S, 'pa', 0, 300, H.E.soft, () => { H.runReel(c, .5, 1); H.to('pa', S, 'pa', 1, 300, H.E.soft); }); }
+      S.tick = () => {
+        const t = now() - T0;
+        if (part === 0) {                                              /* the wind */
+          if (!rang && t > 1300) { rang = 1; A.play('fall', { vol: .20, rate: .55 }); [0, 420, 900, 1500, 2300].forEach((d, n) => setTimeout(() => { if (!over) A.play('spark', { vol: .16 - n * .02, th: n * 1.3, r: 5, rate: 1 + n * .05 }); }, d)); }
+          const up = live(c) && c.on !== 0 && t < 7000 ? c.v.currentTime > 5.2 && t > 3300 : t > 2600;       /* here the filmed lamp passes its own resting place */
+          if (up) { part = 1; t1 = now(); S.hold = 0; H.stop('lampK'); S.lampK = 1; H.to('pa', S, 'pa', 0, 420, H.E.soft); H.glide('high', 2700, H.E.inout); A.play('fall', { vol: .34, rate: .8 }); }
+        } else if (part === 1) {                                       /* down past the doors */
+          const u = now() - t1; while (k < N && u > 600 + k * 155) { A.note(k, k * H.SECT, .24); k++; }
+          if (u > 1300 && S.plateR !== f && live(f)) { S.plateR = f; S.pa = .003; }
+          if (u >= 2700) { part = 2; t1 = now(); if (f && S.plateR === f && f.seen) { H.runReel(f, undefined, 1); H.to('pa', S, 'pa', 1, 320, H.E.soft); } else { part = 3; H.glide('rest', 3600, H.E.inout, end); } }
+        } else if (part === 2) {                                       /* over the glass */
+          const u = now() - t1; if (!S.atRest) { S.atRest = 1; H.glide('rest', 5300, H.E.soft); }
+          if (f.v.currentTime > (f.v.duration > 1 && f.v.duration < 99 ? f.v.duration : 6.3) - .58 || f.v.ended || u > 11000) end();
+        }
+      };
+    });
+  }
+
+  /* ---------- in the hall ---------- */
+  const door = $('#door'), nm = door.firstElementChild; let nmT = 0;
+  function name(i) { if (+door.dataset.i === i && nm.textContent) return door.classList.add('on'); door.classList.remove('on'); clearTimeout(nmT); nmT = setTimeout(() => { nm.textContent = C.doors[i].name; door.dataset.i = i; door.style.setProperty('--c', C.doors[i].color); if (state === 'hall') door.classList.add('on'); }, nm.textContent ? 150 : 0); }
+  H.cb.focus = i => {
+    if (state !== 'hall') return; if (i < 0) { clearTimeout(nmT); door.classList.remove('on'); return; } if (S.still > 7) return name(i); live.textContent = C.doors[i].name; A.note(i, i * H.SECT, .20); A.play('spark', { vol: .10, th: i * H.SECT, r: 5, gap: .9 }); name(i);
+  };
+  H.cb.tap = i => { if (state !== 'hall' || busy) return; go(i); };
+  S.dragged = () => { hint.classList.remove('on'); store.set('hint', '1'); };
+  H.cb.wake = d => { A.level(.34, .5); if (!d.d.film) A.play('crumble', { vol: .5, th: d.th, r: 6 }); };
+  H.cb.sleep = () => { if (state === 'hall') A.level(.62, 1.4); };
+  H.cb.step = side => A.step(side);
+  H.cb.say = d => { A.level(.20, .3); if (pref.captions || S.mute) { cap.textContent = C.says[d.i]; cap.classList.add('on'); } };
+  const buzz = p => { if (navigator.vibrate) try { navigator.vibrate(p); } catch (e) { } };
+  H.cb.crack = d => { buzz([45, 30, 55, 25, 70, 18, 90, 12, 60]); cap.classList.remove('on'); A.play('crumble', { vol: .7, th: d.th, r: 4, rate: .82 }); A.level(.10, .3); };
+  H.cb.boom = d => { cap.classList.remove('on'); A.play('boom', { vol: .85, th: d.th, r: 3 }); A.play('crumble', { vol: .75, th: d.th, r: 3, rate: 1.05 }); buzz([900, 40, 260, 40, 160, 50, 90]); A.level(.06, .1); setTimeout(() => A.level(.40, 2.6), 700); };
+  H.cb.frame = () => { A.look(S.yaw, 0, (S.hx || 0) * .5, (S.hz2 || 0) * .5); if (S.tick) try { S.tick(); } catch (e) { console.warn(e); S.tick = null; if (S.bail) S.bail(); } };
+  const go = i => { if (state !== 'hall') return; depth++; mark(C.slugs[i]); inRoom(i); };
+  door.onclick = () => go(+door.dataset.i || 0);
+
+  async function inRoom(i, fast) {
+    if (busy) { H.doors[i].skip && H.doors[i].skip(); return; } busy = true; hint.classList.remove('on'); store.set('hint', '1'); room = i; state = 'walk'; show(); S.dim = 1; live.textContent = C.doors[i].name;
+    const ok = await H.enter(i, { full: false, fast }); busy = false; if (!ok) return;
+    arrive(i);
+  }
+  function arrive(i) {
+    room = i; state = 'room'; roomN++; show(); if (S.reduce) S.dim = dimOf(i); else H.to('dim', S, 'dim', dimOf(i), 700, H.E.soft);
+    const el = R.open(i, rooms); A.level(.40, 1); setTimeout(() => { if (state === 'room') el.focus({ preventScroll: true }); }, 60);
+  }
+  async function outRoom(quick) {
+    const i = room; if (i < 0) return; busy = true; R.close(i); state = 'walk'; room = -1; show(); H.to('dim', S, 'dim', 1, 300, H.E.out); A.play('fall', { vol: .16, rate: 1.3 });
+    if (root.classList.contains('flat')) { busy = false; state = 'star'; star.classList.add('on'); star.hidden = false; show(); return; }
+    await H.leave(quick); busy = false; state = 'hall'; A.level(.62, 1.6); show(); if (S.focus >= 0) name(S.focus); cv.focus({ preventScroll: true });
+  }
+  async function inStar() {
+    if (busy) return; busy = true; hint.classList.remove('on'); state = 'star'; show(); H.focusOn(-1); A.play('fall', { vol: .4 }); A.level(.5, 1); star.hidden = false; void star.offsetWidth; star.classList.add('on'); C.doors.forEach((_, k) => A.note(k, k * H.SECT, .08, k * .035));
+    await H.flip(true); busy = false; const f = tiles[Math.max(0, H.last)]; if (f && D.activeElement === bMenu && matchMedia('(pointer: fine)').matches) f.focus({ preventScroll: true });
+  }
+  async function outStar() { if (busy) return; busy = true; star.classList.remove('on'); setTimeout(() => { star.hidden = true; }, 240); A.play('fall', { vol: .24, rate: 1.25 }); state = 'walk'; show(); await H.flip(false); state = 'hall'; busy = false; A.level(.62, 1.4); show(); }
+  /* the chosen stone opens until its world is the whole screen */
+  async function fromStar(i, silent) {
+    if (busy || state !== 'star') return; busy = true; if (!silent) mark(C.slugs[i], true); state = 'walk'; show(); A.note(i, 0, .3); A.play('boom', { vol: .34, rate: 1.15 }); if (!silent) buzz([600, 40, 180, 40, 90]); const r = tiles[i].firstElementChild.getBoundingClientRect();
+    await H.dive(i);
+    if (!root.classList.contains('flat') && !S.reduce && cv.animate) { cv.classList.add('up'); try { await cv.animate([{ clipPath: `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px round 6px)` }, { clipPath: 'inset(0 0 0 0 round 0)' }], { duration: 640, easing: 'cubic-bezier(.77,0,.175,1)' }).finished; } catch (e) { } }
+    star.classList.remove('on'); star.hidden = true; cv.classList.remove('up'); busy = false; arrive(i);
+  }
+
+  /* ---------- corners ---------- */
+  bMenu.onclick = () => { if (busy) return; if (state === 'star') return goBack(); if (state === 'room') { mark('menu', true); return sync(); } if (state === 'hall') { depth++; mark('menu'); inStar(); } };
+  bBack.onclick = () => { if (busy) return; const el = R.get(room); if (state === 'room' && el && el._back && el._back()) return; goBack(); };
+  const paintSnd = () => { bSnd.setAttribute('aria-pressed', !S.mute); bSnd.classList.toggle('off', S.mute); };
+  bSnd.onclick = () => { S.mute = !S.mute; A.mute(S.mute); store.set('mute', S.mute ? '1' : '0'); paintSnd(); if (!S.mute) { A.begin(); A.note(H.last || 0, undefined, .2); } };
+  S.mute = store.get('mute') === '1'; paintSnd();
+  const sw = (id, k) => { const b = $('#' + id); b.setAttribute('aria-checked', pref[k]); b.onclick = () => { pref[k] = !pref[k]; store.set(k, pref[k] ? '1' : '0'); b.setAttribute('aria-checked', pref[k]); applyPref(); }; };
+  sw('aMotion', 'motion'); sw('aCap', 'captions'); sw('aText', 'text'); sw('aDeep', 'contrast');
+  const openSheet = () => { sheet.showModal ? sheet.showModal() : sheet.setAttribute('open', ''); }, closeSheet = () => { sheet.close ? sheet.close() : sheet.removeAttribute('open'); };
+  bAcc.onclick = openSheet; $('#eAcc').onclick = openSheet; $('#shClose').onclick = closeSheet; sheet.addEventListener('click', e => { if (e.target === sheet) closeSheet(); });
+
+  /* ---------- keys ---------- */
+  addEventListener('keydown', e => {
+    if (sheet.open || e.altKey || e.ctrlKey || e.metaKey) return; const typing = /INPUT|TEXTAREA/.test(D.activeElement.tagName);
+    if (e.key === 'Escape') { if (state === 'room' || state === 'star') { e.preventDefault(); bBack.click(); } return; }
+    if (state !== 'hall' || typing) return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); if (S.reduce) { if (!e.repeat) H.next(e.key === 'ArrowRight' ? 1 : -1); } else S.turnKey = e.key === 'ArrowRight' ? 1 : -1; }
+    else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); H.push(e.key === 'ArrowUp' ? 1 : -1); }
+    else if ((e.key === 'Enter' || e.key === ' ') && (D.activeElement === cv || D.activeElement === D.body)) { e.preventDefault(); go(H.nearest()); }
+  });
+
+  addEventListener('keyup', e => { if (/^Arrow(Left|Right)$/.test(e.key)) S.turnKey = 0; if (/^Arrow(Up|Down)$/.test(e.key)) H.push(0); });
+  addEventListener('blur', () => { S.turnKey = 0; H.push(0); });
+
+  /* the eye wanders a little with the hand or the phone, inside a world */
+  addEventListener('pointermove', e => { if (state === 'room' && e.pointerType === 'mouse' && !S.reduce) { S.tx = (e.clientX / innerWidth - .5) * -2; S.ty = (e.clientY / innerHeight - .5) * 2; } }, { passive: true });
+
+  addEventListener('resize', () => H.size());
+
+  /* ---------- the finger is a wand, everywhere ---------- */
+  window.HallSpell.init({
+    calm: () => S.reduce, wind: () => window.HallAir.W.om, tone: () => room >= 0 ? C.doors[room].color : S.focus >= 0 ? C.doors[S.focus].color : '#FFC95E',
+    feel: (x, y, on) => { if (state === 'hall') H.touch(x, y, on); },
+    homes: () => state === 'hall' ? H.homes() : state === 'star' ? tiles.map(b => { const r = b.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height * .42, r: r.width * .55, on: r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth }; }) : null,
+    home: i => { if (state === 'hall') H.bless(i); }
+  });
+
+  /* ---------- light the first lamp ---------- */
+  applyPref(); show();
+  let good = false; try { good = H.init(cv); } catch (e) { console.warn(e); }
+  let loaded = Promise.resolve();
+  if (!good) flat();
+  else { S.veil = 0; S.light = .52; S.herA = 0; S.mode = 'entry'; H.doors.forEach(d => { d.out = 1; }); H.bind(cv);
+    /* before the first touch: the ceiling already breathes behind the name */
+    if (!S.reduce && hash().k === 'hall') { S.pose = Object.assign({}, H.POSE.ceil); const c = H.reel('ceil', C.ceil); let tries = 0; const go = setInterval(() => { if (state !== 'entry' || ++tries > 240) return clearInterval(go); if (c.ok) { clearInterval(go); S.plateR = c; S.hold = 1; S.lampK = 1; S.pa = .003; H.runReel(c, 0, 1, true).then(() => { if (state === 'entry') { H.to('pa', S, 'pa', 1, 700, H.E.soft, () => { S.lampK = 0; }); } H.reel('floor', C.floor); }); } }, 80); } loaded = Promise.race([H.loadAround(0, true), wait(22000)]); H.start(); loaded.then(() => { if (state === 'entry') H.ahead(0); }).catch(() => { }); }
+  $('#enter').onclick = begin; entry.addEventListener('click', e => { if (!e.target.closest('#eAcc')) begin(); });
+  /* a new version may arrive while someone is writing: the letter keeps its words */
+  const hot = self.claude && self.claude.hot; if (hot) { try { hot.snapshot(() => ({ f: [...D.querySelectorAll('.letter input,.letter textarea')].map(x => x.value) })); hot.ready(d => { self.__letter = d && d.f; }); } catch (e) { } }
+  window.HallApp = { begin, go, inStar, outRoom, get state() { return state; }, get busy() { return busy; }, arrive, sync };
+})();
+
