@@ -75,10 +75,10 @@
   }
 
   /* ---------- the films ---------- */
-  const F = C.films, side = () => innerWidth >= innerHeight ? 'w' : 't'; let cur = 0, mode = 'dark', tOpen = 0, tShut = 0, muted = false, ac, an, wave, nextT = 0;
+  const F = C.films, side = () => innerWidth >= innerHeight ? 'w' : 't'; let vt = -1, cur = 0, mode = 'dark', tOpen = 0, tShut = 0, muted = false, ac, an, wave, nextT = 0;
   const pool = {};
-  function reel(i, s) {
-    const k = F[i].id + '_' + s; if (pool[k]) return pool[k]; const v = document.createElement('video'); v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.src = at(F[i][s]); v.muted = muted; v.dataset.k = k;
+  function reel(i, s, same) {                               /* same: the player that a finger has already allowed to make sound goes on with the next film */
+    const k = F[i].id + '_' + s; if (same && !pool[k]) { delete pool[same.dataset.k]; same.dataset.k = k; same.src = at(F[i][s]); same.load(); return pool[k] = same; } if (pool[k]) return pool[k]; const v = document.createElement('video'); v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.src = at(F[i][s]); v.muted = muted; v.dataset.k = k;
     v.addEventListener('ended', () => { if (film.v === v) shut(true); }); return pool[k] = v;
   }
   function listen(v) {
@@ -86,8 +86,8 @@
     if (ac.state !== 'running') ac.resume(); if (!v._s) try { v._s = ac.createMediaElementSource(v); v._s.connect(an); } catch (_) { }
   }
   const stopAll = keep => { for (const k in pool) if (pool[k] !== keep) { pool[k].pause(); } };
-  function open(i) {                                        /* inside a touch */
-    cur = (i + F.length) % F.length; const v = reel(cur, side()); stopAll(v); listen(v); film.v = v; film.ready = false; film.on = 1; film.open = 0; try { v.currentTime = 0; } catch (_) { } v.muted = muted; const p = v.play(); if (p) p.catch(() => { v.muted = true; v.play().catch(() => { }); });
+  function open(i, on) {                                    /* inside a touch, or on: one film after another */
+    cur = (i + F.length) % F.length; const v = reel(cur, side(), on && film.v); vt = -1; stopAll(v); listen(v); film.v = v; film.ready = false; film.on = 1; film.open = 0; try { v.currentTime = 0; } catch (_) { } v.muted = muted; const p = v.play(); if (p) p.catch(() => { v.muted = true; v.play().catch(() => { }); });
     mode = 'open'; tOpen = S.t; crowd.due = true; root.dataset.state = 'film'; mark(); ui(true); live('הסרט ' + F[cur].name + ' מתחיל'); S.last = -9;
   }
   function shut(next) { if (mode === 'dark' || mode === 'shut') return; if (next) cheer(.95, true); mode = 'shut'; tShut = S.t; nextT = next && F.length > 1 ? S.t + 3.4 : 0; ui(true); }
@@ -96,17 +96,20 @@
     if (!film.v || mode === 'shut') return; const a = film.v, b = reel(cur, side()); if (a === b) return; const t = a.currentTime, was = a.paused; listen(b); b.muted = muted; const go = () => { b.removeEventListener('seeked', go); if (film.v !== a) return; film.v = b; if (!was) b.play().catch(() => { }); a.pause(); };
     b.addEventListener('seeked', go); const sk = () => { b.currentTime = Math.min(t + .15, (b.duration || 1e4) - .2); }; if (b.readyState >= 1) sk(); else b.addEventListener('loadedmetadata', sk, { once: true });
   }
-  let vt = -1; function frame() { const v = film.v; if (!v || v.readyState < 2) return; if (v.currentTime !== vt || !film.ready) { vt = v.currentTime; take(v, v.videoWidth, v.videoHeight); } }
+  function frame() { const v = film.v; if (!v || v.readyState < 2) return; if (v.currentTime !== vt || !film.ready) { vt = v.currentTime; take(v, v.videoWidth, v.videoHeight); } }
+  /* the seat: one deep blow when the light bursts, and a short knock on the strongest basses only */
+  let bA = .3, bT = -9; const shake = p => { if (muted || calm || !navigator.vibrate) return; try { navigator.vibrate(p); } catch (_) { } };
   function level(dt) {
-    let l = 0; if (an && film.v && !film.v.paused) { an.getByteFrequencyData(wave); for (let i = 1; i < 22; i++) l += wave[i]; l /= 21 * 255; } L.lvl += (l - L.lvl) * (1 - Math.exp(-dt * 14)); L.avg += (L.lvl - L.avg) * (1 - Math.exp(-dt * .7)); const hit = clamp((L.lvl - L.avg) * 4.5, 0, 1); L.beat = Math.max(L.beat * Math.exp(-dt * 3.2), hit);
+    let l = 0; if (an && film.v && !film.v.paused) { an.getByteFrequencyData(wave); for (let i = 1; i < 22; i++) l += wave[i]; l /= 21 * 255;
+      const b = (wave[1] + wave[2]) / 510, up = b - bA; bA += up * (1 - Math.exp(-dt * (up > 0 ? 5 : 1.6))); if (mode === 'play' && up > .15 && b > .52 && S.t - bT > .55) { bT = S.t; shake(Math.round(16 + clamp((up - .15) * 190, 0, 34))); } } L.lvl += (l - L.lvl) * (1 - Math.exp(-dt * 14)); L.avg += (L.lvl - L.avg) * (1 - Math.exp(-dt * .7)); const hit = clamp((L.lvl - L.avg) * 4.5, 0, 1); L.beat = Math.max(L.beat * Math.exp(-dt * 3.2), hit);
   }
   function show(dt) {
     const e = S.t - tOpen; let li = 0, wi = .12, sp = 0;
     if (mode === 'dark') { sp = .82 + .22 * Math.sin(S.t * 1.5) + .06 * Math.sin(S.t * 5.3); li = .012; }
     else if (mode === 'open' || mode === 'play') {
-      if (mode === 'open') { film.open = calm ? out3(e / .8) : clamp(Math.pow(clamp((e - .62) / 3.0, 0, 1), 1.2), 0, 1); if (!film.ready) { tOpen = Math.max(tOpen, S.t - .06); film.open = 0; } else if (crowd.due) { crowd.due = false; cheer(0); } if (film.open >= 1) mode = 'play'; }
+      if (mode === 'open') { film.open = calm ? out3(e / .8) : clamp(Math.pow(clamp((e - .62) / 3.0, 0, 1), 1.2), 0, 1); if (!film.ready) { tOpen = Math.max(tOpen, S.t - .06); film.open = 0; } else if (crowd.due) { crowd.due = false; cheer(0); setTimeout(() => shake([26, 34, 40, 26, 300]), 200); } if (film.open >= 1) mode = 'play'; }
       const b0 = .24, boom = e < b0 ? .10 * e / b0 : e < b0 + .30 ? .1 + .9 * soft((e - b0) / .30) : Math.exp(-(e - b0 - .30) * .60); li = 1.75 * boom + .10 + .55 * L.beat; wi = 1.15 * (e < b0 ? .1 : e < b0 + .4 ? soft((e - b0) / .4) : Math.exp(-(e - b0 - .4) * .42)) + .16 + .42 * L.beat; sp = Math.max(0, 1 - Math.max(0, e - .15) * 5);
-    } else if (mode === 'shut') { const s = S.t - tShut; film.open = 1 - soft(s / 1.7); film.on = 1; if (film.v) film.v.volume = clamp(1 - s / 1.6, 0, 1); li = .9 * soft(s / 1.5) * Math.exp(-Math.max(0, s - 1.6) * 1.7); wi = .25; sp = soft((s - 1.5) / 1.2) * .8; if (s > 2.4 && !nextT) dark(); if (nextT && S.t > nextT) { nextT = 0; open(cur + 1); } }
+    } else if (mode === 'shut') { const s = S.t - tShut; film.open = 1 - soft(s / 1.7); film.on = 1; if (film.v) film.v.volume = clamp(1 - s / 1.6, 0, 1); li = .9 * soft(s / 1.5) * Math.exp(-Math.max(0, s - 1.6) * 1.7); wi = .25; sp = soft((s - 1.5) / 1.2) * .8; if (s > 2.4 && !nextT) dark(); if (nextT && S.t > nextT) { nextT = 0; open(cur + 1, true); } }
     if (film.v && mode !== 'shut' && film.v.volume !== 1) film.v.volume = 1;
     const k = 1 - Math.exp(-dt * 16); L.light += (li - L.light) * k; L.wind += (wi - L.wind) * (1 - Math.exp(-dt * 6)); L.spark += (sp - L.spark) * (1 - Math.exp(-dt * 9));
   }
@@ -148,7 +151,7 @@
     if ((k === ' ' || k === 'Enter') && !b) { e.preventDefault(); if (mode === 'dark') { full(); open(cur); } else bP.click(); } else if (/^Arrow/.test(k)) { e.preventDefault(); const s = 7 * D; if (k === 'ArrowLeft') S.vy -= s * 5; if (k === 'ArrowRight') S.vy += s * 5; if (k === 'ArrowUp') S.vp += s * 4; if (k === 'ArrowDown') S.vp -= s * 4; S.last = S.t; } else if (k === 'm' || k === 'M' || k === 'צ') bS.click(); else if (k === 'f' || k === 'F' || k === 'כ') bF.click();
   });
   addEventListener('mousemove', () => { if (root.dataset.state === 'film' && root.dataset.ui !== '1') ui(true); }, { passive: true });
-  let held = null; document.addEventListener('visibilitychange', () => { if (document.hidden) { held = film.v && !film.v.paused ? film.v : null; if (held) held.pause(); } else if (held) { held.play().catch(() => { }); held = null; } });
+  let held = null; document.addEventListener('visibilitychange', () => { if (document.hidden) { shake(0); held = film.v && !film.v.paused ? film.v : null; if (held) held.pause(); } else if (held) { held.play().catch(() => { }); held = null; } });
   let sd = side(); addEventListener('resize', () => { seat(); const n = side(); if (n !== sd) { sd = n; turn(); if (mode === 'dark') reel(cur, sd); } });
 
   /* ---------- the heart ---------- */
