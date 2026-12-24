@@ -7,7 +7,7 @@ window.DomeShaders = (() => {
   const SOFT = `in vec2 vP;uniform sampler2D uTx;uniform vec2 uD;out vec4 o;void main(){vec2 q=vP*.5+.5;vec3 c=vec3(0.);for(int y=-1;y<=2;y++)for(int x=-1;x<=2;x++)c+=texture(uTx,q+(vec2(x,y)-.5)*uD).rgb;o=vec4(c/16.,1.);}`;
   const F = `in vec2 vP;out vec4 o;
   uniform sampler2D uHall,uGlass,uFilm,uSoft,uRing,uCrowd;uniform float uJoy,uMist,uFire;uniform mat3 uV;uniform vec2 uL,uPx,uSway;uniform vec4 uS,uP;uniform vec3 uDisc,uGlow;uniform float uA0,uT,uOpen,uOn,uLight,uWind,uSpark,uBend,uHalf,uCalm;
-  const float PI=3.14159265;
+  const float PI=3.14159265;float gJ=0.;
   float h1(float n){return fract(sin(n*127.1)*43758.5453);}
   float h2(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
   float n1(float x){float i=floor(x),f=x-i;f=f*f*(3.-2.*f);return mix(h1(i),h1(i+1.),f);}
@@ -31,7 +31,7 @@ window.DomeShaders = (() => {
   /* a piece of the filmed crowd. b: where it lies in the page, a: where it lies in the hall, both in points */
   vec3 page(vec2 px,vec4 a,vec4 b){vec2 k=clamp((px-a.xy)/(a.zw-a.xy),0.,1.),m=mix(b.xy+.6,b.zw-.6,k);return texture(uCrowd,m/vec2(1184.,1640.)).rgb;}
   vec4 joy(vec2 px,vec4 t){
-    if(px.y>800.&&px.x>370.&&px.x<1550.){vec4 a=vec4(370.,800.,1550.,1080.);float e=smoothstep(370.,384.,px.x)*smoothstep(1550.,1536.,px.x);vec4 f=vec4(page(px,a,vec4(2.,2.,1182.,282.)),page(px,a,vec4(2.,286.,1182.,566.)).g);f.rgb*=.60;return mix(t,f,uJoy*e);}
+    if(px.y>800.&&px.x>370.&&px.x<1550.){vec4 a=vec4(370.,800.,1550.,1080.);float e=smoothstep(370.,384.,px.x)*smoothstep(1550.,1536.,px.x);vec4 f=vec4(page(px,a,vec4(2.,2.,1182.,282.)),page(px,a,vec4(2.,286.,1182.,566.)).g);f.rgb*=.66;gJ=uJoy*e;return mix(t,f,uJoy*e);}
     if(px.y>372.&&(px.x<405.||px.x>1515.)){bool l=px.x<405.;vec3 f=page(px,l?vec4(0.,372.,405.,1080.):vec4(1515.,372.,1920.,1080.),l?vec4(2.,570.,302.,1094.):vec4(306.,570.,606.,1094.));float e=smoothstep(372.,392.,px.y)*(l?smoothstep(405.,392.,px.x):smoothstep(1515.,1528.,px.x));t.rgb=mix(t.rgb,f*.92,uJoy*e);}
     return t;}
   float mist(vec2 px){if(uMist<.01||px.x<400.||px.x>1520.)return 0.;float e=smoothstep(400.,520.,px.x)*smoothstep(1520.,1400.,px.x);return max(0.,page(px,vec4(400.,0.,1520.,1080.),vec4(612.,570.,1180.,1094.)).g-.03)*uMist*e;}
@@ -54,28 +54,28 @@ window.DomeShaders = (() => {
     return mix(t,r,mx);}
   /* light bursts out of the glass: a cylinder of thin shafts, seen from both its sides, and rays that open into the dome */
   float shaft(float a){return pow(n1(a*3.1+uT*.22)*.55+n1(a*9.7-uT*.45)*.45,2.6)*2.3+pow(n1(a*23.+uT*.8),9.)*1.9;}
-  vec3 burst(vec2 q){float L=uLight;vec3 c=vec3(0.);if(L<.004)return c;float y=max(q.y,0.),w=1.+.17*y,s=q.x/w,H=mix(.42,3.6,clamp(L*.62,0.,1.));
-    if(abs(s)<1.){float e=sqrt(1.-s*s)*.255,p=asin(s),f=shaft(p+4.)*smoothstep(-e-.05,-e+.10,q.y),b=shaft(PI-p+4.)*smoothstep(e-.05,e+.12,q.y);float g=exp(-y/H)*smoothstep(1.,.93,abs(s));vec3 tint=mix(vec3(1.,.71,.36),mix(vec3(1.,.92,.76),uGlow,.35),n1(p*5.+9.));c+=tint*(f+b*.8)*g*.62*L;}
+  vec3 burst(vec2 q){float L=uLight;vec3 c=vec3(0.);if(L<.004||q.y<-3.||q.y>90.||abs(q.x)>60.)return c;float y=max(q.y,0.),w=1.+.17*y,s=q.x/w,H=mix(.42,3.6,clamp(L*.62,0.,1.));
+    if(abs(s)<1.&&y<H*4.5){float e=sqrt(1.-s*s)*.255,p=asin(s),f=shaft(p+4.)*smoothstep(-e-.05,-e+.10,q.y),b=shaft(PI-p+4.)*smoothstep(e-.05,e+.12,q.y);float g=exp(-y/H)*smoothstep(1.,.93,abs(s));vec3 tint=mix(vec3(1.,.71,.36),mix(vec3(1.,.92,.76),uGlow,.35),n1(p*5.+9.));c+=tint*(f+b*.8)*g*.62*L;}
     float r=length(q*vec2(1.,3.1));c+=vec3(1.,.93,.80)*exp(-r*r*2.6)*1.5*L+vec3(1.,.70,.36)*exp(-r*1.5)*.75*L;
-    float a=atan(q.y*1.35+.10,q.x),ry=pow(n1(a*7.+uT*.12)*.6+n1(a*19.-uT*.2)*.4,4.)*exp(-length(q)*.52)*smoothstep(-.35,.2,q.y);c+=mix(vec3(1.,.80,.52),uGlow,.45)*ry*1.5*L*smoothstep(.12,.7,L);return c;}
+    if(L<.13)return c;float a=atan(q.y*1.35+.10,q.x),ry=pow(n1(a*7.+uT*.12)*.6+n1(a*19.-uT*.2)*.4,4.)*exp(-length(q)*.52)*smoothstep(-.35,.2,q.y);c+=mix(vec3(1.,.80,.52),uGlow,.45)*ry*1.5*L*smoothstep(.12,.7,L);return c;}
   void main(){
     vec3 d=normalize(uV*vec3(vP*uL,1.));vec2 X;vec4 H=hall(d,X);
     /* where we are on the glass, in its own radius */
     vec3 pc=vec3(d.x,d.y*uP.w-d.z*uP.z,d.y*uP.z+d.z*uP.w);vec2 Y=pc.z>.05?vec2(pc.x/pc.z/uP.x,pc.y/pc.z/uP.y):vec2(9.);vec2 pix=vec2(960.+960.*Y.x,540.-540.*Y.y),g=vec2(pix.x-959.5,866.5-pix.y)/204.5;
     float e=length(vec2(g.x,(g.y-.028)*3.86)),in1=smoothstep(1.,.985,e)*step(pc.z,9.)*step(.05,pc.z);
     vec3 fd=d;if(in1>0.)fd=normalize(d+uV*vec3(g*vec2(.020,.050)*smoothstep(.35,1.,e),0.));
-    vec3 c=night(d);
+    vec3 c=uOpen<1.?night(d):vec3(0.);
     /* the film goes up panel by panel, from the glass to behind your back. each one flashes, then it is a window */
     if(uOpen>.001){if(uOpen>=1.)c=film(fd)*uOn;else{vec2 pn;vec3 pm;float cnt;vec2 ar=panel(d,pn,pm,cnt);float id=h2(pn+3.1),r=acos(clamp(dot(pm,uDisc),-1.,1.))+(id-.5)*.34,fr=uOpen*3.85-.36,g0=(fr-r)*7.,k=smoothstep(0.,.55,g0);
       vec2 ed=abs(fract(ar)-.5);float fl=g0>0.?exp(-g0*1.35):0.,ln=max(smoothstep(.44,.5,ed.x),smoothstep(.44,.5,ed.y)),ah=g0>-1.6&&g0<=0.?(1.+g0/1.6)*(.05+.22*id*id):0.;
       if(k>0.)c=mix(c,film(fd)*uOn,k);c+=mix(vec3(1.,.80,.50),uGlow,.35)*(fl*(.55+.75*id)+ln*exp(-max(g0,0.)*.55)*step(0.,g0)*.34+ah);}}
-    if(in1>0.){float far;vec3 m=normalize(vec3(d.x,-d.y+.35,d.z));vec2 p=place(m,far);c=c*mix(1.,.90,in1)+soft(vec2(tri(p.x),-tri(p.y))*.5+.5,1.)*uOn*uOpen*in1*(.05+.16*smoothstep(-.3,1.,g.y*3.))+uGlow*.012*in1;}
+    if(in1>0.&&uOpen>0.){float far;vec3 m=normalize(vec3(d.x,-d.y+.35,d.z));vec2 p=place(m,far);c=c*mix(1.,.90,in1)+soft(vec2(tri(p.x),-tri(p.y))*.5+.5,1.)*uOn*uOpen*in1*(.05+.16*smoothstep(-.3,1.,g.y*3.))+uGlow*.012*in1;}
     c+=burst(g)*(1.-.74*uFire);if(pc.z>.05&&uFire>.004){vec3 f=fire(pix);c=1.-(1.-min(c,1.))*(1.-min(f,1.))+max(c-1.,0.)+max(f-.92,0.)*.5;}
     if(pc.z>.05){float ms=mist(pix);if(ms>0.){vec3 w=vec3(1.,.90,.74)*min(ms*(.35+.55*min(uLight,1.3)),.8);c=1.-(1.-min(c,1.))*(1.-w)+max(c-1.,0.);}}
     vec2 gu=(pix-vec2(700.,480.))/vec2(520.,480.);if(pc.z>.05&&gu.x>0.&&gu.x<1.&&gu.y>.004&&gu.y<.996){vec3 rim=texture(uGlass,vec2(gu.x,gu.y*.5)).rgb;c+=rim*(1.-.7*uFire)*(.85+1.5*uLight)*mix(vec3(1.),uGlow*1.5+.25,.45*uOpen);if(uSpark>.003){float wb=sin(gu.y*17.+uT*1.7)*.010*(1.-gu.y)+sin(gu.y*39.-uT*2.9)*.004*(1.-gu.y);c+=texture(uGlass,vec2(gu.x+wb,.5+gu.y*.5)).rgb*uSpark;}}
     /* the hall is lit by the film itself, and by the glass */
     if(H.a>.003){vec2 at=vec2(clamp(d.x*.55+.5,.06,.94),clamp(.38-d.y*.25,.1,.7));vec3 lt=soft(at,3.)*uOn*uOpen;lt=lt*1.9+dot(lt,vec3(.3,.5,.2))*.75;float lum=dot(H.rgb,vec3(.3,.5,.2)),ds=length(vec2(d.x-uDisc.x,(d.y-uDisc.y)*1.2));
-      vec3 st=vec3(1.,.74,.44)*uLight*(1.35*exp(-ds*2.0)+.16)+vec3(1.,.70,.40)*uSpark*.22*exp(-ds*2.6);float rim=smoothstep(.12,.62,lum);vec3 hc=H.rgb*(vec3(.36,.40,.47)*(1.-.62*uOpen)+lt*(1.+rim*.9)+st*(1.+rim*2.2));c=mix(c,hc,H.a);}
+      vec3 st=vec3(1.,.74,.44)*uLight*(1.35*exp(-ds*2.0)+.16)+vec3(1.,.70,.40)*uSpark*.22*exp(-ds*2.6);float rim=smoothstep(.12,.62,lum)*(1.-.8*gJ);st*=1.-.62*gJ;vec3 hc=H.rgb*(vec3(.36,.40,.47)*(1.-.62*uOpen)+lt*(1.+rim*.9)+st*(1.+rim*2.2));{float hl=max(hc.r,max(hc.g,hc.b));hc*=hl>.70?(.70+.26*(1.-exp(-(hl-.70)/.26)))/hl:1.;}c=mix(c,hc,H.a);}
     /* air: a little of every light hangs in it */
     c+=soft(vec2(.5),5.)*uOn*uOpen*.022+vec3(1.,.72,.42)*uLight*.045*exp(-acos(clamp(dot(d,uDisc),-1.,1.))*1.6);
     c*=1.-.20*dot(vP*vec2(.72,.62),vP*vec2(.72,.62));{vec3 x=max(c-.80,0.);float hot=max(0.,max(c.r,max(c.g,c.b))-1.);c=min(c,.80)+.20*(1.-exp(-x/.24));c=mix(c,vec3(1.),smoothstep(0.,1.6,hot)*.85);}

@@ -70,7 +70,7 @@
   const crowd = { v: null, a: 0, m: 0, f: 0, on: false, t: -1, from: 0 };
   function cheer(from, bare) { crowd.bare = !!bare; if (calm || !C.wind) return; const v = crowd.v; if (!v || v.readyState < 2) return; try { v.currentTime = from || 0; } catch (_) { } const p = v.play(); if (p) p.catch(() => { crowd.on = false; }); crowd.on = true; crowd.t = -1; }
   function people(dt) {
-    const v = crowd.v; if (!v) return; let to = 0; if (crowd.on) { if (v.currentTime !== crowd.t && v.readyState >= 2 && !v.seeking) { crowd.t = v.currentTime; gl.bindTexture(gl.TEXTURE_2D, tx.crowd); try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB8, gl.RGB, gl.UNSIGNED_BYTE, v); crowd.seen = true; } catch (_) { } } const x = v.currentTime; crowd.m = crowd.seen && !crowd.bare ? clamp((1.35 - x) / .25, 0, 1) : 0; crowd.f = crowd.seen && !crowd.bare ? clamp(x / .12, 0, 1) * clamp((4.3 - x) / 2.1, 0, 1) : 0; to = crowd.seen && x > .80 && x < v.duration - .34 ? 1 : 0; if (v.ended || (to === 0 && crowd.a < .01 && x > 1.2)) { crowd.on = false; crowd.seen = false; v.pause(); } }
+    const v = crowd.v; if (!v) return; let to = 0; if (crowd.on) { if (v.currentTime !== crowd.t && v.readyState >= 2 && !v.seeking) { crowd.t = v.currentTime; gl.bindTexture(gl.TEXTURE_2D, tx.crowd); try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB8, gl.RGB, gl.UNSIGNED_BYTE, v); crowd.seen = true; } catch (_) { } } const x = v.currentTime; crowd.m = crowd.seen && !crowd.bare ? clamp((1.35 - x) / .25, 0, 1) : 0; crowd.f = crowd.seen && !crowd.bare ? clamp(x / .12, 0, 1) * clamp((4.3 - x) / 2.1, 0, 1) : 0; to = crowd.seen && x > 1.02 && x < v.duration - .34 ? 1 : 0; if (v.ended || (to === 0 && crowd.a < .01 && x > 1.2)) { crowd.on = false; crowd.seen = false; v.pause(); } }
     if (!crowd.on) crowd.f = crowd.m = 0; crowd.a += clamp(to - crowd.a, -dt / .30, dt / .16);
   }
 
@@ -123,7 +123,7 @@
   cv.addEventListener('pointerdown', e => { if (ptr !== null || e.button > 0) return; ptr = e.pointerId; try { cv.setPointerCapture(ptr); } catch (_) { } S.held = true; S.vy = S.vp = 0; moved = 0; downT = performance.now(); S.px = e.clientX; S.py = e.clientY; S.pt = e.timeStamp; });
   cv.addEventListener('pointermove', e => {
     if (e.pointerId !== ptr) return; const dx = e.clientX - S.px, dy = e.clientY - S.py, r = rad(), dt = Math.max(1, e.timeStamp - S.pt) / 1000; moved += Math.hypot(dx, dy); if (moved < 5) return; S.px = e.clientX; S.py = e.clientY; S.pt = e.timeStamp;
-    const over = S.pitch > HI ? S.pitch - HI : S.pitch < LO ? LO - S.pitch : 0, g = 1 / (1 + over * 9), c = 1 / Math.max(.42, Math.cos(S.pitch)); S.yaw -= dx * r * c; S.pitch += dy * r * g; const a = 1 - Math.exp(-dt * 26); S.vy += (-dx * r * c / dt - S.vy) * a; S.vp += (dy * r * g / dt - S.vp) * a;
+    const over = S.pitch > HI ? S.pitch - HI : S.pitch < LO ? LO - S.pitch : 0, g = 1 / (1 + over * 9), c = 1 / Math.max(.42, Math.cos(S.pitch)); S.yaw -= dx * r * c; S.pitch += dy * r * g; const a = 1 - Math.exp(-dt * 26); S.vy += (-dx * r * c / dt - S.vy) * a; S.vp += (dy * r * g / dt - S.vp) * a; S.vy = clamp(S.vy, -3.6, 3.6); S.vp = clamp(S.vp, -2.6, 2.6);
   });
   const lift = e => { if (e.pointerId !== ptr) return; ptr = null; S.held = false; S.last = S.t; if (performance.now() - (S.pt ? downT : 0) > 0 && e.timeStamp - S.pt > 90) S.vy = S.vp = 0; if (moved < 9 && performance.now() - downT < 420 && e.type === 'pointerup') tap(e); };
   cv.addEventListener('pointerup', lift); cv.addEventListener('pointercancel', lift);
