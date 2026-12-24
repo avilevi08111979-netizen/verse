@@ -885,9 +885,9 @@ window.Hall = (() => {
   /* how to draw, from what one whole hall costs on this card and from how long a frame of this screen is */
   function level() {
     if (C.fixedQ) return; const was = HB.on; if (HB.phone || !HB.cost) { HB.on = 0; return; }
-    const full = HB.cost * S.w * S.h / 1e6 * Math.pow(1.13, HB.ex), c = HB.comp || 1 + full * .11, T = HB.T, q = ms => clamp(Math.sqrt(Math.max(ms - c, 1.5) / full), .36, 1);
-    HB.on = full + c > T * (was ? .62 : .74) ? 1 : 0; HB.nf = 1; HB.qf = q(T * .84); if (HB.qf < .42) { HB.nf = 2; HB.qf = q(T * 1.66); }
-    if (HB.qf > .78 && HB.nf === 1) { HB.ns = 1; HB.qs = HB.qf; } else { HB.ns = 2; HB.qs = q(T * 1.64); if (HB.qs < .56) { HB.ns = 3; HB.qs = q(T * 2.4); } }
+    const full = HB.full = HB.cost * S.w * S.h / 1e6 * 1.1 * Math.pow(1.13, HB.ex), c = HB.c = HB.comp || Math.min(7, 1 + full * .11), T = HB.T, q = ms => clamp(Math.sqrt(Math.max(ms - c, 1.5) / full), .36, 1);
+    HB.on = full + c > T * (was ? .62 : .74) ? 1 : 0; HB.nf = 1; HB.qf = q(T * .80); if (HB.qf < .42) { HB.nf = 2; HB.qf = q(T * 1.55); }
+    if (HB.qf > .78 && HB.nf === 1) { HB.ns = 1; HB.qs = HB.qf; } else { HB.ns = 2; HB.qs = q(T * 1.5); if (HB.qs < .56) { HB.ns = 3; HB.qs = q(T * 2.3); } }
     HB.nr = clamp(Math.ceil(full / Math.max(T * .78 - c, 3)), 2, 16); if (!HB.on) room4hall(0);
   }
   /* three pictures of the size of the screen: where the hall is being drawn, the one that is seen, and the one before it */
@@ -905,7 +905,7 @@ window.Hall = (() => {
   }
   /* standing, gliding, or in the hand */
   function pace() {
-    if (HB.fix) return HB.fix; const g = S.drag, now = performance.now(); if (g && g.moved && now - g.t < 160 || S.v > 2.6 * S.h / 1080) HB.run = now + 160; if (now < HB.run) return 'fast';
+    if (HB.fix) return HB.fix; if (HB.warm > 0) { HB.warm--; return 'fast'; } const g = S.drag, now = performance.now(); if (g && g.moved && now - g.t < 160 || S.v > 2.6 * S.h / 1080) HB.run = now + 160; if (now < HB.run) return 'fast';
     if (S.v > .02 || tw.size || S.goal || S.push || S.room >= 0 || S.mode === 'walk' || S.mode === 'turn' || S.fk > .02 || S.dust.some(q => S.t - q.t < 1.9) || S.steps.some(q => S.t - q.t < 2.4)) return 'slow';
     return doors.some(d => d.hit || d.wake > .002 && d.wake < .998 || d.film === 1 && (d.filmK < .985 || d.slot && !d.slot.v.paused) || d.film !== 1 && d.filmK > .01) ? 'slow' : 'rest';
   }
@@ -914,9 +914,9 @@ window.Hall = (() => {
   function aside() {
     room4hall(1); const now = performance.now(), here = eye(), kind = pace(), old = HB.front < 0 ? null : HB.tex[HB.front], melt = old && old.ms ? clamp((now - old.at) / old.ms, 0, 1) : 1; let fresh = false;
     if (HB.k && RANK[kind] > RANK[HB.kind]) HB.k = 0;                 /* the hall began to move: what was made for a hall that stands is let go */
-    if (HB.k === 0) { HB.kind = kind; HB.n = old ? kind === 'fast' ? HB.nf : kind === 'slow' ? HB.ns : HB.nr : 1; HB.q = kind === 'rest' && old ? 1 : kind === 'fast' ? HB.qf : HB.qs; HB.w = Math.round(S.w * HB.q); HB.h = Math.round(S.h * HB.q); HB.eye = here; }
+    if (HB.k === 0) { HB.kind = kind; HB.n = old ? kind === 'fast' ? HB.nf : kind === 'slow' ? HB.ns : HB.nr : 1; HB.q = kind === 'rest' && old ? 1 : kind === 'fast' ? HB.qf : HB.qs; HB.w = Math.round(S.w * HB.q); HB.h = Math.round(S.h * HB.q); HB.eye = here; HB.x = 1.1 + (S.v > .02 && HB.full ? Math.min(.5, HB.c / (HB.full * HB.q * HB.q)) : 0); }
     const n = HB.n, own = HB.kind === 'rest' && n > 1, B = HB.tex[HB.front === 0 ? 1 : 0];
-    if (HB.k < n) { const i = HB.k++; if (n === 1) timed(HB, HB.w * HB.h / 1e6, () => band(0, 1, HB.w, HB.h, 1)); else band(i, n, HB.w, HB.h, own ? 1 : 1.1); if (own) HB.k = i + 1; }
+    if (HB.k < n) { const i = HB.k++; if (n === 1) timed(HB, HB.w * HB.h / 1e6, () => band(0, 1, HB.w, HB.h, 1)); else band(i, n, HB.w, HB.h, own ? 1 : HB.x); if (own) HB.k = i + 1; }
     else if (own) HB.k = n + 1;
     if (HB.k >= n + (own ? 1 : 0) && melt >= .97) {
       gl.bindFramebuffer(gl.FRAMEBUFFER, B.f); gl.viewport(0, 0, HB.w, HB.h); const u = use(P.fine); gl.uniform4f(u.uPx, 1 / S.w, 1 / S.h, HB.w, HB.h); gl.uniform1f(u.uSh, HB.q < .98 ? .30 : .12); bindTex(u.uT, 0, HB.tex[2].t); Q.full.draw(); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, S.w, S.h);
@@ -930,7 +930,7 @@ window.Hall = (() => {
   /* the watch of the card itself, where there is one: now and then it is asked how long a picture took */
   const clock = { x: null, on: null, n: 0 };
   function timed(o, mp, f) {
-    if (!clock.x || clock.on || HB.phone || (clock.n = (clock.n + 1) % 9)) return f(); const q = gl.createQuery(); gl.beginQuery(clock.x.TIME_ELAPSED_EXT, q); f(); gl.endQuery(clock.x.TIME_ELAPSED_EXT); clock.on = { o, q, mp };
+    if (!clock.x || clock.on || HB.phone || (clock.n = (clock.n + 1) % (HB.warm > 0 ? 3 : 9))) return f(); const q = gl.createQuery(); gl.beginQuery(clock.x.TIME_ELAPSED_EXT, q); f(); gl.endQuery(clock.x.TIME_ELAPSED_EXT); clock.on = { o, q, mp };
   }
   function heard() {
     const c = clock.on; if (!c || !gl.getQueryParameter(c.q, gl.QUERY_RESULT_AVAILABLE)) return; const ms = gl.getQueryParameter(c.q, gl.QUERY_RESULT) / 1e6, bad = gl.getParameter(clock.x.GPU_DISJOINT_EXT); gl.deleteQuery(c.q); clock.on = null; if (bad || !(ms > .04 && ms < 900)) return;
@@ -942,7 +942,7 @@ window.Hall = (() => {
     HB.sure = 1; const G = HB.gaps.slice(3).sort((a, b) => a - b); if (G.length > 8) { const g = G[G.length >> 1]; HB.T = clamp(g < 9.4 ? g * 2 : g, 10, 34); } if (HB.phone || C.fixedQ) return;
     const px = new Uint8Array(4), q = Math.min(1, Math.sqrt(5e5 / (S.w * S.h))), w = Math.round(S.w * q), h = Math.round(S.h * q), t1 = performance.now(); let best = 1e9; HB.on = 1; room4hall(1);
     for (let i = 0; i < 18 && (i < 4 || performance.now() - t1 < 130); i++) { const t0 = performance.now(); band(0, 1, w, h, 1); gl.bindFramebuffer(gl.FRAMEBUFFER, HB.tex[2].f); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); const ms = performance.now() - t0; if (i) best = Math.min(best, ms); }
-    gl.bindFramebuffer(gl.FRAMEBUFFER, null); HB.cost = Math.max(.3, best - .4) / (w * h / 1e6); HB.ex = +(ls0('ex') || 0); HB.on = 0; level(); if (HB.on && S.w * S.h > 2.15e6) { HB.cap = 2.1; size(); } if (cb.thin) cb.thin(HB.on);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); HB.cost = Math.max(.3, best - .4) / (w * h / 1e6); HB.ex = +(ls0('ex') || 0); HB.on = 0; HB.warm = clock.x ? 48 : 0; level(); if (HB.on && S.w * S.h > 2.15e6) { HB.cap = 2.1; size(); } if (cb.thin) cb.thin(HB.on);
   }
   const ls0 = (k, v) => { try { const n = 'hall12.' + k + (S.w * S.h > 1.3e6 ? 'L' : ''); if (v === undefined) return localStorage.getItem(n); localStorage.setItem(n, v); } catch (e) { return null; } };
   function size() {
