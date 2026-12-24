@@ -1894,6 +1894,8 @@ window.HallSpell = (() => {
   $('#dAcc div').innerHTML = Z.access(); $('#dPri div').innerHTML = Z.privacy();
   $('#aAgain').onclick = () => { seen.clear(); store.set('seen', ''); closeSheet(); Z.say('החיות ידברו שוב בכניסה הבאה.'); };
   window.HallDocs = w => { openSheet(); const d = $(w === 'privacy' ? '#dPri' : '#dAcc'); d.open = true; d.scrollIntoView({ block: 'start' }); };
+  /* the frame round the hall is for whoever walks with the keyboard, and only for them */
+  addEventListener('keydown', e => { if (/^(Tab|Arrow)/.test(e.key)) root.classList.add('keys'); }, true); addEventListener('pointerdown', () => root.classList.remove('keys'), true);
   bAcc.onclick = openSheet; $('#eAcc').onclick = openSheet; $('#shClose').onclick = closeSheet; sheet.addEventListener('click', e => { if (e.target === sheet) closeSheet(); });
 
   /* ---------- keys ---------- */
