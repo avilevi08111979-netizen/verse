@@ -828,7 +828,7 @@ window.Hall = (() => {
     return true;
   }
   function build() {
-    HB.tex = []; HB.key = ''; HB.k = 0; HB.front = -1; HB.cost = 0;
+    HB.tex = []; HB.key = ''; HB.k = 0; HB.front = -1; HB.sure = 0; HB.cost = C.fixedQ ? 0 : +(ls0('ms') || 0); HB.ex = +(ls0('lag') || 0);
     P = {
       stage: GLX.later(gl, SH.stageV, SH.stageF, 'stage'), her: GLX.prog(gl, SH.herV, SH.herF, 'her'), mote: GLX.prog(gl, SH.moteV, SH.moteF, 'mote'),
       veil: GLX.prog(gl, SH.domeV, SH.veilF, 'veil'), dust: GLX.prog(gl, DUSTV, DUSTF, 'dust'), cover: GLX.prog(gl, SH.domeV, SH.coverF, 'cover'), plate: GLX.prog(gl, SH.domeV, SH.plateF, 'plate'), warp: GLX.prog(gl, SH.stageV, SH.warpF, 'warp')
@@ -878,9 +878,9 @@ window.Hall = (() => {
   const HB = { tex: [], key: '', k: 0, front: -1, cost: 0, rec: null, cam: [null, null], n: 1, q: 1, ex: 0 }, OV = 1.07;
   const LV = [[1, 1], [2, 1], [3, 1], [3, .86], [4, .80], [4, .68], [5, .62]];
   function level() {                               /* from what one whole hall costs on this card, in milliseconds */
-    const c = HB.cost * S.w * S.h / 1e6; let i = 0; if (c > 11) { i = 1; while (i < LV.length - 1 && c * LV[i][1] * LV[i][1] * OV * OV / LV[i][0] > 7.4) i++; } HB.base = i; pick();
+    const c = HB.cost * S.w * S.h / 1e6; let i = 0; if (c > 11) { i = 1; while (i < LV.length - 1 && c * LV[i][1] * LV[i][1] * OV * OV / LV[i][0] > 7.4) i++; } HB.base = i; settle();
   }
-  function pick() { const i = Math.min(LV.length - 1, HB.base + HB.ex); if (HB.lv === i) return; HB.lv = i; [HB.n, HB.q] = LV[i]; HB.k = 0; }
+  function settle() { const i = Math.min(LV.length - 1, HB.base + HB.ex); if (HB.lv === i) return; HB.lv = i; [HB.n, HB.q] = LV[i]; HB.k = 0; }
   function room4hall(q, ov) {
     const w = Math.round(S.w * q * ov), h = Math.round(S.h * q * ov), key = w + 'x' + h; if (HB.key === key) return; HB.key = key; HB.k = 0; HB.front = -1; HB.w = w; HB.h = h; HB.ov = ov;
     HB.tex.forEach(x => { gl.deleteTexture(x.t); gl.deleteFramebuffer(x.f); });
@@ -889,17 +889,17 @@ window.Hall = (() => {
   }
   /* once, before anyone comes in: how long does the whole hall take here? */
   function weigh() {
-    if (HB.cost || C.fixedQ) return; const px = new Uint8Array(4), keep = [S.pose, S.w, S.h]; let best = 1e9; const q = Math.min(1, Math.sqrt(5e5 / (S.w * S.h)));
+    HB.sure = 1; if (C.fixedQ) return; const px = new Uint8Array(4), keep = [S.pose, S.w, S.h]; let best = 1e9; const q = Math.min(1, Math.sqrt(5e5 / (S.w * S.h)));
     room4hall(q, 1); for (let i = 0; i < 4; i++) { const t0 = performance.now(); HB.k = 0; hallPart(1); gl.bindFramebuffer(gl.FRAMEBUFFER, HB.tex[HB.front].f); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); const ms = performance.now() - t0; if (i) best = Math.min(best, ms); }
-    gl.bindFramebuffer(gl.FRAMEBUFFER, null); HB.cost = best / (HB.w * HB.h / 1e6); HB.key = ''; HB.front = -1; HB.ex = +(ls0('lag') || 0); level();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); HB.cost = best / (HB.w * HB.h / 1e6); ls0('ms', HB.cost.toFixed(1)); HB.key = ''; HB.front = -1; HB.ex = +(ls0('lag') || 0); HB.lv = -1; level();
   }
-  const ls0 = (k, v) => { try { const n = 'hall12.' + k + (S.w * S.h > 1.3e6 ? 'L' : ''); if (v === undefined) return localStorage.getItem(n); localStorage.setItem(n, v); } catch (e) { return null; } };
+  const ls0 = (k, v) => { try { const n = 'hall12.' + k + (k === 'lag' && S.w * S.h > 1.3e6 ? 'L' : ''); if (v === undefined) return localStorage.getItem(n); localStorage.setItem(n, v); } catch (e) { return null; } };
   function size() {
     const r = cv.getBoundingClientRect(); S.cw = Math.max(1, r.width); S.ch = Math.max(1, r.height);
     /* the canvas always has the pixels of the screen. only the hall behind her may be drawn with fewer (S.q), and in a few parts (S.n) */
     const dpr = Math.min(window.devicePixelRatio || 1, C.maxDpr || 2, Math.max(1, Math.sqrt(2.6e6 / (S.cw * S.ch)))), w = Math.round(S.cw * dpr), h = Math.round(S.ch * dpr);
-    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; if (HB.cost) level(); }
     S.w = w; S.h = h; S.asp = w / h;
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; if (HB.cost) { HB.ex = +(ls0('lag') || 0); level(); } }
     const a = S.asp, wd = clamp((a - .56) / .9, 0, 1); S.back = 9.6; S.f0 = lerp(.86, .79, wd); S.f1 = lerp(1.12, .98, wd); S.hz0 = lerp(.565, .593, wd); S.up0 = 2.64; place(0); if (S.room >= 0) widen(doors[S.room]);
   }
 
@@ -1269,7 +1269,7 @@ window.Hall = (() => {
     const yw = S.yaw; HB.up = 0; update(now, dt); { const v = wrap(S.yaw - yw); S.dyaw = Math.abs(v) > .3 ? 0 : v; } if (S.perf) S.perf(0); draw(); if (S.perf) S.perf(1); cb.frame(S);
     /* still not smooth: one step lighter. it is remembered, and it never goes up and down while someone is looking */
     if (!C.fixedQ && S.lit && !C.capture && HB.cost && (S.mode === 'hall' || S.mode === 'walk') && !(S.room >= 0 && S.roomK >= 1) && (tick.h = (tick.h || 0) + 1) > 120) {
-      beat.push(Math.min(.06, dt)); if (beat.length >= 100) { const late = beat.filter(x => x > .0245).length; beat.length = 0; if (late > 22) { if (++good > 1 && HB.base + HB.ex < LV.length - 1) { HB.ex++; ls0('lag', HB.ex); pick(); good = 0; tick.h = 0; } } else good = 0; }
+      beat.push(Math.min(.06, dt)); if (beat.length >= 100) { const late = beat.filter(x => x > .0245).length; beat.length = 0; if (late > 22) { if (++good > 1 && HB.base + HB.ex < LV.length - 1) { HB.ex++; ls0('lag', HB.ex); settle(); good = 0; tick.h = 0; } } else good = 0; }
     }
   }
   function update(now, dt) {
@@ -1382,7 +1382,7 @@ const dz = Math.max(.4, R + .13 - fz), tp = S.hy - S.f * (DH - S.y) / dz, bt = S
   function draw() {
     if (!ok || lost) return; const ready = P.stage.ready() && S.plate >= 3;
     if (!S.lit) { if (!(ready && T.sto.on.length && S.first3)) return; S.lit = 1; D.documentElement.classList.add('lit'); }
-    if (ready && !HB.cost && S.mode !== 'hall') weigh(); gl.viewport(0, 0, S.w, S.h); gl.disable(gl.DEPTH_TEST); gl.depthMask(false); gl.disable(gl.BLEND);
+    if (ready && !HB.sure && S.plate >= 3) weigh(); gl.viewport(0, 0, S.w, S.h); gl.disable(gl.DEPTH_TEST); gl.depthMask(false); gl.disable(gl.BLEND);
     if (S.roomK >= 1 && S.room >= 0) { cover(1); return veil(); }
     if (!ready) return; const pr = S.plateR && S.plateR.seen ? S.pa : 0; if (pr > .998 && !S.plateR.zone) { gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ZERO); plate(1); air(pr); return veil(); }
     const ci = idx(S.yaw), K = S.room >= 0 ? E.soft(S.roomK) : 0; S.hy = S.hz; if (stale.size) fresh();
