@@ -1724,7 +1724,9 @@ window.HallSpell = (() => {
     entry.classList.add('go'); show(); A.play('fall', { vol: .32, rate: .8 }); setTimeout(() => { entry.hidden = true; }, 900);
     const w = hash(), quick = S.reduce || w.k !== 'hall';
     H.to('light', S, 'light', 1, quick ? 500 : 1100, H.E.soft); if (quick) { S.pose = null; H.drop('ceil'); H.drop('floor'); S.pa = 0; }
-    await (loaded.catch ? loaded.catch(() => { }) : loaded);
+    /* a touch while the last pictures arrive also means: go on */
+    const T1 = performance.now(), hurry = () => { if (performance.now() - T1 > 900) S.hurry = 1; }; addEventListener('pointerdown', hurry, true);
+    await (loaded.catch ? loaded.catch(() => { }) : loaded); removeEventListener('pointerdown', hurry, true);
     setTimeout(() => A.begin(), quick ? 100 : 500);
     if (!quick) await ceremony();
     S.light = 1; H.stop('light'); H.doors.forEach(d => { d.on = 0; d.front = 0; d.out = 1; H.stop('fr' + d.i, 'gl' + d.i, 'on' + d.i, 'ou' + d.i); }); S.pitch = 0; S.still = 0; S.focus = -1; S.pose = null; S.mode = 'hall'; state = 'hall'; hud.hidden = false; requestAnimationFrame(() => hud.classList.add('on')); show();
@@ -1740,7 +1742,7 @@ window.HallSpell = (() => {
       const now = () => performance.now(), listen = on => { const g = on ? addEventListener : removeEventListener; g('pointerdown', skip, true); g('keydown', skip, true); };
       const end = () => { if (over) return; over = true; S.tick = null; listen(false); H.stop('pose', 'pa'); S.glide = null; S.pose = null; S.yaw = S.pitch = 0; S.lk = 1; S.hold = 0; S.lampK = 1; setTimeout(() => H.to('lk', S, 'lk', 0, 1700, H.E.soft), 480); H.to('pa', S, 'pa', 0, 520, H.E.soft, () => { H.drop('ceil'); H.drop('floor'); }); done(); };
       S.bail = end; const skip = () => { if (over || part === 9) return; part = 9; S.hold = 0; H.stop('lampK'); S.lampK = 1; H.to('pa', S, 'pa', 0, 300, H.E.out); H.glide('rest', 760, H.E.inout, () => { S.pa = 0; end(); }); };
-      setTimeout(() => { if (!over) listen(true); }, 700);
+      setTimeout(() => { if (!over) { listen(true); if (S.hurry) skip(); } S.hurry = 0; }, S.hurry ? 120 : 700);
       const live = r => r && r.ok && r.v.readyState >= 2;
       if (live(c)) { S.plateR = c; S.hold = 1; H.to('pa', S, 'pa', 0, 300, H.E.soft, () => { H.runReel(c, .5, 1); H.to('pa', S, 'pa', 1, 300, H.E.soft); }); }
       S.tick = () => {
