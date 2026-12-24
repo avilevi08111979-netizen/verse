@@ -10,10 +10,10 @@
 
   /* ---------- the seat ---------- */
   const S = { w: 1, h: 1, asp: 1, lx: 1, ly: 1, k: 1, rest: 0, yaw: 0, pitch: 0, vy: 0, vp: 0, held: false, last: -9, t: 0, dpr: 1, q: 1 };
+  const LENS = { w: 1.10, t: 1.55, kw: 1, kt: .5, dw: 1, dt: .55, lw: 1.04, lt: .95, nw: 2.1, nt: 2.9, uw: 29, ut: 15 };   /* half of the look, up and down, on a lying and on a standing screen; how much of the hall is in it; how low the sides sit; where the film begins; how near the front row is; how far up you can look */
   function seat() {
-    const w = innerWidth, h = innerHeight, a = w / h; S.asp = a; let x, y, k;
-    if (a >= 1.2) { x = TX * .95; y = x / a; k = 1; } else { const u = soft((a - .5) / .7); y = lerp(1.1918, TX * .95 / 1.2, u); x = y * a; k = lerp(.80, 1, u); }
-    S.lx = x; S.ly = y; S.k = k; const was = S.rest; S.rest = PP - Math.atan(.985 * TY * k) + Math.atan(y); if (!S.held) S.pitch += S.rest - was;
+    const w = innerWidth, h = innerHeight, a = w / h; S.asp = a; const u = soft((a - .5) / .8), y = lerp(LENS.t, LENS.w, u); S.lx = y * a; S.ly = y; S.k = lerp(LENS.kt, LENS.kw, u); S.low = lerp(LENS.dt, LENS.dw, u); S.near = lerp(LENS.nt, LENS.nw, u); S.lo = lerp(LENS.lt, LENS.lw, u);
+    const was = S.rest; S.rest = PP - Math.atan(.95 * TY * S.k) + 2 * Math.atan(y / 2); S.hi = S.rest + lerp(LENS.ut, LENS.uw, u) * D; S.bot = S.rest - 24 * D; if (!S.held) S.pitch += S.rest - was;
     size();
   }
   function size() {
@@ -33,7 +33,7 @@
     const Z = window.DomeShaders; P = { dome: GLX.prog(gl, Z.V, Z.F, 'dome'), soft: GLX.prog(gl, Z.V, Z.SOFT, 'soft'), air: GLX.prog(gl, Z.PV, Z.PF, 'air') };
     quad = GLX.mesh(gl, [-1, -1, 0, 0, 0, 3, -1, 0, 0, 0, -1, 3, 0, 0, 0]); bare = gl.createVertexArray();
     tx = { hall: GLX.tex(gl, { px: [0, 0, 0, 0] }), ring: GLX.tex(gl, { px: [0, 0, 0, 255] }), crowd: GLX.tex(gl, { px: [0, 0, 0, 255] }), glass: GLX.tex(gl, { px: [0, 0, 0, 255] }), film: GLX.tex(gl, { px: [0, 0, 0, 255] }) };
-    fb = [[128, 128], [64, 64]].map(([w, h], i) => { const t = gl.createTexture(), f = gl.createFramebuffer(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, i ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); if (i) gl.generateMipmap(gl.TEXTURE_2D); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); return { t, f, w, h }; }); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    fb = [[128, 128], [64, 64], [480, 480]].map(([w, h], i) => { const t = gl.createTexture(), f = gl.createFramebuffer(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, i ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); if (i) gl.generateMipmap(gl.TEXTURE_2D); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); return { t, f, w, h }; }); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
   }
   const at = p => window.HallFresh ? HallFresh.at(p) : p;
   const pic = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = at(src); });
@@ -42,23 +42,23 @@
     GLX.upload(gl, tx.hall, b, { alpha: true, straight: true }); GLX.upload(gl, tx.glass, g, { live: true }); root.dataset.hall = '1';
     const r = await pic(C.ring); let rb = r; try { rb = await createImageBitmap(r, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }); } catch (_) { } GLX.upload(gl, tx.ring, rb, { alpha: true, straight: true });
   }
-  function take(src, w, h) { gl.bindTexture(gl.TEXTURE_2D, tx.film); try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB8, gl.RGB, gl.UNSIGNED_BYTE, src); } catch (_) { return; } film.a = w / h; film.ready = true; soften(); }
+  function take(src, w, h) { gl.bindTexture(gl.TEXTURE_2D, tx.film); try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB8, gl.RGB, gl.UNSIGNED_BYTE, src); } catch (_) { return; } film.a = w / h; film.w = w; film.h = h; film.ready = true; soften(); }
   function soften() {
     gl.disable(gl.BLEND); gl.useProgram(P.soft.p); gl.activeTexture(gl.TEXTURE0); gl.uniform1i(P.soft.u.uTx, 0);
-    fb.forEach((f, i) => { gl.bindFramebuffer(gl.FRAMEBUFFER, f.f); gl.viewport(0, 0, f.w, f.h); gl.bindTexture(gl.TEXTURE_2D, i ? fb[0].t : tx.film); const s = i ? 128 : 128 * 2; gl.uniform2f(P.soft.u.uD, (i ? 1.5 : 1) / s, (i ? 1.5 : 1) / s); quad.draw(gl.TRIANGLES); });
-    gl.bindTexture(gl.TEXTURE_2D, fb[1].t); gl.generateMipmap(gl.TEXTURE_2D); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    fb.forEach((f, i) => { gl.bindFramebuffer(gl.FRAMEBUFFER, f.f); gl.viewport(0, 0, f.w, f.h); gl.bindTexture(gl.TEXTURE_2D, i === 1 ? fb[0].t : tx.film); const s = [1 / 256, 1.5 / 128, 1 / 1920][i]; gl.uniform2f(P.soft.u.uD, s, s); quad.draw(gl.TRIANGLES); });
+    for (const i of [1, 2]) { gl.bindTexture(gl.TEXTURE_2D, fb[i].t); gl.generateMipmap(gl.TEXTURE_2D); } gl.bindFramebuffer(gl.FRAMEBUFFER, null);
   }
   const m3 = new Float32Array(9);
   function draw() {
     if (lost || !P) return; const sy = calm || S.held ? 0 : 1, t = S.t;
     const yaw = S.yaw + sy * (.010 * Math.sin(t * .23) + .005 * Math.sin(t * .51 + 1)), pit = S.pitch + sy * (.006 * Math.sin(t * .31 + 2)), cy = Math.cos(yaw), s = Math.sin(yaw), cp = Math.cos(pit), sp = Math.sin(pit);
     m3.set([cy, 0, -s, -s * sp, cp, -cy * sp, s * cp, sp, cy * cp]);
-    const kx = TX * S.k, ky = TY * S.k, fa = film.a; let fx = S.lx, fy = S.ly; if (fa > S.lx / S.ly) fx = fy * fa; else fy = fx / fa;
+    const kx = TX * S.k, ky = TY * S.k, fa = film.a; let fx = S.lx, fy = fx / fa; const lo = S.ly * S.lo, hi = S.ly * 1.0; if (2 * fy < lo + hi) { fy = (lo + hi) / 2; fx = fy * fa; } const mid = fy - lo;   /* the film stands behind the heads, and its top is over the ceiling */
     gl.viewport(0, 0, S.w, S.h); gl.disable(gl.BLEND); const u = P.dome.u; gl.useProgram(P.dome.p);
-    [[tx.hall, u.uHall], [tx.glass, u.uGlass], [tx.film, u.uFilm], [fb[1].t, u.uSoft], [tx.ring, u.uRing], [tx.crowd, u.uCrowd]].forEach(([x, l], i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, x); gl.uniform1i(l, i); }); gl.activeTexture(gl.TEXTURE0);
+    [[tx.hall, u.uHall], [tx.glass, u.uGlass], [tx.film, u.uFilm], [fb[1].t, u.uSoft], [fb[2].t, u.uMid], [tx.ring, u.uRing], [tx.crowd, u.uCrowd]].forEach(([x, l], i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, x); gl.uniform1i(l, i); }); gl.activeTexture(gl.TEXTURE0);
     const de = Math.atan(-.6046 * ky) + PP, dc = [0, Math.sin(de), Math.cos(de)];
     gl.uniformMatrix3fv(u.uV, false, m3); gl.uniform2f(u.uL, S.lx, S.ly); gl.uniform2f(u.uPx, 1 / S.w, 1 / S.h); gl.uniform4f(u.uS, Math.sin(S.rest), Math.cos(S.rest), fx, fy); gl.uniform4f(u.uP, kx, ky, Math.sin(PP), Math.cos(PP)); gl.uniform1f(u.uA0, Math.atan(kx * .985));
-    gl.uniform3fv(u.uDisc, dc); gl.uniform3fv(u.uGlow, L.glow); gl.uniform1f(u.uT, t); gl.uniform1f(u.uOpen, film.open); gl.uniform1f(u.uOn, film.on); gl.uniform1f(u.uLight, L.light); gl.uniform1f(u.uWind, L.wind); gl.uniform1f(u.uSpark, L.spark); gl.uniform1f(u.uBend, .16); gl.uniform1f(u.uHalf, S.asp < 1 ? 4 : 2); gl.uniform1f(u.uCalm, calm ? .25 : 1); gl.uniform1f(u.uJoy, crowd.a); gl.uniform1f(u.uMist, crowd.m); gl.uniform1f(u.uFire, crowd.f);
+    gl.uniform3fv(u.uDisc, dc); gl.uniform3fv(u.uGlow, L.glow); gl.uniform1f(u.uT, t); gl.uniform1f(u.uOpen, film.open); gl.uniform1f(u.uOn, film.on); gl.uniform1f(u.uLight, L.light); gl.uniform1f(u.uWind, L.wind); gl.uniform1f(u.uSpark, L.spark); gl.uniform1f(u.uTop, mid); gl.uniform3f(u.uLow, S.low, .54, .84); gl.uniform1f(u.uNear, S.near); gl.uniform1f(u.uK, S.k); gl.uniform2f(u.uRes, film.w || 2, film.h || 2); gl.uniform1f(u.uCalm, calm ? .25 : 1); gl.uniform1f(u.uJoy, crowd.a); gl.uniform1f(u.uMist, crowd.m);
     gl.uniform2f(u.uSway, (S.yaw * .05 + sy * .010 * Math.sin(t * .37)), 0); quad.draw(gl.TRIANGLES);
     if (L.wind > .02 && !calm) {
       const a = P.air.u, n = touch ? 230 : 420; gl.useProgram(P.air.p); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.uniformMatrix3fv(a.uW, false, m3); gl.uniform2f(a.uL, S.lx, S.ly); gl.uniform2f(a.uPx, 1 / S.w, 1 / S.h);
@@ -108,7 +108,7 @@
     if (mode === 'dark') { sp = .82 + .22 * Math.sin(S.t * 1.5) + .06 * Math.sin(S.t * 5.3); li = .012; }
     else if (mode === 'open' || mode === 'play') {
       if (mode === 'open') { film.open = calm ? out3(e / .8) : clamp(Math.pow(clamp((e - .62) / 3.0, 0, 1), 1.2), 0, 1); if (!film.ready) { tOpen = Math.max(tOpen, S.t - .06); film.open = 0; } else if (crowd.due) { crowd.due = false; cheer(0); setTimeout(() => shake([50, 22, 90, 16, 1300]), 160); } if (film.open >= 1) mode = 'play'; }
-      const b0 = .24, boom = e < b0 ? .10 * e / b0 : e < b0 + .30 ? .1 + .9 * soft((e - b0) / .30) : Math.exp(-(e - b0 - .30) * .60); li = 1.75 * boom + .10 + .55 * L.beat; wi = 1.15 * (e < b0 ? .1 : e < b0 + .4 ? soft((e - b0) / .4) : Math.exp(-(e - b0 - .4) * .42)) + .16 + .42 * L.beat; sp = Math.max(0, 1 - Math.max(0, e - .15) * 5);
+      const b0 = .24, boom = e < b0 ? .10 * e / b0 : e < b0 + .30 ? .1 + .9 * soft((e - b0) / .30) : Math.exp(-(e - b0 - .30) * .60); li = 1.75 * boom * (1 - soft((e - 5) / 2.5)) + .10 * L.beat; wi = 1.15 * (e < b0 ? .1 : e < b0 + .4 ? soft((e - b0) / .4) : Math.exp(-(e - b0 - .4) * .42)) + .16 + .42 * L.beat; sp = Math.max(0, 1 - Math.max(0, e - .15) * 5);
     } else if (mode === 'shut') { const s = S.t - tShut; film.open = 1 - soft(s / 1.7); film.on = 1; if (film.v) film.v.volume = clamp(1 - s / 1.6, 0, 1); li = .9 * soft(s / 1.5) * Math.exp(-Math.max(0, s - 1.6) * 1.7); wi = .25; sp = soft((s - 1.5) / 1.2) * .8; if (s > 2.4 && !nextT) dark(); if (nextT && S.t > nextT) { nextT = 0; open(cur + 1, true); } }
     if (film.v && mode !== 'shut' && film.v.volume !== 1) film.v.volume = 1;
     const k = 1 - Math.exp(-dt * 16); L.light += (li - L.light) * k; L.wind += (wi - L.wind) * (1 - Math.exp(-dt * 6)); L.spark += (sp - L.spark) * (1 - Math.exp(-dt * 9));
@@ -116,17 +116,17 @@
 
   /* ---------- the hand ---------- */
   const spring = (x, v, to, w, dt) => { const n = Math.max(1, Math.ceil(dt / .012)), h = dt / n; for (let i = 0; i < n; i++) { v += (-w * w * (x - to) - 2 * w * v) * h; x += v * h; } return [x, v]; };
-  const LO = -34 * D, HI = 86 * D; let ptr = null, moved = 0, downT = 0;
+  let ptr = null, moved = 0, downT = 0;
   function look(dt) {
     if (S.held) return; const home = S.t - S.last > (C.home || 4) && !document.querySelector('.sheet.on');
     if (home) { const y0 = Math.round(S.yaw / (2 * PI)) * 2 * PI;[S.yaw, S.vy] = spring(S.yaw, S.vy, y0, 1.9, dt);[S.pitch, S.vp] = spring(S.pitch, S.vp, S.rest, 1.9, dt); return; }
-    const f = Math.exp(-dt * 2.6); S.yaw += S.vy * dt; S.pitch += S.vp * dt; S.vy *= f; S.vp *= f; if (S.pitch > HI || S.pitch < LO) [S.pitch, S.vp] = spring(S.pitch, S.vp, clamp(S.pitch, LO, HI), 9, dt);
+    const f = Math.exp(-dt * 2.6); S.yaw += S.vy * dt; S.pitch += S.vp * dt; S.vy *= f; S.vp *= f; if (S.pitch > S.hi || S.pitch < S.bot) [S.pitch, S.vp] = spring(S.pitch, S.vp, clamp(S.pitch, S.bot, S.hi), 9, dt);
   }
-  const rad = () => 2 * Math.atan(S.ly) / innerHeight;
+  const rad = () => 4 * Math.atan(S.ly / 2) / innerHeight;
   cv.addEventListener('pointerdown', e => { if (ptr !== null || e.button > 0) return; ptr = e.pointerId; try { cv.setPointerCapture(ptr); } catch (_) { } S.held = true; S.vy = S.vp = 0; moved = 0; downT = performance.now(); S.px = e.clientX; S.py = e.clientY; S.pt = e.timeStamp; });
   cv.addEventListener('pointermove', e => {
     if (e.pointerId !== ptr) return; const dx = e.clientX - S.px, dy = e.clientY - S.py, r = rad(), dt = Math.max(1, e.timeStamp - S.pt) / 1000; moved += Math.hypot(dx, dy); if (moved < 5) return; S.px = e.clientX; S.py = e.clientY; S.pt = e.timeStamp;
-    const over = S.pitch > HI ? S.pitch - HI : S.pitch < LO ? LO - S.pitch : 0, g = 1 / (1 + over * 9), c = 1 / Math.max(.42, Math.cos(S.pitch)); S.yaw -= dx * r * c; S.pitch += dy * r * g; const a = 1 - Math.exp(-dt * 26); S.vy += (-dx * r * c / dt - S.vy) * a; S.vp += (dy * r * g / dt - S.vp) * a; S.vy = clamp(S.vy, -3.6, 3.6); S.vp = clamp(S.vp, -2.6, 2.6);
+    const over = S.pitch > S.hi ? S.pitch - S.hi : S.pitch < S.bot ? S.bot - S.pitch : 0, g = 1 / (1 + over * 16), c = 1 / Math.max(.42, Math.cos(S.pitch)); S.yaw -= dx * r * c; S.pitch += dy * r * g; const a = 1 - Math.exp(-dt * 26); S.vy += (-dx * r * c / dt - S.vy) * a; S.vp += (dy * r * g / dt - S.vp) * a; S.vy = clamp(S.vy, -3.6, 3.6); S.vp = clamp(S.vp, -2.6, 2.6);
   });
   const lift = e => { if (e.pointerId !== ptr) return; ptr = null; S.held = false; S.last = S.t; if (performance.now() - (S.pt ? downT : 0) > 0 && e.timeStamp - S.pt > 90) S.vy = S.vp = 0; if (moved < 9 && performance.now() - downT < 420 && e.type === 'pointerup') tap(e); };
   cv.addEventListener('pointerup', lift); cv.addEventListener('pointercancel', lift);
@@ -165,7 +165,7 @@
   if (!start()) { root.dataset.flat = '1'; const v = reel(0, side()); v.controls = true; v.className = 'flat'; document.body.append(v); return; }
   seat(); S.pitch = S.rest; root.dataset.state = 'dark'; mark(); ui(true);
   pictures().then(() => { root.dataset.ready = '1'; });
-  if (T0) { window.DOME_API = { S, L, film, crowd, page: i => { gl.bindTexture(gl.TEXTURE_2D, tx.crowd); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB8, gl.RGB, gl.UNSIGNED_BYTE, i); crowd.a = 1; }, draw, seat, take, show, set: (o) => { Object.assign(S, o.S || {}); Object.assign(L, o.L || {}); Object.assign(film, o.film || {}); if (o.mode) { mode = o.mode; } root.dataset.state = o.mode && o.mode !== 'dark' ? 'film' : 'dark'; mark(); }, gl: () => gl }; return; }
+  if (T0) { window.DOME_API = { S, L, film, crowd, LENS, page: i => { gl.bindTexture(gl.TEXTURE_2D, tx.crowd); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB8, gl.RGB, gl.UNSIGNED_BYTE, i); crowd.a = 1; }, draw, seat, take, show, set: (o) => { Object.assign(S, o.S || {}); Object.assign(L, o.L || {}); Object.assign(film, o.film || {}); if (o.mode) { mode = o.mode; } root.dataset.state = o.mode && o.mode !== 'dark' ? 'film' : 'dark'; mark(); }, gl: () => gl }; return; }
   if (C.wind && !calm) { const v = crowd.v = document.createElement('video'); v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.src = at(C.wind); v.load(); }
   reel(0, side()); requestAnimationFrame(beat); window.DOME_API = { S, L, film, crowd, cheer, open, shut, get mode() { return mode; }, get ms() { return S.q; } };
 })();
