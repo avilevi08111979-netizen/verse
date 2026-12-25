@@ -1034,7 +1034,7 @@ window.Hall = (() => {
     BK.todo = null; BK.ok = 0; SOL.p = null; HB.tex = HB.nine = null; HB.key = ''; HB.k = 0; HB.front = -1; HB.sure = 0; clock.on = null; clock.x = gl.getExtension('EXT_disjoint_timer_query_webgl2');
     HB.mv = gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float') ? 1 : 0;
     P = {
-      stage: HB.solid ? { p: null, u: {}, ready: solidOk } : GLX.later(gl, SH.stageV, SH.stageF, 'stage'), her: GLX.prog(gl, SH.herV, SH.herF, 'her'), mote: GLX.prog(gl, SH.moteV, SH.moteF, 'mote'),
+      stage: HB.solid ? { p: null, u: {}, ready: () => solidOk() } : GLX.later(gl, SH.stageV, SH.stageF, 'stage'), her: GLX.prog(gl, SH.herV, SH.herF, 'her'), mote: GLX.prog(gl, SH.moteV, SH.moteF, 'mote'),
       veil: GLX.prog(gl, SH.domeV, SH.veilF, 'veil'), dust: GLX.prog(gl, DUSTV, DUSTF, 'dust'), cover: GLX.prog(gl, SH.domeV, SH.coverF, 'cover'), plate: GLX.prog(gl, SH.domeV, SH.plateF, 'plate'), fine: GLX.prog(gl, SH.upV, SH.fineF, 'fine'), tsr: GLX.prog(gl, SH.upV, (HB.mv ? '#define MV\n' : '') + SH.tsrF, 'tsr'), nine: GLX.prog(gl, SH.upV, SH.nineF, 'nine'), hold: GLX.prog(gl, SH.upV, SH.holdF, 'hold'), lamp: GLX.prog(gl, SH.upV, SH.lampF, 'lamp'), path: GLX.prog(gl, SH.pathV, SH.pathF, 'path'), up: GLX.prog(gl, SH.upV, SH.upF, 'up')
     };
     const q = (x0, y0, x1, y1, u0, v0, u1, v1) => [x0, y0, 0, u0, v0, x1, y0, 0, u1, v0, x1, y1, 0, u1, v1, x0, y1, 0, u0, v1], I = [0, 1, 2, 0, 2, 3];
@@ -1202,6 +1202,8 @@ window.Hall = (() => {
     const one = (k, i, n) => { const s = `media/bake/${k ? 'd' : 'w'}${String(i).padStart(2, '0')}.webp`, m = k ? null : `media/bake/m${String(i).padStart(2, '0')}.webp`; Promise.all([img(s), m && img(m)]).then(([a, b]) => { if (gl === g && BK.todo === L) L.push([k, i, a, b, s, m]); dirty(); }).catch(() => { if (n < 40) { imgs.delete(window.HallFresh.at(s)); if (m) imgs.delete(window.HallFresh.at(m)); setTimeout(() => one(k, i, n + 1), Math.min(700 * (n + 1), 4000)); } }); };
     for (const i of [0, 1, 11, 2, 10, 3, 9, 4, 8, 5, 7, 6]) one(0, i, 0); for (const i of [0, 1, 11, 2, 10, 3, 9, 4, 8, 5, 7, 6]) one(1, i, 0);
   }
+  /* nobody goes in before the walls hang */
+  const whole = () => HB.solid ? new Promise(res => { const t = setInterval(() => { if (solidOk() && S.plate >= 3) { clearInterval(t); res(); } }, 50); }) : Promise.resolve();
   function hang() {
     const A = gl.TEXTURE_2D_ARRAY; if (BK.left <= 0) { gl.activeTexture(gl.TEXTURE0); if (BK.left === 0) { gl.bindTexture(A, BK.wall); gl.generateMipmap(A); BK.left = -1; } else if (BK.left === -1) { gl.bindTexture(A, BK.dome); gl.generateMipmap(A); BK.left = -2; } else if (SOL.all.every(p => p.ready())) { gl.deleteTexture(BK.ta); gl.deleteTexture(BK.tb); BK.ok = 1; if (cb.thin) cb.thin(1); } return dirty(); }
     const J = BK.todo.shift(); if (!J) return; const [k, i, a, b, s, m] = J, w = k ? BK.dw : BK.w, h = k ? BK.dh : BK.h, up = (t, x) => { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB8, gl.RGB, gl.UNSIGNED_BYTE, x); };
@@ -1304,7 +1306,7 @@ window.Hall = (() => {
   /* ---------- pictures, words, films ---------- */
   const imgs = new Map();
   function img(src) {
-    src = window.HallFresh.at(src); if (!imgs.has(src)) imgs.set(src, new Promise((res, rej) => { const i = new Image(); i.decoding = 'async'; i.onload = () => (i.decode ? i.decode().catch(() => { }) : Promise.resolve()).then(() => window.createImageBitmap ? createImageBitmap(i, { premultiplyAlpha: 'none' }).catch(() => i) : i).then(res); i.onerror = rej; i.src = src; }));
+    src = window.HallFresh.at(src); if (!imgs.has(src)) imgs.set(src, new Promise((res, rej) => { const i = new Image(); i.decoding = 'async'; if (/\/bake\//.test(src)) i.fetchPriority = 'high'; else if (HB.solid && /\/(sto|roo|ani)\//.test(src)) i.fetchPriority = 'low'; i.onload = () => (i.decode ? i.decode().catch(() => { }) : Promise.resolve()).then(() => window.createImageBitmap ? createImageBitmap(i, { premultiplyAlpha: 'none' }).catch(() => i) : i).then(res); i.onerror = rej; i.src = src; }));
     return imgs.get(src);
   }
   function put(d, key, src, now) {
@@ -1818,7 +1820,7 @@ const dz = Math.max(.4, R + .13 - fz), tp = S.hy - S.f * (DH - S.y) / dz, bt = S
   function draw() {
     if (!ok || lost) return; if (cine.on && cine.who !== S.token) cutOut();   /* someone else has the hall now: the menu, another door */
     if (cine.on) { follow(); if (cine.seen && !cine.back && !(S.roomK >= 1 && S.room >= 0)) return; } const ready = P.stage.ready() && S.plate >= 3;
-    if (HB.solid && !BK.ok) { HB.on = 1; if (S.plate >= 3) remember(.3); }
+    if (HB.solid && !BK.ok) { HB.on = 1; remember(.3); }
     if (!S.lit) { if (!(ready && T.sto.on.length && S.first3)) return; S.lit = 1; D.documentElement.classList.add('lit'); }
     if (ready && !HB.sure) weigh(); gl.viewport(0, 0, S.w, S.h); gl.disable(gl.DEPTH_TEST); gl.depthMask(false); gl.disable(gl.BLEND);
     if (HB.on && ready && HB.sure && !BK.ok) { const idle = S.roomK >= 1 && S.room >= 0 || S.plateR && S.plateR.seen && S.pa > .998; remember(idle ? .30 : .16); }
@@ -1875,7 +1877,7 @@ const dz = Math.max(.4, R + .13 - fz), tp = S.hy - S.f * (DH - S.y) / dz, bt = S
   return {
     S, doors, N, R, SECT, E, init, size, bind, enter, leave, flip, focusOn, turnTo, wake, sleep, unlock, loadAround, put, draw, update, to, stop, screen, fitOf: () => S.room >= 0 ? fitOf(doors[S.room]) : 1, panOf: () => S.room >= 0 ? panOf(doors[S.room]) : 0, wait, cb, wrap, step, takeFilm, her, walk,
     start() { if (!rafId) { last = 0; rafId = requestAnimationFrame(tick); } }, halt() { cancelAnimationFrame(rafId); rafId = 0; },
-    next(k) { const i = ((nearest() + k) % N + N) % N; turnTo(doors[i], 620); return i; }, nearest, gl: () => gl, goTo, push, touch, homes, bless, hush, place, aim, reel, floorReel, worlds, film, drop, runReel, glide, POSE, get reels() { return reels; }, DW, DH, HW, PL, pool, project, dive, bring, film, ahead, stand, cine, BK, SOL, lite, solidOk, LITE, get last() { return S.last || 0; }, HB
+    next(k) { const i = ((nearest() + k) % N + N) % N; turnTo(doors[i], 620); return i; }, nearest, gl: () => gl, goTo, push, touch, homes, bless, hush, place, aim, reel, floorReel, worlds, film, drop, runReel, glide, POSE, get reels() { return reels; }, DW, DH, HW, PL, pool, project, dive, bring, film, ahead, stand, cine, BK, SOL, lite, solidOk, whole, LITE, get last() { return S.last || 0; }, HB
   };
 })();
 
@@ -2406,7 +2408,7 @@ window.HallSpell = (() => {
   if (!good) flat();
   else { S.veil = 0; S.light = .52; S.herA = 0; S.mode = 'entry'; H.doors.forEach(d => { d.out = 1; }); H.bind(cv);
     /* before the first touch: the ceiling already breathes behind the name */
-    if (!S.reduce && hash().k === 'hall') { S.pose = Object.assign({}, H.POSE.ceil); let c, tries = 0; start = () => { if (state === 'entry') c = H.reel('ceil', C.ceil); return H.film(C.ceil); }; const go = setInterval(() => { if (state !== 'entry' || ++tries > 700) return clearInterval(go); if (c && c.ok) { clearInterval(go); S.plateR = c; S.hold = 1; S.lampK = 1; S.pa = .003; H.runReel(c, 0, 1, true).then(() => { if (state === 'entry') { H.to('pa', S, 'pa', 1, 700, H.E.soft, () => { S.lampK = 0; }); } }); } }, 80); } loaded = Promise.race([H.loadAround(0, true), wait(22000)]); H.start();
+    if (!S.reduce && hash().k === 'hall') { S.pose = Object.assign({}, H.POSE.ceil); let c, tries = 0; start = () => { if (state === 'entry') c = H.reel('ceil', C.ceil); return H.film(C.ceil); }; const go = setInterval(() => { if (state !== 'entry' || ++tries > 700) return clearInterval(go); if (c && c.ok) { clearInterval(go); S.plateR = c; S.hold = 1; S.lampK = 1; S.pa = .003; H.runReel(c, 0, 1, true).then(() => { if (state === 'entry') { H.to('pa', S, 'pa', 1, 700, H.E.soft, () => { S.lampK = 0; }); } }); } }, 80); } loaded = Promise.race([Promise.all([H.loadAround(0, true), H.whole()]), wait(H.HB.solid ? 40000 : 22000)]); H.start();
     /* then what comes next, in the order in which it is seen: the ceiling in the wind, the worlds under the glass, the way down, the first door */
     loaded.then(() => start && start()).then(() => H.worlds()).then(() => { if (!start || state !== 'entry') return; const f = H.floorReel(); return H.film(f.cut ? C.floorS.src : C.floor); }).then(() => { if (state === 'entry') H.ahead(0); }).catch(() => { }); }
   $('#enter').onclick = begin; entry.addEventListener('click', e => { if (!e.target.closest('#eAcc')) begin(); });
