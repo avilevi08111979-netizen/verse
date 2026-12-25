@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-state="entry" data-v="de8dddf6" data-vf="v2.txt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>עולם המראות</title>
+<meta name="claude:search" content="אתר תלת־ממדי בעברית: אולם עגול של שיש לבן וזהב, כיפת מראות ורצפה שקופה, ובו שתים־עשרה דלתות אבן ענקיות. מכל דלת יוצאת חיה מפוסלת שמדברת, האבן נבקעת ונכנסים לעולם מצולם עם תוכן: אודות, תמונות, סרט, עבודות, צוות, לקוחות, מחירים, מבצעים, שאלות, דרך הגעה ויצירת קשר. A cinematic Hebrew 3D website, a hall of talking stone doors.">
+<meta name="description" content="שתים־עשרה דלתות. מאחורי כל אחת, עולם.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="עולם המראות">
+<meta property="og:title" content="עולם המראות">
+<meta property="og:description" content="שתים־עשרה דלתות. מאחורי כל אחת, עולם.">
+<meta property="og:url" content="https://avilevi08111979-netizen.github.io/verse/hall/v2.html">
+<meta property="og:image" content="https://avilevi08111979-netizen.github.io/verse/hall/media/share/c7c1457c.jpg">
+<meta property="og:image:secure_url" content="https://avilevi08111979-netizen.github.io/verse/hall/media/share/c7c1457c.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="עולם המראות. שתים־עשרה דלתות. מאחורי כל אחת, עולם.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="media/ui/icon-32.png?v=2f391a78" type="image/png" sizes="32x32">
+<link rel="icon" href="icon.svg?v=5eb06497" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="media/ui/icon-180.png?v=81764a78">
+<meta name="theme-color" content="#060814"><meta name="color-scheme" content="dark">
+<link rel="preload" href="fonts/bellefair-hebrew-400-normal.woff2?v=a08bb021" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="media/hud/ceil.webp?v=c7d764d7" as="image" fetchpriority="high">
+<link rel="stylesheet" href="v2.css?v=2062d462">
+</head>
+<body>
+<canvas id="hall" tabindex="0" role="application" aria-label="אולם עגול עם שתים־עשרה דלתות. חצים כדי להסתובב וללכת, Enter כדי להיכנס."></canvas>
+<main id="rooms"></main>
+<nav id="star" aria-label="כל הדלתות" hidden></nav>
+<p id="toast" role="status"></p><p id="cap" aria-live="off"></p><p id="hint"></p><p id="live" class="vh" aria-live="polite"></p>
+<div id="hud" hidden>
+  <button id="bMenu" class="jw" type="button" aria-expanded="false" aria-label="תפריט"><span class="tag" data-p="menu"></span><canvas width="8" height="8" aria-hidden="true"></canvas></button>
+  <button id="bBack" class="jw" type="button" aria-label="אחורה" hidden><span class="tag" data-p="back"></span><img class="md" data-m="back" alt=""></button>
+  <button id="bFull" class="jw" type="button" aria-label="מסך מלא" hidden><img class="md o" data-m="full" alt=""><img class="md i" data-m="small" alt=""></button>
+  <button id="bAcc" class="jw" type="button" aria-label="נגישות"><img class="md" data-m="acc" alt=""></button>
+  <a id="bWa" class="jw" href="#" aria-label="דברו איתנו בוואטסאפ" hidden><img class="md" data-m="wa" alt=""></a>
+  <button id="bSnd" class="jw" type="button" aria-label="צליל"><img class="md o" data-m="snd" alt=""><img class="md i" data-m="mute" alt=""></button>
+  <p id="sign" aria-hidden="true"></p>
+  <button id="bSkip" type="button" aria-label="דילוג"><span data-p="skip"></span></button>
+  <button id="door" type="button" data-i="-1"><span></span></button>
+</div>
+<div id="entry">
+  <div class="mast"><h1 class="words" style="--em:3.15;--one:1.941"><img src="media/hud/w_0.webp?v=262e708f" width="411" height="340" alt="עולם" fetchpriority="high"> <img src="media/hud/w_1.webp?v=1fa56a23" width="660" height="340" alt="המראות" fetchpriority="high"></h1><p class="line">שתים־עשרה דלתות. מאחורי כל אחת, עולם.</p></div>
+  <div class="low"><button id="enter" type="button" aria-label="היכנסו"><span class="pl" style="--w:3"><img src="media/hud/p_enter.webp?v=5354eb90" alt=""></span></button><small>עם אוזניות זה עולם אחר.</small></div>
+  <button id="eAcc" class="jw" type="button" aria-label="נגישות"><img class="md" src="media/hud/acc.webp?v=3937bfc4" alt=""></button>
+</div>
+<dialog id="sheet" aria-labelledby="shH"><div class="leaf">
+  <h2 id="shH">נגישות</h2>
+  <button type="button" role="switch" id="aCap" aria-checked="false">כתוביות לדיבור<i></i></button>
+  <button type="button" role="switch" id="aText" aria-checked="false">טקסט גדול<i></i></button>
+  <button type="button" role="switch" id="aDeep" aria-checked="false">רקע כהה יותר<i></i></button>
+  <button type="button" role="switch" id="aMotion" aria-checked="false">פחות תנועה<i></i></button>
+  <details id="dAcc"><summary>הצהרת נגישות</summary><div></div></details>
+  <details id="dPri"><summary>מדיניות פרטיות</summary><div></div></details>
+  <p>אפשר לטייל גם במקלדת: חצים כדי להסתובב וללכת, Enter כדי להיכנס, Esc כדי לחזור.</p>
+  <p>הדמויות, הקולות והעולמות באתר נוצרו בבינה מלאכותית. הטקסטים בחדרים הם דוגמה.</p>
+  <button type="button" id="shClose">סגירה</button>
+</div></dialog>
+<noscript><p style="padding:2rem">האתר צריך JavaScript כדי להיפתח.</p></noscript>
+<script src="v2.js?v=55afb930"></script>
+</body>
+</html>
