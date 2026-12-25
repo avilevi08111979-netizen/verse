@@ -281,7 +281,7 @@ float a=uA;if(uZone>.5)a*=1.-smoothstep(.86,1.,length((q-vec2(.505,.545))/vec2(.
    Nothing here is drawn: stone, gold, glass, floor and lamp are photographs, the animals and the worlds are films. */
 'use strict';
 Object.assign(SH, {
-  stageV: `in vec3 aP;in vec2 aT;out vec2 vS;void main(){vS=vec2(aP.x*.5,-aP.y*.5)+.5;gl_Position=vec4(aP.xy,0.,1.);}`,
+  stageV: `in vec3 aP;in vec2 aT;out vec2 vS;uniform vec2 uJi;void main(){vS=vec2(aP.x*.5,-aP.y*.5)+.5+uJi;gl_Position=vec4(aP.xy,0.,1.);}`,
   stageF: `
 precision highp sampler2DArray;
 in vec2 vS;out vec4 o;
@@ -300,6 +300,7 @@ uniform vec4 uHer,uL;uniform vec2 uSw;uniform vec2 uLook;uniform vec4 uStep[5];u
 ${SH.noise}
 ${SH.wide}
 const float PA=.5625,TAU=6.2831853,SECT=.52359878;
+uniform float uZo;float gZ=22.,gW=22.,gD=0.;                          /* how deep the picture is at this point: only a hall in motion asks */
 float gFP;                                                           /* how much one screen pixel covers, a metre away */
 int door(float n){return int(mod(uN0+n+24.,12.)+.5)%12;}
 float jag(float y){return (vn(vec2(y*7.,3.))-.5)*.085+(vn(vec2(y*23.,9.))-.5)*.036+(vn(vec2(y*71.,1.))-.5)*.012;}
@@ -425,7 +426,7 @@ vec4 mirror(vec3 p,vec3 r,float t0){
 vec3 dome(vec3 e,vec3 d,float t0,bool eye){
   float R=uGeo.x,k=R/uTop.y;vec3 a=vec3(e.x,(e.y-uTop.x)*k,e.z),b=vec3(d.x,d.y*k,d.z);
   float A=dot(b,b),B=dot(a,b),C=dot(a,a)-R*R,t=(-B+sqrt(max(B*B-A*C,0.)))/A;vec3 p=a+b*t;
-  float r=length(p.xz),yo=uTop.x+uTop.y*sqrt(1.-uTop.z*uTop.z/(R*R)),ld=length(d),fp=gFP*(t+t0)*ld;
+  if(eye)gD=t;float r=length(p.xz),yo=uTop.x+uTop.y*sqrt(1.-uTop.z*uTop.z/(R*R)),ld=length(d),fp=gFP*(t+t0)*ld;
   float ph=asin(clamp(p.y/R,0.,1.)),pm=acos(uTop.z*1.02/R),th=atan(p.x,p.z),n=floor(th/SECT+.5),u=th/SECT-n+.5,v=ph/pm;
   vec3 c=textureGrad(uDome,vec2(u,1.-v),vec2(fp*.7/max(r*SECT,.3),0.),vec2(0.,fp*.9/(R*pm))).rgb;
   float gold=smoothstep(.00,.10,c.r-c.b+.04),up=1.05+.22*vn(vec2(th*40.,ph*70.)+uTd*.35)*smoothstep(.42,.8,max(c.r,c.b));c*=up;
@@ -465,8 +466,8 @@ vec4 column(vec3 e,vec3 d,inout float tw,float t0,bool eye){
 vec3 look(vec3 e,vec3 d,bool below,float t0){
   float A=dot(d.xz,d.xz),B=dot(e.xz,d.xz),C=dot(e.xz,e.xz)-uGeo.x*uGeo.x,t=(-B+sqrt(max(B*B-A*C,0.)))/max(A,1e-6);vec3 c;
   float wa=0.;c=vec3(0.);if(e.y+d.y*t<uGeo.y){vec4 w=onWall(e,d,t,below?1:0,t0);c=w.rgb;wa=w.a;}if(wa<.996)c+=dome(e,d,t0,!below)*(1.-wa);
-  float tc=t;vec4 k=vec4(0.);if(uQ.z>.5)k=column(e,d,tc,t0,!below);if(k.a>.004)c=c*(1.-k.a)+k.rgb;else tc=t;
-  vec4 l=lamp(e,d,tc);return c*(1.-l.a)+l.rgb;
+  if(!below)gZ=wa<.5&&gD>0.?gD:t;float tc=t;vec4 k=vec4(0.);if(uQ.z>.5)k=column(e,d,tc,t0,!below);if(!below&&k.a>.5)gZ=tc;if(k.a>.004)c=c*(1.-k.a)+k.rgb;else tc=t;
+  if(!below&&uZo>.5)return c;vec4 l=lamp(e,d,tc);return c*(1.-l.a)+l.rgb;
 }
 /* what is under the glass: twelve worlds, each under its own door, standing in a sea of night clouds far below */
 vec3 worldAt(int i,vec2 q,float lod){
@@ -496,7 +497,7 @@ vec3 glass(vec3 e,vec3 d,float tg){
   float fr=.12+.62*pow(1.-s,4.6);c=c*vec3(.93,.98,1.)*(1.-fr*.82)+rf*fr;
   vec2 vt=G/3.1;float ve=textureGrad(uVein,vt,vec2(pg/3.1,0.),vec2(0.,pg/max(s,.05)/3.1)).r;c+=vec3(.75,.86,1.)*max(ve-.10,0.)*.16;
   float a0=floor(atan(G.x,G.y)/SECT+.5);
-  float na=a0,cov=0.;vec3 pl=vec3(0.);if(uQ.y>.5)pl=paths(G,pg,.72+1.9*max(ve-.06,0.),true,cov);vec2 hb=G-uHer.xy;r=length(hb);c=c*(1.-cov*.50)+pl*(1.-.62*exp(-r*r*1.0));
+  float na=a0,cov=0.;vec3 pl=vec3(0.);if(uQ.y>.5&&uZo<.5)pl=paths(G,pg,.72+1.9*max(ve-.06,0.),true,cov);vec2 hb=G-uHer.xy;r=length(hb);c=c*(1.-cov*.50)+pl*(1.-.62*exp(-r*r*1.0));
   c+=vec3(1.,.96,.90)*(exp(-r*r*2.6)*.55+exp(-r*r*.45)*.10);
   /* a line of light under every door */
   {float b=na*SECT,xx=dot(G,vec2(cos(b),-sin(b))),z=dot(G,vec2(sin(b),cos(b))),ins=smoothstep(uGeo.z+.10,uGeo.z-.10,abs(xx));int i=door(na);
@@ -513,8 +514,8 @@ void main(){
   vec2 s=vec2((vS.x-.5)*uAsp/uLens.x,(uLens.y-vS.y)/uLens.x);gFP=1./uPx;
   float cy=cos(uYaw),sy=sin(uYaw),cp=cos(uLens.z),sp=sin(uLens.z),fw=cp-s.y*sp;vec3 d=vec3(s.x*cy+sy*fw,s.y*cp+sp,cy*fw-s.x*sy),e=uCam;vec3 c;
   float A=max(dot(d.xz,d.xz),1e-6),B=dot(e.xz,d.xz),C=dot(e.xz,e.xz)-uGeo.x*uGeo.x,tw=(-B+sqrt(max(B*B-A*C,0.)))/A,tg=d.y<-1e-4?-e.y/d.y:1e6;
-  float ed=clamp((e.y+d.y*tw)/(gFP*tw*length(d))+.5,0.,1.);
-  if(ed>0.)c=look(e,d,false,0.);if(ed<1.){float t3=min(tg,tw);vec3 g=glass(e,vec3(d.x,min(d.y,-e.y/t3),d.z),t3);vec4 l=lamp(e,d,t3);g=g*(1.-l.a)+l.rgb;c=ed>0.?mix(g,c,ed):g;tw=t3;}
+  gW=max(tw,.3);float ed=clamp((e.y+d.y*tw)/(gFP*tw*length(d))+.5,0.,1.);
+  if(ed>0.)c=look(e,d,false,0.);if(ed<1.){float t3=min(tg,tw);vec3 g=glass(e,vec3(d.x,min(d.y,-e.y/t3),d.z),t3);if(uZo<.5){vec4 l=lamp(e,d,t3);g=g*(1.-l.a)+l.rgb;}c=ed>0.?mix(g,c,ed):g;if(ed<.5)gZ=tw;tw=t3;}
   /* the shaft of light from the eye of the dome */
   float tm=clamp(-B/A,0.,tw);vec3 m=e+d*tm;float dm=length(m.xz);c+=vec3(1.,.95,.86)*(.085*exp(-dm*dm*.22)+.05*exp(-dm*dm*1.6))*(1.+.22*sin(uT*.31)+.10*sin(uT*.83+1.))*smoothstep(0.,7.,m.y+1.5)*smoothstep(20.,11.,m.y)*(1.-uK);
   c*=mix(.34,1.,uLight);
@@ -522,7 +523,7 @@ void main(){
   c+=(rnd(vS*913.)-.5)*.007*(1.-uK);
   /* light that is too strong rolls off softly, it never burns the picture */
   {vec3 h=max(c-.74,0.);c=min(c,.74)+.26*(1.-exp(-h/.34));}
-  o=vec4(c*uDim,1.);}`,
+  o=vec4(c*uDim,uZo>.5?.50196+sign(gW-gZ)*sqrt(min(abs(1./max(gZ,.3)-1./gW),1.))*.498:1.);}`,
   /* her: filmed on green, walking. the light of the path climbs her gown */
   herV: `in vec3 aP;in vec2 aT;uniform mat4 uVP;uniform vec4 uB;uniform float uFl,uYaw;out vec2 vT;out float vH;void main(){vT=aT;vH=1.-aT.y;
   gl_Position=uVP*vec4(uB.x+cos(uYaw)*aP.x*uB.z,(uFl<0.?-1.:1.)*(vH-.043)*uB.w,uB.y+sin(uYaw)*aP.x*uB.z,1.);}`,
@@ -554,10 +555,55 @@ void main(){vec2 px=uPx.xy,lo2=px*.5,hi2=(uPx.zw-.5)*px,u=vS*uPx.zw*px;
   vec3 k=clamp(c+(c*4.-n-m-l-r)*uSh,min(c,min(min(n,m),min(l,r))),max(c,max(max(n,m),max(l,r))));float e=smoothstep(.10,.30,hi-lo);
   if(e>.01){vec2 G=vec2(yr-yl,yn-ym);float q=length(G);if(q>.05){vec2 a=vec2(-G.y,G.x)/q*px;vec3 s=(T(u+a*.65)+T(u-a*.65))*.32+(T(u+a*1.7)+T(u-a*1.7))*.18;k=mix(k,s,e*smoothstep(.05,.18,q));}}
   o=vec4(k,1.);}`,
+  /* a hall in motion. every frame brings only a part of the points, each time at other places between them; everything that was seen a moment ago
+     is carried to where it stands now (the depth of every point is known), and the new points are laid into it. so a moving hall is as crisp as one that stands.
+     what was not there a moment ago, or has changed, is taken from the new points alone */
+  /* what is around every new point: the middle and the spread of the nine, and how near the nearest thing is. small, before the big step */
+  nineF: `layout(location=0) out vec4 o;layout(location=1) out vec4 o1;uniform sampler2D uT;uniform vec2 uTop;uniform float uCl;
+void main(){ivec2 p=ivec2(gl_FragCoord.xy),t=ivec2(uTop);vec3 a=vec3(0.),b=vec3(0.);float z=0.;for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec4 c=texelFetch(uT,clamp(p+ivec2(x,y),ivec2(0),t),0);a+=c.rgb;b+=c.rgb*c.rgb;if(x==0||y==0)z=max(z,c.a);}a/=9.;o=vec4(a,z);o1=vec4(sqrt(max(b/9.-a*a,0.))*uCl+.006,1.);}`,
+  tsrF: `in vec2 vS;out vec4 o;uniform sampler2D uT,uB,uN,uD;uniform vec4 uLo,uEy1;uniform vec3 uFl,uRi,uE0;uniform vec2 uJi,uAf;uniform mat3 uM;uniform vec3 uO;uniform float uHist,uKe,uCr;uniform vec4 uOl;uniform float uSp,uSn,uRj;
+void main(){
+  vec2 c=vS*uLo.xy-uJi,g=clamp(c,vec2(.5),uLo.xy-.5)*uOl.zw;
+  if(uHist<.5){o=vec4(textureLod(uT,g,0.).rgb,1.);return;}
+  vec4 m=textureLod(uN,g,0.);
+  /* most of the hall is the round wall, and where the wall stands is known to a hair: only what is not on it carries its own depth */
+  vec3 r=vec3((vS.x-.5)*uAf.x/uAf.y,(uEy1.x-1.+vS.y)/uAf.y,1.);vec2 dw=vec2(dot(uRi,r),dot(uFl,r));float A=max(dot(dw,dw),1e-6),B=dot(uE0.xz,dw),C=dot(uE0.xz,uE0.xz)-uEy1.w*uEy1.w,tw=max((-B+sqrt(max(B*B-A*C,0.)))/A,.3);
+  float z=(texelFetch(uN,ivec2(clamp(c,vec2(0.),uLo.xy-1.)),0).a-.50196)/.498;if(abs(z)<.006)z=0.;
+  vec3 v=uM*r+uO*max(1./tw+z*abs(z),0.);vec2 u=vec2(v.x/v.z*uEy1.z/uAf.x+.5,1.-uEy1.y+v.y/v.z*uEy1.z);
+  if(v.z<.01||u.x<0.||u.x>1.||u.y<0.||u.y>1.){o=vec4(textureLod(uT,g,0.).rgb,1.);return;}
+  /* the old picture, read with a sharp kernel, or it would soften a little in every frame */
+  vec2 p=u*uOl.xy,t1=floor(p-.5)+.5,f=p-t1,w0=f*(-uCr+f*(2.*uCr-uCr*f)),w1=1.+f*f*(uCr-3.+(2.-uCr)*f),w3=f*f*(-uCr+uCr*f),w2=1.-w0-w1-w3,wm=w1+w2,tm=min(t1+w2/wm,uOl.xy-.5)*uOl.zw,ta=(t1-1.)*uOl.zw,tb=min(t1+2.,uOl.xy-.5)*uOl.zw;
+  float a0=wm.x*w0.y,a1=w0.x*wm.y,a2=wm.x*wm.y,a3=w3.x*wm.y,a4=wm.x*w3.y;
+  #define H(q) textureLod(uB,q,0.).rgb
+  vec3 h=(H(vec2(tm.x,ta.y))*a0+H(vec2(ta.x,tm.y))*a1+H(tm)*a2+H(vec2(tb.x,tm.y))*a3+H(vec2(tm.x,tb.y))*a4)/(a0+a1+a2+a3+a4),sd=textureLod(uD,g,0.).rgb;
+  vec3 h0=h;h=clamp(h,m.rgb-sd,m.rgb+sd);h0=abs(h-h0);
+  /* the new point goes only where it was really seen */
+  vec2 i=clamp(floor(c),vec2(0.),uLo.xy-1.),d=(i+.5-c)*uLo.zw/uLo.xy;/* where the old picture was wrong, the new points are spread softly instead of being printed one by one */
+  vec3 n=textureLod(uT,g,0.).rgb;n=max(n+(n-m.rgb)*uSn,0.);o=vec4(mix(h,n,max(uKe*exp(-dot(d,d)*uSp)+.006,min(max(h0.r,max(h0.g,h0.b))*uRj,.6))),1.);}`,
   /* on to the screen. while the hall stands, the new picture melts into the old one */
   upF: `in vec2 vS;out vec4 o;uniform sampler2D uA,uB;uniform vec4 uRa,uRb;uniform float uK;
 void main(){vec3 c=textureLod(uA,clamp(vS*uRa.xy,uRa.zw,uRa.xy-uRa.zw),0.).rgb;if(uK<.999)c=mix(textureLod(uB,clamp(vS*uRb.xy,uRb.zw,uRb.xy-uRb.zw),0.).rgb,c,uK);o=vec4(c,1.);}`
 });
+/* while the hall moves, the lamp hangs in the air on its own, in front of everything, with every point it has */
+{ const s = SH.stageF, a = s.indexOf('vec4 lamp('), b = s.indexOf('/* she, small'); SH.lampF = `in vec2 vS;out vec4 o;uniform sampler2D uLamp;uniform vec4 uL,uAir;uniform vec2 uSw;uniform vec3 uCam,uLens;uniform float uAsp,uYaw,uT,uPx,uLight,uDim,uK;float gFP;
+float rnd(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+` + s.slice(a, b) + `
+void main(){gFP=1./uPx;vec2 q=vec2(vS.x,1.-vS.y),s=vec2((q.x-.5)*uAsp/uLens.x,(uLens.y-q.y)/uLens.x);float cy=cos(uYaw),sy=sin(uYaw),cp=cos(uLens.z),sp=sin(uLens.z),fw=cp-s.y*sp;vec3 d=vec3(s.x*cy+sy*fw,s.y*cp+sp,cy*fw-s.x*sy);
+  vec4 l=lamp(uCam,d,1e6);if(l.a<.004)discard;vec2 vq=(q-.5)*vec2(min(uAsp,1.),1.);vec3 c=l.rgb*mix(.34,1.,uLight)*(1.-.40*dot(vq,vq)*(1.-uK))*(1.-.40*smoothstep(.88,1.,q.y)*(1.-uK));{vec3 h=max(c-.74,0.);c=min(c,.74)+.26*(1.-exp(-h/.34));}o=vec4(c*uDim,l.a);}`; }
+/* and the paths of light lie on the glass on their own too: the glass shows what is far under it, the paths are on it, and in motion the two part.
+   one strip for every path, from her feet to its door. the same light as paths() above */
+SH.pathV = `in vec3 aP;in vec2 aT;uniform mat4 uVP;uniform vec4 uA,uB;out vec3 vP;out vec2 vZ;void main(){vZ=vec2(aP.y*uB.x,aP.x*2.*uB.y);vP=vec3(uA.x+uA.z*vZ.x-uA.w*vZ.y,0.,uA.y+uA.w*vZ.x+uA.z*vZ.y);gl_Position=uVP*vec4(vP,1.);}`;
+SH.pathF = `in vec3 vP;in vec2 vZ;out vec4 o;uniform sampler2D uCau;uniform vec4 uA,uB,uLit,uTn,uHer;uniform vec3 uC,uEye,uScr;uniform float uT;
+void main(){float z=vZ.x,ax=abs(vZ.y),pg=length(vP-uEye)*uTn.x;if(z>uB.x)discard;vec3 pv=pow(uC,vec3(1.2))*1.15;float fr=uLit.z*uB.x/uB.z,w=mix(.17,.28,smoothstep(0.,2.2,z))*uB.w,fd=smoothstep(.02,.35,z);
+  float run=smoothstep(fr+.3,fr-1.6,z)*uLit.y,head=exp(-pow((z-fr)*1.1,2.))*uLit.y*step(uLit.z,uB.z+.4),lv=.86*(.92+.16*sin(z*1.1-uT*1.3+uTn.y*2.1));lv=mix(lv,1.22,run)+head*.8;
+  float cv=smoothstep(w+pg,w-pg,ax)*fd,cov=cv*min(lv,1.);{float fl=textureLod(uCau,vec2(z*.105-uT*.120+uTn.y*.37,vZ.y*.55+uTn.y*.21),max(0.,log2(max(1.,pg*30.)))).r,wv=fract(z*.085-uT*.145+uTn.y*.29)-.5;lv*=.86+.62*fl+.42*exp(-wv*wv*60.)*(1.+.5*uTn.z);}
+  float ed=exp(-pow((ax-w)/(.022+pg*1.2),2.))*fd,core=exp(-pow(vZ.y/(w*.62),2.))*fd,hh=z*z+vZ.y*vZ.y;cv=smoothstep(w+pg+.015,w-pg-.075,ax)*fd;
+  float hl=exp(-max(ax-w,0.)*3.8)-.065;vec3 c=(mix(pv,vec3(1.),.16+.12*run)*core*.62+mix(pv,vec3(1.),.30)*cv*.56)*lv*.86+mix(uC,vec3(1.),.55)*ed*lv*.30+pv*max(hl,0.)*lv*.20*smoothstep(.1,1.2,z);
+  c=c*(1.-.62*exp(-hh))+vec3(1.,.96,.90)*(exp(-hh*2.6)*.55+exp(-hh*.45)*.10)*.5*cov;
+  vec2 q=gl_FragCoord.xy*uScr.xy,vq=(q-.5)*vec2(min(uScr.y/uScr.x,1.),1.);float qk=1.-uTn.w;c*=uScr.z*(1.-.40*dot(vq,vq)*qk)*(1.-.40*smoothstep(.12,0.,q.y)*qk);
+  /* light on light rolls off as it does in the hall itself */
+  {const float b=.27;c+=b;vec3 g=max(c-.74,0.);c=min(c,.74)+.26*(1.-exp(-g/.34))-b;}
+  o=vec4(c*uHer.w,1.-(1.-.5*cov)*(1.-.20*clamp(max(c.r,max(c.g,c.b)),0.,1.)));}`;
 
 /* עולם המראות · hall12 · sound.js · v1
    Every sound comes from the place where it happens. The doors are tuned: looking round the hall plays it. */
@@ -862,10 +908,10 @@ window.Hall = (() => {
     return true;
   }
   function build() {
-    HB.tex = null; HB.key = ''; HB.k = 0; HB.front = -1; HB.sure = 0; clock.on = null; clock.x = gl.getExtension('EXT_disjoint_timer_query_webgl2');
+    HB.tex = HB.nine = null; HB.key = ''; HB.k = 0; HB.front = -1; HB.sure = 0; clock.on = null; clock.x = gl.getExtension('EXT_disjoint_timer_query_webgl2');
     P = {
       stage: GLX.later(gl, SH.stageV, SH.stageF, 'stage'), her: GLX.prog(gl, SH.herV, SH.herF, 'her'), mote: GLX.prog(gl, SH.moteV, SH.moteF, 'mote'),
-      veil: GLX.prog(gl, SH.domeV, SH.veilF, 'veil'), dust: GLX.prog(gl, DUSTV, DUSTF, 'dust'), cover: GLX.prog(gl, SH.domeV, SH.coverF, 'cover'), plate: GLX.prog(gl, SH.domeV, SH.plateF, 'plate'), fine: GLX.prog(gl, SH.upV, SH.fineF, 'fine'), up: GLX.prog(gl, SH.upV, SH.upF, 'up')
+      veil: GLX.prog(gl, SH.domeV, SH.veilF, 'veil'), dust: GLX.prog(gl, DUSTV, DUSTF, 'dust'), cover: GLX.prog(gl, SH.domeV, SH.coverF, 'cover'), plate: GLX.prog(gl, SH.domeV, SH.plateF, 'plate'), fine: GLX.prog(gl, SH.upV, SH.fineF, 'fine'), tsr: GLX.prog(gl, SH.upV, SH.tsrF, 'tsr'), nine: GLX.prog(gl, SH.upV, SH.nineF, 'nine'), lamp: GLX.prog(gl, SH.upV, SH.lampF, 'lamp'), path: GLX.prog(gl, SH.pathV, SH.pathF, 'path'), up: GLX.prog(gl, SH.upV, SH.upF, 'up')
     };
     const q = (x0, y0, x1, y1, u0, v0, u1, v1) => [x0, y0, 0, u0, v0, x1, y0, 0, u1, v0, x1, y1, 0, u1, v1, x0, y1, 0, u0, v1], I = [0, 1, 2, 0, 2, 3];
     Q.full = GLX.mesh(gl, q(-1, -1, 1, 1, 0, 0, 1, 1), I); Q.unit = GLX.mesh(gl, q(-.5, 0, .5, 1, 0, 1, 1, 0), I);
@@ -910,24 +956,29 @@ window.Hall = (() => {
      a phone, and a strong card, draw it straight on the screen. a small card draws it aside: while the hall moves, with fewer points and in every frame;
      when it only glides, sharper, in every second frame; and when it stands, with every point of the screen, a band in every frame, and the new picture melts into the old one.
      she, the snow and the light are drawn on top of it, always sharp, and always from the very eye that saw the hall behind them */
-  const HB = { on: 0, cost: 0, comp: 0, ex: 0, T: 16.7, front: -1, k: 0, n: 1, q: 1, w: 1, h: 1, key: '', kind: 'fast', eye: null, sure: 0, cap: 2.6, gaps: [], run: 0, qf: 1, nf: 1, qs: 1, ns: 1, nr: 2, up: 0, fix: '', phone: matchMedia('(pointer: coarse)').matches && Math.min(window.screen.width, window.screen.height) < 500 };
+  const HB = { on: 0, cost: 0, comp: 0, ex: 0, T: 16.7, front: -1, k: 0, n: 1, q: 1, w: 1, h: 1, key: '', kind: 'fast', eye: null, sure: 0, cap: 2.6, gaps: [], run: 0, qf: 1, nf: 1, qs: 1, ns: 1, nr: 2, up: 0, os: 1, px: .8, ke: .5, cl: 2.5, cr: .55, sp: 2.6, sn: .8, rj: 6, fix: '', phone: matchMedia('(pointer: coarse)').matches && Math.min(window.screen.width, window.screen.height) < 500 };
   const EYE = ['x', 'y', 'z', 'yaw', 'pitch', 'f', 'hz', 'hy', 'hx', 'hz2'], eye = () => { const e = {}; for (const k of EYE) e[k] = S[k]; return e; };
   /* how far two eyes are from each other, in points of the screen */
   const apart = (a, b) => { const p = S.h * S.f; return (Math.abs(wrap(a.yaw - b.yaw)) + Math.abs(a.pitch - b.pitch)) * p + Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z) * p / 5 + Math.hypot(a.hx - b.hx, a.hz2 - b.hz2) * p / 9 + (Math.abs(a.f - b.f) + Math.abs(a.hz - b.hz)) * S.h; };
   /* how to draw, from what one whole hall costs on this card and from how long a frame of this screen is */
   function level() {
-    if (C.fixedQ) return; const was = HB.on; if (HB.phone || !HB.cost) { HB.on = 0; return; }
+    if (C.fixedQ || HB.hold) return; const was = HB.on; if (HB.phone || !HB.cost) { HB.on = 0; return; }
     const full = HB.full = HB.cost * S.w * S.h / 1e6 * 1.1 * Math.pow(1.13, HB.ex), c = HB.c = HB.comp || Math.min(7, 1 + full * .11), T = HB.T, q = ms => clamp(Math.sqrt(Math.max(ms - c, 1.5) / full), .36, 1);
     /* a part of every frame belongs to the browser and to the films that arrive */
-    HB.on = full + c > T * (was ? .56 : .66) ? 1 : 0; HB.nf = 1; HB.qf = q(T * .68); if (full * .13 + c > T * .68) { HB.nf = 2; HB.qf = q(T * 1.35); }
+    HB.on = full + c > T * (was ? .56 : .66) ? 1 : 0; HB.nf = 1; {
+      /* what is left for new points after the old picture is carried over. a small card carries it on fewer points, and has more left */
+      const r = HB.res || S.w * S.h / 1e6 * 2.2, q1 = k => Math.sqrt(Math.max(T * .64 - c - r * k * k, 1.2) / full); HB.os = q1(1) < .36 ? Math.max(.64, .74 - .03 * HB.ex) : 1; HB.qf = clamp(q1(HB.os), .25, .72); HB.px = clamp(HB.qf * 1.6, .45, 1);
+    }
     if (HB.qf > .66 && HB.nf === 1) { HB.ns = 1; HB.qs = HB.qf; } else { HB.ns = 2; HB.qs = q(T * 1.36); if (HB.qs < .54) { HB.ns = 3; HB.qs = q(T * 2.1); } }
     HB.nr = clamp(Math.ceil(full / Math.max(T * .70 - c, 3)), 2, 16); if (!HB.on) room4hall(0);
   }
   /* three pictures of the size of the screen: where the hall is being drawn, the one that is seen, and the one before it */
   function room4hall(on) {
-    const key = on ? S.w + 'x' + S.h : ''; if (HB.key === key) return; HB.key = key; HB.k = 0; HB.front = -1; (HB.tex || []).forEach(x => { gl.deleteTexture(x.t); gl.deleteFramebuffer(x.f); }); HB.tex = null; if (!on) return;
-    HB.tex = [0, 1, 2].map(() => { const t = gl.createTexture(), f = gl.createFramebuffer(); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, t); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, S.w, S.h); for (const [p, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, p, v);
-      gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); return { t, f, w: 1, h: 1, q: 0, eye: null, at: 0, ms: 0 }; }); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    const key = on ? S.w + 'x' + S.h : ''; if (HB.key === key) return; HB.key = key; HB.k = 0; HB.front = -1; (HB.tex || []).concat(HB.nine || []).forEach(x => { gl.deleteTexture(x.t); if (x.f) gl.deleteFramebuffer(x.f); }); HB.tex = HB.nine = null; if (!on) return;
+    HB.tex = [0, 1, 2].map(i => { const t = gl.createTexture(), f = gl.createFramebuffer(); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, t); gl.texStorage2D(gl.TEXTURE_2D, 1, i < 2 ? gl.RGB10_A2 : gl.RGBA8, S.w, S.h); for (const [p, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, p, v);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); return { t, f, w: 1, h: 1, q: 0, eye: null, at: 0, ms: 0 }; });
+    { const f = gl.createFramebuffer(); HB.nine = [0, 1].map(i => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, S.w, S.h); for (const [p, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, p, v); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0 + i, gl.TEXTURE_2D, t, 0); return { t, f: i ? null : f }; }); gl.drawBuffers([gl.COLOR_ATTACHMENT0, gl.COLOR_ATTACHMENT1]); }
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
   }
   /* band i of n. the first one decides where the eye is and what the hour is, for all of them. x: what still has to be done in the last frame */
   function band(i, n, w, h, x) {
@@ -943,9 +994,24 @@ window.Hall = (() => {
     return doors.some(d => d.hit || d.wake > .002 && d.wake < .998 || d.film === 1 && (d.filmK < .985 || d.slot && !d.slot.v.paused) || d.film !== 1 && d.filmK > .01) ? 'slow' : 'rest';
   }
   const RANK = { rest: 0, slow: 1, fast: 2 };
+  /* the hall in motion: one whole picture in every frame, from a part of the points, laid into the picture that was there a moment ago */
+  const halton = (i, b) => { let f = 1, r = 0; while (i > 0) { f /= b; r += f * (i % b); i = Math.floor(i / b); } return r; }, RES = {};
+  function flow(kind, now, here, old) {
+    HB.kind = kind; HB.k = 0; HB.n = 1; HB.q = HB.qf; HB.w = Math.round(S.w * HB.q); HB.h = Math.round(S.h * HB.q); HB.nj = (HB.nj || 0) % 32 + 1; const ow = Math.round(S.w * HB.os), oh = Math.round(S.h * HB.os); HB.ji = [halton(HB.nj, 2) - .5, halton(HB.nj, 3) - .5];
+    timed(HB, HB.w * HB.h / 1e6, () => band(0, 1, HB.w, HB.h, 1)); const B = HB.tex[HB.front === 0 ? 1 : 0], good = old && now - old.at < 400 && Math.abs(old.eye.f - here.f) < .05 && apart(old.eye, here) < S.h * .5;
+    /* from the eye of now to the eye of a moment ago. right, up, forward */
+    const ax = e => { const a = Math.cos(e.yaw), b = Math.sin(e.yaw), c = Math.cos(e.pitch), d = Math.sin(e.pitch); return [[a, 0, -b], [-d * b, c, -d * a], [b * c, d, a * c]]; }, dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], o = good ? old.eye : here, P0 = ax(o), P1 = ax(here), mv = [here.x - o.x, here.y - o.y, o.z - here.z];
+    timed(RES, HB.os * HB.os, () => {
+      if (good) { gl.bindFramebuffer(gl.FRAMEBUFFER, HB.nine[0].f); gl.viewport(0, 0, HB.w, HB.h); const u = use(P.nine); gl.uniform2f(u.uTop, HB.w - 1, HB.h - 1); gl.uniform1f(u.uCl, HB.cl); bindTex(u.uT, 0, HB.tex[2].t); Q.full.draw(); }
+      gl.bindFramebuffer(gl.FRAMEBUFFER, B.f); gl.viewport(0, 0, ow, oh); const u = use(P.tsr); gl.uniform4f(u.uLo, HB.w, HB.h, ow, oh); gl.uniform4f(u.uOl, good ? old.w : 1, good ? old.h : 1, 1 / S.w, 1 / S.h); gl.uniform2f(u.uJi, HB.ji[0], HB.ji[1]); gl.uniform2f(u.uAf, S.asp, here.f); gl.uniform4f(u.uEy1, here.hz, o.hz, o.f, R); gl.uniform3f(u.uRi, P1[0][0], P1[1][0], P1[2][0]); gl.uniform3f(u.uFl, P1[0][2], P1[1][2], P1[2][2]); gl.uniform3f(u.uE0, here.x, here.y, -here.z); gl.uniform1f(u.uHist, good ? 1 : 0); gl.uniform1f(u.uKe, HB.ke); gl.uniform1f(u.uCr, HB.cr); gl.uniform1f(u.uSp, HB.sp); gl.uniform1f(u.uSn, HB.sn); gl.uniform1f(u.uRj, HB.rj); bindTex(u.uN, 2, HB.nine[0].t); bindTex(u.uD, 3, HB.nine[1].t);
+      gl.uniformMatrix3fv(u.uM, false, [].concat(...P1.map(c => P0.map(r => dot(r, c))))); gl.uniform3fv(u.uO, P0.map(r => dot(r, mv))); bindTex(u.uT, 0, HB.tex[2].t); bindTex(u.uB, 1, good ? old.t : HB.tex[2].t); Q.full.draw(); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    });
+    gl.viewport(0, 0, S.w, S.h); HB.ji = null; B.w = ow; B.h = oh; B.q = .9; B.eye = here; B.at = now; B.ms = 0; HB.front = HB.front === 0 ? 1 : 0; HB.shown = { A: B, Z: B, m: 1 }; return here;
+  }
   /* one step of the hall that is drawn aside. gives back the eye of the picture that is on the screen now, or nothing when the picture that is there already is the right one */
   function aside() {
     room4hall(1); const now = performance.now(), here = eye(), kind = pace(), old = HB.front < 0 ? null : HB.tex[HB.front], melt = old && old.ms ? clamp((now - old.at) / old.ms, 0, 1) : 1; let fresh = false;
+    if (kind !== 'rest' || !old) return flow(kind, now, here, old);
     if (HB.k && RANK[kind] > RANK[HB.kind]) HB.k = 0;                 /* the hall began to move: what was made for a hall that stands is let go */
     if (HB.k === 0) { HB.kind = kind; HB.n = old ? kind === 'fast' ? HB.nf : kind === 'slow' ? HB.ns : HB.nr : 1; HB.q = kind === 'rest' && old ? 1 : kind === 'fast' ? HB.qf : HB.qs; HB.w = Math.round(S.w * HB.q); HB.h = Math.round(S.h * HB.q); HB.eye = here; HB.x = 1.1 + (S.v > .02 && HB.full ? Math.min(.5, HB.c / (HB.full * HB.q * HB.q)) : 0); }
     const n = HB.n, own = HB.kind === 'rest' && n > 1, B = HB.tex[HB.front === 0 ? 1 : 0];
@@ -960,14 +1026,28 @@ window.Hall = (() => {
     const m = A.ms ? clamp((now - A.at) / A.ms, 0, 1) : 1, Z = HB.tex[1 - HB.front]; HB.shown = { A, Z, m }; return A.eye;
   }
   function show() { const { A, Z, m } = HB.shown, u = use(P.up); gl.uniform4f(u.uRa, A.w / S.w, A.h / S.h, .5 / S.w, .5 / S.h); gl.uniform4f(u.uRb, Z.w / S.w, Z.h / S.h, .5 / S.w, .5 / S.h); gl.uniform1f(u.uK, m); bindTex(u.uA, 0, A.t); bindTex(u.uB, 1, Z.t); Q.full.draw(); }
+  function pathsOn() {
+    const l = HB.lp; if (!l || !l.ls || (S.Q && S.Q[1] < .5) || l.pk >= 1) return; const u = use(P.path), F = fwd(S.yaw), X = S.hx, Z = S.hz2, dm = S.room >= 0 ? 1 : S.dim === undefined ? 1 : S.dim; gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    gl.uniformMatrix4fv(u.uVP, false, S.mat); gl.uniform3f(u.uEye, S.x, S.y, S.z); gl.uniform3f(u.uScr, 1 / S.w, 1 / S.h, lerp(.34, 1, S.light * clamp(S.plate / 3, 0, 1))); gl.uniform1f(u.uT, S.reduce ? 3 : S.t); gl.uniform4f(u.uHer, 0, 0, 0, dm); bindTex(u.uCau, 0, T.light);
+    for (let i = 0; i < N; i++) { const o = doorPos(doors[i]), dx = o[0] - X, dz = o[1] - Z, n = Math.max(.01, Math.hypot(dx, dz)), a = dx / n, b = dz / n, k = i * 4, c = i * 3;
+      gl.uniform4f(u.uA, X, Z, a, b); gl.uniform4f(u.uB, n, 1.0, R, lerp(.6, 1, E.soft(clamp((1 - a * F[0] - b * F[1]) / .03, 0, 1)))); gl.uniform4f(u.uLit, l.ls[k], l.ls[k + 1], l.ls[k + 2], l.ls[k + 3]); gl.uniform3f(u.uC, S.ca[c], S.ca[c + 1], S.ca[c + 2]); gl.uniform4f(u.uTn, 1 / (S.h * S.f), i, l.air[0], l.pk); Q.unit.draw(); }
+  }
+  function lampOn() {
+    if (!HB.lp) return; const l = HB.lp, c0 = Math.cos(l.th), s0 = Math.sin(l.th), u = use(P.lamp); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    /* only the part of the screen where it hangs */
+    const p = M.project(S.mat, l.w[0], l.w[1], l.w[2]), r = l.L[1] * .56 / Math.max(p[2], .3) * S.f, x = p[0] * .5 + .5, y = p[1] * .5 + .5, x0 = clamp(Math.floor((x - r / S.asp) * S.w), 0, S.w), x1 = clamp(Math.ceil((x + r / S.asp) * S.w), 0, S.w), y0 = clamp(Math.floor((y - r) * S.h), 0, S.h), y1 = clamp(Math.ceil((y + r) * S.h), 0, S.h); if (p[2] < .1 || x1 <= x0 || y1 <= y0) return;
+    gl.enable(gl.SCISSOR_TEST); gl.scissor(x0, y0, x1 - x0, y1 - y0);
+    gl.uniform4f(u.uL, l.L[0], l.L[1], l.L[2], 0); gl.uniform4fv(u.uAir, l.air); gl.uniform2fv(u.uSw, l.sw); gl.uniform3f(u.uCam, S.x * c0 + S.z * s0, S.y, S.x * s0 - S.z * c0); gl.uniform3f(u.uLens, S.f, S.hz, S.pitch); gl.uniform1f(u.uAsp, S.asp); gl.uniform1f(u.uYaw, wrap(S.yaw - l.th)); gl.uniform1f(u.uT, S.reduce ? 3 : S.t); gl.uniform1f(u.uPx, S.h * S.f); gl.uniform1f(u.uLight, S.light * clamp(S.plate / 3, 0, 1)); gl.uniform1f(u.uDim, S.room >= 0 ? 1 : S.dim === undefined ? 1 : S.dim); gl.uniform1f(u.uK, l.pk || 0);
+    bindTex(u.uLamp, 0, lv && lv.seen ? lv.tex : T.lamp); Q.full.draw(); gl.disable(gl.SCISSOR_TEST);
+  }
   /* the watch of the card itself, where there is one: now and then it is asked how long a picture took */
   const clock = { x: null, on: null, n: 0, skip: 0 };
   function timed(o, mp, f) {
-    if (!clock.x || clock.on || HB.phone || (clock.n = (clock.n + 1) % (HB.warm > 0 ? 3 : 9))) return f(); const q = gl.createQuery(); gl.beginQuery(clock.x.TIME_ELAPSED_EXT, q); f(); gl.endQuery(clock.x.TIME_ELAPSED_EXT); clock.on = { o, q, mp };
+    if (!clock.x || clock.on || HB.phone || --clock.n > 0) return f(); clock.n = (HB.warm > 0 ? 3 : 8) + Math.floor(Math.random() * 3); const q = gl.createQuery(); gl.beginQuery(clock.x.TIME_ELAPSED_EXT, q); f(); gl.endQuery(clock.x.TIME_ELAPSED_EXT); clock.on = { o, q, mp };
   }
   function heard() {
     const c = clock.on; if (!c || !gl.getQueryParameter(c.q, gl.QUERY_RESULT_AVAILABLE)) return; const ms = gl.getQueryParameter(c.q, gl.QUERY_RESULT) / 1e6, bad = gl.getParameter(clock.x.GPU_DISJOINT_EXT); gl.deleteQuery(c.q); clock.on = null; if (clock.skip > 0) { clock.skip--; return; } if (bad || !(ms > .04 && ms < 900)) return;
-    const L = c.o.got || (c.o.got = []); L.push(ms / c.mp); if (L.length > 11) L.shift(); if (L.length < 5) return; const v = L.slice().sort((a, b) => a - b)[2], was = c.o.val; if (was && Math.abs(v / was - 1) < .10) return; c.o.val = v; if (c.o === HB) HB.cost = v; else HB.comp = v + 1.2; level();
+    const L = c.o.got || (c.o.got = []); L.push(ms / c.mp); if (L.length > 11) L.shift(); if (L.length < 5) return; const v = L.slice().sort((a, b) => a - b)[2], was = c.o.val; if (was && Math.abs(v / was - 1) < .10) return; c.o.val = v; if (c.o === HB) HB.cost = v; else if (c.o === RES) HB.res = v; else HB.comp = v + 1.2; level();
   }
   const COMP = {};
   /* once, before anyone comes in: how long does a whole hall take here? a card that slept is given a moment to wake up */
@@ -975,7 +1055,7 @@ window.Hall = (() => {
     HB.sure = 1; const G = HB.gaps.slice(3).sort((a, b) => a - b); if (G.length > 8) { const g = G[G.length >> 1]; HB.T = clamp(g < 9.4 ? g * 2 : g, 10, 34); } if (HB.phone || C.fixedQ) return;
     const px = new Uint8Array(4), q = Math.min(1, Math.sqrt(5e5 / (S.w * S.h))), w = Math.round(S.w * q), h = Math.round(S.h * q), t1 = performance.now(); let best = 1e9; HB.on = 1; room4hall(1);
     for (let i = 0; i < 18 && (i < 4 || performance.now() - t1 < 130); i++) { const t0 = performance.now(); band(0, 1, w, h, 1); gl.bindFramebuffer(gl.FRAMEBUFFER, HB.tex[2].f); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); const ms = performance.now() - t0; if (i) best = Math.min(best, ms); }
-    gl.bindFramebuffer(gl.FRAMEBUFFER, null); HB.cost = Math.max(.3, best - .4) / (w * h / 1e6); HB.ex = +(ls0('step') || 0); HB.on = 0; HB.warm = clock.x ? 48 : 0; level(); if (HB.on && S.w * S.h > 2.15e6) { HB.cap = 2.1; size(); } if (cb.thin) cb.thin(HB.on);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); HB.cost = Math.max(.3, best - .4) / (w * h / 1e6); HB.ex = +(ls0('step8') || 0); HB.on = 0; HB.warm = clock.x ? 48 : 0; level(); if (HB.on && S.w * S.h > 2.15e6) { HB.cap = 2.1; size(); } if (cb.thin) cb.thin(HB.on);
   }
   const ls0 = (k, v) => { try { const n = 'hall12.' + k + (S.w * S.h > 1.3e6 ? 'L' : ''); if (v === undefined) return localStorage.getItem(n); localStorage.setItem(n, v); } catch (e) { return null; } };
   function size() {
@@ -1364,7 +1444,7 @@ window.Hall = (() => {
     HB.up = 0; update(now, dt); if (S.perf) S.perf(0); draw(); if (S.perf) S.perf(1); cb.frame(S);
     /* still not smooth, for seconds on end: a little lighter. it never goes up and down while someone is looking */
     if (!C.fixedQ && S.lit && !C.capture && HB.sure && (S.mode === 'hall' || S.mode === 'walk') && !(S.room >= 0 && S.roomK >= 1) && (tick.h = (tick.h || 0) + 1) > 180) {
-      beat.push(dt * 1000); if (beat.length >= 90) { const late = beat.filter(x => x > HB.T * 1.5).length; beat.length = 0; bad = late > 21 ? bad + 1 : 0; if (bad > (HB.phone ? 3 : 1)) { bad = 0; tick.h = 0; if (HB.phone) { if (HB.cap > .9 && S.cw * S.ch < 9e5) { HB.cap = Math.max(.9, Math.min(HB.cap, S.w * S.h / 1e6) * .8); size(); } } else if (HB.ex < 9) { HB.ex++; ls0('step', HB.ex); level(); if (cb.thin) cb.thin(HB.on); } } }
+      beat.push(dt * 1000); if (beat.length >= 90) { const late = beat.filter(x => x > HB.T * 1.5).length; beat.length = 0; bad = late > 21 ? bad + 1 : 0; if (bad > (HB.phone ? 3 : 1)) { bad = 0; tick.h = 0; if (HB.phone) { if (HB.cap > .9 && S.cw * S.ch < 9e5) { HB.cap = Math.max(.9, Math.min(HB.cap, S.w * S.h / 1e6) * .8); size(); } } else if (HB.ex < 9) { HB.ex++; ls0('step8', HB.ex); level(); if (cb.thin) cb.thin(HB.on); } } }
     }
   }
   function update(now, dt) {
@@ -1456,8 +1536,8 @@ window.Hall = (() => {
     /* the door that is awake, or was a moment ago */
     let ad = S.room >= 0 ? doors[S.room] : null; if (!ad) { ad = S.focus >= 0 && (doors[S.focus].wake > 0 || doors[S.focus].want) ? doors[S.focus] : null; if (!ad) ad = doors.reduce((a, d) => d.wake > (a ? a.wake : 0) ? d : a, null) || cd; } S.ad = ad;
     const TA = gl.TEXTURE_2D_ARRAY, u = use(P.stage), arr = (loc, unit, L) => { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(TA, L.t); if (HB.rec) HB.rec.push([unit, TA, L.t]); gl.uniform1i(loc, unit); };
-    gl.uniform3f(u.uCam, fx, S.y, fz); gl.uniform3f(u.uLens, S.f, S.hy, S.pitch); gl.uniform4f(u.uL, LAMP[0], LAMP[1] / .835, (S.room >= 0 ? 1 - S.roomK : 1) * lerp(.35, 1, S.light) * (S.lampK === undefined ? 1 : S.lampK), 0); gl.uniform1f(u.uTd, S.td === undefined ? 5 : S.td); gl.uniform1f(u.uMir, S.mir === undefined ? 1 : S.mir); gl.uniform4fv(u.uQ, S.Q || (S.Q = [1, 1, 1, 1])); { const W = AIR.W, x = S.reduce ? 0 : W.sx, z = S.reduce ? 0 : W.sz, X = x * c0 + z * s0, Z = x * s0 - z * c0; gl.uniform2f(u.uSw, X, Z); gl.uniform4f(u.uAir, S.reduce ? 0 : clamp(W.g + Math.abs(W.hand) * .8, 0, 1.2), X, Z, S.hold || S.reduce ? 0 : W.g); { const b = []; for (let i = 0; i < 12; i++) { const t = S.reduce ? 0 : S.t, a = doors[i % N].th - cd.th; b.push(S.reduce ? 0 : .0125 * Math.sin(t * (1.02 + .10 * Math.sin(i * 7)) + i * 2.1), S.reduce ? 0 : (S.lx ? S.lx[i % N][0] : 0) + Math.sin(t * .37 + i * 1.9) * .0078 + Math.sin(t * .19 + i * 4.1) * .0062, S.reduce ? 0 : (S.lx ? S.lx[i % N][1] : 0) + Math.sin(t * .29 + i * 2.7) * .0046, .95 * Math.sin(t * .21 + i * 1.7) + (X * Math.cos(a) - Z * Math.sin(a)) * 2.4); } gl.uniform4fv(u.uBr, b.map(v => v || 0)); } { const q = S.fp, k = q ? S.fk : 0; gl.uniform4f(u.uTc, q ? q[0] * c0 + q[2] * s0 : 0, q ? q[1] : 0, q ? q[0] * s0 - q[2] * c0 : 0, k); const c = S.focus >= 0 ? doors[S.focus].col : [1, .8, .45]; gl.uniform3f(u.uTk, c[0] * .45 + .60, c[1] * .45 + .46, c[2] * .45 + .30); } } gl.uniform4f(u.uGeo, R, HT, DW / 2, DH); gl.uniform4fv(u.uTop, DOME); gl.uniform1f(u.uAsp, S.asp); gl.uniform1f(u.uYaw, ry); gl.uniform1f(u.uYaw0, cd.th); gl.uniform1f(u.uN0, ci); gl.uniform1f(u.uT, S.reduce ? 3 : S.t);
-    gl.uniform1f(u.uLight, S.light * clamp(S.plate / 3, 0, 1)); gl.uniform1f(u.uPx, h * S.f); gl.uniform1f(u.uDim, S.room >= 0 ? 1 : S.dim === undefined ? 1 : S.dim);
+    gl.uniform3f(u.uCam, fx, S.y, fz); gl.uniform3f(u.uLens, S.f, S.hy, S.pitch); gl.uniform4f(u.uL, LAMP[0], LAMP[1] / .835, (S.room >= 0 ? 1 - S.roomK : 1) * lerp(.35, 1, S.light) * (S.lampK === undefined ? 1 : S.lampK), 0); gl.uniform1f(u.uTd, S.td === undefined ? 5 : S.td); gl.uniform1f(u.uMir, S.mir === undefined ? 1 : S.mir); gl.uniform4fv(u.uQ, S.Q || (S.Q = [1, 1, 1, 1])); { const W = AIR.W, x = S.reduce ? 0 : W.sx, z = S.reduce ? 0 : W.sz, X = x * c0 + z * s0, Z = x * s0 - z * c0; const air4 = [S.reduce ? 0 : clamp(W.g + Math.abs(W.hand) * .8, 0, 1.2), X, Z, S.hold || S.reduce ? 0 : W.g]; gl.uniform2f(u.uSw, X, Z); gl.uniform4fv(u.uAir, air4); HB.lp = { sw: [X, Z], air: air4, th: cd.th, w: [x, LAMP[0], z], L: [LAMP[0], LAMP[1] / .835, (S.room >= 0 ? 1 - S.roomK : 1) * lerp(.35, 1, S.light) * (S.lampK === undefined ? 1 : S.lampK)] }; { const b = []; for (let i = 0; i < 12; i++) { const t = S.reduce ? 0 : S.t, a = doors[i % N].th - cd.th; b.push(S.reduce ? 0 : .0125 * Math.sin(t * (1.02 + .10 * Math.sin(i * 7)) + i * 2.1), S.reduce ? 0 : (S.lx ? S.lx[i % N][0] : 0) + Math.sin(t * .37 + i * 1.9) * .0078 + Math.sin(t * .19 + i * 4.1) * .0062, S.reduce ? 0 : (S.lx ? S.lx[i % N][1] : 0) + Math.sin(t * .29 + i * 2.7) * .0046, .95 * Math.sin(t * .21 + i * 1.7) + (X * Math.cos(a) - Z * Math.sin(a)) * 2.4); } gl.uniform4fv(u.uBr, b.map(v => v || 0)); } { const q = S.fp, k = q ? S.fk : 0; gl.uniform4f(u.uTc, q ? q[0] * c0 + q[2] * s0 : 0, q ? q[1] : 0, q ? q[0] * s0 - q[2] * c0 : 0, k); const c = S.focus >= 0 ? doors[S.focus].col : [1, .8, .45]; gl.uniform3f(u.uTk, c[0] * .45 + .60, c[1] * .45 + .46, c[2] * .45 + .30); } } gl.uniform4f(u.uGeo, R, HT, DW / 2, DH); gl.uniform4fv(u.uTop, DOME); gl.uniform1f(u.uAsp, S.asp); gl.uniform1f(u.uYaw, ry); gl.uniform1f(u.uYaw0, cd.th); gl.uniform1f(u.uN0, ci); gl.uniform1f(u.uT, S.reduce ? 3 : S.t);
+    gl.uniform1f(u.uLight, S.light * clamp(S.plate / 3, 0, 1)); gl.uniform1f(u.uPx, (HB.ji ? Math.max(h, S.h * HB.px) : h) * S.f); gl.uniform2f(u.uJi, HB.ji ? HB.ji[0] / HB.w : 0, HB.ji ? -HB.ji[1] / HB.h : 0); gl.uniform1f(u.uZo, HB.rec ? 1 : 0); gl.uniform1f(u.uDim, S.room >= 0 ? 1 : S.dim === undefined ? 1 : S.dim);
     if (!S.ca) { S.ca = []; for (let i = 0; i < 12; i++) S.ca.push(...doors[i % N].col); } const ls = []; for (let i = 0; i < 12; i++) { const d = doors[i % N]; ls.push(d.glow + (d.hit || 0) * 1.5, d.on, d.front, S.reduce ? 1 : d.out); }
     gl.uniform3fv(u.uCa, S.ca); gl.uniform4fv(u.uLit, ls); gl.uniform3fv(u.uC2, ad.col); gl.uniform1f(u.uLive, live0(ad));
     const live = ad.world && ad.world.ready, wt = live ? ad.world.tex : ad.tx.room, filmOn = ad.film === 1 && ad.filmTex, two = ad.film > 0 && ad.filmTex ? ad.filmTex : ad.tx.awake, K = S.room >= 0 ? E.soft(S.roomK) : 0, br = S.reduce ? 0 : 1;
@@ -1471,7 +1551,7 @@ const dz = Math.max(.4, R + .13 - fz), tp = S.hy - S.f * (DH - S.y) / dz, bt = S
     gl.uniform4fv(u.uFace, ad.d.face || [.5, .46, .36, .7]); const la = clamp(wrap(Math.atan2(S.x, -S.z) + (Math.hypot(S.x, S.z) < .5 ? 0 : Math.PI) - ad.th), -.6, .6) * (onAxis() ? 0 : 1); gl.uniform2f(u.uLook, la * .030, br * Math.sin(S.t * 1.1) * .0012);
     const hs = her.s, ax = onAxis(), X = S.hx, Z = S.hz2, dist = Math.hypot(X - S.x, Z - S.z), ha = S.herA * her.a * (ax && walk.s > hs ? 0 : 1) * clamp((dist - 1.5) / 1.2, 0, 1) * (S.room >= 0 && S.roomK > .9 ? 0 : 1), fr = (x, z) => [x * c0 + z * s0, x * s0 - z * c0], hf = fr(X, Z);
     gl.uniform4f(u.uHer, hf[0], hf[1], ha, C.her ? C.her.asp || 432 / 964 : .45);
-    const pa = []; for (let i = 0; i < 12; i++) { const o = doorPos(doors[i % N]), q = i < N ? fr(o[0], o[1]) : [0, 0], dx = q[0] - hf[0], dz = q[1] - hf[1], l = Math.max(.01, Math.hypot(dx, dz)); pa.push(dx / l, dz / l, i < N ? l : 0); } gl.uniform3fv(u.uPa, pa); const co = []; for (let i = 0; i < 12; i++) { const b = (i + .5) * SECT; co.push(Math.sin(b) * (R - .50), Math.cos(b) * (R - .50)); } gl.uniform2fv(u.uCo, co);
+    const pa = []; for (let i = 0; i < 12; i++) { const o = doorPos(doors[i % N]), q = i < N ? fr(o[0], o[1]) : [0, 0], dx = q[0] - hf[0], dz = q[1] - hf[1], l = Math.max(.01, Math.hypot(dx, dz)); pa.push(dx / l, dz / l, i < N ? l : 0); } gl.uniform3fv(u.uPa, pa); if (HB.lp) Object.assign(HB.lp, { ls, pk: K }); const co = []; for (let i = 0; i < 12; i++) { const b = (i + .5) * SECT; co.push(Math.sin(b) * (R - .50), Math.cos(b) * (R - .50)); } gl.uniform2fv(u.uCo, co);
     const st = []; for (let i = 0; i < 5; i++) { const q = S.steps[i]; if (q && S.t - q.t < 2.4) { const w = fr(q.x, q.z); st.push(w[0], w[1], S.t - q.t, 1); } else st.push(0, 0, -1, 0); } gl.uniform4fv(u.uStep, st);
     bindTex(u.uWall, 0, T.wall); bindTex(u.uDome, 1, T.dome); bindTex(u.uOcu, 2, T.oculus); bindTex(u.uVein, 3, T.vein); bindTex(u.uSky, 4, T.sky); bindTex(u.uA, 5, ad.filmTex || T.blank); bindTex(u.uW, 6, wt); bindTex(u.uLamp, 10, lv && lv.seen ? lv.tex : T.lamp); bindTex(u.uLady, 11, T.her); bindTex(u.uCol, 12, T.col); bindTex(u.uAll, 13, av && av.tex); gl.uniform1f(u.uAlive, S.alive || 0); arr(u.uSto, 7, T.sto); arr(u.uAni, 8, T.ani); arr(u.uRoo, 9, T.roo); gl.activeTexture(gl.TEXTURE0); Q.full.draw();
   }
@@ -1484,7 +1564,7 @@ const dz = Math.max(.4, R + .13 - fz), tp = S.hy - S.f * (DH - S.y) / dz, bt = S
     S.hy = S.hz; if (stale.size && !HB.k) fresh(); if (clock.on) heard();
     if (!HB.on) { timed(HB, S.w * S.h / 1e6, () => stage(S.h)); return over(pr); }
     const here = eye(), seen = aside(); if (!seen) return;             /* the next picture is on its way. the screen keeps the one it has */
-    Object.assign(S, seen); timed(COMP, 1, () => { show(); over(pr); }); Object.assign(S, here);
+    Object.assign(S, seen); timed(COMP, 1, () => { show(); project(); pathsOn(); lampOn(); over(pr); }); Object.assign(S, here);
   }
   /* what is drawn on top of the hall */
   function over(pr) {
