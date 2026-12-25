@@ -1681,8 +1681,8 @@ window.Hall = (() => {
      first the reflections in the glass, then a few points of the picture */
   const gov = { L: [], bad: 0, wait: 0 };
   function govern(g) {
-    if (!lite() || !HB.solid && !BK.ok || g > 250 || S.mode === 'star' || C.fixedQ) { gov.L.length = 0; return; } if (gov.wait > 0) { gov.wait--; return; }
-    gov.L.push(g); if (gov.L.length < 50) return; const T = Math.min(...gov.L.slice().sort((a, b) => a - b).slice(4, 5).concat(HB.T), 17.5), late = gov.L.filter(x => x > T * 1.45).length; gov.L.length = 0; gov.bad = late > 14 ? gov.bad + 1 : 0;
+    if (!lite() || g > 250 || !(S.mode === 'hall' || S.mode === 'walk' || S.mode === 'turn') || S.room >= 0 && S.roomK >= 1 || C.fixedQ) { gov.L.length = 0; gov.bad = 0; return; } if (gov.wait > 0) { gov.wait--; return; }
+    gov.L.push(g); if (gov.L.length < 50) return; const T = Math.min(...gov.L.slice().sort((a, b) => a - b).slice(4, 5).concat(HB.T), 17.5), late = gov.L.filter(x => x > T * 1.45).length; gov.L.length = 0; gov.bad = late > 16 ? gov.bad + 1 : 0;
     if (gov.bad > 1 && (HB.gov || 0) < 4) { gov.bad = 0; gov.wait = 40; HB.gov = (HB.gov || 0) + 1; ls0('gov', HB.gov); if (HB.gov > 1) lessen(); }
   }
   const lessen = () => { HB.cap = 2.6 * [1, 1, .62, .50, .40][HB.gov || 0]; size(); };
