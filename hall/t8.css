@@ -327,7 +327,7 @@ html:not(.keys) #hall{outline:none!important}
 #star button::before,#star button::after{content:"";position:absolute;z-index:1;top:0;height:calc(var(--bh)*.996);width:calc(var(--bh)*.2905);background:url(media/hud/col.webp?v=5f038a63) center/100% 100% no-repeat;pointer-events:none}
 #star button::before{left:calc(100% - var(--bh)*.14525)}#star button::after{left:calc(var(--bh)*-.14525)}
 /* the plinth, black marble between two threads of gold, and the engraved sign on it */
-#star .pl{--h:calc(var(--ph)*.80);position:absolute;z-index:2;left:50%;bottom:calc(var(--ph)*.10);translate:-50% 0}
+#star .pl{--h:min(calc(var(--ph)*.80),calc(var(--bw)*.965/4.4));position:absolute;z-index:2;left:50%;bottom:calc((var(--ph) - var(--h))/2);translate:-50% 0}
 .pic+.lamp{z-index:1}
 .base{position:absolute;left:-.5px;right:-.5px;bottom:0;height:var(--ph);background:linear-gradient(#5f461e,#f0d69c 1.2px,#9a7638 2.4px,#05070f 3px,#1b2136 5px,#0d111f 34%,#0a0d18 72%,#141827 calc(100% - 4px),#05070f calc(100% - 3px),#d8b878 calc(100% - 1.6px),#5f461e);box-shadow:0 12px 20px -8px rgba(2,3,10,.95)}
 #star button:nth-child(6n+1) .base{right:calc(var(--bh)*-.158)}#star button:nth-child(6n) .base{left:calc(var(--bh)*-.158)}
@@ -530,4 +530,6 @@ html:not(.keys) #hall{outline:none!important}
   .room .opts button:hover,.room .opts [aria-checked=true]:hover,.room .opts [aria-pressed=true]:hover{background:none}.room .opts button:not([aria-checked=true],[aria-pressed=true]):hover{color:var(--g1)}
   .room .forge button:hover{color:var(--g1)}.room .lamps button:not([aria-pressed=true]):hover i{transform:scale(1.16)}.room .screen:hover svg{transform:scale(1.05)}
 }
+/* a tablet lying down: the headline is wider than the space between the signs above it, so it stands a step lower */
+@media (min-aspect-ratio:4/5) and (max-aspect-ratio:3/2) and (min-height:561px){.room{padding-top:calc(var(--t) + 90px)}.k-gallery h2,.k-reveal h2{top:90px}.room h2{font-size:clamp(56px,min(13vw,13.4vh),150px)}}
 
