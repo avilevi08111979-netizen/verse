@@ -952,7 +952,7 @@ window.Hall = (() => {
     /* a part of every frame belongs to the browser and to the films that arrive */
     HB.on = full + c > T * (was ? .56 : .66) ? 1 : 0; HB.nf = 1; {
       /* what is left for new points after the old picture is carried over. a small card carries it on fewer points, and has more left */
-      const r = HB.res || S.w * S.h / 1e6 * 2.2, q1 = k => Math.sqrt(Math.max(T * .72 - c - r * k * k, 1.2) / full); HB.os = q1(1) < .38 ? .8 : 1; HB.qf = clamp(q1(HB.os), .28, .72); HB.px = clamp(HB.qf * 1.6, .45, 1);
+      const r = HB.res || S.w * S.h / 1e6 * 2.2, q1 = k => Math.sqrt(Math.max(T * .64 - c - r * k * k, 1.2) / full); HB.os = q1(1) < .36 ? .76 : 1; HB.qf = clamp(q1(HB.os), .25, .72); HB.px = clamp(HB.qf * 1.6, .45, 1);
     }
     if (HB.qf > .66 && HB.nf === 1) { HB.ns = 1; HB.qs = HB.qf; } else { HB.ns = 2; HB.qs = q(T * 1.36); if (HB.qs < .54) { HB.ns = 3; HB.qs = q(T * 2.1); } }
     HB.nr = clamp(Math.ceil(full / Math.max(T * .70 - c, 3)), 2, 16); if (!HB.on) room4hall(0);
