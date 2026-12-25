@@ -1208,7 +1208,7 @@ window.Hall = (() => {
   /* while she looks at one door, its world and the doors beside it are already on their way */
   let ahead0 = 0;
   function ahead(i) {
-    if (HB.on && !cine.on && C.cine) reelOf(i, 'in'); const me = ++ahead0, L = [doors[i].d.film, doors[(i + 1) % N].d.film, doors[(i + N - 1) % N].d.film, doors[i].d.room.film].map(x => x && (x.src || x)).filter(Boolean);
+    const me = ++ahead0, L = [doors[i].d.film, doors[(i + 1) % N].d.film, doors[(i + N - 1) % N].d.film, doors[i].d.room.film].map(x => x && (x.src || x)).filter(Boolean);
     const wide = S.asp > .6 && doors[i].d.room.wide; if (wide) img(wide).catch(() => { });
     (async () => { for (const s of L) { if (me !== ahead0) return; await film(s); } if (navigator.connection && navigator.connection.saveData) return; for (let k = 2; k <= N / 2; k++) for (const j of [i + k, i - k]) { if (me !== ahead0) return; const f = doors[((j % N) + N) % N].d.film; if (f) await film(f.src); } })();
   }
@@ -1318,6 +1318,11 @@ window.Hall = (() => {
     cine.key = key; const v = cine.v; return cine.ok = film(c.src).then(src => new Promise(ok => { if (cine.key !== key) return ok(null); v.oncanplay = () => { v.oncanplay = null; ok(cine.key === key ? c : null); }; v.onerror = () => ok(null); v.src = src; v.load(); }));
   }
   function roll(c) { const v = cine.v; cine.c = c; cine.z = performance.now(); cine.on = 1; v.currentTime = 0; v.playbackRate = 1; const p = v.play(); return (p || Promise.resolve()).then(() => new Promise(r => { const f = () => { v.classList.add('on'); r(true); }; v.requestVideoFrameCallback ? v.requestVideoFrameCallback(f) : setTimeout(f, 60); })).catch(() => { cine.on = 0; return false; }); }
+  /* the walk to the door she looks at stands ready. then the way back from it, and then the other doors, the near ones first, one after the other */
+  let line0 = 0;
+  function stand(i, way) {
+    if (!filmed(i, way)) return; const me = ++line0; reelOf(i, way).then(async () => { const L = [[i, way === 'in' ? 'out' : 'in']]; for (let k = 1; k <= N / 2; k++) for (const j of [i + k, i - k]) { const q = (j % N + N) % N; L.push([q, 'in'], [q, 'out']); } for (const [q, w] of L) { if (me !== line0 || cine.on) return; const c = filmed(q, w); if (c) await film(c.src); } });
+  }
   /* this moment of the hall is that moment of the film */
   const meet = t => { if (cine.on && t !== undefined) cine.z = performance.now() - t * 1000; };
   function follow() { const v = cine.v, d = (performance.now() - cine.z) / 1000 - v.currentTime; if (v.paused || v.seeking) return; const r = Math.abs(d) < .035 ? 1 : clamp(1 + d * 1.6, .7, cine.fast ? 4 : 1.5); if (Math.abs(r - v.playbackRate) > .02) v.playbackRate = r; }
@@ -1371,7 +1376,7 @@ window.Hall = (() => {
     await wait(430); if (!alive()) return false;
     to('rk', S, 'roomK', 1, 1350, E.inout);
     await wait(1360); if (!alive()) return false;
-    her.go = 0; if (cut) setTimeout(() => cutOut(), 120);
+    her.go = 0; if (cut) setTimeout(() => cutOut(), 120); setTimeout(() => { if (S.room === i) stand(i, 'out'); }, 900);
     return true;
   }
   /* one step back: out of the world, through the doorway, to the middle of the hall */
@@ -1381,7 +1386,7 @@ window.Hall = (() => {
     if (quick || S.reduce) { S.roomK = 0; d.open = 0; S.room = -1; S.mode = 'hall'; walk.s = rest(); if (quick) sleep(d, true); S.tx = S.ty = 0; if (wv) { wv.v.pause(); wv.d = null; d.world = null; } return; }
     /* the way back was filmed too: underneath the hall already stands, whole and sharp, when the film ends */
     { const c = filmed(i, 'out') && await Promise.race([reelOf(i, 'out'), wait(900)]); if (S.token !== me) return; if (c && await roll(c)) { await wait(260); if (S.token !== me) return; d.film = 0; d.open = 0; S.roomK = 0; S.room = -1; walk.s = rest(); walk.k = 0; S.mode = 'hall'; HB.front = -1; HB.hn = 0; cine.back = 1; if (wv) { wv.v.pause(); wv.d = null; d.world = null; } sleep(d);
-      await wait(Math.max(0, c.end * 1000 - (performance.now() - cine.z) - 60)); cine.back = 0; cutOut(); return; } }
+      await wait(Math.max(0, c.end * 1000 - (performance.now() - cine.z) - 60)); cine.back = 0; cutOut(); setTimeout(() => { if (S.room < 0) stand(S.focus < 0 ? i : S.focus, 'in'); }, 700); return; } }
     d.film = 0;
     to('rk', S, 'roomK', 0, 1050, E.inout);
     stride(d, R - .9, rest(), 2300, E.inout); setTimeout(() => { if (S.token === me) to('wk', walk, 'k', 0, 1500, E.soft); }, 800);
@@ -1406,7 +1411,7 @@ window.Hall = (() => {
     if (S.focus === i) return;
     if (S.focus >= 0) { const o = doors[S.focus]; sleep(o); to('on' + o.i, o, 'on', 0, 420, E.out); }
     S.focus = i;
-    if (i >= 0) { S.last = i; const d = doors[i]; d.front = .9; d.on = 1; to('fr' + i, d, 'front', R + .6, S.reduce ? 0 : 780, E.soft); loadAround(i); if (pool.length && d.d.film) takeFilm(d); ahead(i); }
+    clearTimeout(cine.t); if (i >= 0) cine.t = setTimeout(() => { if (S.focus === i && S.mode === 'hall') stand(i, 'in'); }, 500); if (i >= 0) { S.last = i; const d = doors[i]; d.front = .9; d.on = 1; to('fr' + i, d, 'front', R + .6, S.reduce ? 0 : 780, E.soft); loadAround(i); if (pool.length && d.d.film) takeFilm(d); ahead(i); }
     cb.focus(i, quiet);
   }
   const nearest = () => aim().i;
