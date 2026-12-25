@@ -1075,7 +1075,7 @@ window.Hall = (() => {
      when it only glides, sharper, in every second frame; and when it stands, with every point of the screen, a band in every frame, and the new picture melts into the old one.
      she, the snow and the light are drawn on top of it, always sharp, and always from the very eye that saw the hall behind them */
   const HB = { gov: 0, on: 0, cost: 0, comp: 0, ex: 0, T: 16.7, front: -1, k: 0, n: 1, q: 1, w: 1, h: 1, key: '', kind: 'fast', eye: null, sure: 0, cap: 2.6, gaps: [], run: 0, qf: 1, nf: 1, qs: .3, ns: 1, nr: 2, up: 0, os: 1, px: .8, qh: .3, qw: .48, hn: 0, fix: '', phone: matchMedia('(pointer: coarse)').matches && Math.min(window.screen.width, window.screen.height) < 500 };
-  HB.solid = C.bake && !C.capture && !HB.phone && !/[?&]heavy\b/.test(location.search) && (matchMedia('(pointer: coarse)').matches || /[?&]solid\b/.test(location.search)) ? 1 : 0;
+  HB.solid = C.bake && !C.capture && !HB.phone && !/[?&]heavy\b/.test(location.search) && (!/Mac|iPad|iPhone/.test(navigator.platform || '') && (navigator.maxTouchPoints > 0 || matchMedia('(any-pointer: coarse)').matches) || /[?&]solid\b/.test(location.search)) ? 1 : 0;
   const EYE = ['x', 'y', 'z', 'yaw', 'pitch', 'f', 'hz', 'hy', 'hx', 'hz2'], eye = () => { const e = {}; for (const k of EYE) e[k] = S[k]; return e; };
   /* how far two eyes are from each other, in points of the screen */
   const apart = (a, b) => { const p = S.h * S.f; return (Math.abs(wrap(a.yaw - b.yaw)) + Math.abs(a.pitch - b.pitch)) * p + Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z) * p / 5 + Math.hypot(a.hx - b.hx, a.hz2 - b.hz2) * p / 9 + (Math.abs(a.f - b.f) + Math.abs(a.hz - b.hz)) * S.h; };
@@ -1193,7 +1193,7 @@ window.Hall = (() => {
   function learn() {
     const g = gl, L = BK.todo = []; BK.left = 24; BK.w = 896; BK.h = 1232; BK.dw = 512; BK.dh = 1280; BK.wall = array(BK.w, BK.h); BK.dome = array(BK.dw, BK.dh); BK.fbo = gl.createFramebuffer(); solids();
     BK.mix = GLX.prog(gl, SH.upV, 'in vec2 vS;out vec4 o;uniform sampler2D uA,uB;uniform float uK;void main(){vec2 q=vec2(vS.x,1.-vS.y);o=vec4(texture(uA,q).rgb,uK>.5?1.:texture(uB,q).r);}', 'hang');
-    const one = (k, i, n) => { const s = `media/bake/${k ? 'd' : 'w'}${String(i).padStart(2, '0')}.webp`, m = k ? null : `media/bake/m${String(i).padStart(2, '0')}.webp`; Promise.all([img(s), m && img(m)]).then(([a, b]) => { if (gl === g && BK.todo === L) L.push([k, i, a, b, s, m]); dirty(); }).catch(() => { if (n < 4) { imgs.delete(window.HallFresh.at(s)); if (m) imgs.delete(window.HallFresh.at(m)); setTimeout(() => one(k, i, n + 1), 700 * (n + 1)); } }); };
+    const one = (k, i, n) => { const s = `media/bake/${k ? 'd' : 'w'}${String(i).padStart(2, '0')}.webp`, m = k ? null : `media/bake/m${String(i).padStart(2, '0')}.webp`; Promise.all([img(s), m && img(m)]).then(([a, b]) => { if (gl === g && BK.todo === L) L.push([k, i, a, b, s, m]); dirty(); }).catch(() => { if (n < 40) { imgs.delete(window.HallFresh.at(s)); if (m) imgs.delete(window.HallFresh.at(m)); setTimeout(() => one(k, i, n + 1), Math.min(700 * (n + 1), 4000)); } }); };
     for (const i of [0, 1, 11, 2, 10, 3, 9, 4, 8, 5, 7, 6]) one(0, i, 0); for (const i of [0, 1, 11, 2, 10, 3, 9, 4, 8, 5, 7, 6]) one(1, i, 0);
   }
   function hang() {
