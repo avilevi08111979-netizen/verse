@@ -324,7 +324,7 @@ html:not(.keys) #hall{outline:none!important}
 .lamp{position:absolute;inset:0 -.5px auto;height:var(--bh);pointer-events:none;opacity:0;transition:opacity 180ms ease;background:radial-gradient(38% 34% at 50% 60%,var(--c),transparent 74%);background:radial-gradient(38% 34% at 50% 60%,color-mix(in srgb,var(--c) 62%,#fff),transparent 74%);mix-blend-mode:soft-light}
 .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(5,8,22,.10),transparent 30%,transparent 62%,rgba(5,8,22,.50));transition:opacity 180ms ease}
 /* the columns between the arches. every bay brings both of its own, so an arch that steps forward is whole */
-#star button::before,#star button::after{content:"";position:absolute;z-index:1;top:0;height:calc(var(--bh)*.996);width:calc(var(--bh)*.2905);background:url(media/hud/col.webp?v=838aeb80) center/100% 100% no-repeat;pointer-events:none}
+#star button::before,#star button::after{content:"";position:absolute;z-index:1;top:0;height:calc(var(--bh)*.996);width:calc(var(--bh)*.2905);background:url(media/hud/col.webp?v=5f038a63) center/100% 100% no-repeat;pointer-events:none}
 #star button::before{left:calc(100% - var(--bh)*.14525)}#star button::after{left:calc(var(--bh)*-.14525)}
 /* the plinth, black marble between two threads of gold, and the engraved sign on it */
 #star .pl{--h:calc(var(--ph)*.80);position:absolute;z-index:2;left:50%;bottom:calc(var(--ph)*.10);translate:-50% 0}
