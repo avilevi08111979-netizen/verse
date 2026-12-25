@@ -598,8 +598,8 @@ void main(){float gFP=1./uPx;vec2 q=vec2(vS.x,1.-vS.y),s=vec2((q.x-.5)*uAsp/uLen
   float A=max(dot(d.xz,d.xz),1e-6),B=dot(e.xz,d.xz),C=dot(e.xz,e.xz)-uGeo.x*uGeo.x,tw=(-B+sqrt(max(B*B-A*C,0.)))/A,len=length(d),k=1.-clamp((e.y+d.y*tw)/(gFP*tw*len)+.5,0.,1.);if(k<=0.)discard;
   float t=min(-e.y/d.y,tw),pg=gFP*t*len,cov=0.;vec2 G=e.xz+d.xz*t,vt=G/3.1,h=G-uHer.xy;vec3 c=paths(G,pg,.72+1.9*max(textureGrad(uVein,vt,vec2(pg/3.1,0.),vec2(0.,pg/max(-d.y/len,.05)/3.1)).r-.06,0.),true,cov);float hh=dot(h,h);c=c*(1.-.62*exp(-hh))+vec3(1.,.96,.90)*(exp(-hh*2.6)*.55+exp(-hh*.45)*.10)*.5*cov;
   vec2 vq=(q-.5)*vec2(min(uAsp,1.),1.),hd=h*vec2(1.,1.7);c*=mix(.34,1.,uLight)*(1.-.40*dot(vq,vq)*(1.-uK))*(1.-.40*smoothstep(.88,1.,q.y)*(1.-uK))*(1.-.28*uHer.z*exp(-dot(hd,hd)*8.));/* light on light rolls off as it does in the hall itself: as if it fell on glass of a middle brightness */
-  {const float b=.36;c+=b;vec3 g=max(c-.74,0.);c=min(c,.74)+.26*(1.-exp(-g/.34))-b;}
-  o=vec4(c*uDim,.5*cov)*k;}`; }
+  {const float b=.18;c+=b;vec3 g=max(c-.74,0.);c=min(c,.74)+.26*(1.-exp(-g/.34))-b;}
+  o=vec4(c*uDim,1.-(1.-.5*cov)*(1.-.12*clamp(max(c.r,max(c.g,c.b)),0.,1.)))*k;}`; }
 
 /* עולם המראות · hall12 · sound.js · v1
    Every sound comes from the place where it happens. The doors are tuned: looking round the hall plays it. */
