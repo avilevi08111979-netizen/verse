@@ -667,13 +667,13 @@ void main(){const vec3 e=vec3(0.,2.64,-9.6);float R=uGeo.x,th=(vS.x-.5)*SECT*1.0
   const must = (t, a, b) => { if (t.split(a).length !== 2) throw new Error('built hall: ' + a.slice(0, 40)); return t.replace(a, () => b); };
   const head = must(s.slice(0, s.indexOf('float gFP;')), 'in vec2 vS;out vec4 o;', 'in vec3 vW;in vec2 vU;flat in int vI;out vec4 o;uniform vec4 uScr,uSo;\n#define vS vec2(gl_FragCoord.x*uScr.x,1.-gl_FragCoord.y*uScr.y)\nuniform float uMy;uniform sampler2DArray uBw,uBd;uniform sampler2D uRef;') + 'float gFP;\n' + get('int door(float n)') + 'vec2 film(float x,float y){return vec2(x/3.5+.5,.055+(uGeo.w-y)/3.5*PA);}\n' + get('vec3 wand(') + get('float shim(') + get('vec3 spots(') + get('vec2 breath(') + get('vec2 lids(') + `
 vec3 fin(vec3 c,vec3 P){vec3 d=P-uCam;float A=max(dot(d.xz,d.xz),1e-6),tm=clamp(-dot(uCam.xz,d.xz)/A,0.,1.);vec3 m=uCam+d*tm;float q=dot(m.xz,m.xz);
-  c+=vec3(1.,.95,.86)*(.085*exp(-q*.22)+.05*exp(-q*1.6))*uScr.z*smoothstep(0.,7.,m.y+1.5)*smoothstep(20.,11.,m.y);
+  if(q<18.)c+=vec3(1.,.95,.86)*(.085*exp(-q*.22)+(q<3.?.05*exp(-q*1.6):0.))*uScr.z*smoothstep(0.,7.,m.y+1.5)*smoothstep(20.,11.,m.y);
   c*=mix(.34,1.,uLight);vec2 s=gl_FragCoord.xy*uScr.xy,v=(s-.5)*vec2(min(uAsp,1.),1.);c*=(1.-.40*dot(v,v)*uScr.w)*(1.-.40*smoothstep(.12,0.,s.y)*uScr.w);
-  c+=(fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5)*.007*uScr.w;vec3 h=max(c-.74,0.);c=min(c,.74)+.26*(1.-exp(-h/.34));return c*uDim;}
+  c+=(fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5)*.007*uScr.w;if(max(c.r,max(c.g,c.b))>.74){vec3 h=max(c-.74,0.);c=min(c,.74)+.26*(1.-exp(-h/.34));}return c*uDim;}
 `;
   /* the wall, the dome and the floor are one net of twelve pieces. u across a piece, v along it */
-  SH.netV = `in vec3 aP;in vec2 aT;uniform mat4 uVP;uniform vec4 uGeo,uTop,uSo;uniform float uMy;out vec3 vW;out vec2 vU;flat out int vI;
-void main(){float R=uGeo.x,a=(aP.x+aP.z)*.52359878;vec3 p;vI=int(aP.z+.5);vU=aP.xy;
+  SH.netV = `in vec3 aP;in vec2 aT;uniform mat4 uVP;uniform vec4 uGeo,uTop,uSo;uniform float uMy;out vec3 vW;out vec2 vU;flat out int vI;flat out vec2 vCs;flat out vec4 vCc;
+void main(){float R=uGeo.x,a=(aP.x+aP.z)*.52359878,m=aP.z*.52359878;vCs=vec2(cos(m),sin(m));vCc=vec4(sin(m-.26179939),cos(m-.26179939),sin(m+.26179939),cos(m+.26179939))*(R-.50);vec3 p;vI=int(aP.z+.5);vU=aP.xy;
   if(uSo.x<.5)p=vec3(sin(a)*R,aP.y*uGeo.y,cos(a)*R);else if(uSo.x<1.5){float ph=aP.y*1.014*acos(uTop.z*1.02/R);p=vec3(cos(ph)*sin(a)*R,uTop.x+sin(ph)*uTop.y,cos(ph)*cos(a)*R);}else{float r=aP.y*R*1.012;p=vec3(sin(a)*r,0.,cos(a)*r);}
   vW=p;gl_Position=uVP*vec4(p.x,p.y*uMy,-p.z,1.);}`;
   /* one flat thing in the hall: from its corner along x and y */
@@ -708,7 +708,14 @@ void main(){float X=-vU.x*1.842,y=vW.y,ay=1.-y/uGeo.y,ww=ay>.945?.68:ay>.905?.62
   let G = get('vec3 glass(');
   G = must(G, 'if(uQ.x>.5)rf=look(vec3(G.x,0.,G.y),vec3(d.x,-d.y,d.z),true,tg);', 'rf=textureLod(uRef,gl_FragCoord.xy*uScr.xy*uSo.w,0.).rgb*2.;'); G = must(G, 'if(uQ.y>.5&&uZo<.5)pl=paths(G,pg,.72+1.9*max(ve-.06,0.),true,cov);', '');
   let U = get('vec3 under('); U = must(U, 'vec3 sky=textureLod(uSky,cu,min(cl,5.)).rgb;', 'float w=t<tp+4.?smoothstep(deep+.2,deep-4.6,y):0.;vec3 sky=vec3(0.);if(w<.996){sky=textureLod(uSky,cu,min(cl,5.)).rgb;'); U = must(U, 'float w=t<tp+4.?smoothstep(deep+.2,deep-4.6,y):0.;if(w<.004)return sky;', '}if(w<.004)return sky;');
-  SH.sFloorF = head + get('vec3 worldAt(') + U + G + `
+  /* what lies only near something is looked for only there */
+  G = must(G, 'float a0=floor(atan(G.x,G.y)/SECT+.5);', ''); G = must(G, 'float na=a0,cov=0.;', 'float na=float(vI),cov=0.;');
+  G = must(G, 'c=c*(1.-cov*.50)+pl*(1.-.62*exp(-r*r*1.0));', ''); G = must(G, 'c+=vec3(1.,.96,.90)*(exp(-r*r*2.6)*.55+exp(-r*r*.45)*.10);', 'if(r<3.6)c+=vec3(1.,.96,.90)*((r<1.6?exp(-r*r*2.6)*.55:0.)+exp(-r*r*.45)*.10);');
+  G = must(G, '{float b=na*SECT,xx=dot(G,vec2(cos(b),-sin(b))),z=dot(G,vec2(sin(b),cos(b))),', '{float xx=dot(G,vec2(vCs.x,-vCs.y)),z=dot(G,vCs.yx);if(z>R-4.6||uOpen>.001){float ');
+  G = must(G, '*(.34+.62*uHaze)*.42;}', '*(.34+.62*uHaze)*.42;}cx=xx;}'); G = must(G, 'if(door(na)==int(uMe+.5))c+=', 'if(uOpen>.001&&door(na)==int(uMe+.5))c+='); G = must(G, 'vec3 pl=vec3(0.);', 'float cx=0.;');
+  G = must(G, '{float b=(floor(atan(G.x,G.y)/SECT)+.5)*SECT;vec2 q=G-vec2(sin(b),cos(b))*(R-.50);c*=1.-.32*exp(-dot(q,q)*2.2);}', '{vec2 q=G-(cx<0.?vCc.xy:vCc.zw);float qq=dot(q,q);if(qq<2.6)c*=1.-.32*exp(-qq*2.2);}');
+  G = must(G, 'c*=1.-.28*uHer.z*exp(-dot(hd,hd)*8.);', '{float qq=dot(hd,hd);if(qq<.8)c*=1.-.28*uHer.z*exp(-qq*8.);}');
+  SH.sFloorF = must(head, 'flat in int vI;', 'flat in int vI;flat in vec2 vCs;flat in vec4 vCc;') + get('vec3 worldAt(') + U + G + `
 void main(){vec3 P=vec3(vW.x,0.,vW.z),e=uCam;gFP=1./uPx;float r=length(P.xz),a=clamp((uGeo.x-r)/max(fwidth(r),1e-4)+.5,0.,1.);if(a<.004)discard;vec3 c=glass(e,P-e,1.);o=vec4(fin(c,P)*a,a);}`;
   /* the door that lives: it speaks, it breaks, it opens and the world stands behind it. it is laid into its arch, and only there it is drawn anew */
   SH.sDoorF = head + get('float jag(') + 'vec4 wallT(float th,float y,float fp,float graze,out float n){n=floor(th/SECT+.5);float u=th/SECT-n+.5;if(mod(n+uN0+24.,2.)>.5)u=1.-u;return textureGrad(uWall,vec2(clamp(u,.0012,.9988),1.-y/uGeo.y),vec2(fp*.72/graze/(uGeo.x*SECT),0.),vec2(0.,fp*.72/uGeo.y));}\n' + get('vec3 stone(') + get('vec3 light(') + get('vec3 world(vec2') + get('vec3 inArch(') + `
