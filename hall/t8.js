@@ -590,16 +590,20 @@ float rnd(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 ` + s.slice(a, b) + `
 void main(){gFP=1./uPx;vec2 q=vec2(vS.x,1.-vS.y),s=vec2((q.x-.5)*uAsp/uLens.x,(uLens.y-q.y)/uLens.x);float cy=cos(uYaw),sy=sin(uYaw),cp=cos(uLens.z),sp=sin(uLens.z),fw=cp-s.y*sp;vec3 d=vec3(s.x*cy+sy*fw,s.y*cp+sp,cy*fw-s.x*sy);
   vec4 l=lamp(uCam,d,1e6);if(l.a<.004)discard;vec2 vq=(q-.5)*vec2(min(uAsp,1.),1.);vec3 c=l.rgb*mix(.34,1.,uLight)*(1.-.40*dot(vq,vq)*(1.-uK))*(1.-.40*smoothstep(.88,1.,q.y)*(1.-uK));{vec3 h=max(c-.74,0.);c=min(c,.74)+.26*(1.-exp(-h/.34));}o=vec4(c*uDim,l.a);}`; }
-/* and the paths of light lie on the glass on their own too: the glass shows what is far under it, the paths are on it, and in motion the two part */
-{ const s = SH.stageF, a = s.indexOf('vec3 paths('), b = s.indexOf('/* the lamp, a double ring'); SH.pathF = `in vec2 vS;out vec4 o;uniform sampler2D uCau,uVein;uniform vec4 uGeo,uHer,uAir,uLit[12];uniform vec3 uPa[12],uCa[12],uCam,uLens;uniform float uAsp,uYaw,uN0,uT,uIdle,uPx,uLight,uDim,uK;
-const float SECT=.52359878;
-` + s.slice(a, b) + `
-void main(){float gFP=1./uPx;vec2 q=vec2(vS.x,1.-vS.y),s=vec2((q.x-.5)*uAsp/uLens.x,(uLens.y-q.y)/uLens.x);float cy=cos(uYaw),sy=sin(uYaw),cp=cos(uLens.z),sp=sin(uLens.z),fw=cp-s.y*sp;vec3 d=vec3(s.x*cy+sy*fw,s.y*cp+sp,cy*fw-s.x*sy),e=uCam;if(d.y>-1e-4)discard;
-  float A=max(dot(d.xz,d.xz),1e-6),B=dot(e.xz,d.xz),C=dot(e.xz,e.xz)-uGeo.x*uGeo.x,tw=(-B+sqrt(max(B*B-A*C,0.)))/A,len=length(d),k=1.-clamp((e.y+d.y*tw)/(gFP*tw*len)+.5,0.,1.);if(k<=0.)discard;
-  float t=min(-e.y/d.y,tw),pg=gFP*t*len,cov=0.;vec2 G=e.xz+d.xz*t,vt=G/3.1,h=G-uHer.xy;vec3 c=paths(G,pg,.72+1.9*max(textureGrad(uVein,vt,vec2(pg/3.1,0.),vec2(0.,pg/max(-d.y/len,.05)/3.1)).r-.06,0.),true,cov);float hh=dot(h,h);c=c*(1.-.62*exp(-hh))+vec3(1.,.96,.90)*(exp(-hh*2.6)*.55+exp(-hh*.45)*.10)*.5*cov;
-  vec2 vq=(q-.5)*vec2(min(uAsp,1.),1.),hd=h*vec2(1.,1.7);c*=mix(.34,1.,uLight)*(1.-.40*dot(vq,vq)*(1.-uK))*(1.-.40*smoothstep(.88,1.,q.y)*(1.-uK))*(1.-.28*uHer.z*exp(-dot(hd,hd)*8.));/* light on light rolls off as it does in the hall itself: as if it fell on glass of a middle brightness */
-  {const float b=.18;c+=b;vec3 g=max(c-.74,0.);c=min(c,.74)+.26*(1.-exp(-g/.34))-b;}
-  o=vec4(c*uDim,1.-(1.-.5*cov)*(1.-.17*clamp(max(c.r,max(c.g,c.b)),0.,1.)))*k;}`; }
+/* and the paths of light lie on the glass on their own too: the glass shows what is far under it, the paths are on it, and in motion the two part.
+   one strip for every path, from her feet to its door. the same light as paths() above */
+SH.pathV = `in vec3 aP;in vec2 aT;uniform mat4 uVP;uniform vec4 uA,uB;out vec3 vP;out vec2 vZ;void main(){vZ=vec2(aP.y*uB.x,aP.x*2.*uB.y);vP=vec3(uA.x+uA.z*vZ.x-uA.w*vZ.y,0.,uA.y+uA.w*vZ.x+uA.z*vZ.y);gl_Position=uVP*vec4(vP,1.);}`;
+SH.pathF = `in vec3 vP;in vec2 vZ;out vec4 o;uniform sampler2D uCau;uniform vec4 uA,uB,uLit,uTn,uHer;uniform vec3 uC,uEye,uScr;uniform float uT;
+void main(){float z=vZ.x,ax=abs(vZ.y),pg=length(vP-uEye)*uTn.x;if(z>uB.x)discard;vec3 pv=pow(uC,vec3(1.2))*1.15;float fr=uLit.z*uB.x/uB.z,w=mix(.17,.28,smoothstep(0.,2.2,z))*uB.w,fd=smoothstep(.02,.35,z);
+  float run=smoothstep(fr+.3,fr-1.6,z)*uLit.y,head=exp(-pow((z-fr)*1.1,2.))*uLit.y*step(uLit.z,uB.z+.4),lv=.86*(.92+.16*sin(z*1.1-uT*1.3+uTn.y*2.1));lv=mix(lv,1.22,run)+head*.8;
+  float cv=smoothstep(w+pg,w-pg,ax)*fd,cov=cv*min(lv,1.);{float fl=textureLod(uCau,vec2(z*.105-uT*.120+uTn.y*.37,vZ.y*.55+uTn.y*.21),max(0.,log2(max(1.,pg*30.)))).r,wv=fract(z*.085-uT*.145+uTn.y*.29)-.5;lv*=.86+.62*fl+.42*exp(-wv*wv*60.)*(1.+.5*uTn.z);}
+  float ed=exp(-pow((ax-w)/(.022+pg*1.2),2.))*fd,core=exp(-pow(vZ.y/(w*.62),2.))*fd,hh=z*z+vZ.y*vZ.y;cv=smoothstep(w+pg+.015,w-pg-.075,ax)*fd;
+  float hl=exp(-max(ax-w,0.)*3.4)-.034;vec3 c=(mix(pv,vec3(1.),.16+.12*run)*core*.62+mix(pv,vec3(1.),.30)*cv*.56)*lv*.86+mix(uC,vec3(1.),.55)*ed*lv*.30+pv*max(hl,0.)*lv*.20*smoothstep(.1,1.2,z);
+  c=c*(1.-.62*exp(-hh))+vec3(1.,.96,.90)*(exp(-hh*2.6)*.55+exp(-hh*.45)*.10)*.5*cov;
+  vec2 q=gl_FragCoord.xy*uScr.xy,vq=(q-.5)*vec2(min(uScr.y/uScr.x,1.),1.);float qk=1.-uTn.w;c*=uScr.z*(1.-.40*dot(vq,vq)*qk)*(1.-.40*smoothstep(.12,0.,q.y)*qk);
+  /* light on light rolls off as it does in the hall itself */
+  {const float b=.27;c+=b;vec3 g=max(c-.74,0.);c=min(c,.74)+.26*(1.-exp(-g/.34))-b;}
+  o=vec4(c*uHer.w,1.-(1.-.5*cov)*(1.-.20*clamp(max(c.r,max(c.g,c.b)),0.,1.)));}`;
 
 /* עולם המראות · hall12 · sound.js · v1
    Every sound comes from the place where it happens. The doors are tuned: looking round the hall plays it. */
@@ -907,7 +911,7 @@ window.Hall = (() => {
     HB.tex = null; HB.key = ''; HB.k = 0; HB.front = -1; HB.sure = 0; clock.on = null; clock.x = gl.getExtension('EXT_disjoint_timer_query_webgl2');
     P = {
       stage: GLX.later(gl, SH.stageV, SH.stageF, 'stage'), her: GLX.prog(gl, SH.herV, SH.herF, 'her'), mote: GLX.prog(gl, SH.moteV, SH.moteF, 'mote'),
-      veil: GLX.prog(gl, SH.domeV, SH.veilF, 'veil'), dust: GLX.prog(gl, DUSTV, DUSTF, 'dust'), cover: GLX.prog(gl, SH.domeV, SH.coverF, 'cover'), plate: GLX.prog(gl, SH.domeV, SH.plateF, 'plate'), fine: GLX.prog(gl, SH.upV, SH.fineF, 'fine'), tsr: GLX.prog(gl, SH.upV, SH.tsrF, 'tsr'), nine: GLX.prog(gl, SH.upV, SH.nineF, 'nine'), lamp: GLX.prog(gl, SH.upV, SH.lampF, 'lamp'), path: GLX.prog(gl, SH.upV, SH.pathF, 'path'), up: GLX.prog(gl, SH.upV, SH.upF, 'up')
+      veil: GLX.prog(gl, SH.domeV, SH.veilF, 'veil'), dust: GLX.prog(gl, DUSTV, DUSTF, 'dust'), cover: GLX.prog(gl, SH.domeV, SH.coverF, 'cover'), plate: GLX.prog(gl, SH.domeV, SH.plateF, 'plate'), fine: GLX.prog(gl, SH.upV, SH.fineF, 'fine'), tsr: GLX.prog(gl, SH.upV, SH.tsrF, 'tsr'), nine: GLX.prog(gl, SH.upV, SH.nineF, 'nine'), lamp: GLX.prog(gl, SH.upV, SH.lampF, 'lamp'), path: GLX.prog(gl, SH.pathV, SH.pathF, 'path'), up: GLX.prog(gl, SH.upV, SH.upF, 'up')
     };
     const q = (x0, y0, x1, y1, u0, v0, u1, v1) => [x0, y0, 0, u0, v0, x1, y0, 0, u1, v0, x1, y1, 0, u1, v1, x0, y1, 0, u0, v1], I = [0, 1, 2, 0, 2, 3];
     Q.full = GLX.mesh(gl, q(-1, -1, 1, 1, 0, 0, 1, 1), I); Q.unit = GLX.mesh(gl, q(-.5, 0, .5, 1, 0, 1, 1, 0), I);
@@ -1023,10 +1027,10 @@ window.Hall = (() => {
   }
   function show() { const { A, Z, m } = HB.shown, u = use(P.up); gl.uniform4f(u.uRa, A.w / S.w, A.h / S.h, .5 / S.w, .5 / S.h); gl.uniform4f(u.uRb, Z.w / S.w, Z.h / S.h, .5 / S.w, .5 / S.h); gl.uniform1f(u.uK, m); bindTex(u.uA, 0, A.t); bindTex(u.uB, 1, Z.t); Q.full.draw(); }
   function pathsOn() {
-    const l = HB.lp, y = S.hz + S.f * Math.tan(S.pitch); if (!l || !l.pa || (S.Q && S.Q[1] < .5) || y >= 1 || l.pk >= 1) return; const u = use(P.path), c0 = Math.cos(l.th), s0 = Math.sin(l.th), h = Math.min(S.h, Math.ceil((1 - y) * S.h) + 1); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-    gl.enable(gl.SCISSOR_TEST); gl.scissor(0, 0, S.w, h); gl.uniform4f(u.uGeo, R, HT, DW / 2, DH); gl.uniform4fv(u.uHer, l.her); gl.uniform4fv(u.uAir, l.air); gl.uniform4fv(u.uLit, l.ls); gl.uniform3fv(u.uPa, l.pa); gl.uniform3fv(u.uCa, S.ca); gl.uniform3f(u.uCam, S.x * c0 + S.z * s0, S.y, S.x * s0 - S.z * c0); gl.uniform3f(u.uLens, S.f, S.hz, S.pitch);
-    gl.uniform1f(u.uAsp, S.asp); gl.uniform1f(u.uYaw, wrap(S.yaw - l.th)); gl.uniform1f(u.uN0, l.ci); gl.uniform1f(u.uT, S.reduce ? 3 : S.t); gl.uniform1f(u.uIdle, .86); gl.uniform1f(u.uPx, S.h * S.f); gl.uniform1f(u.uLight, S.light * clamp(S.plate / 3, 0, 1)); gl.uniform1f(u.uDim, S.room >= 0 ? 1 : S.dim === undefined ? 1 : S.dim); gl.uniform1f(u.uK, l.pk);
-    bindTex(u.uCau, 0, T.light); bindTex(u.uVein, 1, T.vein); Q.full.draw(); gl.disable(gl.SCISSOR_TEST);
+    const l = HB.lp; if (!l || !l.ls || (S.Q && S.Q[1] < .5) || l.pk >= 1) return; const u = use(P.path), F = fwd(S.yaw), X = S.hx, Z = S.hz2, dm = S.room >= 0 ? 1 : S.dim === undefined ? 1 : S.dim; gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    gl.uniformMatrix4fv(u.uVP, false, S.mat); gl.uniform3f(u.uEye, S.x, S.y, S.z); gl.uniform3f(u.uScr, 1 / S.w, 1 / S.h, lerp(.34, 1, S.light * clamp(S.plate / 3, 0, 1))); gl.uniform1f(u.uT, S.reduce ? 3 : S.t); gl.uniform4f(u.uHer, 0, 0, 0, dm); bindTex(u.uCau, 0, T.light);
+    for (let i = 0; i < N; i++) { const o = doorPos(doors[i]), dx = o[0] - X, dz = o[1] - Z, n = Math.max(.01, Math.hypot(dx, dz)), a = dx / n, b = dz / n, k = i * 4, c = i * 3;
+      gl.uniform4f(u.uA, X, Z, a, b); gl.uniform4f(u.uB, n, 1.28, R, lerp(.6, 1, E.soft(clamp((1 - a * F[0] - b * F[1]) / .03, 0, 1)))); gl.uniform4f(u.uLit, l.ls[k], l.ls[k + 1], l.ls[k + 2], l.ls[k + 3]); gl.uniform3f(u.uC, S.ca[c], S.ca[c + 1], S.ca[c + 2]); gl.uniform4f(u.uTn, 1 / (S.h * S.f), i, l.air[0], l.pk); Q.unit.draw(); }
   }
   function lampOn() {
     if (!HB.lp) return; const l = HB.lp, c0 = Math.cos(l.th), s0 = Math.sin(l.th), u = use(P.lamp); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
@@ -1547,7 +1551,7 @@ const dz = Math.max(.4, R + .13 - fz), tp = S.hy - S.f * (DH - S.y) / dz, bt = S
     gl.uniform4fv(u.uFace, ad.d.face || [.5, .46, .36, .7]); const la = clamp(wrap(Math.atan2(S.x, -S.z) + (Math.hypot(S.x, S.z) < .5 ? 0 : Math.PI) - ad.th), -.6, .6) * (onAxis() ? 0 : 1); gl.uniform2f(u.uLook, la * .030, br * Math.sin(S.t * 1.1) * .0012);
     const hs = her.s, ax = onAxis(), X = S.hx, Z = S.hz2, dist = Math.hypot(X - S.x, Z - S.z), ha = S.herA * her.a * (ax && walk.s > hs ? 0 : 1) * clamp((dist - 1.5) / 1.2, 0, 1) * (S.room >= 0 && S.roomK > .9 ? 0 : 1), fr = (x, z) => [x * c0 + z * s0, x * s0 - z * c0], hf = fr(X, Z);
     gl.uniform4f(u.uHer, hf[0], hf[1], ha, C.her ? C.her.asp || 432 / 964 : .45);
-    const pa = []; for (let i = 0; i < 12; i++) { const o = doorPos(doors[i % N]), q = i < N ? fr(o[0], o[1]) : [0, 0], dx = q[0] - hf[0], dz = q[1] - hf[1], l = Math.max(.01, Math.hypot(dx, dz)); pa.push(dx / l, dz / l, i < N ? l : 0); } gl.uniform3fv(u.uPa, pa); if (HB.lp) Object.assign(HB.lp, { pa, ls, ci, her: [hf[0], hf[1], ha, 0], pk: K }); const co = []; for (let i = 0; i < 12; i++) { const b = (i + .5) * SECT; co.push(Math.sin(b) * (R - .50), Math.cos(b) * (R - .50)); } gl.uniform2fv(u.uCo, co);
+    const pa = []; for (let i = 0; i < 12; i++) { const o = doorPos(doors[i % N]), q = i < N ? fr(o[0], o[1]) : [0, 0], dx = q[0] - hf[0], dz = q[1] - hf[1], l = Math.max(.01, Math.hypot(dx, dz)); pa.push(dx / l, dz / l, i < N ? l : 0); } gl.uniform3fv(u.uPa, pa); if (HB.lp) Object.assign(HB.lp, { ls, pk: K }); const co = []; for (let i = 0; i < 12; i++) { const b = (i + .5) * SECT; co.push(Math.sin(b) * (R - .50), Math.cos(b) * (R - .50)); } gl.uniform2fv(u.uCo, co);
     const st = []; for (let i = 0; i < 5; i++) { const q = S.steps[i]; if (q && S.t - q.t < 2.4) { const w = fr(q.x, q.z); st.push(w[0], w[1], S.t - q.t, 1); } else st.push(0, 0, -1, 0); } gl.uniform4fv(u.uStep, st);
     bindTex(u.uWall, 0, T.wall); bindTex(u.uDome, 1, T.dome); bindTex(u.uOcu, 2, T.oculus); bindTex(u.uVein, 3, T.vein); bindTex(u.uSky, 4, T.sky); bindTex(u.uA, 5, ad.filmTex || T.blank); bindTex(u.uW, 6, wt); bindTex(u.uLamp, 10, lv && lv.seen ? lv.tex : T.lamp); bindTex(u.uLady, 11, T.her); bindTex(u.uCol, 12, T.col); bindTex(u.uAll, 13, av && av.tex); gl.uniform1f(u.uAlive, S.alive || 0); arr(u.uSto, 7, T.sto); arr(u.uAni, 8, T.ani); arr(u.uRoo, 9, T.roo); gl.activeTexture(gl.TEXTURE0); Q.full.draw();
   }
