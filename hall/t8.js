@@ -39,7 +39,7 @@ Object.assign(window.HALL, {
   rooms: [
     { kind: 'story', dim: .62, h: 'מי אנחנו באמת', lines: ['התחלנו מהחלטה אחת: לעשות את זה כמו שצריך.', 'כל פרט עובר אצלנו ביד. גם מה שאף אחד לא יראה.', 'אנחנו מסיימים רק כשאתם מחייכים.'], next: 'המשיכו', again: 'מההתחלה' },
     { kind: 'gallery', dim: .5, h: 'אל תמצמצו', label: 'גלריית תמונות, מחליקים לצד', foot: 'החליקו לצד.', wide: [[1, 'מסגרות זהב מרחפות מעל לגונה בדמדומים'], [9, 'טלסקופ זהב במצפה כוכבים, ומאחוריו כוכב עם טבעות'], [8, 'גן אמטיסט סגול מתחת לשעון ירח'], [4, 'ביתני זכוכית על הר מתחת לזוהר הצפון'], [[0, 1, 2, 3], 'אריה, טווס, סוס ושור יוצאים מהאבן'], [10, 'אבני דריכה על ים זוהר אל מגדל לבן'], [7, 'כספת אזמרגד עם אלפי מגירות זהב'], [6, 'מרפסת שיש ורודה, שתי כורסאות ולהבה'], [0, 'ספרייה עגולה ובמרכזה עץ זהב'], [[4, 5, 6, 7], 'עיט, זאבה, פילה ודרקונית יוצאים מהאבן'], [5, 'שולחן קרח עגול על אגם קפוא'], [3, 'קתדרלת ברונזה וזהב נוזלי'], [2, 'אולם קולנוע מרחף בין עננים אדומים'], [11, 'שולחן כתיבה במרפסת שיש ומכתבים שעפים אל השמש'], [[8, 9, 10, 11], 'שועלה, ינשוף, דולפינה ויונה יוצאים מהאבן']], pics: [['media/world/01.webp', 'מסגרות זהב מרחפות מעל לגונה'], ['media/world/09.webp', 'טלסקופ זהב בחלל העמוק'], ['media/gal/01.webp', 'טווס יוצא מאבן טורקיז'], ['media/world/10.webp', 'אבני דריכה על ים זוהר'], ['media/world/04.webp', 'ביתני זכוכית מרחפים על הר'], ['media/gal/08.webp', 'שועלה יוצאת מאמטיסט'], ['media/world/08.webp', 'גן סגול מתחת לירח מלא'], ['media/world/05.webp', 'שולחן עגול ביער מושלג'], ['media/gal/10.webp', 'דולפינים יוצאים מאקוומרין'], ['media/world/03.webp', 'נפחייה של זהב נוזלי']] },
-    { kind: 'film', fix: 1, dim: .8, h: 'שקט באולם', src: 'media/film/show.mp4', screen: [.249, .3075, .751, .4775], open: 'הפעלת הסרט על מסך מלא', close: 'חזרה לאולם', foot: 'געו במסך.' },
+    { kind: 'film', fix: 1, dim: .8, h: 'שקט באולם', src: 'media/film/show.mp4', screen: [.2575, .3138, .7437, .4737], open: 'הפעלת הסרט על מסך מלא', close: 'חזרה לאולם', foot: 'געו במסך.' },
     { kind: 'forge', dim: .46, h: 'מה אנחנו עושים', items: [['מקשיבים', 'שעה אחת שלמה, בלי מחירון ובלי קטלוג. רק אתם.'], ['מתכננים', 'אתם רואים הכול מראש, עוד לפני שמישהו מתחיל לעבוד.'], ['יוצרים', 'הידיים הכי טובות, החומרים הכי טובים, ואף קיצור דרך.'], ['נשארים', 'גם אחרי שסיימנו, יש מי שעונה לכם.']] },
     { kind: 'reveal', fix: 1, dim: .94, h: 'לפני ואחרי', label: 'כמה מהתמונה מגלים', before: 'לפני', after: 'אחרי', pickLabel: 'בחירת עבודה', items: [{ name: 'העבודה הראשונה', before: 'media/world/04.webp', after: '', alt: 'ביתני זכוכית וגביש מואר מעל העננים' }, { name: 'השנייה', before: 'media/calm/05.webp', after: 'media/awake/05.webp', alt: 'זאבה שיצאה מלוח לברדוריט' }, { name: 'השלישית', before: 'media/calm/09.webp', after: 'media/awake/09.webp', alt: 'ינשוף שיצא מלוח סודלייט' }] },
     { kind: 'table', fix: 1, at: [[.17, .562], [.319, .607], [.498, .624], [.681, .607], [.831, .562]], dim: .56, h: 'יש לכם מקום ליד השולחן', label: 'הצוות', foot: 'כאן ייכנסו השמות והפנים של הצוות.', items: [['המייסדת', 'שומעת אתכם לפני שהיא מציירת קו אחד.'], ['המתכנן', 'חושב על מה שתצטרכו בעוד עשר שנים.'], ['הידיים', 'מה שמתוכנן במילימטר, יוצא במילימטר.'], ['מנהלת הפרויקט', 'יודעת איפה הכול עומד, גם בשעה מוזרה.'], ['מי שעונה לטלפון', 'בצלצול השני. תמיד בן אדם.']] },
@@ -47,7 +47,7 @@ Object.assign(window.HALL, {
     { kind: 'vault', dim: .44, h: 'בנו לעצמכם מחיר', coin: '₪', base: 10000, foot: 'המספרים כאן לדוגמה. העסק קובע אותם.', wa: 'שלחו לנו בוואטסאפ', hello: 'שלום, בניתי לעצמי מחיר באתר:', total: 'הסכום', bye: 'אשמח להתקדם.', sets: [{ name: 'גודל', on: 1, items: [['קטן', .6], ['בינוני', 1], ['גדול', 1.8]] }, { name: 'גימור', on: 0, items: [['יפה', 1], ['מושלם', 1.35], ['נדיר', 1.9]] }, { name: 'קצב', on: 0, items: [['רגוע', 1], ['מהיר', 1.2]] }] },
     { kind: 'clock', dim: .46, h: 'עד חצות', line: 'ההטבה של היום נעלמת כשהשעון מתאפס. מחר מחכה כאן אחרת.', act: 'שמרו לי אותה', done: 'שמורה לכם עד חצות', wa: 'לממש בוואטסאפ', hello: 'שלום, שמרתי באתר את ההטבה של היום, %, ואשמח לממש אותה.' },
     { kind: 'stars', dim: .56, h: 'שאלתם את השמיים', at: [[12, 62], [32, 22], [52, 54], [72, 16], [90, 58]], items: [['כמה זמן זה לוקח?', 'תאריך אחד, בכתב, לפני שמתחילים. ואנחנו עומדים בו.'], ['ומה אם אשנה את דעתי?', 'בשלב התכנון משנים כמה שרוצים, בלי לשלם על זה.'], ['אתם מגיעים עד אליי?', 'כן. הפגישה הראשונה יכולה להיות גם אצלכם.'], ['יש אחריות?', 'יש, והיא כתובה בעברית פשוטה, בלי אותיות קטנות.'], ['איך מתחילים?', 'בהודעה אחת. אנחנו חוזרים באותו היום.']] },
-    { kind: 'path', fix: 1, at: [[.596, .712], [.396, .656], [.585, .624]], dim: .60, h: 'בואו אלינו', label: 'שלבי הדרך', address: '', noAddress: 'כאן ייפתח הניווט, ישר לדלת של העסק.', open: 'פתוח עכשיו, עד %', closed: 'סגור עכשיו. אפשר לקבוע בהודעה.', hours: [[9, 19], [9, 19], [9, 19], [9, 19], [9, 19], [9, 13], null], nav: [['Waze', 'https://waze.com/ul?navigate=yes&q='], ['מפות Google', 'https://www.google.com/maps/dir/?api=1&destination=']], items: [['יוצאים', 'הכתובת נפתחת בטלפון שלכם בנגיעה אחת.'], ['חונים', 'שומרים לכם מקום, ממש ליד הכניסה.'], ['נכנסים', 'הקפה כבר מוכן.']] },
+    { kind: 'path', fix: 1, at: [[.588, .686], [.390, .648], [.565, .6185]], dim: .60, h: 'בואו אלינו', label: 'שלבי הדרך', address: '', noAddress: 'כאן ייפתח הניווט, ישר לדלת של העסק.', open: 'פתוח עכשיו, עד %', closed: 'סגור עכשיו. אפשר לקבוע בהודעה.', hours: [[9, 19], [9, 19], [9, 19], [9, 19], [9, 19], [9, 13], null], nav: [['Waze', 'https://waze.com/ul?navigate=yes&q='], ['מפות Google', 'https://www.google.com/maps/dir/?api=1&destination=']], items: [['יוצאים', 'הכתובת נפתחת בטלפון שלכם בנגיעה אחת.'], ['חונים', 'שומרים לכם מקום, ממש ליד הכניסה.'], ['נכנסים', 'הקפה כבר מוכן.']] },
     { kind: 'letter', dim: .56, h: 'בואו נדבר', wa: 'וואטסאפ', waze: 'ניווט בווייז', call: 'שיחה', lead: 'השאירו שם וטלפון, ונחזור אליכם.', name: 'איך קוראים לכם', phone: 'טלפון', send: 'שלחו עם היונה', wait: 'היונה ממריאה…', fine: 'הפרטים משמשים רק כדי לחזור אליכם.', fineDemo: 'אתר לדוגמה. הפרטים נמחקים אחרי יממה.', eName: 'כתבו שם, כדי שנדע אל מי לחזור.', ePhone: 'בדקו את מספר הטלפון.', eSend: 'היונה לא הצליחה להמריא. נסו שוב, או כתבו לנו בוואטסאפ.', sent: 'תודה, %. היונה כבר בדרך.', example: 'תודה, %. באתר של עסק, הפרטים מגיעים עכשיו לחדר המנהלים.' }
   ]
 });
@@ -55,8 +55,9 @@ Object.assign(window.HALL, {
 window.HALL_BIZ={"demo": true, "name": "עולם המראות", "short": "", "line": "שתים־עשרה דלתות. מאחורי כל אחת, עולם.", "logo": "", "site": "https://avilevi08111979-netizen.github.io/verse/hall/", "icon": "", "legalName": "", "phone": "", "whatsapp": "", "hello": "שלום, הגעתי מהאתר ואשמח לפרטים.", "address": "", "email": "", "accessPerson": "", "accessPhone": "", "accessEmail": "", "updated": "24.12.2026", "leads": {"url": "https://l.cinemacome.workers.dev", "id": "zibotest", "keepDays": 1}};
 HALL.films={"0": {"hold": 0.88, "from": 0.93, "to": 5.46}, "2": {"hold": 0.88, "from": 0.93, "to": 4.56}, "3": {"hold": 0.92, "from": 0.97, "to": 5.71}, "4": {"hold": 0.84, "from": 0.89, "to": 3.92}, "5": {"hold": 0.84, "from": 0.89, "to": 5.42}, "6": {"hold": 0.84, "from": 0.89, "to": 5.37}, "7": {"hold": 0.88, "from": 0.93, "to": 5.06}, "8": {"hold": 0.92, "from": 0.97, "to": 3.34}, "9": {"hold": 0.84, "from": 0.89, "to": 5.59}, "10": {"hold": 1.01, "from": 1.06, "to": 4.61}, "11": {"hold": 0.97, "from": 1.02, "to": 4.4}, "1": {"hold": 0.88, "from": 0.93, "to": 5.73}};Object.entries(HALL.films).forEach(([i,f])=>{HALL.doors[i].film=Object.assign({src:`media/film/${String(i).padStart(2,"0")}.mp4`},f)});HALL.worlds={"9": {}, "11": {}, "5": {}, "6": {}, "7": {}, "8": {}, "10": {}, "1": {}, "2": {}, "3": {}, "4": {}, "0": {}};Object.entries(HALL.worlds).forEach(([i,f])=>{Object.assign(HALL.doors[i].room,{film:`media/live/${String(i).padStart(2,"0")}.mp4`},f)});
 HALL.bake=1;
+HALL.hud={"title": "עולם המראות", "doors": ["אודות", "תמונות", "הסרט", "מה אנחנו עושים", "עבודות", "הצוות", "לקוחות מספרים", "מחירים", "מבצעים", "שאלות", "איך מגיעים", "צרו קשר"]};
 HALL.crystals=[[0.3375, 0.2311], [0.6306, 0.2233], [0.7594, 0.27], [0.175, 0.3167], [0.2431, 0.3056], [0.1575, 0.3667], [0.3075, 0.2389], [0.4994, 0.44], [0.5394, 0.21], [0.4056, 0.2556], [0.2194, 0.3167], [0.5938, 0.2156], [0.1369, 0.3889], [0.3038, 0.72], [0.4494, 0.21], [0.3638, 0.2222], [0.7887, 0.2867], [0.1025, 0.4411], [0.24, 0.27], [0.3519, 0.4767], [0.43, 0.78], [0.3419, 0.7633], [0.1969, 0.6633], [0.8944, 0.5756], [0.6125, 0.4611], [0.1056, 0.5822], [0.4025, 0.2167], [0.6475, 0.7678], [0.6206, 0.74], [0.2831, 0.2489], [0.6631, 0.4889], [0.6762, 0.2344], [0.7106, 0.7478], [0.4112, 0.7789], [0.4406, 0.4444], [0.5681, 0.4478], [0.3306, 0.2711], [0.3088, 0.5178], [0.2606, 0.7011], [0.7919, 0.67], [0.6769, 0.76], [0.54, 0.66], [0.7356, 0.7033], [0.4956, 0.2478], [0.1781, 0.6822], [0.6056, 0.7767], [0.8469, 0.3733], [0.2006, 0.2933], [0.8138, 0.3033], [0.4131, 0.6511], [0.5012, 0.7867], [0.8825, 0.4567], [0.6931, 0.2433], [0.765, 0.6878], [0.5381, 0.7511], [0.4656, 0.7856], [0.3581, 0.6267], [0.8769, 0.6156], [0.5656, 0.6333], [0.27, 0.2933], [0.8275, 0.6767], [0.7288, 0.2533], [0.2206, 0.6789], [0.4456, 0.6589], [0.4931, 0.6633], [0.5925, 0.65], [0.1725, 0.64], [0.4069, 0.46], [0.6812, 0.5589], [0.8269, 0.6411], [0.3094, 0.5778], [0.5619, 0.2511], [0.3862, 0.7411], [0.3787, 0.47], [0.8069, 0.6944], [0.5712, 0.7822], [0.2806, 0.7433], [0.7881, 0.7078], [0.0988, 0.4944], [0.6625, 0.2711], [0.1231, 0.6178], [0.4781, 0.7522], [0.3356, 0.5844], [0.5188, 0.45], [0.1369, 0.6389], [0.6031, 0.2578], [0.4475, 0.75], [0.4638, 0.45], [0.6456, 0.6244], [0.9056, 0.4656], [0.88, 0.4156], [0.4275, 0.2533], [0.6119, 0.6433], [0.0938, 0.5389], [0.3831, 0.64], [0.5819, 0.7456], [0.8588, 0.6433], [0.4831, 0.42], [0.7612, 0.7256], [0.3369, 0.6622], [0.9062, 0.5222], [0.7744, 0.3167], [0.4181, 0.4322], [0.6312, 0.2633], [0.91, 0.6033], [0.6862, 0.3756], [0.5019, 0.5289], [0.3137, 0.4133], [0.2281, 0.7789], [0.7925, 0.43]];
-window.HALL_V={"media/ani/00.webp":"bbde77a4","media/ani/01.webp":"37e513ea","media/ani/02.webp":"aa46bd81","media/ani/03.webp":"158d705c","media/ani/04.webp":"8441d42c","media/ani/05.webp":"fde0c302","media/ani/06.webp":"62a00bf4","media/ani/07.webp":"e8ee182f","media/ani/08.webp":"5b82ba87","media/ani/09.webp":"d161adbb","media/ani/10.webp":"8368abdf","media/ani/11.webp":"0fc4214f","media/awake/00.webp":"7136ef25","media/awake/01.webp":"58e7da2e","media/awake/02.webp":"ec2081e3","media/awake/03.webp":"4eb6b9e4","media/awake/04.webp":"5e0c6f05","media/awake/05.webp":"3cc08ff4","media/awake/06.webp":"b0303955","media/awake/07.webp":"6d6d31e5","media/awake/08.webp":"ec2277c6","media/awake/09.webp":"ac4d27ad","media/awake/10.webp":"e307eb6d","media/awake/11.webp":"4efadc81","media/bake/col.webp":"be4a8f32","media/bake/d00.webp":"170ca1b5","media/bake/d01.webp":"cff02f21","media/bake/d02.webp":"d9fa6d1f","media/bake/d03.webp":"5f67aa20","media/bake/d04.webp":"6bd277db","media/bake/d05.webp":"3c9f61c8","media/bake/d06.webp":"86a8e86b","media/bake/d07.webp":"eae23432","media/bake/d08.webp":"1f1629aa","media/bake/d09.webp":"1a53e044","media/bake/d10.webp":"2af6d2bd","media/bake/d11.webp":"d792c625","media/bake/m00.webp":"ef10844f","media/bake/m01.webp":"9dce2dc5","media/bake/m02.webp":"ef10844f","media/bake/m03.webp":"9dce2dc5","media/bake/m04.webp":"ef10844f","media/bake/m05.webp":"9dce2dc5","media/bake/m06.webp":"ef10844f","media/bake/m07.webp":"9dce2dc5","media/bake/m08.webp":"ef10844f","media/bake/m09.webp":"9dce2dc5","media/bake/m10.webp":"ef10844f","media/bake/m11.webp":"9dce2dc5","media/bake/w00.webp":"362627e5","media/bake/w01.webp":"3a1eef0f","media/bake/w02.webp":"3109c605","media/bake/w03.webp":"ff8b05ff","media/bake/w04.webp":"7b2ea340","media/bake/w05.webp":"4ce0c109","media/bake/w06.webp":"147e6b30","media/bake/w07.webp":"222eb88a","media/bake/w08.webp":"cf20a5f4","media/bake/w09.webp":"ce1a2ce8","media/bake/w10.webp":"8d298979","media/bake/w11.webp":"7463671d","media/calm/00.webp":"9077cca2","media/calm/01.webp":"242d712c","media/calm/02.webp":"01d7917d","media/calm/03.webp":"c3b9e4e4","media/calm/04.webp":"794451b8","media/calm/05.webp":"78934a0f","media/calm/06.webp":"7cd9a349","media/calm/07.webp":"b886226e","media/calm/08.webp":"d5733788","media/calm/09.webp":"0f6a11a6","media/calm/10.webp":"38806809","media/calm/11.webp":"c782087f","media/carve/col.webp":"e0055575","media/carve/d00.webp":"982fb5af","media/carve/d01.webp":"684587b4","media/carve/d02.webp":"8c03d4ad","media/carve/d03.webp":"3f6f867f","media/carve/d04.webp":"7ea02e6a","media/carve/d05.webp":"5c98ff9c","media/carve/d06.webp":"cb408a3b","media/carve/d07.webp":"d467dfe7","media/carve/d08.webp":"adc9c9d9","media/carve/d09.webp":"557580a4","media/carve/d10.webp":"e221c695","media/carve/d11.webp":"6b0e129a","media/carve/env.webp":"00043a14","media/carve/hall.bin":"1723cb10","media/carve/m00.webp":"2666b471","media/carve/m01.webp":"e3195d4a","media/carve/m02.webp":"2666b471","media/carve/m03.webp":"e3195d4a","media/carve/m04.webp":"2666b471","media/carve/m05.webp":"e3195d4a","media/carve/m06.webp":"2666b471","media/carve/m07.webp":"e3195d4a","media/carve/m08.webp":"2666b471","media/carve/m09.webp":"e3195d4a","media/carve/m10.webp":"2666b471","media/carve/m11.webp":"e3195d4a","media/carve/w00.webp":"9758931b","media/carve/w01.webp":"7ac3455b","media/carve/w02.webp":"f2e6b291","media/carve/w03.webp":"cc230845","media/carve/w04.webp":"c30dd214","media/carve/w05.webp":"2e93f702","media/carve/w06.webp":"596a9671","media/carve/w07.webp":"a20bf8cb","media/carve/w08.webp":"d8188b3b","media/carve/w09.webp":"bb097aec","media/carve/w10.webp":"df6aec74","media/carve/w11.webp":"39954d10","media/film/00.mp4":"a0ce0a32","media/film/01.mp4":"352330e1","media/film/02.mp4":"7ddda503","media/film/03.mp4":"dd2c0184","media/film/04.mp4":"ef36f106","media/film/05.mp4":"180304d6","media/film/06.mp4":"7c9f05a6","media/film/07.mp4":"c258f3e9","media/film/08.mp4":"65a440aa","media/film/09.mp4":"a9efccff","media/film/10.mp4":"3df5f0c4","media/film/11.mp4":"d938d141","media/film/ceil.mp4":"7db6ae1e","media/film/floor.mp4":"187ec202","media/film/floor_s.mp4":"f5b5dcc9","media/film/lamp.mp4":"99330660","media/film/she.mp4":"7cb3c9d1","media/film/show.mp4":"fd75624d","media/gal/00.webp":"20011cca","media/gal/01.webp":"90c202cf","media/gal/02.webp":"d18d6893","media/gal/03.webp":"9e1be863","media/gal/04.webp":"ac98f66b","media/gal/05.webp":"052b3045","media/gal/06.webp":"6fc82742","media/gal/07.webp":"dd0bfd22","media/gal/08.webp":"dbff77cd","media/gal/09.webp":"37469412","media/gal/10.webp":"819f3d0d","media/gal/11.webp":"68290504","media/live/00.mp4":"cc810d26","media/live/01.mp4":"c0517c70","media/live/02.mp4":"a7163f46","media/live/03.mp4":"60004394","media/live/04.mp4":"127978d0","media/live/05.mp4":"650d108f","media/live/06.mp4":"2b3accb2","media/live/07.mp4":"7cea91ac","media/live/08.mp4":"0adbdf71","media/live/09.mp4":"79173734","media/live/10.mp4":"364f6a1e","media/live/11.mp4":"bf87bf51","media/live/all.mp4":"a84e16d5","media/roo/00.webp":"7019c807","media/roo/01.webp":"c07ff5fe","media/roo/02.webp":"8ff9df8e","media/roo/03.webp":"bce0b65a","media/roo/04.webp":"f0e07255","media/roo/05.webp":"7ace3cd2","media/roo/06.webp":"622acf07","media/roo/07.webp":"8e886795","media/roo/08.webp":"6104dbc5","media/roo/09.webp":"05fd75e2","media/roo/10.webp":"a1a60eae","media/roo/11.webp":"7f59bbf4","media/sound/boom.mp3":"2559c1ae","media/sound/crumble.mp3":"ba45c5fe","media/sound/fall.mp3":"05a84e24","media/sound/music.mp3":"8165352f","media/sound/note.mp3":"65c78d6c","media/sound/spark.mp3":"645a07ce","media/sound/steps.mp3":"38c888ee","media/sto/00.webp":"ad34f8ff","media/sto/01.webp":"1e43f473","media/sto/02.webp":"bd8786ab","media/sto/03.webp":"f500f0b6","media/sto/04.webp":"773c55c9","media/sto/05.webp":"1d4bd56d","media/sto/06.webp":"23ab43bd","media/sto/07.webp":"4b8bd355","media/sto/08.webp":"1acb7332","media/sto/09.webp":"f268b5ef","media/sto/10.webp":"b357e74a","media/sto/11.webp":"7ed9bdff","media/ui/ceil.webp":"a32c23b5","media/ui/col.webp":"668e2371","media/ui/dome.webp":"77adbdc8","media/ui/icon-180.png":"81764a78","media/ui/icon-192.png":"049fdfb0","media/ui/icon-32.png":"2f391a78","media/ui/icon-48.png":"aa29a31b","media/ui/icon-512.png":"dfab12bb","media/ui/lamp.webp":"0035e3a8","media/ui/light.webp":"604dc1f2","media/ui/oculus.webp":"7fbdd841","media/ui/she.webp":"e92bc8f7","media/ui/silent.mp4":"49ee5678","media/ui/sky.webp":"7d37f1f5","media/ui/vein.webp":"c35017e3","media/ui/wall.webp":"1dbb63bf","media/wide/00.webp":"9cd40597","media/wide/01.webp":"620a8557","media/wide/02.webp":"bb4a1dc7","media/wide/03.webp":"c8701eb3","media/wide/04.webp":"9ca5ffd1","media/wide/05.webp":"be31f2a5","media/wide/06.webp":"25e018dc","media/wide/07.webp":"ab1bda58","media/wide/08.webp":"c5fe3248","media/wide/09.webp":"0faaf8a4","media/wide/10.webp":"84d7aef7","media/wide/11.webp":"db7d85dc","media/world/00.webp":"a4097b1a","media/world/01.webp":"ae15ab2c","media/world/02.webp":"ac12d22a","media/world/03.webp":"fa537323","media/world/04.webp":"63f483a1","media/world/05.webp":"bd8ea84d","media/world/06.webp":"9a2c627a","media/world/07.webp":"280ac6bf","media/world/08.webp":"af3b29a9","media/world/09.webp":"711f09aa","media/world/10.webp":"ceb2739a","media/world/11.webp":"e9b5529b"};
+window.HALL_V={"media/ani/00.webp":"bbde77a4","media/ani/01.webp":"37e513ea","media/ani/02.webp":"aa46bd81","media/ani/03.webp":"158d705c","media/ani/04.webp":"8441d42c","media/ani/05.webp":"fde0c302","media/ani/06.webp":"62a00bf4","media/ani/07.webp":"e8ee182f","media/ani/08.webp":"5b82ba87","media/ani/09.webp":"d161adbb","media/ani/10.webp":"8368abdf","media/ani/11.webp":"0fc4214f","media/awake/00.webp":"7136ef25","media/awake/01.webp":"58e7da2e","media/awake/02.webp":"ec2081e3","media/awake/03.webp":"4eb6b9e4","media/awake/04.webp":"5e0c6f05","media/awake/05.webp":"3cc08ff4","media/awake/06.webp":"b0303955","media/awake/07.webp":"6d6d31e5","media/awake/08.webp":"ec2277c6","media/awake/09.webp":"ac4d27ad","media/awake/10.webp":"e307eb6d","media/awake/11.webp":"4efadc81","media/bake/col.webp":"be4a8f32","media/bake/d00.webp":"170ca1b5","media/bake/d01.webp":"cff02f21","media/bake/d02.webp":"d9fa6d1f","media/bake/d03.webp":"5f67aa20","media/bake/d04.webp":"6bd277db","media/bake/d05.webp":"3c9f61c8","media/bake/d06.webp":"86a8e86b","media/bake/d07.webp":"eae23432","media/bake/d08.webp":"1f1629aa","media/bake/d09.webp":"1a53e044","media/bake/d10.webp":"2af6d2bd","media/bake/d11.webp":"d792c625","media/bake/m00.webp":"ef10844f","media/bake/m01.webp":"9dce2dc5","media/bake/m02.webp":"ef10844f","media/bake/m03.webp":"9dce2dc5","media/bake/m04.webp":"ef10844f","media/bake/m05.webp":"9dce2dc5","media/bake/m06.webp":"ef10844f","media/bake/m07.webp":"9dce2dc5","media/bake/m08.webp":"ef10844f","media/bake/m09.webp":"9dce2dc5","media/bake/m10.webp":"ef10844f","media/bake/m11.webp":"9dce2dc5","media/bake/w00.webp":"362627e5","media/bake/w01.webp":"3a1eef0f","media/bake/w02.webp":"3109c605","media/bake/w03.webp":"ff8b05ff","media/bake/w04.webp":"7b2ea340","media/bake/w05.webp":"4ce0c109","media/bake/w06.webp":"147e6b30","media/bake/w07.webp":"222eb88a","media/bake/w08.webp":"cf20a5f4","media/bake/w09.webp":"ce1a2ce8","media/bake/w10.webp":"8d298979","media/bake/w11.webp":"7463671d","media/calm/00.webp":"9077cca2","media/calm/01.webp":"242d712c","media/calm/02.webp":"01d7917d","media/calm/03.webp":"c3b9e4e4","media/calm/04.webp":"794451b8","media/calm/05.webp":"78934a0f","media/calm/06.webp":"7cd9a349","media/calm/07.webp":"b886226e","media/calm/08.webp":"d5733788","media/calm/09.webp":"0f6a11a6","media/calm/10.webp":"38806809","media/calm/11.webp":"c782087f","media/carve/col.webp":"e0055575","media/carve/d00.webp":"982fb5af","media/carve/d01.webp":"684587b4","media/carve/d02.webp":"8c03d4ad","media/carve/d03.webp":"3f6f867f","media/carve/d04.webp":"7ea02e6a","media/carve/d05.webp":"5c98ff9c","media/carve/d06.webp":"cb408a3b","media/carve/d07.webp":"d467dfe7","media/carve/d08.webp":"adc9c9d9","media/carve/d09.webp":"557580a4","media/carve/d10.webp":"e221c695","media/carve/d11.webp":"6b0e129a","media/carve/env.webp":"00043a14","media/carve/hall.bin":"1723cb10","media/carve/m00.webp":"2666b471","media/carve/m01.webp":"e3195d4a","media/carve/m02.webp":"2666b471","media/carve/m03.webp":"e3195d4a","media/carve/m04.webp":"2666b471","media/carve/m05.webp":"e3195d4a","media/carve/m06.webp":"2666b471","media/carve/m07.webp":"e3195d4a","media/carve/m08.webp":"2666b471","media/carve/m09.webp":"e3195d4a","media/carve/m10.webp":"2666b471","media/carve/m11.webp":"e3195d4a","media/carve/w00.webp":"9758931b","media/carve/w01.webp":"7ac3455b","media/carve/w02.webp":"f2e6b291","media/carve/w03.webp":"cc230845","media/carve/w04.webp":"c30dd214","media/carve/w05.webp":"2e93f702","media/carve/w06.webp":"596a9671","media/carve/w07.webp":"a20bf8cb","media/carve/w08.webp":"d8188b3b","media/carve/w09.webp":"bb097aec","media/carve/w10.webp":"df6aec74","media/carve/w11.webp":"39954d10","media/film/00.mp4":"a0ce0a32","media/film/01.mp4":"352330e1","media/film/02.mp4":"7ddda503","media/film/03.mp4":"dd2c0184","media/film/04.mp4":"ef36f106","media/film/05.mp4":"180304d6","media/film/06.mp4":"7c9f05a6","media/film/07.mp4":"c258f3e9","media/film/08.mp4":"65a440aa","media/film/09.mp4":"a9efccff","media/film/10.mp4":"3df5f0c4","media/film/11.mp4":"d938d141","media/film/ceil.mp4":"7db6ae1e","media/film/floor.mp4":"187ec202","media/film/floor_s.mp4":"f5b5dcc9","media/film/lamp.mp4":"99330660","media/film/she.mp4":"7cb3c9d1","media/film/show.mp4":"fd75624d","media/gal/00.webp":"20011cca","media/gal/01.webp":"90c202cf","media/gal/02.webp":"d18d6893","media/gal/03.webp":"9e1be863","media/gal/04.webp":"ac98f66b","media/gal/05.webp":"052b3045","media/gal/06.webp":"6fc82742","media/gal/07.webp":"dd0bfd22","media/gal/08.webp":"dbff77cd","media/gal/09.webp":"37469412","media/gal/10.webp":"819f3d0d","media/gal/11.webp":"68290504","media/hud/a00.webp":"f7279032","media/hud/a01.webp":"7dc9e002","media/hud/a02.webp":"d64876d6","media/hud/a03.webp":"a3adc112","media/hud/a04.webp":"104f393c","media/hud/a05.webp":"1f6d1289","media/hud/a06.webp":"61fe8cc1","media/hud/a07.webp":"0105110d","media/hud/a08.webp":"a1e3be2a","media/hud/a09.webp":"930c7331","media/hud/a10.webp":"beb08ec9","media/hud/a11.webp":"0118daf2","media/hud/acc.webp":"3937bfc4","media/hud/back.webp":"f182038e","media/hud/col.webp":"838aeb80","media/hud/full.webp":"03482df9","media/hud/g00.webp":"5b366765","media/hud/g01.webp":"be54f220","media/hud/g02.webp":"6bcaf53c","media/hud/g03.webp":"af93d10e","media/hud/g04.webp":"17e63da1","media/hud/g05.webp":"52b9315a","media/hud/g06.webp":"17e2ddb9","media/hud/g07.webp":"8f260a0a","media/hud/g08.webp":"08d74fec","media/hud/g09.webp":"14ed3240","media/hud/g10.webp":"d85d7677","media/hud/g11.webp":"d000043e","media/hud/menu.webp":"244524c9","media/hud/menux.webp":"35d92365","media/hud/mute.webp":"7f3115c0","media/hud/names.json":"90cfa01f","media/hud/p_back.webp":"acba998d","media/hud/p_close.webp":"74d4f7fd","media/hud/p_enter.webp":"5354eb90","media/hud/p_menu.webp":"e8f87243","media/hud/p_n00.webp":"df8eac41","media/hud/p_n01.webp":"2a21bae6","media/hud/p_n02.webp":"5ff61c55","media/hud/p_n03.webp":"92ea2e71","media/hud/p_n04.webp":"93e3639d","media/hud/p_n05.webp":"3f261718","media/hud/p_n06.webp":"dbf96f13","media/hud/p_n07.webp":"822b7dcc","media/hud/p_n08.webp":"ee93ff8b","media/hud/p_n09.webp":"e7804ac4","media/hud/p_n10.webp":"47b1dd3b","media/hud/p_n11.webp":"75d6a57b","media/hud/p_skip.webp":"bf65c309","media/hud/p_title.webp":"3462cb7a","media/hud/small.webp":"30e14eed","media/hud/snd.webp":"d076d5a3","media/hud/tel.webp":"c2839822","media/hud/w_0.webp":"262e708f","media/hud/w_1.webp":"1fa56a23","media/hud/wa.webp":"0934a88c","media/live/00.mp4":"cc810d26","media/live/01.mp4":"c0517c70","media/live/02.mp4":"a7163f46","media/live/03.mp4":"60004394","media/live/04.mp4":"127978d0","media/live/05.mp4":"650d108f","media/live/06.mp4":"2b3accb2","media/live/07.mp4":"7cea91ac","media/live/08.mp4":"0adbdf71","media/live/09.mp4":"79173734","media/live/10.mp4":"364f6a1e","media/live/11.mp4":"bf87bf51","media/live/all.mp4":"a84e16d5","media/roo/00.webp":"7019c807","media/roo/01.webp":"c07ff5fe","media/roo/02.webp":"8ff9df8e","media/roo/03.webp":"bce0b65a","media/roo/04.webp":"f0e07255","media/roo/05.webp":"7ace3cd2","media/roo/06.webp":"622acf07","media/roo/07.webp":"8e886795","media/roo/08.webp":"6104dbc5","media/roo/09.webp":"05fd75e2","media/roo/10.webp":"a1a60eae","media/roo/11.webp":"7f59bbf4","media/sound/boom.mp3":"2559c1ae","media/sound/crumble.mp3":"ba45c5fe","media/sound/fall.mp3":"05a84e24","media/sound/music.mp3":"8165352f","media/sound/note.mp3":"65c78d6c","media/sound/spark.mp3":"645a07ce","media/sound/steps.mp3":"38c888ee","media/sto/00.webp":"ad34f8ff","media/sto/01.webp":"1e43f473","media/sto/02.webp":"bd8786ab","media/sto/03.webp":"f500f0b6","media/sto/04.webp":"773c55c9","media/sto/05.webp":"1d4bd56d","media/sto/06.webp":"23ab43bd","media/sto/07.webp":"4b8bd355","media/sto/08.webp":"1acb7332","media/sto/09.webp":"f268b5ef","media/sto/10.webp":"b357e74a","media/sto/11.webp":"7ed9bdff","media/ui/ceil.webp":"a32c23b5","media/ui/col.webp":"668e2371","media/ui/dome.webp":"77adbdc8","media/ui/icon-180.png":"81764a78","media/ui/icon-192.png":"049fdfb0","media/ui/icon-32.png":"2f391a78","media/ui/icon-48.png":"aa29a31b","media/ui/icon-512.png":"dfab12bb","media/ui/lamp.webp":"0035e3a8","media/ui/light.webp":"604dc1f2","media/ui/oculus.webp":"7fbdd841","media/ui/she.webp":"e92bc8f7","media/ui/silent.mp4":"49ee5678","media/ui/sky.webp":"7d37f1f5","media/ui/vein.webp":"c35017e3","media/ui/wall.webp":"1dbb63bf","media/wide/00.webp":"9cd40597","media/wide/01.webp":"620a8557","media/wide/02.webp":"bb4a1dc7","media/wide/03.webp":"c8701eb3","media/wide/04.webp":"9ca5ffd1","media/wide/05.webp":"be31f2a5","media/wide/06.webp":"25e018dc","media/wide/07.webp":"ab1bda58","media/wide/08.webp":"c5fe3248","media/wide/09.webp":"0faaf8a4","media/wide/10.webp":"84d7aef7","media/wide/11.webp":"db7d85dc","media/world/00.webp":"a4097b1a","media/world/01.webp":"ae15ab2c","media/world/02.webp":"ac12d22a","media/world/03.webp":"fa537323","media/world/04.webp":"63f483a1","media/world/05.webp":"bd8ea84d","media/world/06.webp":"9a2c627a","media/world/07.webp":"280ac6bf","media/world/08.webp":"af3b29a9","media/world/09.webp":"711f09aa","media/world/10.webp":"ceb2739a","media/world/11.webp":"e9b5529b"};
 /* עולם המראות · hall12 · fresh.js · v1
    A phone remembers pages and films. Two promises: every picture, film and sound is asked for by the mark of its own content, so an old film can never be
    dressed on a new hall; and a page that is not the newest one replaces itself before anybody goes in. */
@@ -733,7 +734,7 @@ void main(){vec2 q=vec2(vU.x+.5,1.-vU.y);if(q.x<.02||q.x>.98||q.y<.02||q.y>.98)d
      every arch, every animal, every column is there: films/carve.py read out of the photographs how deep they are, films/lamps.py lit them as a museum is lit.
      the photograph lies on the carving. what moves with the eye is only what moves in the world: one thing slides before another, and the light runs over the gold and over the polished stone */
   SH.carveV = `layout(location=0) in vec3 aP;layout(location=1) in vec2 aT;layout(location=2) in vec3 aN;layout(location=3) in vec4 aL;layout(location=4) in vec3 aQ;uniform mat4 uVP;uniform float uMy,uRel;uniform vec4 uAt;out vec3 vW,vN;out vec4 vL;out vec2 vU;flat out int vI;
-void main(){vec3 p=mix(aQ,aP,uRel)*12.;vW=vec3(p.x*uAt.x+p.z*uAt.y,p.y,p.z*uAt.x-p.x*uAt.y);vN=vec3(aN.x*uAt.x+aN.z*uAt.y,aN.y,aN.z*uAt.x-aN.x*uAt.y);vU=aT;vL=aL;vI=int(uAt.z+.5);gl_Position=uVP*vec4(vW.x,vW.y*uMy,-vW.z,1.);}`;
+void main(){vec3 p=mix(aQ,aP,uRel)*12.;vW=vec3(p.x*uAt.x+p.z*uAt.y,p.y,p.z*uAt.x-p.x*uAt.y);vec3 n=mix(vec3(0.,0.,-1.),aN,uRel);vN=vec3(n.x*uAt.x+n.z*uAt.y,n.y,n.z*uAt.x-n.x*uAt.y);vU=aT;vL=aL;vI=int(uAt.z+.5);gl_Position=uVP*vec4(vW.x,vW.y*uMy,-vW.z,1.);}`;
   const chead = must(head, 'in vec2 vU;', 'in vec2 vU;in vec3 vN;in vec4 vL;uniform sampler2D uEnv;uniform vec4 uKi;') + `
 vec3 envAt(vec3 r,float l){return textureLod(uEnv,vec2(atan(r.x,r.z)/TAU+.5,acos(clamp(r.y,-1.,1.))*.31830989),l).rgb*2.;}
 float isGold(vec3 c){return smoothstep(.33,.50,(c.r-c.b)/max(c.r,.05))*smoothstep(.05,.16,c.r);}
@@ -766,13 +767,20 @@ void main(){vec3 e=vec3(uCam.x,uCam.y*uMy,uCam.z),d=vW-e;vec3 c=texture(uBd,vec3
   if(uSo.y>.5){o=vec4(c*.5,1.);return;}
   float g=isGold(c)*step(.404,abs(vU.x-.5)*1.04);c=gleam(c,g,.55*(1.-g),1.);o=vec4(fin(c,vW),1.);}`;
   /* the door that lives, on the same carving */
-  { const LI = get('vec3 light('); const D = SH.sDoorF.slice(head.length); let t = must(D, LI, `vec3 gL=vec3(1.);
-vec3 light(vec3 c,vec2 t,vec3 col,float g){float low=exp(-(1.-t.y)*3.4),y=dot(c,vec3(.30,.59,.11));c=mix(vec3(y),c,uKi.y);c=mix(c,c*c*(3.-2.*c),.18)*vec3(1.02,.99,.965)*gL;return c*(1.+.12*g)+c*col*low*.34*g+mix(col,vec3(1.,.95,.86),.75)*exp(-(1.-t.y)*46.)*.30*g;}
-`); t = t.slice(0, t.indexOf('\nvoid main(){')); 
+  { const D = SH.sDoorF.slice(head.length); let t = must(D, get('vec3 light('), `vec3 light(vec3 c,vec2 t,vec3 col,float g){float low=exp(-(1.-t.y)*3.4);return c*(1.+.12*g)+c*col*low*.34*g+mix(col,vec3(1.,.95,.86),.75)*exp(-(1.-t.y)*46.)*.30*g;}
+`);
+    /* the stone of the door is the carved picture that hangs there. only what the film brings is new, and it is put into the same light */
+    t = must(t, get('vec3 stone('), `vec3 gL=vec3(1.);
+vec3 stone(vec2 t,int i,bool me,float lod){float dx=(t.x-.5)*3.5,dy=uGeo.w-(t.y-.055)*3.5/PA,dz=uTop.w+9.6,A=dx*dx+dz*dz,B=-9.6*dz,tt=(-B+sqrt(max(B*B-A*(92.16-uGeo.x*uGeo.x),0.)))/A;
+  vec2 uv=vec2(atan(dx*tt,dz*tt-9.6)/SECT/1.04+.5,(2.64+(dy-2.64)*tt)/uGeo.y);vec3 a=textureLod(uBw,vec3(uv,float(i)),max(lod+.2,0.)).rgb*1.25;
+  if(me&&uFilm>.002){vec2 q=(t-uFace.xy)*vec2(1.,1.7778);float b=exp(-dot(q,q)/(uFace.z*uFace.z));vec3 c=textureLod(uA,clamp(t-uLook*b,vec2(.003),vec2(.997)),0.).rgb;float y=dot(c,vec3(.30,.59,.11));c=mix(vec3(y),c,uKi.y);c=mix(c,c*c*(3.-2.*c),.18)*vec3(1.02,.99,.965)*gL*uKi.w;a=mix(a,c,uFilm);}
+  return a;}
+`);
+    t = t.slice(0, t.indexOf('\nvoid main(){'));
     SH.cDoorF = chead + t + `
 void main(){int i=int(uMe+.5);float a0=float(i)*SECT,ca=cos(a0),sa=sin(a0),th=(vU.x-.5)*1.04*SECT;vec3 e=uCam,d=vW-e,p=vec3(sin(a0+th)*uGeo.x,vU.y*uGeo.y,cos(a0+th)*uGeo.x);gFP=1./uPx;float fp=gFP*length(d);gL=mix(vL.rgb*2.5,vec3(1.),clamp(uOpen*3.,0.,1.));vec3 c;
   /* while it is closed the picture lies on the carving, seen from where it was photographed. open, it is a real doorway. one question, asked once: some cards take minutes to learn a program that asks it twice */
-  bool shut=uOpen<=.003;vec3 e0=shut?vec3(-sa*9.6,2.64,-ca*9.6):e,d0=shut?p-e0:d;c=inArch(e0,d0,float(i),fp)*(shut?uKi.w:1.);float k=shut?1.-uCrack:0.;
+  bool shut=uOpen<=.003;vec3 e0=shut?vec3(-sa*9.6,2.64,-ca*9.6):e,d0=shut?p-e0:d;c=inArch(e0,d0,float(i),fp);float k=shut?1.-uCrack:0.;
   c=mix(textureLod(uBw,vec3(vU,float(i)),max(0.,log2(fp*190.)-.5)).rgb*1.25,c,uKi.x);float lm=dot(c,vec3(.3,.59,.11));c=gleam(c,isGold(c)*.55*k,uKi.z*(.35+1.5*lm)*k,1.);
   if(shut){if(uQ.w>.5){vec3 sp=spots(th+a0,vW.y,vW.xz/uGeo.x)*(.45+.45*uAir.x);c+=c*sp*.20;}c=mix(c,wand(c,vW),.52);}
   o=vec4(fin(c,vW),1.);}`; }
@@ -1079,9 +1087,9 @@ window.Hall = (() => {
   /* ---------- setting up ---------- */
   function init(canvas) {
     cv = canvas;
-    gl = cv.getContext('webgl2', { antialias: !!HB.solid, depth: true, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: !!C.debug });
+    gl = cv.getContext('webgl2', { antialias: !!HB.solid && !LIGHT, depth: true, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: !!C.debug });
     if (!gl) return false;
-    cv.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; });
+    cv.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; if (HB.solid && !LIGHT) { let n = 1; try { n = +(sessionStorage.getItem('hall12.lost') || 0) + 1; sessionStorage.setItem('hall12.lost', n); } catch (_) { } if (n > 1 && !(S.room >= 0)) { const u = new URL(location.href); u.searchParams.set('light', '1'); location.replace(u.href); } } });
     cv.addEventListener('webglcontextrestored', () => { lost = false; build(); doors.forEach(d => { d.tx = {}; d.loaded = 0; }); loadAround(0, true).then(worlds); });
     build(); size(); ok = true;
     return true;
@@ -1091,7 +1099,7 @@ window.Hall = (() => {
     HB.mv = gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float') ? 1 : 0;
     P = {
       stage: HB.solid ? { p: null, u: {}, ready: () => solidOk() } : GLX.later(gl, SH.stageV, SH.stageF, 'stage'), her: GLX.prog(gl, SH.herV, SH.herF, 'her'), mote: GLX.prog(gl, SH.moteV, SH.moteF, 'mote'),
-      veil: GLX.prog(gl, SH.domeV, SH.veilF, 'veil'), dust: GLX.prog(gl, DUSTV, DUSTF, 'dust'), cover: GLX.prog(gl, SH.domeV, SH.coverF, 'cover'), plate: GLX.prog(gl, SH.domeV, SH.plateF, 'plate'), fine: GLX.prog(gl, SH.upV, SH.fineF, 'fine'), tsr: GLX.prog(gl, SH.upV, (HB.mv ? '#define MV\n' : '') + SH.tsrF, 'tsr'), nine: GLX.prog(gl, SH.upV, SH.nineF, 'nine'), hold: GLX.prog(gl, SH.upV, SH.holdF, 'hold'), lamp: GLX.prog(gl, SH.upV, SH.lampF, 'lamp'), path: GLX.prog(gl, SH.pathV, SH.pathF, 'path'), up: GLX.prog(gl, SH.upV, SH.upF, 'up')
+      veil: GLX.prog(gl, SH.domeV, SH.veilF, 'veil'), dust: GLX.prog(gl, DUSTV, DUSTF, 'dust'), cover: GLX.prog(gl, SH.domeV, SH.coverF, 'cover'), plate: GLX.prog(gl, SH.domeV, SH.plateF, 'plate'), ...(HB.solid ? {} : { fine: GLX.prog(gl, SH.upV, SH.fineF, 'fine'), tsr: GLX.prog(gl, SH.upV, (HB.mv ? '#define MV\n' : '') + SH.tsrF, 'tsr'), nine: GLX.prog(gl, SH.upV, SH.nineF, 'nine'), hold: GLX.prog(gl, SH.upV, SH.holdF, 'hold'), up: GLX.prog(gl, SH.upV, SH.upF, 'up') }), lamp: GLX.prog(gl, SH.upV, SH.lampF, 'lamp'), path: GLX.prog(gl, SH.pathV, SH.pathF, 'path')
     };
     const q = (x0, y0, x1, y1, u0, v0, u1, v1) => [x0, y0, 0, u0, v0, x1, y0, 0, u1, v0, x1, y1, 0, u1, v1, x0, y1, 0, u0, v1], I = [0, 1, 2, 0, 2, 3];
     Q.full = GLX.mesh(gl, q(-1, -1, 1, 1, 0, 0, 1, 1), I); Q.unit = GLX.mesh(gl, q(-.5, 0, .5, 1, 0, 1, 1, 0), I);
@@ -1099,7 +1107,7 @@ window.Hall = (() => {
     for (let i = 0; i < 170; i++) { const a = rnd() * TAU, r = 1.6 + Math.pow(rnd(), .7) * (R - 3); m.push(Math.sin(a) * r, rnd() * 5.6, -Math.cos(a) * r, rnd(), rnd()); }
     Q.mote = GLX.mesh(gl, m);
     const ds = []; for (let i = 0; i < 260; i++) ds.push(rnd(), rnd(), rnd(), rnd(), rnd()); Q.dust = GLX.mesh(gl, ds);
-    T = { blank: GLX.tex(gl, { px: [12, 13, 18, 255] }), sky: GLX.tex(gl, { px: [16, 26, 54, 255] }), her: null, sto: layers(432, 768), ani: layers(576, 1024), roo: layers(432, 768) };
+    T = { blank: GLX.tex(gl, { px: [12, 13, 18, 255] }), sky: GLX.tex(gl, { px: [16, 26, 54, 255] }), her: null, sto: HB.solid ? layers(4, 4) : layers(432, 768), ani: HB.solid ? layers(4, 4) : layers(576, 1024), roo: layers(432, 768) };
     S.lit = 0; S.plate = 0; T.light = GLX.tex(gl, { px: [40, 40, 40, 255] }); AIR.build(gl, C, { R, top: DOME[0], high: DOME[1], ocu: DOME[2] }); ['wall', 'dome', 'col', 'oculus', 'lamp', 'vein', 'sky', 'light'].forEach(k => { if (!T[k]) T[k] = GLX.tex(gl, { px: [30, 34, 48, 255] }); (k === 'oculus' ? D.fonts.load('60px Bellefair', 'אבג').catch(() => { }) : Promise.resolve()).then(() => img('media/ui/' + k + '.webp')).then(i => { if (k === 'oculus') { i = window.HallBiz.engrave(i); }
       GLX.upload(gl, T[k], i, k === 'wall' ? { alpha: true } : k === 'col' ? { alpha: true, straight: true } : null); if (k === 'light') { gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT); } if (k === 'sky' || k === 'vein') { gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.MIRRORED_REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.MIRRORED_REPEAT); } if (k === 'wall' || k === 'dome' || k === 'col') S.plate++;
     }).catch(() => { }); });
@@ -1136,6 +1144,7 @@ window.Hall = (() => {
      a phone, and a strong card, draw it straight on the screen. a small card draws it aside: while the hall moves, with fewer points and in every frame;
      when it only glides, sharper, in every second frame; and when it stands, with every point of the screen, a band in every frame, and the new picture melts into the old one.
      she, the snow and the light are drawn on top of it, always sharp, and always from the very eye that saw the hall behind them */
+  const LIGHT = /[?&]light\b/.test(location.search);
   const HB = { gov: 0, on: 0, cost: 0, comp: 0, ex: 0, T: 16.7, front: -1, k: 0, n: 1, q: 1, w: 1, h: 1, key: '', kind: 'fast', eye: null, sure: 0, cap: 2.6, gaps: [], run: 0, qf: 1, nf: 1, qs: .3, ns: 1, nr: 2, up: 0, os: 1, px: .8, qh: .3, qw: .48, hn: 0, fix: '', phone: matchMedia('(pointer: coarse)').matches && Math.min(window.screen.width, window.screen.height) < 500 };
   HB.solid = C.bake && !C.capture && !/[?&]heavy\b/.test(location.search) ? 1 : 0; if (HB.solid && HB.phone) HB.cap = 1.9;
   const EYE = ['x', 'y', 'z', 'yaw', 'pitch', 'f', 'hz', 'hy', 'hx', 'hz2'], eye = () => { const e = {}; for (const k of EYE) e[k] = S[k]; return e; };
@@ -1253,26 +1262,28 @@ window.Hall = (() => {
   /* the walls and the dome were drawn beforehand (films/bake.py), every point four times. they only have to be hung: one in every frame */
   const array = (w, h) => { const A = gl.TEXTURE_2D_ARRAY, x = gl.getExtension('EXT_texture_filter_anisotropic'), t = gl.createTexture(); gl.bindTexture(A, t); gl.texStorage3D(A, 6, gl.RGBA8, w, h, 12); gl.texParameteri(A, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(A, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(A, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(A, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); if (x) gl.texParameterf(A, x.TEXTURE_MAX_ANISOTROPY_EXT, 4); return t; };
   function learn() {
-    const g = gl, L = BK.todo = []; BK.left = 24; BK.w = 1152; BK.h = 1536; BK.dw = 640; BK.dh = 1344; BK.wall = array(BK.w, BK.h); BK.dome = array(BK.dw, BK.dh); BK.fbo = gl.createFramebuffer(); solids();
-    BK.mix = GLX.prog(gl, SH.upV, 'in vec2 vS;out vec4 o;uniform sampler2D uA,uB;uniform float uK;void main(){vec2 q=vec2(vS.x,1.-vS.y);o=vec4(texture(uA,q).rgb,uK>.5?1.:texture(uB,q).r);}', 'hang');
-    const one = (k, i, n) => { const s = `media/carve/${k ? 'd' : 'w'}${String(i).padStart(2, '0')}.webp`, m = k ? null : `media/carve/m${String(i).padStart(2, '0')}.webp`; Promise.all([img(s), m && img(m)]).then(([a, b]) => { if (gl === g && BK.todo === L) L.push([k, i, a, b, s, m]); dirty(); }).catch(() => { if (n < 40) { imgs.delete(window.HallFresh.at(s)); if (m) imgs.delete(window.HallFresh.at(m)); setTimeout(() => one(k, i, n + 1), Math.min(700 * (n + 1), 4000)); } }); };
-    for (const i of [0, 1, 11, 2, 10, 3, 9, 4, 8, 5, 7, 6]) one(0, i, 0); for (const i of [0, 1, 11, 2, 10, 3, 9, 4, 8, 5, 7, 6]) one(1, i, 0);
+    const g = gl, L = BK.todo = [], q = LIGHT ? .5 : S.h < 900 ? .75 : 1; BK.left = 24; BK.w = 1152 * q; BK.h = 1536 * q; BK.dw = 640 * q; BK.dh = 1344 * q; BK.wall = array(BK.w, BK.h); BK.dome = array(BK.dw, BK.dh); solids();
+    /* all of them are sent for together, but they are unrolled one after the other, and each goes straight to its place: an old card must not be asked for twenty things at once */
+    const ring = [0, 1, 11, 2, 10, 3, 9, 4, 8, 5, 7, 6], list = ring.map(i => [0, i]).concat(ring.map(i => [1, i])), file = ([k, i]) => `media/carve/${k ? 'd' : 'w'}${String(i).padStart(2, '0')}.webp`, wait = ms => new Promise(r => setTimeout(r, ms));
+    const load = (j, n) => fetch(window.HallFresh.at(file(j)), n ? { cache: 'reload' } : { priority: 'high' }).then(r => { if (!r.ok) throw 0; return r.blob(); }).catch(() => wait(Math.min(700 * (n + 1), 4000)).then(() => load(j, n + 1)));
+    const old = (b, w, h) => new Promise((ok, no) => { const m = new Image(), u = URL.createObjectURL(b); m.onload = () => { const c = D.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.translate(0, h); x.scale(1, -1); x.drawImage(m, 0, 0, w, h); URL.revokeObjectURL(u); ok(c); }; m.onerror = no; m.src = u; });
+    const got = list.map(j => load(j, 0)); (async () => { for (let n = 0; n < list.length; n++) { const b = await got[n], [k, i] = list[n], w = k ? BK.dw : BK.w, h = k ? BK.dh : BK.h; got[n] = null; let m = null; try { m = await createImageBitmap(b, { imageOrientation: 'flipY', premultiplyAlpha: 'none', resizeWidth: w, resizeHeight: h, resizeQuality: 'high' }); if (m.width !== w || m.height !== h) m = null; } catch (e) { m = null; } if (!m) m = await old(b, w, h); while (L.length > 1) { if (gl !== g || BK.todo !== L) return; await wait(12); } if (gl !== g || BK.todo !== L) return m.close && m.close(); L.push([k, i, m]); dirty(); } })();
   }
   /* nobody goes in before the walls hang */
   const whole = () => HB.solid ? new Promise(res => { const t = setInterval(() => { if (solidOk() && S.plate >= 3) { clearInterval(t); res(); } }, 50); }) : Promise.resolve();
   function hang() {
-    const A = gl.TEXTURE_2D_ARRAY; if (BK.left <= 0) { gl.activeTexture(gl.TEXTURE0); if (BK.left === 0) { gl.bindTexture(A, BK.wall); gl.generateMipmap(A); BK.left = -1; } else if (BK.left === -1) { gl.bindTexture(A, BK.dome); gl.generateMipmap(A); BK.left = -2; } else if (CV.ok && SOL.all.every(p => p.ready())) { gl.deleteTexture(BK.ta); gl.deleteTexture(BK.tb); BK.ok = 1; if (cb.thin) cb.thin(1); } return dirty(); }
-    const J = BK.todo.shift(); if (!J) return; const [k, i, a, b, s, m] = J, w = k ? BK.dw : BK.w, h = k ? BK.dh : BK.h, up = (t, x) => { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB8, gl.RGB, gl.UNSIGNED_BYTE, x); };
-    up(BK.ta || (BK.ta = GLX.tex(gl)), a); if (b) up(BK.tb || (BK.tb = GLX.tex(gl)), b); gl.bindFramebuffer(gl.FRAMEBUFFER, BK.fbo); gl.framebufferTextureLayer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, k ? BK.dome : BK.wall, 0, i); gl.viewport(0, 0, w, h); gl.disable(gl.BLEND); const u = use(BK.mix); gl.uniform1f(u.uK, k); bindTex(u.uA, 0, BK.ta); bindTex(u.uB, 1, BK.tb || T.blank); Q.full.draw(); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, S.w, S.h);
-    for (const [x, y] of [[s, a], [m, b]]) if (x) { imgs.delete(window.HallFresh.at(x)); if (y && y.close) y.close(); } BK.left--; dirty();
+    const A = gl.TEXTURE_2D_ARRAY; if (BK.left <= 0) { gl.activeTexture(gl.TEXTURE0); if (BK.left === 0) { gl.bindTexture(A, BK.wall); gl.generateMipmap(A); BK.left = -1; } else if (BK.left === -1) { gl.bindTexture(A, BK.dome); gl.generateMipmap(A); BK.left = -2; } else if (CV.ok && SOL.all.every(p => p.ready())) { BK.ok = 1; if (cb.thin) cb.thin(1); } return dirty(); }
+    const J = BK.todo.shift(); if (!J) return; const [k, i, m] = J; gl.activeTexture(gl.TEXTURE0); gl.bindTexture(A, k ? BK.dome : BK.wall); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.texSubImage3D(A, 0, 0, 0, i, k ? BK.dw : BK.w, k ? BK.dh : BK.h, 1, gl.RGBA, gl.UNSIGNED_BYTE, m); if (m.close) m.close(); BK.left--; dirty();
   }
+  /* the programs are learned one after the other too. the door that speaks comes last: nobody waits for it at the entrance */
+  const brew = { q: [], on: null }; function boil() { if (brew.on) { if (!brew.on.ready()) return; brew.on = null; } const f = brew.q.shift(); if (f) brew.on = f(); }
   /* ---------- the carving ----------
      films/carve.py read out of the photographs how deep everything is. here it stands: one arch twelve times, one column twelve times, a piece of the dome twelve times, and twelve animals.
      from the place she looks from nothing has moved by a hair; from every other place it is really there */
   const SOL = { p: null, all: [] }, CV = { ok: 0, m: {}, d: [] }, WET = [.80, .55, .90, 1.0, .75, 1.0, .75, 1.0, .90, .95, .75, .60], SAT = [.90, .80, .84, .86, .95, .95, .92, .84, .86, .80, .92, 1.0], SAME = [.92, .99, .955, .98, .955, .96, .99, .95, .975, .905, 1, .90];
   function solids() {
-    const net = (a, b) => { const v = [], x = []; for (let i = 0; i < 12; i++) { const o = v.length / 5; for (let k = 0; k <= b; k++) for (let j = 0; j <= a; j++) v.push(j / a - .5, k / b, i, 0, 0); for (let k = 0; k < b; k++) for (let j = 0; j < a; j++) { const q = o + k * (a + 1) + j; x.push(q, q + 1, q + a + 2, q, q + a + 2, q + a + 1); } } return GLX.mesh(gl, v, x); }, P1 = (v, f, n) => GLX.later(gl, SH[v], SH[f], n);
-    SOL.p = { stone: P1('carveV', 'cStoneF', 'stone'), col: P1('carveV', 'cColF', 'column'), dome: P1('carveV', 'cDomeF', 'dome'), door: P1('carveV', 'cDoorF', 'door'), floor: P1('netV', 'cFloorF', 'floor'), eye: P1('flatV', 'sEyeF', 'eye'), lamp: P1('flatV', 'sLampF', 'lamp below') }; SOL.all = Object.values(SOL.p); SOL.floor = net(8, 1);
+    const net = (a, b) => { const v = [], x = []; for (let i = 0; i < 12; i++) { const o = v.length / 5; for (let k = 0; k <= b; k++) for (let j = 0; j <= a; j++) v.push(j / a - .5, k / b, i, 0, 0); for (let k = 0; k < b; k++) for (let j = 0; j < a; j++) { const q = o + k * (a + 1) + j; x.push(q, q + 1, q + a + 2, q, q + a + 2, q + a + 1); } } return GLX.mesh(gl, v, x); }, P1 = (v, f, n) => { const g = gl, o = { u: null, p: null, q: null, ready: () => !!(o.u || o.q && o.q.ready() && (o.p = o.q.p, o.u = o.q.u)) }; brew.q.push(() => { o.q = GLX.later(g, SH[v], SH[f], n); return o; }); return o; }; brew.q.length = 0; brew.on = null;
+    SOL.p = { stone: P1('carveV', 'cStoneF', 'stone'), col: P1('carveV', 'cColF', 'column'), dome: P1('carveV', 'cDomeF', 'dome'), floor: P1('netV', 'cFloorF', 'floor'), eye: P1('flatV', 'sEyeF', 'eye'), lamp: P1('flatV', 'sLampF', 'lamp below'), door: P1('carveV', 'cDoorF', 'door') }; SOL.all = Object.values(SOL.p).filter(p => p !== SOL.p.door); SOL.floor = net(8, 1);
     T.skin = GLX.tex(gl, { px: [200, 192, 176, 255] }); T.env = GLX.tex(gl, { px: [90, 82, 72, 255] }); CV.tx = 0;
     const get = (k, n) => img('media/carve/' + k + '.webp').then(i => { GLX.upload(gl, T[n], i); if (n === 'env') gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); CV.tx++; CV.ok = CV.cut && CV.tx > 1 ? 1 : 0; dirty(); }).catch(() => { imgs.delete(window.HallFresh.at('media/carve/' + k + '.webp')); setTimeout(() => get(k, n), 1500); }); get('col', 'skin'); get('env', 'env');
     carved();
@@ -1303,12 +1314,14 @@ window.Hall = (() => {
     }
     CV.cut = 1; CV.ok = CV.tx > 1 ? 1 : 0;
   }
+  /* how far each animal has come out of its stone. in the opening they rise one by one, each on its own note */
+  const rise = i => { const d = doors[i % N]; return d.rise === undefined ? 1 : d.rise; };
   function solid() {
     room4hall(1); project(); const p = SOL.p, mat = S.mat, W = S.w, H = S.h, ref = HB.tex[0], K = S.room >= 0 ? E.soft(S.roomK) : 0, t = S.reduce ? 3 : S.t, e = [S.x, S.y, -S.z], ci = doors[idx(S.yaw)].th, yo = DOME[0] + DOME[1] * Math.sqrt(1 - DOME[2] * DOME[2] / (R * R)), lamp = [LAMP[0], LAMP[1] / .835];
     const unit = (n, x) => { gl.activeTexture(gl.TEXTURE0 + n); gl.bindTexture(gl.TEXTURE_2D, x); }, extra = u => { gl.uniformMatrix4fv(u.uVP, false, mat); gl.uniform4f(u.uScr, 1 / W, 1 / H, (1 + .22 * Math.sin(t * .31) + .10 * Math.sin(t * .83 + 1)) * (1 - K), 1 - K); if (u.uEnv) gl.uniform1i(u.uEnv, 13); if (u.uRel) gl.uniform1f(u.uRel, 1); return 1; };
     stage(H, p.stone, extra, 1); const ad = S.ad, dyn = ad.film > 0 || ad.filmK > .001 || ad.out < .999 || ad.open > 0 || ad.crack > 0; stage(H, p.col, extra, 1); stage(H, p.floor, extra, 1);
     /* the one that speaks melts out of its still picture, and back into it */
-    if (CV.who !== ad.i) { CV.who = ad.i; CV.k = 0; } CV.k = S.reduce ? +dyn : clamp((CV.k || 0) + (dyn ? .09 : -.07), 0, 1); if (ad.open > 0 || ad.crack > 0) CV.k = 1; if (CV.k > 0) stage(H, p.door, extra, 1);
+    if (CV.who !== ad.i) { CV.who = ad.i; CV.k = 0; } CV.k = !p.door.ready() ? 0 : S.reduce ? +dyn : clamp((CV.k || 0) + (dyn ? .09 : -.07), 0, 1); if (CV.k > 0 && (ad.open > 0 || ad.crack > 0)) CV.k = 1; if (CV.k > 0) stage(H, p.door, extra, 1);
     const light = S.light * clamp(S.plate / 3, 0, 1), dim = S.room >= 0 ? 1 : S.dim === undefined ? 1 : S.dim;
     for (const q of [p.dome, p.eye, p.lamp]) { const u = use(q); gl.uniform3f(u.uCam, e[0], e[1], e[2]); gl.uniform4f(u.uGeo, R, HT, DW / 2, DH); gl.uniform4fv(u.uTop, DOME); gl.uniform1f(u.uLight, light); gl.uniform1f(u.uAsp, S.asp); gl.uniform1f(u.uDim, dim); if (u.uBd) gl.uniform1i(u.uBd, 11); if (u.uOcu) gl.uniform1i(u.uOcu, 2); if (u.uLamp) gl.uniform1i(u.uLamp, 10); extra(u); }
     /* only what can be seen is drawn */
@@ -1320,8 +1333,8 @@ window.Hall = (() => {
       if (T.env) unit(13, T.env); unit(12, T.skin);
       if (!(sk & 1)) { u = use(p.col); gl.uniform1f(u.uMy, my); gl.uniform4f(u.uKi, 0, 1, 0, .30); for (const c of cols) { gl.uniform4f(u.uSo, 0, b, c[1], 0); gl.uniform4f(u.uAt, Math.cos(c[1]), Math.sin(c[1]), 0, 0); CV.m[lo && (b || c[0] > 9) ? 'col_lo' : 'col'](); } }
       u = use(p.stone); gl.uniform1f(u.uMy, my); gl.uniform4f(u.uSo, 0, b, 0, 0); gl.uniform4f(u.uKi, 0, 1, 0, .26); if (!(sk & 2)) for (const c of arcs) { gl.uniform4f(u.uAt, Math.cos(c[1]), Math.sin(c[1]), c[2], 0); CV.m[lo && b ? 'arch_lo' : 'arch'](); }
-      if (!(sk & 4)) for (const c of arcs) { if (!b && CV.k > 0 && c[2] === ad.i) continue; gl.uniform4f(u.uKi, 1, 1, WET[c[2]], .26); gl.uniform4f(u.uAt, Math.cos(c[1]), Math.sin(c[1]), c[2], 0); CV.d[c[2]][b ? 1 : 0](); }
-      if (!b && CV.k > 0) { u = use(p.door); const a = ad.th, rel = ad.open > .003 ? 0 : 1 - E.soft(clamp((ad.crack || 0) * 1.5, 0, 1)); gl.uniform1f(u.uMy, 1); gl.uniform4f(u.uSo, 0, 0, 0, 0); gl.uniform4f(u.uKi, CV.k, SAT[ad.i], WET[ad.i], SAME[ad.i]); gl.uniform1f(u.uRel, rel); gl.uniform4f(u.uAt, Math.cos(a), Math.sin(a), ad.i, 0); CV.d[ad.i][0](); }
+      if (!(sk & 4)) for (const c of arcs) { if (!b && CV.k > 0 && c[2] === ad.i) continue; gl.uniform4f(u.uKi, 1, 1, WET[c[2]], .26); gl.uniform1f(u.uRel, rise(c[2])); gl.uniform4f(u.uAt, Math.cos(c[1]), Math.sin(c[1]), c[2], 0); CV.d[c[2]][b ? 1 : 0](); }
+      if (!b && CV.k > 0) { u = use(p.door); const a = ad.th, rel = ad.open > .003 ? 0 : rise(ad.i) * (1 - E.soft(clamp((ad.crack || 0) * 1.5, 0, 1))); gl.uniform1f(u.uMy, 1); gl.uniform4f(u.uSo, 0, 0, 0, 0); gl.uniform4f(u.uKi, CV.k, SAT[ad.i], WET[ad.i], SAME[ad.i]); gl.uniform1f(u.uRel, rel); gl.uniform4f(u.uAt, Math.cos(a), Math.sin(a), ad.i, 0); CV.d[ad.i][0](); }
       u = use(p.dome); gl.uniform1f(u.uMy, my); gl.uniform4f(u.uSo, 1, b, yo, 0); gl.uniform4f(u.uKi, 0, 1, 0, .2); if (!(sk & 8)) for (const c of roofs) { gl.uniform4f(u.uAt, Math.cos(c[1]), Math.sin(c[1]), c[2], 0); CV.m.dome(); }
       gl.disable(gl.CULL_FACE); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); u = use(p.eye); gl.uniform1f(u.uMy, my); gl.uniform4f(u.uSo, 0, b, Math.cos(ci), Math.sin(ci)); { const w = DOME[2] * 2.04; flat(u, [0, yo, -w / 2], [w, 0, 0], [0, 0, w]); } };
     /* the hall below: only as high as the glass reaches on the screen */
@@ -1341,7 +1354,7 @@ window.Hall = (() => {
       BK.prog = GLX.later(gl, SH.stageV, SH.bakeF, 'bake'); if (HB.solid) solids(); BK.lite = GLX.later(gl, SH.stageV, SH.liteF, 'lite'); BK.wall = mk(BK.w, BK.h); BK.dome = mk(BK.dw, BK.dh); BK.fbo = gl.createFramebuffer(); BK.todo = []; BK.y = 0;
       for (const k of [0, 1]) for (const i of [0, 1, 11, 2, 10, 3, 9, 4, 8, 5, 7, 6]) BK.todo.push([k, i]); BK.todo.push([2, 0], [3, 0]);
     }
-    if (C.bake) return hang(); if (!BK.prog.ready()) return; const J = BK.todo[0], A = gl.TEXTURE_2D_ARRAY;
+    if (C.bake) { boil(); return hang(); } if (!BK.prog.ready()) return; const J = BK.todo[0], A = gl.TEXTURE_2D_ARRAY;
     if (J[0] > 1) { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(A, J[0] === 2 ? BK.wall : BK.dome); gl.generateMipmap(A); BK.todo.shift(); if (!BK.todo.length) { BK.ok = 1; dirty(); if (cb.thin) cb.thin(HB.on); } return; }
     if (!(J[0] ? [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] : [J[1]]).every(i => T.sto.ok && T.sto.ok[i % N] && T.ani.ok && T.ani.ok[i % N])) return;
     const [k, i] = J, w = k ? BK.dw : BK.w, h = k ? BK.dh : BK.h, rows = Math.max(16, Math.round(mp * 1e6 / w)), y0 = BK.y, y1 = Math.min(h, y0 + rows), was = {}, f = fwd(doors[i % N].th), lp = HB.lp, ji = HB.ji, rec = HB.rec;
@@ -1412,6 +1425,7 @@ window.Hall = (() => {
     const order = [0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6].slice(0, all ? N : 5).map(k => doors[(i + k + N * 2) % N]);
     /* every stone and every animal first, so no arch is ever empty; then the worlds under the floor */
     const stone = d => lay(T.sto, d.i, d.d.sto || d.d.calm), face = d => lay(T.ani, d.i, d.d.ani || d.d.awake), room = d => lay(T.roo, d.i, d.d.room.s || d.d.room.v);
+    if (HB.solid) { if (!all) { order.forEach(room); return Promise.resolve(); } S.first3 = 1; dirty(); return ready(); }
     if (!all) { order.forEach(room); return Promise.all([...order.map(stone), ...order.map(face)]); }
     /* one group after the other, so the first picture does not share the line with what nobody sees yet */
     return Promise.all([...order.slice(0, 3).map(stone), ...order.slice(0, 5).map(face)]).then(() => { S.first3 = 1; dirty(); return Promise.all([...order.map(stone), ...order.map(face)]); }).then(() => ready());
@@ -1914,7 +1928,7 @@ const dz = Math.max(.4, R + .13 - fz), tp = S.hy - S.f * (DH - S.y) / dz, bt = S
     if (!ok || lost) return; if (cine.on && cine.who !== S.token) cutOut();   /* someone else has the hall now: the menu, another door */
     if (cine.on) { follow(); if (cine.seen && !cine.back && !(S.roomK >= 1 && S.room >= 0)) return; } const ready = P.stage.ready() && S.plate >= 3;
     if (HB.solid && !BK.ok) { HB.on = 1; remember(.3); }
-    if (!S.lit) { if (!(ready && T.sto.on.length && S.first3)) return; S.lit = 1; D.documentElement.classList.add('lit'); }
+    if (!S.lit) { if (!(ready && (HB.solid || T.sto.on.length) && S.first3)) return; S.lit = 1; D.documentElement.classList.add('lit'); }
     if (ready && !HB.sure) weigh(); gl.viewport(0, 0, S.w, S.h); gl.disable(gl.DEPTH_TEST); gl.depthMask(false); gl.disable(gl.BLEND);
     if (HB.on && ready && HB.sure && !BK.ok) { const idle = S.roomK >= 1 && S.room >= 0 || S.plateR && S.plateR.seen && S.pa > .998; remember(idle ? .30 : .16); }
     if (S.roomK >= 1 && S.room >= 0) { HB.k = 0; HB.front = -1; cover(1); return veil(); }
@@ -1970,7 +1984,7 @@ const dz = Math.max(.4, R + .13 - fz), tp = S.hy - S.f * (DH - S.y) / dz, bt = S
   return {
     S, doors, N, R, SECT, E, init, size, bind, enter, leave, flip, focusOn, turnTo, wake, sleep, unlock, loadAround, put, draw, update, to, stop, screen, fitOf: () => S.room >= 0 ? fitOf(doors[S.room]) : 1, panOf: () => S.room >= 0 ? panOf(doors[S.room]) : 0, wait, cb, wrap, step, takeFilm, her, walk,
     start() { if (!rafId) { last = 0; rafId = requestAnimationFrame(tick); } }, halt() { cancelAnimationFrame(rafId); rafId = 0; },
-    next(k) { const i = ((nearest() + k) % N + N) % N; turnTo(doors[i], 620); return i; }, nearest, gl: () => gl, goTo, push, touch, homes, bless, hush, place, aim, CV, reel, floorReel, worlds, film, drop, runReel, glide, POSE, get reels() { return reels; }, DW, DH, HW, PL, pool, project, dive, bring, film, ahead, stand, cine, BK, SOL, lite, solidOk, whole, LITE, get last() { return S.last || 0; }, HB
+    next(k) { const i = ((nearest() + k) % N + N) % N; turnTo(doors[i], 620); return i; }, nearest, gl: () => gl, goTo, push, touch, homes, bless, hush, place, aim, CV, rise(i, ms) { if (i < 0) { doors.forEach(d => { if (d.rise !== undefined && d.rise < 1) to('ri' + d.i, d, 'rise', 1, ms || 520, E.out); }); } else to('ri' + i, doors[i], 'rise', 1, ms || 1700, E.out); }, reel, floorReel, worlds, film, drop, runReel, glide, POSE, get reels() { return reels; }, DW, DH, HW, PL, pool, project, dive, bring, film, ahead, stand, cine, BK, SOL, lite, solidOk, whole, LITE, get last() { return S.last || 0; }, HB
   };
 })();
 
@@ -1982,14 +1996,16 @@ window.HallRooms = (() => {
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const snd = () => window.HallSound, p2 = n => String(n).padStart(2, '0');
   const say = (el, html) => { el.classList.remove('in'); void el.offsetWidth; el.innerHTML = html; el.classList.add('in'); };
+  /* a wall text is broken where the sentence ends, not where the line does. one short word (yes.) stays with the next sentence */
+  const sense = s => { let at = 0; return esc(s).replace(/([.?!]) (?=\S)/g, (m, p, k) => { if (k - at < 12) return m; at = k; return p + '<br>'; }); };
   const ping = (i, v) => snd().note(i, undefined, v || .14);
   const kinds = {};
 
   /* a story, one line at a time */
   kinds.story = (r, el) => {
-    el.innerHTML = `<h2>${esc(r.h)}</h2><button class="turn" type="button"><span class="say in" aria-live="polite">${esc(r.lines[0])}</span><span class="tick" aria-hidden="true">${r.lines.map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</span><span class="go">${esc(r.next)}</span></button>`;
+    el.innerHTML = `<h2>${esc(r.h)}</h2><button class="turn" type="button"><span class="say in" aria-live="polite">${sense(r.lines[0])}</span><span class="tick" aria-hidden="true">${r.lines.map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</span><span class="go">${esc(r.next)}</span></button>`;
     let i = 0; const b = $('.turn', el);
-    b.onclick = () => { i = (i + 1) % r.lines.length; say($('.say', b), esc(r.lines[i])); $$('.tick i', b).forEach((x, k) => x.classList.toggle('on', k <= i)); $('.go', b).textContent = i === r.lines.length - 1 ? r.again : r.next; ping(i * 2 + 1); };
+    b.onclick = () => { i = (i + 1) % r.lines.length; say($('.say', b), sense(r.lines[i])); $$('.tick i', b).forEach((x, k) => x.classList.toggle('on', k <= i)); $('.go', b).textContent = i === r.lines.length - 1 ? r.again : r.next; ping(i * 2 + 1); };
   };
   /* pictures, edge to edge */
   kinds.gallery = (r, el) => {
@@ -2018,39 +2034,45 @@ window.HallRooms = (() => {
   /* the film plays on the screen that hangs in the world */
   kinds.film = (r, el) => {
     el.innerHTML = `<h2>${esc(r.h)}</h2><button class="screen" type="button" aria-label="${esc(r.open)}"><video playsinline muted loop preload="metadata" src="${r.src}"></video><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 13.5v21L35 24z"/></svg></button><canvas class="pool" width="320" height="120" aria-hidden="true"></canvas><p class="foot">${esc(r.foot)}</p>`;
-    const b = $('.screen', el), v = $('video', b), pc = $('.pool', el), g = pc.getContext('2d'); let raf = 0, sea = null;
-    /* the water under the seats shows what the screen shows, upside down, broken by the ripples */
-    const pool = t => { raf = requestAnimationFrame(pool); if (el.classList.contains('big')) return; const W = pc.width, H1 = pc.height, x0 = W * .155, w = W * .652, y0 = H1 * .143, h = H1 * .748; g.globalAlpha = 1; if (!sea) { sea = g.createLinearGradient(0, 0, 0, H1); sea.addColorStop(0, '#2b1319'); sea.addColorStop(.5, '#331820'); sea.addColorStop(1, '#4a2029'); } g.fillStyle = sea; g.fillRect(0, 0, W, H1); { const T = H.S.reduce ? 0 : t * .001; for (let y = 0; y < H1; y += 3) { const q = Math.sin(y * .9 + T * 1.3) * Math.sin(y * .37 - T * .8); g.fillStyle = q > 0 ? `rgba(150,74,84,${q * .20})` : `rgba(10,3,8,${-q * .34})`; g.fillRect(0, y, W, 1.6); } } if (v.readyState < 2) return; const T = H.S.reduce ? 0 : t * .001; g.globalAlpha = .58; for (let y = 0; y < h; y += 2) { const k = y / h, sx = Math.sin(y * .55 - T * 2.6) * (1 + 3.4 * k) + Math.sin(y * .21 + T * 1.5) * 1.6; g.drawImage(v, 0, v.videoHeight * (1 - k) - v.videoHeight * 2 / h, v.videoWidth, v.videoHeight * 2 / h, x0 + sx, y0 + y, w, 2); } };
-    const fit = () => { if (el.classList.contains('big')) return; const m = map(r.screen); b.style.cssText = `left:${m.x}px;top:${m.y}px;width:${m.w}px;height:${m.h}px`; const q = map([.13, .77, .90, 1]); pc.style.cssText = `left:${q.x}px;top:${q.y}px;width:${q.w}px;height:${q.h}px`; };
+    const b = $('.screen', el), v = $('video', b), pc = $('.pool', el), g = pc.getContext('2d'), P = document.createElement('canvas'), q = P.getContext('2d', { alpha: false }); let raf = 0, last = -1;
+    /* the water under the seats gives back the film: upside down, dark, and cut by the ripples exactly where the picture has its reflection */
+    const pool = t => {
+      raf = requestAnimationFrame(pool); if (el.classList.contains('big') || v.readyState < 2) return; const W = pc.width, H1 = pc.height, T = H.S.reduce ? 0 : t * .001; if (H.S.reduce && last === v.currentTime) return;
+      if (last !== v.currentTime) { last = v.currentTime; q.setTransform(1, 0, 0, -1, 0, P.height); q.globalAlpha = 1; q.fillStyle = '#12070a'; q.fillRect(0, 0, P.width, P.height); q.globalAlpha = .56; q.drawImage(v, 0, 0, P.width, P.height); }
+      g.clearRect(0, 0, W, H1); const m = W * .035, w = W - 2 * m, n = P.height, y0 = H1 * .06, h = H1 * .88, k = h / n;
+      for (let i = 0; i < n; i++) { const d = i / n, e = Math.min(1, d / .07, (1 - d) / .10), dx = (Math.sin(i * .62 - T * 2.1) * (.18 + .82 * d) + Math.sin(i * .23 + T * 1.3) * .5) * m * .42; g.globalAlpha = Math.max(0, e) * (.985 - .03 * Math.sin(i * 1.7 + T * 2.4)); g.drawImage(P, 0, i, P.width, 1, m + dx, y0 + i * k + Math.sin(i * .9 - T * 1.7) * .5, w, k + .8); }
+    };
+    const fit = () => { if (el.classList.contains('big')) return; const m = map(r.screen); b.style.cssText = `left:${m.x}px;top:${m.y}px;width:${m.w}px;height:${m.h}px`; const q = map([.2395, .8640, .7605, .9645]), z = Math.min(2, devicePixelRatio || 1); pc.style.cssText = `left:${q.x}px;top:${q.y}px;width:${q.w}px;height:${q.h}px`; pc.width = Math.min(760, Math.round(q.w * z)); pc.height = Math.round(pc.width * q.h / q.w); P.width = 320; P.height = Math.max(40, Math.min(110, Math.round(q.h * .9))); last = -1; };
     el._fit = fit; el._in = () => { fit(); cancelAnimationFrame(raf); raf = requestAnimationFrame(pool); v.play().catch(() => { }); }; el._out = () => { cancelAnimationFrame(raf); v.pause(); v.muted = true; el.classList.remove('big'); };
     b.onclick = () => { const big = el.classList.toggle('big'); snd().level(big ? .12 : .4, .6); if (big) { b.style.cssText = ''; v.currentTime = 0; v.muted = !snd().on; v.play().catch(() => { v.muted = true; v.play(); }); b.setAttribute('aria-label', r.close); } else { v.muted = true; fit(); b.setAttribute('aria-label', r.open); } };
     el._back = () => { if (el.classList.contains('big')) { b.click(); return true; } };
   };
   /* four words, each one opens */
   kinds.forge = (r, el) => {
-    el.innerHTML = `<h2>${esc(r.h)}</h2><ul class="forge">${r.items.map((x, i) => `<li><button type="button" aria-expanded="false" aria-controls="fg${i}">${esc(x[0])}</button><div class="open" id="fg${i}"><p>${esc(x[1])}</p></div></li>`).join('')}</ul>`;
+    el.innerHTML = `<h2>${esc(r.h)}</h2><ul class="forge">${r.items.map((x, i) => `<li><button type="button" aria-expanded="false" aria-controls="fg${i}"><span>${esc(x[0])}</span></button><div class="open" id="fg${i}"><p>${sense(x[1])}</p></div></li>`).join('')}</ul>`;
     const L = $$('li', el); L.forEach((li, i) => $('button', li).onclick = () => { const on = !li.classList.contains('on'); L.forEach(o => { o.classList.toggle('on', o === li && on); $('button', o).setAttribute('aria-expanded', o === li && on); }); if (on) ping(i + 2); });
   };
-  /* before and after: the hand decides where one ends */
+  /* before and after: the hand decides where one ends. before stands on the right and after on the left, the way Hebrew is read, so each word of the title stands over its own half */
   kinds.reveal = (r, el) => {
-    el.innerHTML = `<h2>${esc(r.h)}</h2><div class="ba" role="slider" tabindex="0" aria-label="${esc(r.label)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><img class="b" alt="" draggable="false"><img class="a" alt="" draggable="false"><i class="cut"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M19 16l-8 8 8 8M29 16l8 8-8 8"/></svg></i><span class="t1">${esc(r.after)}</span><span class="t0">${esc(r.before)}</span></div><div class="pick" role="group" aria-label="${esc(r.pickLabel)}">${r.items.map((x, i) => `<button type="button" aria-pressed="${!i}">${esc(x.name)}</button>`).join('')}</div>`;
+    el.innerHTML = `<h2>${esc(r.h)}</h2><div class="ba" role="slider" tabindex="0" aria-label="${esc(r.label)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><img class="b" alt="" draggable="false"><img class="a" alt="" draggable="false"><i class="cut"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M19 16l-8 8 8 8M29 16l8 8-8 8"/></svg></i><span class="t1">${esc(r.after)}</span><span class="t0">${esc(r.before)}</span></div><div class="pick opts" role="group" aria-label="${esc(r.pickLabel)}">${r.items.map((x, i) => `<button type="button" aria-pressed="${!i}">${esc(x.name)}</button>`).join('')}</div>`;
     const ba = $('.ba', el), a = $('.a', ba), b = $('.b', ba), cut = $('.cut', ba); let v = .5, id = null, raf;
-    const set = n => { v = Math.max(.02, Math.min(.98, n)); a.style.clipPath = `inset(0 0 0 ${v * 100}%)`; b.style.clipPath = ba.classList.contains('live') ? `inset(0 ${100 - v * 100}% 0 0)` : ''; cut.style.transform = `translate3d(${v * ba.clientWidth}px,0,0)`; ba.setAttribute('aria-valuenow', Math.round(100 - v * 100)); $('.t1', ba).style.opacity = v < .80 ? 1 : 0; $('.t0', ba).style.opacity = v > .20 ? 1 : 0; };
+    const set = n => { v = Math.max(.02, Math.min(.98, n)); a.style.clipPath = `inset(0 ${100 - v * 100}% 0 0)`; b.style.clipPath = ba.classList.contains('live') ? `inset(0 0 0 ${v * 100}%)` : ''; cut.style.transform = `translate3d(${v * ba.clientWidth}px,0,0)`; ba.setAttribute('aria-valuenow', Math.round(v * 100)); $('.t1', ba).style.opacity = v > .20 ? 1 : 0; $('.t0', ba).style.opacity = v < .80 ? 1 : 0; };
     const from = e => { const q = ba.getBoundingClientRect(); return (e.clientX - q.left) / q.width; };
     ba.onpointerdown = e => { if (id !== null) return; id = e.pointerId; ba.setPointerCapture(id); cancelAnimationFrame(raf); set(from(e)); };
     ba.onpointermove = e => { if (e.pointerId === id) set(from(e)); }; ba.onpointerup = ba.onpointercancel = e => { if (e.pointerId === id) id = null; };
     ba.onkeydown = e => { const k = { ArrowLeft: -.05, ArrowRight: .05, Home: -1, End: 1 }[e.key]; if (k) { e.preventDefault(); e.stopPropagation(); set(v + k); } };
-    const wide = matchMedia('(min-aspect-ratio:4/5)'); let now = 0;
+    /* from the moment the world is wider than its tall picture (a standing tablet too), before must lie exactly on after */
+    const wide = matchMedia('(min-aspect-ratio:577/1000)'); let now = 0;
     const lie = () => { const on = !r.items[now].after && wide.matches, src = on ? window.HallFresh.at(r.items[now].before.replace(/\?.*$/, '').replace('/world/', '/wide/')) : r.items[now].before; ba.classList.toggle('full', on); if (b.getAttribute('src') !== src) b.src = src; if (on) { const m = map([.5 - 1.58025, 0, .5 + 1.58025, 1]); b.style.cssText += `;left:${m.x}px;top:${m.y}px;width:${m.w}px;height:${m.h}px`; } else ['left', 'top', 'width', 'height'].forEach(k => b.style.removeProperty(k)); set(v); };
     const show = i => { const x = r.items[i]; now = i; ba.classList.toggle('live', !x.after); if (x.after) a.src = x.after; a.hidden = !x.after; a.alt = x.alt; $$('.pick button', el).forEach((q, k) => q.setAttribute('aria-pressed', k === i)); lie(); };
     $$('.pick button', el).forEach((q, i) => q.onclick = () => { show(i); sweep(); ping(i * 3 + 1); });
-    const sweep = () => { cancelAnimationFrame(raf); if (H.S.reduce) return set(.5); const t0 = performance.now(), f = t => { const k = Math.min(1, (t - t0) / 1500), e = 1 - Math.pow(1 - k, 4); set(.98 - .48 * e); if (k < 1 && id === null) raf = requestAnimationFrame(f); }; raf = requestAnimationFrame(f); };
+    const sweep = () => { cancelAnimationFrame(raf); if (H.S.reduce) return set(.5); const t0 = performance.now(), f = t => { const k = Math.min(1, (t - t0) / 1500), e = 1 - Math.pow(1 - k, 4); set(.02 + .48 * e); if (k < 1 && id === null) raf = requestAnimationFrame(f); }; raf = requestAnimationFrame(f); };
     show(0); el._in = () => { lie(); sweep(); }; el._fit = lie;
   };
   /* seats round the table */
   kinds.table = (r, el) => {
     el.innerHTML = `<h2>${esc(r.h)}</h2><div class="mid say in" aria-live="polite"></div><div class="ring" role="group" aria-label="${esc(r.label)}">${r.items.map((x, i) => `<button type="button" aria-pressed="${!i}" aria-label="${esc(x[0])}"></button>`).join('')}</div><p class="foot">${esc(r.foot)}</p>`;
-    const B = $$('.ring button', el), m = $('.mid', el), go = i => { B.forEach((b, k) => b.setAttribute('aria-pressed', k === i)); say(m, `<b>${esc(r.items[i][0])}</b><span>${esc(r.items[i][1])}</span>`); };
+    const B = $$('.ring button', el), m = $('.mid', el), go = i => { B.forEach((b, k) => b.setAttribute('aria-pressed', k === i)); say(m, `<b>${esc(r.items[i][0])}</b><span>${sense(r.items[i][1])}</span>`); };
     B.forEach((b, i) => b.onclick = () => { go(i); ping(i * 2); }); go(0); el._fit = () => pin(B, r.at); el._in = el._fit;
   };
   /* lanterns hold what people said */
@@ -2062,8 +2084,8 @@ window.HallRooms = (() => {
   /* build your own price */
   kinds.vault = (r, el) => {
     const st = r.sets.map(s => s.on || 0);
-    el.innerHTML = `<h2>${esc(r.h)}</h2><div class="vault"><output class="sum" aria-live="polite"></output><a class="main gw">${window.HallBiz.GREEN(r.wa)}</a>${r.sets.map((s, a) => `<div class="seg" role="radiogroup" aria-label="${esc(s.name)}"><span>${esc(s.name)}</span>${s.items.map((x, b) => `<button type="button" role="radio" aria-checked="${b === st[a]}">${esc(x[0])}</button>`).join('')}</div>`).join('')}</div><p class="foot">${esc(r.foot)}</p>`;
-    const out = $('.sum', el); let cur = 0, raf; const sum = () => Math.round(r.base * r.sets.reduce((m, s, a) => m * s.items[st[a]][1], 1) / 100) * 100, put = v => { out.textContent = r.coin + Math.round(v).toLocaleString('he-IL'); };
+    el.innerHTML = `<h2>${esc(r.h)}</h2><div class="vault"><output class="sum" aria-live="polite"><small>${esc(r.coin)}</small><span></span></output><a class="main gw">${window.HallBiz.GREEN(r.wa)}</a>${r.sets.map((s, a) => `<div class="seg" role="radiogroup" aria-label="${esc(s.name)}"><span>${esc(s.name)}</span><div class="opts">${s.items.map((x, b) => `<button type="button" role="radio" aria-checked="${b === st[a]}">${esc(x[0])}</button>`).join('')}</div></div>`).join('')}</div><p class="foot">${esc(r.foot)}</p>`;
+    const out = $('.sum span', el); let cur = 0, raf; const sum = () => Math.round(r.base * r.sets.reduce((m, s, a) => m * s.items[st[a]][1], 1) / 100) * 100, put = v => { out.textContent = Math.round(v).toLocaleString('he-IL'); };
     /* the message is written anew with every choice: all of them, and the exact price. it never waits for the numbers to finish rolling */
     const letter = () => window.HallBiz.send($('.gw', el), [r.hello, ...r.sets.map((s, a) => `• ${s.name}: ${s.items[st[a]][0]}`), `${r.total}: ${sum().toLocaleString('he-IL')} ${r.coin}`, r.bye].join('\n'));
     const roll = () => { const a = cur, b = sum(), t0 = performance.now(); cancelAnimationFrame(raf); if (H.S.reduce) { cur = b; return put(b); } const f = t => { const k = Math.min(1, (t - t0) / 620), e = 1 - Math.pow(1 - k, 4); cur = a + (b - a) * e; put(cur); if (k < 1) raf = requestAnimationFrame(f); }; raf = requestAnimationFrame(f); };
@@ -2072,7 +2094,7 @@ window.HallRooms = (() => {
   };
   /* the clock runs to midnight, for real */
   kinds.clock = (r, el) => {
-    el.innerHTML = `<h2>${esc(r.h)}</h2><div class="clock"><time role="timer"></time><p>${esc(r.line)}</p><div class="acts"><button class="main keep" type="button">${esc(r.act)}</button><a class="main gw off">${window.HallBiz.GREEN(r.wa)}</a></div></div>`;
+    el.innerHTML = `<h2>${esc(r.h)}</h2><div class="clock"><time role="timer"></time><p>${sense(r.line)}</p><div class="acts"><button class="main keep" type="button">${esc(r.act)}</button><a class="main gw off">${window.HallBiz.GREEN(r.wa)}</a></div></div>`;
     const t = $('time', el), b = $('.keep', el), w = $('.gw', el); let iv, day = '';
     /* what was kept stays kept until midnight, also when the visitor comes back later today. only then there is something to redeem */
     const today = () => { const n = new Date(); return `${n.getDate()}.${n.getMonth() + 1}.${n.getFullYear()}`; }, kept = v => { try { if (v === undefined) return localStorage.getItem('hall12.deal'); localStorage.setItem('hall12.deal', v); } catch (e) { return kept.v; } }, paint = on => { b.textContent = on ? r.done : r.act; b.disabled = on; w.classList.toggle('off', !on); };
@@ -2085,15 +2107,15 @@ window.HallRooms = (() => {
     const P = r.items.map((x, i) => r.at[i]);
     el.innerHTML = `<h2>${esc(r.h)}</h2><div class="sky"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${P.slice(1).map((p, i) => `<line x1="${P[i][0]}" y1="${P[i][1]}" x2="${p[0]}" y2="${p[1]}" vector-effect="non-scaling-stroke"/>`).join('')}</svg>${r.items.map((x, i) => `<button type="button" aria-pressed="${!i}" aria-label="${esc(x[0])}" style="left:${P[i][0]}%;top:${P[i][1]}%"></button>`).join('')}</div><div class="qa say in" aria-live="polite"></div>`;
     const B = $$('.sky button', el), L = $$('line', el), q = $('.qa', el), seen = new Set([0]);
-    const go = i => { seen.add(i); B.forEach((b, k) => { b.setAttribute('aria-pressed', k === i); b.classList.toggle('seen', seen.has(k)); }); L.forEach((l, k) => l.classList.toggle('on', seen.has(k) && seen.has(k + 1))); say(q, `<b>${esc(r.items[i][0])}</b><p>${esc(r.items[i][1])}</p>`); };
+    const go = i => { seen.add(i); B.forEach((b, k) => { b.setAttribute('aria-pressed', k === i); b.classList.toggle('seen', seen.has(k)); }); L.forEach((l, k) => l.classList.toggle('on', seen.has(k) && seen.has(k + 1))); say(q, `<b>${esc(r.items[i][0])}</b><p>${sense(r.items[i][1])}</p>`); };
     B.forEach((b, i) => b.onclick = () => { go(i); ping(i * 2 + 1); }); go(0);
   };
   /* stones on the water, one after another */
   kinds.path = (r, el) => {
     el.innerHTML = `<h2>${esc(r.h)}</h2><p class="now"></p><div class="qa say in" aria-live="polite"></div><div class="stones" role="group" aria-label="${esc(r.label)}">${r.items.map((x, i) => `<button type="button" aria-pressed="${!i}" aria-label="${esc(x[0])}"></button>`).join('')}</div><div class="two">${r.nav.map(n => `<a class="main" ${(r.address = r.address || (window.HALL_BIZ || {}).address) ? `href="${n[1] + encodeURIComponent(r.address)}" target="_blank" rel="noopener"` : 'href="#" role="button"'}>${esc(n[0])}</a>`).join('')}</div>`;
-    const B = $$('.stones button', el), q = $('.qa', el), now = $('.now', el), go = i => { B.forEach((b, k) => { b.setAttribute('aria-pressed', k === i); b.classList.toggle('seen', k <= i); }); say(q, `<b>${esc(r.items[i][0])}</b><p>${esc(r.items[i][1])}</p>`); };
+    const B = $$('.stones button', el), q = $('.qa', el), now = $('.now', el), go = i => { B.forEach((b, k) => { b.setAttribute('aria-pressed', k === i); b.classList.toggle('seen', k <= i); }); say(q, `<b>${esc(r.items[i][0])}</b><p>${sense(r.items[i][1])}</p>`); };
     B.forEach((b, i) => b.onclick = () => { go(i); snd().step(i % 2 ? 1 : -1); ping(i * 2); }); go(0);
-    if (!r.address) $$('.two a', el).forEach(a => a.onclick = e => { e.preventDefault(); say(q, `<p>${esc(r.noAddress)}</p>`); });
+    if (!r.address) $$('.two a', el).forEach(a => a.onclick = e => { e.preventDefault(); say(q, `<p>${sense(r.noAddress)}</p>`); });
     el._fit = () => pin(B, r.at);
     el._in = () => { el._fit(); const d = new Date(), h = d.getHours() + d.getMinutes() / 60, w = r.hours[d.getDay()], open = w && h >= w[0] && h < w[1]; now.textContent = open ? r.open.replace('%', p2(w[1]) + ':00') : r.closed; now.classList.toggle('yes', !!open); };
   };
@@ -2204,7 +2226,7 @@ window.HallSpell = (() => {
   /* ---------- the finger ---------- */
   function down(id, x, y) {
     const now = performance.now(); fingers.set(id, { x, y, vx: 0, vy: 0, tm: now, way: [{ x, y, t: now, s: 0 }], in: 0, a: rnd(0, TAU), rest: 0, on: 1, em: 0 }); feel(x, y, 1);
-    if (calm()) { rings.push({ x, y, t: 0, l: .5, r: 46, c: tone() }); return wake(); }
+    if (calm()) return wake();
     burst(x, y, lean() ? 9 : 34, lean() ? 220 : 380); for (let i = 0; i < (lean() ? 1 : 4); i++) { const a = i * TAU / 4 + .5; spark(x + Math.cos(a) * 30, y + Math.sin(a) * 30, Math.cos(a) * 120, Math.sin(a) * 120 - 20, { k: 'star', l: rnd(.5, .9), s: 1.2 }); } wake();
   }
   function move(id, x, y) {
@@ -2286,6 +2308,72 @@ window.HallSpell = (() => {
   return { init, down, move, up, size, light, fingers, dust, fly };
 })();
 
+/* עולם המראות · hall12 · hud.js · v1
+   What floats over the hall, as the things of a museum: enamel medallions in gold, engraved signs, and a menu that is the façade of the palace itself.
+   The jewel of the menu is the hall in small: twelve stones on a ring, each cut from the stone of its door. it turns with whoever stands inside, and the door in front is on top.
+   (films/jewels.py sculpts them, films/hud.py packs them, films/arches.py cuts the façade) */
+'use strict';
+window.HallHud = (() => {
+  const C = window.HALL, H = window.Hall, S = H.S, D = document, N = H.N, TAU = Math.PI * 2, SECT = H.SECT, V = window.HALL_V || {}, K = C.hud || {}, $ = s => D.querySelector(s), two = i => String(i).padStart(2, '0');
+  const path = k => `media/hud/${k}.webp`, has = k => !!V[path(k)], at = k => window.HallFresh.at(path(k)), wrap = a => { a %= TAU; return a > Math.PI ? a - TAU : a < -Math.PI ? a + TAU : a; }, soft = t => t * t * (3 - 2 * t);
+  const W = { title: 3.7, menu: 2.6, close: 2.6, back: 2.6, skip: 2.6, enter: 3 }, TEXT = { menu: C.ui.menu, close: C.ui.close, back: C.ui.back, skip: C.ui.skip };
+  /* a sign: the sculpted one when it was cut for this very name, and otherwise the same sign set in type */
+  const sign = (k, text, w, now) => has('p_' + k) ? `<span class="pl" style="--w:${w}"><img ${now ? 'src="' + at('p_' + k) + '"' : 'data-m="p_' + k + '"'} alt="" decoding="async"></span>` : `<span class="pl set" style="--w:${w}"><b>${text}</b></span>`;
+  const door = i => sign((K.doors || [])[i] === C.doors[i].name ? 'n' + two(i) : '-', C.doors[i].name, 4.4, true);
+
+  /* ---------- what waits in the page gets its picture ---------- */
+  D.querySelectorAll('#hud [data-p]').forEach(e => { const k = e.dataset.p; e.innerHTML = sign(k, TEXT[k], W[k]) + (k === 'menu' ? sign('close', TEXT.close, W.close) : ''); });
+  const hang = r => r.querySelectorAll('img[data-m]').forEach(m => { m.src = at(m.dataset.m); m.removeAttribute('data-m'); });
+  /* the interface comes after the hall itself has arrived, and the façade after the interface: nobody waits for a button at the entrance */
+  const get = k => new Promise(r => { const m = new Image(); m.onload = m.onerror = () => r(m); m.decoding = 'async'; if ('fetchPriority' in m) m.fetchPriority = 'low'; m.src = at(k); });
+  let got = null, all = null;
+  const load = () => got || (got = Promise.all([jewels(), ...D.querySelectorAll('#hud img[data-m]')].map(m => m instanceof Element ? get(m.dataset.m) : m)).then(() => { hang($('#hud')); return Promise.all(C.doors.map((_, i) => has('p_n' + two(i)) && get('p_n' + two(i)))); }));
+  const rest = () => all || (all = (got || Promise.resolve()).then(() => { hang($('#star')); return get('col'); }));
+
+  /* ---------- the jewel of the menu ---------- */
+  const b = $('#bMenu'), cv = b.querySelector('canvas'), g = cv.getContext('2d'), M = {}, OUT = 1.24, RING = .665, GEM = .318;
+  let px = 0, was = 99, wasK = -1, k = 0, k1 = 0, t0 = 0, k0 = 0, raf = 0;                 /* k: 0 the ring is full and the door is lit, 1 the stones are away and the cross stands in the middle */
+  const jewels = () => Promise.all(['menu', 'menux', ...C.doors.map((_, i) => 'g' + two(i % 12))].map(n => get(n).then(m => { M[n] = m; }))).then(() => { M.ok = 1; size(); });
+  function size() { const w = b.clientWidth; if (!w) return; const p = Math.min(Math.round(w * OUT * Math.min(devicePixelRatio || 1, 3)), 340); if (p !== px) { px = p; cv.width = cv.height = p; } was = 99; frame(); }
+  function draw(y) {
+    const c = px / 2, r = px / OUT / 2, q = r * RING, z = r * GEM * OUT, put = (n, a) => { const m = M[n]; if (a > .004 && m && m.naturalWidth) { g.globalAlpha = a; g.drawImage(m, 0, 0, px, px); } };
+    g.clearRect(0, 0, px, px); g.imageSmoothingQuality = 'high'; put('menu', 1); put('menux', k); const a0 = 1 - k; if (a0 < .01) return;
+    const L = []; for (let i = 0; i < N; i++) { const a = wrap(i * SECT - y); L.push([Math.cos(a), i, a]); } L.sort((a, b) => a[0] - b[0]);
+    for (const [, i, a] of L) {
+      const f = soft(Math.max(0, 1 - Math.abs(a) / (SECT * .8))), x = c + q * Math.sin(a), h = c - q * Math.cos(a), s = z * (1 + .30 * f), m = M['g' + two(i)]; if (!m || !m.naturalWidth) continue;
+      if (f > .02) { const w = s * 1.15, l = g.createRadialGradient(x, h, 0, x, h, w), t = C.doors[i].color; l.addColorStop(0, t + 'b0'); l.addColorStop(.5, t + '4a'); l.addColorStop(1, t + '00'); g.globalAlpha = f * a0 * .8; g.fillStyle = l; g.fillRect(x - w, h - w, w * 2, w * 2); }
+      g.globalAlpha = a0 * (.84 + .16 * f); g.drawImage(m, x - s / 2, h - s / 2, s, s);
+    }
+    g.globalAlpha = 1;
+  }
+  /* it is drawn anew only when the hall has turned */
+  function frame() { if (!M.ok || !px) return; const y = S.yaw || 0; if (Math.abs(wrap(y - was)) < .0025 && k === wasK) return; was = y; wasK = k; draw(y); }
+  function turn(to) { k1 = to; k0 = k; t0 = performance.now(); cancelAnimationFrame(raf); const run = n => { const p = S.reduce ? 1 : Math.min(1, (n - t0) / 260); k = k0 + (k1 - k0) * soft(p); frame(); if (p < 1) raf = requestAnimationFrame(run); }; raf = requestAnimationFrame(run); }
+
+  /* ---------- the façade: twelve bays, and in the keystone of every arch the stone of its door ---------- */
+  const bay = i => `<span class="pic">${has('a' + two(i % 12)) ? `<img data-m="a${two(i % 12)}" alt="" decoding="async">` : `<img class="old" src="${C.doors[i].awake}" alt="" decoding="async" loading="lazy">`}</span><i class="lamp"></i><i class="base"></i><img class="gem" data-m="g${two(i % 12)}" alt="" decoding="async">${door(i).replace(' src=', ' data-s=')}`;
+  const spot = i => { const r = cv.getBoundingClientRect(), a = wrap(i * SECT - (S.yaw || 0)), q = r.width / OUT / 2 * RING; return [r.left + r.width / 2 + q * Math.sin(a), r.top + r.height / 2 - q * Math.cos(a), r.width / OUT * GEM / 2]; };
+  let fly = null; const land = () => { if (fly) { fly.remove(); fly = null; } D.querySelectorAll('#star .gem').forEach(m => m.classList.remove('away')); };
+  function open(tiles) {
+    load(); rest(); D.querySelectorAll('#star img[data-s]').forEach(m => { m.src = m.dataset.s; m.removeAttribute('data-s'); }); land(); b.setAttribute('aria-label', `סגירת ה${C.ui.menu}`); const from = tiles.map((_, i) => spot(i)); turn(1);
+    if (S.reduce || !cv.animate || !M.ok || b.hidden) return;
+    /* the twelve stones leave the ring, and each of them flies to its own door */
+    fly = D.createElement('div'); fly.className = 'fly'; fly.setAttribute('aria-hidden', 'true'); D.body.appendChild(fly); const mine = fly; let last = null;
+    tiles.forEach((t, i) => {
+      const e = t.querySelector('.gem'), r = e.getBoundingClientRect(); if (!r.width) return; e.classList.add('away'); const m = D.createElement('img'), [x, y, d] = from[i], dx = x - (r.left + r.width / 2), dy = y - (r.top + r.height / 2), s = d * OUT / r.width, o = { duration: 700, delay: 26 * i, fill: 'backwards' };
+      m.src = M['g' + two(i % 12)].src; m.alt = ''; m.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px`; mine.appendChild(m);
+      m.animate([{ translate: `${dx}px 0` }, { translate: '0 0' }], Object.assign({ easing: 'cubic-bezier(.77,0,.175,1)' }, o)); last = m.animate([{ transform: `translateY(${dy}px) scale(${s})` }, { transform: 'none' }], Object.assign({ easing: 'cubic-bezier(.32,.72,0,1)' }, o));
+    });
+    if (last) last.finished.then(() => { if (fly === mine) land(); }).catch(() => { }); else land();
+  }
+  function shut() { land(); b.setAttribute('aria-label', C.ui.menu); turn(0); }
+  /* the chosen arch comes a little closer, with its light on, and then one walks to it */
+  const choose = (tiles, i) => { tiles.forEach((t, n) => t.classList.toggle('me', n === i)); return H.wait(S.reduce ? 0 : 170); }, clear = tiles => tiles.forEach(t => t.classList.remove('me'));
+
+  addEventListener('resize', () => requestAnimationFrame(size));
+  return { sign, door, bay, load, rest, size, frame, open, shut, choose, clear, title: t => sign(K.title === t ? 'title' : '-', t, W.title), get px() { return px; } };
+})();
+
 /* עולם המראות · hall12 · main.js · v2
    The ritual at the entrance, the four small corners, the way in and the way back. */
 'use strict';
@@ -2295,7 +2383,7 @@ window.HallSpell = (() => {
   const cv = $('#hall'), entry = $('#entry'), hud = $('#hud'), rooms = $('#rooms'), star = $('#star'), cap = $('#cap'), hint = $('#hint'), live = $('#live'), bMenu = $('#bMenu'), bBack = $('#bBack'), bSnd = $('#bSnd'), bAcc = $('#bAcc'), sheet = $('#sheet');
   const pref = { motion: store.get('motion') === '1' || (store.get('motion') === null && matchMedia('(prefers-reduced-motion: reduce)').matches), captions: store.get('captions') === '1', text: store.get('text') === '1', contrast: store.get('contrast') === '1' };
   let state = 'entry', room = -1, busy = false, roomN = 0;
-  const wait = H.wait, Z = window.HallBiz;
+  const wait = H.wait, Z = window.HallBiz, HUD = window.HallHud;
 
   /* ---------- preferences ---------- */
   function applyPref() {
@@ -2306,20 +2394,20 @@ window.HallSpell = (() => {
 
   /* ---------- no 3D: the same twelve rooms, straight from a list ---------- */
   function flat() {
-    root.classList.add('flat'); D.body.style.setProperty('--w', `url(${C.doors[0].room.v})`); entry.hidden = true; hud.hidden = false; state = 'star'; star.hidden = false; star.classList.add('on');
+    root.classList.add('flat'); D.body.style.setProperty('--w', `url(${C.doors[0].room.v})`); entry.hidden = true; hud.hidden = false; state = 'star'; star.hidden = false; star.classList.add('on'); hud.classList.add('on'); show(); HUD.open(tiles);
     H.dive = async i => { D.body.style.setProperty('--w', `url(${C.doors[i].room.v})`); return true; };
   }
 
   /* ---------- the menu: the twelve stones, awake, each with its name ---------- */
   /* a touch while something is still moving is kept, and answered the moment it has arrived */
   let kept = null; const soon = f => { const first = !kept; kept = f; if (!first) return; const t0 = performance.now(), go = () => { if (busy && performance.now() - t0 < 2500) return setTimeout(go, 30); const g = kept; kept = null; if (!busy && g) g(); }; go(); };
-  const tiles = C.doors.map((d, i) => { const b = D.createElement('button'); b.type = 'button'; b.innerHTML = `<span class="pic"><img src="${d.awake}" alt="" decoding="async" loading="lazy"></span><b>${d.name}</b>`; b.style.setProperty('--c', d.color); b.style.setProperty('--i', i); b.onclick = () => busy ? soon(() => fromStar(i)) : fromStar(i); b.onpointerenter = e => { if (e.pointerType === 'mouse') A.note(i, 0, .10); }; star.appendChild(b); return b; });
+  const tiles = C.doors.map((d, i) => { const b = D.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', d.name); b.innerHTML = HUD.bay(i); b.style.setProperty('--c', d.color); b.style.setProperty('--i', i); b.onclick = () => busy ? soon(() => fromStar(i)) : fromStar(i); b.onpointerenter = e => { if (e.pointerType === 'mouse') A.note(i, 0, .10); }; star.appendChild(b); return b; });
 
   /* ---------- history: back is always one step ---------- */
   const hash = () => { const s = location.hash.replace(/^#\/?/, ''); return s === 'menu' ? { k: 'star' } : C.slugs.includes(s) ? { k: 'room', i: C.slugs.indexOf(s) } : { k: 'hall' }; };
   function mark(h, rep) { try { history[rep ? 'replaceState' : 'pushState']({ h }, '', '#' + (h || 'hall')); } catch (e) { } }
   let depth = 0;
-  const goBack = () => { if (depth > 0 && history.state && history.state.h) { depth--; history.back(); } else { mark('', true); sync(); } };
+  const goBack = () => { if (state === 'star' && root.classList.contains('flat')) return; if (depth > 0 && history.state && history.state.h) { depth--; history.back(); } else { mark('', true); sync(); } };
   addEventListener('popstate', () => sync());
   async function sync() {
     if (state === 'entry') return; const w = hash();
@@ -2358,7 +2446,7 @@ window.HallSpell = (() => {
     await (loaded.catch ? loaded.catch(() => { }) : loaded); removeEventListener('pointerdown', hurry, true);
     setTimeout(() => A.begin(), quick ? 100 : 500);
     if (!quick) await ceremony();
-    S.light = 1; H.stop('light'); H.doors.forEach(d => { d.on = 0; d.front = 0; d.out = 1; H.stop('fr' + d.i, 'gl' + d.i, 'on' + d.i, 'ou' + d.i); }); S.pitch = 0; S.still = 0; S.focus = -1; S.pose = null; S.mode = 'hall'; state = 'hall'; hud.hidden = false; requestAnimationFrame(() => hud.classList.add('on')); show();
+    S.light = 1; H.stop('light'); H.rise(-1, 10); H.doors.forEach(d => { d.on = 0; d.front = 0; d.out = 1; H.stop('fr' + d.i, 'gl' + d.i, 'on' + d.i, 'ou' + d.i); }); S.pitch = 0; S.still = 0; S.focus = -1; S.pose = null; S.mode = 'hall'; state = 'hall'; hud.hidden = false; HUD.size(); requestAnimationFrame(() => hud.classList.add('on')); show(); setTimeout(HUD.rest, 1500);
     if (w.k !== 'hall') { mark('', true); state = 'hall'; if (w.k === 'room') { depth++; mark(C.slugs[w.i]); inRoom(w.i); } else { depth++; mark('menu'); inStar(true); } }
     else setTimeout(() => { if (state === 'hall' && !store.get('hint')) { hint.textContent = matchMedia('(pointer: fine)').matches ? U.hintMouse : U.hint; hint.classList.add('on'); } }, 5200);
   }
@@ -2366,22 +2454,22 @@ window.HallSpell = (() => {
      then the filmed floor: over the clear glass, down behind her. and from there the hall is yours */
   function ceremony() {
     return new Promise(done => {
-      S.mode = 'intro'; const c = H.reels.ceil, f = H.floorReel(), T0 = performance.now(); let over = false, part = 0, t1 = 0, k = 0, rang = 0; S.yaw = 0;
+      S.mode = 'intro'; const c = H.reels.ceil, f = H.HB.solid ? null : H.floorReel(), T0 = performance.now(); let over = false, part = 0, t1 = 0, k = 0, rang = 0; S.yaw = 0;
       if (!S.pose) S.pose = Object.assign({}, H.POSE.ceil);
       const now = () => performance.now(), listen = on => { const g = on ? addEventListener : removeEventListener; g('pointerdown', skip, true); g('keydown', skip, true); };
-      const end = () => { if (over) return; over = true; S.tick = null; listen(false); H.stop('pose', 'pa'); S.glide = null; S.pose = null; S.yaw = S.pitch = 0; S.lk = 1; S.hold = 0; S.lampK = 1; setTimeout(() => H.to('lk', S, 'lk', 0, 1700, H.E.soft), 480); H.to('pa', S, 'pa', 0, 520, H.E.soft, () => { H.drop('ceil'); H.drop('floor'); }); done(); };
+      const end = () => { if (over) return; over = true; S.tick = null; H.rise(-1); listen(false); H.stop('pose', 'pa'); S.glide = null; S.pose = null; S.yaw = S.pitch = 0; S.lk = 1; S.hold = 0; S.lampK = 1; setTimeout(() => H.to('lk', S, 'lk', 0, 1700, H.E.soft), 480); H.to('pa', S, 'pa', 0, 520, H.E.soft, () => { H.drop('ceil'); H.drop('floor'); }); done(); };
       S.bail = end; const skip = () => { if (over || part === 9) return; part = 9; S.hold = 0; H.stop('lampK'); S.lampK = 1; H.to('pa', S, 'pa', 0, 300, H.E.out); H.glide('rest', 760, H.E.inout, () => { S.pa = 0; end(); }); };
       setTimeout(() => { if (!over) { listen(true); if (S.hurry) skip(); } S.hurry = 0; }, S.hurry ? 120 : 700);
       const live = r => r && r.ok && r.v.readyState >= 2;
       if (live(c)) { S.plateR = c; S.hold = 1; H.to('pa', S, 'pa', 0, 300, H.E.soft, () => { H.runReel(c, .5, 1); H.to('pa', S, 'pa', 1, 300, H.E.soft); }); }
       S.tick = () => {
-        const t = now() - T0; if (f.cut && S.asp > .636 && part < 3 && part !== 9) { S.plateR = S.plateR === f ? null : S.plateR; f.ok = 0; if (part === 2) return end(); }   /* turned on its side in the middle */
+        const t = now() - T0; if (f && f.cut && S.asp > .636 && part < 3 && part !== 9) { S.plateR = S.plateR === f ? null : S.plateR; f.ok = 0; if (part === 2) return end(); }   /* turned on its side in the middle */
         if (part === 0) {                                              /* the wind */
           if (!rang && t > 1300) { rang = 1; A.play('fall', { vol: .20, rate: .55 }); [0, 420, 900, 1500, 2300].forEach((d, n) => setTimeout(() => { if (!over) A.play('spark', { vol: .16 - n * .02, th: n * 1.3, r: 5, rate: 1 + n * .05 }); }, d)); }
           const up = live(c) && c.on !== 0 && t < 7000 ? c.v.currentTime > 5.2 && t > 3300 : t > 2600;       /* here the filmed lamp passes its own resting place */
           if (up) { part = 1; t1 = now(); S.hold = 0; H.stop('lampK'); S.lampK = 1; H.to('pa', S, 'pa', 0, 420, H.E.soft); H.glide('high', 2700, H.E.inout); A.play('fall', { vol: .34, rate: .8 }); }
         } else if (part === 1) {                                       /* down past the doors */
-          const u = now() - t1; while (k < N && u > 600 + k * 155) { A.note(k, k * H.SECT, .24); k++; }
+          const u = now() - t1; while (k < N && u > 600 + k * 155) { A.note(k, k * H.SECT, .24); H.rise(k); k++; }
           if (u > 1300 && S.plateR !== f && live(f)) { S.plateR = f; S.pa = .003; }
           if (u >= 2700) { part = 2; t1 = now(); if (f && S.plateR === f && f.seen) { H.runReel(f, undefined, 1); H.to('pa', S, 'pa', 1, 320, H.E.soft); } else { part = 3; H.glide('rest', 3600, H.E.inout, end); } }
         } else if (part === 2) {                                       /* over the glass */
@@ -2393,8 +2481,8 @@ window.HallSpell = (() => {
   }
 
   /* ---------- in the hall ---------- */
-  const door = $('#door'), nm = door.firstElementChild; let nmT = 0;
-  function name(i) { if (+door.dataset.i === i && nm.textContent) return door.classList.add('on'); door.classList.remove('on'); clearTimeout(nmT); nmT = setTimeout(() => { nm.textContent = C.doors[i].name; door.dataset.i = i; door.style.setProperty('--c', C.doors[i].color); if (state === 'hall') door.classList.add('on'); }, nm.textContent ? 150 : 0); }
+  const door = $('#door'), nm = door.firstElementChild; let nmT = 0;   /* the engraved sign under the piece one stands before */
+  function name(i) { if (+door.dataset.i === i && nm.firstChild) return door.classList.add('on'); door.classList.remove('on'); clearTimeout(nmT); nmT = setTimeout(() => { nm.innerHTML = HUD.door(i); door.setAttribute('aria-label', C.doors[i].name); door.dataset.i = i; if (state === 'hall') door.classList.add('on'); }, nm.firstChild ? 150 : 0); }
   /* the name goes with the door that passes by, without a sound. the note is heard only when the hall has come to rest before a door */
   H.cb.near = i => { if (state !== 'hall') return; if (i < 0) { clearTimeout(nmT); door.classList.remove('on'); } else name(i); };
   H.cb.focus = (i, quiet) => { if (state !== 'hall' || i < 0 || quiet) return; live.textContent = C.doors[i].name; A.note(i, i * H.SECT, .20); A.play('spark', { vol: .10, th: i * H.SECT, r: 5, gap: .9 }); };
@@ -2409,7 +2497,7 @@ window.HallSpell = (() => {
   H.cb.born = d => { A.play('crumble', { vol: .55, th: d.th, r: 5, rate: 1.15 }); A.play('spark', { vol: .16, th: d.th, r: 5 }); buzz([20, 30, 35, 25, 50]); A.level(.22, .25); };
   H.cb.crack = d => { talk(false); buzz([45, 30, 55, 25, 70, 18, 90, 12, 60]); cap.classList.remove('on'); A.play('crumble', { vol: .7, th: d.th, r: 4, rate: .82 }); A.level(.10, .3); };
   H.cb.boom = d => { cap.classList.remove('on'); A.play('boom', { vol: .85, th: d.th, r: 3 }); A.play('crumble', { vol: .75, th: d.th, r: 3, rate: 1.05 }); buzz([900, 40, 260, 40, 160, 50, 90]); A.level(.06, .1); setTimeout(() => A.level(.40, 2.6), 700); };
-  H.cb.frame = () => { A.look(S.yaw, 0, (S.hx || 0) * .5, (S.hz2 || 0) * .5); if (S.tick) try { S.tick(); } catch (e) { console.warn(e); S.tick = null; if (S.bail) S.bail(); } };
+  H.cb.frame = () => { HUD.frame(); A.look(S.yaw, 0, (S.hx || 0) * .5, (S.hz2 || 0) * .5); if (S.tick) try { S.tick(); } catch (e) { console.warn(e); S.tick = null; if (S.bail) S.bail(); } };
   const go = i => { if (state !== 'hall') return; depth++; mark(C.slugs[i]); inRoom(i); };
   door.onclick = () => go(+door.dataset.i || 0);
 
@@ -2432,13 +2520,13 @@ window.HallSpell = (() => {
     await H.leave(quick); busy = false; state = 'hall'; A.level(.62, 1.6); show(); if (S.focus >= 0) name(S.focus); cv.focus({ preventScroll: true });
   }
   async function inStar() {
-    if (busy) return; busy = true; hint.classList.remove('on'); state = 'star'; show(); H.focusOn(-1); A.play('fall', { vol: .4 }); A.level(.5, 1); star.hidden = false; void star.offsetWidth; star.classList.add('on'); C.doors.forEach((_, k) => A.note(k, k * H.SECT, .08, k * .035));
+    if (busy) return; busy = true; hint.classList.remove('on'); state = 'star'; show(); H.focusOn(-1); A.play('fall', { vol: .4 }); A.level(.5, 1); star.hidden = false; HUD.clear(tiles); void star.offsetWidth; star.classList.add('on'); HUD.open(tiles); C.doors.forEach((_, k) => A.note(k, k * H.SECT, .08, k * .035));
     await H.flip(true); busy = false; const f = tiles[Math.max(0, H.last)]; if (f && D.activeElement === bMenu && matchMedia('(pointer: fine)').matches) f.focus({ preventScroll: true });
   }
-  async function outStar() { if (busy) return; busy = true; star.classList.remove('on'); setTimeout(() => { star.hidden = true; }, 240); A.play('fall', { vol: .24, rate: 1.25 }); state = 'walk'; show(); await H.flip(false); state = 'hall'; busy = false; A.level(.62, 1.4); show(); }
+  async function outStar() { if (busy) return; busy = true; HUD.shut(); star.classList.remove('on'); setTimeout(() => { star.hidden = true; }, 240); A.play('fall', { vol: .24, rate: 1.25 }); state = 'walk'; show(); await H.flip(false); state = 'hall'; busy = false; A.level(.62, 1.4); show(); }
   /* the chosen stone opens until its world is the whole screen */
   async function fromStar(i, silent) {
-    if (busy || state !== 'star') return; busy = true; if (!silent) mark(C.slugs[i], true);
+    if (busy || state !== 'star') return; busy = true; if (!silent) mark(C.slugs[i], true); await HUD.choose(tiles, i); HUD.shut();
     /* from the menu too the figure speaks first: the hall comes back already facing its door */
     if (!S.reduce && !root.classList.contains('flat')) { H.film(C.doors[i].film.src).catch(() => { }); state = 'walk'; show(); star.classList.remove('on'); setTimeout(() => { star.hidden = true; }, 240); A.play('fall', { vol: .24, rate: 1.25 }); S.yaw = H.doors[i].th; S.pitch = 0; await H.flip(false); state = 'hall'; busy = false; return inRoom(i); } state = 'walk'; show(); A.note(i, 0, .3); A.play('boom', { vol: .34, rate: 1.15 }); if (!silent) buzz([600, 40, 180, 40, 90]); const r = tiles[i].firstElementChild.getBoundingClientRect();
     await H.dive(i);
@@ -2461,7 +2549,7 @@ window.HallSpell = (() => {
   addEventListener('click', () => { tp = null; }, true); addEventListener('pointercancel', () => { tp = null; }, true);
   addEventListener('pointerup', e => { const q = tp; if (!q || q.id !== e.pointerId) return; const u = D.elementFromPoint(e.clientX, e.clientY); if (e.timeStamp - q.t > 1200 || Math.hypot(e.clientX - q.x, e.clientY - q.y) > 48 || !u || u.closest('button,a') !== q.b) { tp = null; return; } setTimeout(() => { if (tp === q) { tp = null; q.b.click(); } }, 80); }, true);
   /* the business */
-  const sg = $('#sign'); fitS = () => { sg.classList.remove('two'); if (sg.scrollWidth > sg.clientWidth + 1) sg.classList.add('two'); }; sg.textContent = Z.B.short || Z.B.name || ''; sg.hidden = !sg.textContent; document.fonts.ready.then(fitS); addEventListener('resize', fitS); const bWa = $('#bWa'); Z.wire(bWa, Z.B.whatsapp || !Z.B.phone ? 'wa' : 'tel'); if (!Z.B.whatsapp && Z.B.phone) bWa.setAttribute('aria-label', 'התקשרו אלינו');
+  const sg = $('#sign'); fitS = () => { const t = sg.querySelector('.set b'); sg.classList.remove('two'); if (t && t.scrollWidth > t.clientWidth + 1) sg.classList.add('two'); }; { const t = Z.B.short || Z.B.name || ''; sg.innerHTML = t && HUD.title(t); sg.hidden = !t; } document.fonts.ready.then(fitS); addEventListener('resize', fitS); const bWa = $('#bWa'); Z.wire(bWa, Z.B.whatsapp || !Z.B.phone ? 'wa' : 'tel'); if (!Z.B.whatsapp && Z.B.phone) bWa.setAttribute('aria-label', 'התקשרו אלינו');
   $('#dAcc div').innerHTML = Z.access(); $('#dPri div').innerHTML = Z.privacy();
   window.HallDocs = w => { openSheet(); const d = $(w === 'privacy' ? '#dPri' : '#dAcc'); d.open = true; d.scrollIntoView({ block: 'start' }); };
   /* the frame round the hall is for whoever walks with the keyboard, and only for them */
@@ -2501,9 +2589,10 @@ window.HallSpell = (() => {
   if (!good) flat();
   else { S.veil = 0; S.light = .52; S.herA = 0; S.mode = 'entry'; H.doors.forEach(d => { d.out = 1; }); H.bind(cv);
     /* before the first touch: the ceiling already breathes behind the name */
-    if (!S.reduce && hash().k === 'hall') { S.pose = Object.assign({}, H.POSE.ceil); let c, tries = 0; start = () => { if (state === 'entry') c = H.reel('ceil', C.ceil); return H.film(C.ceil); }; const go = setInterval(() => { if (state !== 'entry' || ++tries > 700) return clearInterval(go); if (c && c.ok) { clearInterval(go); S.plateR = c; S.hold = 1; S.lampK = 1; S.pa = .003; H.runReel(c, 0, 1, true).then(() => { if (state === 'entry') { H.to('pa', S, 'pa', 1, 700, H.E.soft, () => { S.lampK = 0; }); } }); } }, 80); } loaded = Promise.race([Promise.all([H.loadAround(0, true), H.whole()]), wait(H.HB.solid ? 40000 : 22000)]); H.start();
+    if (!S.reduce && hash().k === 'hall' && H.HB.solid) { S.pose = Object.assign({}, H.POSE.ceil); H.doors.forEach(d => { d.rise = 0; }); }
+    else if (!S.reduce && hash().k === 'hall') { S.pose = Object.assign({}, H.POSE.ceil); let c, tries = 0; start = () => { if (state === 'entry') c = H.reel('ceil', C.ceil); return H.film(C.ceil); }; const go = setInterval(() => { if (state !== 'entry' || ++tries > 700) return clearInterval(go); if (c && c.ok) { clearInterval(go); S.plateR = c; S.hold = 1; S.lampK = 1; S.pa = .003; H.runReel(c, 0, 1, true).then(() => { if (state === 'entry') { H.to('pa', S, 'pa', 1, 700, H.E.soft, () => { S.lampK = 0; }); } }); } }, 80); } loaded = Promise.race([Promise.all([H.loadAround(0, true), H.whole()]), wait(H.HB.solid ? 40000 : 22000)]); H.start(); loaded.then(() => HUD.load()).catch(() => { });
     /* then what comes next, in the order in which it is seen: the ceiling in the wind, the worlds under the glass, the way down, the first door */
-    loaded.then(() => start && start()).then(() => H.worlds()).then(() => { if (!start || state !== 'entry') return; const f = H.floorReel(); return H.film(f.cut ? C.floorS.src : C.floor); }).then(() => { if (state === 'entry') H.ahead(0); }).catch(() => { }); }
+    loaded.then(() => start && start()).then(() => H.worlds()).then(() => { if (H.HB.solid || !start || state !== 'entry') return; const f = H.floorReel(); return H.film(f.cut ? C.floorS.src : C.floor); }).then(() => { if (state === 'entry') H.ahead(0); }).catch(() => { }); }
   $('#enter').onclick = begin; entry.addEventListener('click', e => { if (!e.target.closest('#eAcc')) begin(); });
   /* a new version may arrive while someone is writing: the letter keeps its words */
   const hot = self.claude && self.claude.hot; if (hot) { try { hot.snapshot(() => ({ f: [...D.querySelectorAll('.letter input,.letter textarea')].map(x => x.value) })); hot.ready(d => { self.__letter = d && d.f; }); } catch (e) { } }
