@@ -12,7 +12,7 @@
 .big{--fs:1.375rem}
 *{box-sizing:border-box;margin:0}
 html{height:100%;background:var(--night);-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;overscroll-behavior:none}
-body{height:100%;overflow:hidden;overscroll-behavior:none;color:var(--ivory);font:400 var(--fs)/1.5 Assistant,system-ui,sans-serif;background:var(--night) url(media/hud/ceil.webp?v=6dc4b23d) center/cover no-repeat}
+body{height:100%;overflow:hidden;overscroll-behavior:none;color:var(--ivory);font:400 var(--fs)/1.5 Assistant,system-ui,sans-serif;background:var(--night) url(media/hud/ceil.webp?v=c7d764d7) center/cover no-repeat}
 button,input,textarea{font:inherit;color:inherit}
 button,a{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 button{background:none;border:0;cursor:pointer;padding:0}
