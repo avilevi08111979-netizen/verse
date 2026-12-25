@@ -733,9 +733,9 @@ void main(){vec2 q=vec2(vU.x+.5,1.-vU.y);if(q.x<.02||q.x>.98||q.y<.02||q.y>.98)d
   /* ---------- the hall, carved ----------
      every arch, every animal, every column is there: films/carve.py read out of the photographs how deep they are, films/lamps.py lit them as a museum is lit.
      the photograph lies on the carving. what moves with the eye is only what moves in the world: one thing slides before another, and the light runs over the gold and over the polished stone */
-  SH.carveV = `layout(location=0) in vec3 aP;layout(location=1) in vec2 aT;layout(location=2) in vec3 aN;layout(location=3) in vec4 aL;layout(location=4) in vec3 aQ;uniform mat4 uVP;uniform float uMy,uRel;uniform vec4 uAt;out vec3 vW,vN;out vec4 vL;out vec2 vU;flat out int vI;
-void main(){vec3 p=mix(aQ,aP,uRel)*12.;vW=vec3(p.x*uAt.x+p.z*uAt.y,p.y,p.z*uAt.x-p.x*uAt.y);vec3 n=mix(vec3(0.,0.,-1.),aN,uRel);vN=vec3(n.x*uAt.x+n.z*uAt.y,n.y,n.z*uAt.x-n.x*uAt.y);vU=aT;vL=aL;vI=int(uAt.z+.5);gl_Position=uVP*vec4(vW.x,vW.y*uMy,-vW.z,1.);}`;
-  const chead = must(head, 'in vec2 vU;', 'in vec2 vU;in vec3 vN;in vec4 vL;uniform sampler2D uEnv;uniform vec4 uKi;') + `
+  SH.carveV = `layout(location=0) in vec4 aP;layout(location=1) in vec2 aT;layout(location=2) in vec3 aN;layout(location=3) in vec4 aL;layout(location=4) in vec3 aQ;uniform mat4 uVP;uniform float uMy,uRel;uniform vec4 uAt[12];out vec3 vW,vN;out vec4 vL;out vec2 vU,vF;
+void main(){vec4 at=uAt[gl_InstanceID+int(aP.w*32767.+.5)];float rel=uRel<0.?at.w:uRel;vec3 p=mix(aQ,aP.xyz,rel)*12.;vW=vec3(p.x*at.x+p.z*at.y,p.y,p.z*at.x-p.x*at.y);vec3 n=mix(vec3(0.,0.,-1.),aN,rel);vN=vec3(n.x*at.x+n.z*at.y,n.y,n.z*at.x-n.x*at.y);vU=aT;vL=aL;vF=at.zw;gl_Position=uVP*vec4(vW.x,vW.y*uMy,-vW.z,1.);}`;
+  const chead = must(must(head, 'flat in int vI;', 'in vec2 vF;\n#define vI int(vF.x+.5)\n'), 'in vec2 vU;', 'in vec2 vU;in vec3 vN;in vec4 vL;uniform sampler2D uEnv;uniform vec4 uKi;') + `
 vec3 envAt(vec3 r,float l){return textureLod(uEnv,vec2(atan(r.x,r.z)/TAU+.5,acos(clamp(r.y,-1.,1.))*.31830989),l).rgb*2.;}
 float isGold(vec3 c){return smoothstep(.33,.50,(c.r-c.b)/max(c.r,.05))*smoothstep(.05,.16,c.r);}
 /* gold gives back the room it stands in; the photograph knows its shape. polished stone gives back a little, and more when one looks along it */
@@ -743,27 +743,26 @@ vec3 gleam(vec3 c,float g,float wet,float ro){vec3 V=normalize(uCam-vW),N=normal
   vec3 e=envAt(r,g>.5?1.8:ro);e=mix(vec3(dot(e,vec3(.30,.59,.11))),e,mix(.62,.25,g));vec3 gold=c*(.50+vec3(1.06,1.,.92)*e*1.30);c=mix(c,gold,g*.80);return c+(1.-min(c,.96))*e*(wet*(.055+.62*f))*(1.-g);}
 `;
   SH.cStoneF = chead + `
-uniform float uRel;
 void main(){int i=vI;vec4 L=uLit[i];bool me=i==int(uMe+.5);float door=uKi.x;vec2 uv=vU;float th=(uv.x-.5)*1.04*SECT,x=sin(th)*uGeo.x,ax=abs(x),y=uv.y*uGeo.y;vec2 q=film(x,y);
   if(door>.5&&uSo.y<.5){vec2 g=lids(breath(q,i),i)-q;uv+=vec2(g.x*3.5/(SECT*uGeo.x*1.04),-g.y*3.5/PA/uGeo.y);}
   vec3 c=texture(uBw,vec3(uv,float(i)),-.5).rgb*1.25;if(door<.5)c*=vL.a*2.5;
   /* the opening: the bare slab, and the animal comes out of it, from its heart outwards. the edge of what is already there follows the grain of the stone */
-  if(uRel<.999&&door>.5){vec3 b=texture(uSto,vec3(q,float(i))).rgb*1.25;float f=length((q-vec2(.5,.46))*vec2(1.,1.7778))/.70,n=dot(b,vec3(.33)),k=smoothstep(0.,.34,uRel*1.42-f*(1.12-.55*n)-.02);c=mix(b,c,k)+mix(uCa[i],vec3(1.,.93,.8),.5)*k*(1.-k)*uRel*(1.-uRel)*2.6;}
+  if(vF.y<.999&&door>.5){vec3 b=texture(uSto,vec3(q,float(i))).rgb*1.25;float f=length((q-vec2(.5,.46))*vec2(1.,1.7778))/.70,n=dot(b,vec3(.33)),k=smoothstep(0.,.34,vF.y*1.42-f*(1.12-.55*n)-.02);c=mix(b,c,k)+mix(uCa[i],vec3(1.,.93,.8),.5)*k*(1.-k)*vF.y*(1.-vF.y)*2.6;}
   if(L.x>.003){float dd=length(max(vec2(ax-uGeo.z,y-uGeo.w+.9),0.));c*=door>.5?vec3(1.+.12*L.x)+uCa[i]*exp(-(1.-q.y)*3.4)*.34*L.x:1.+uCa[i]*L.x*exp(-dd*1.5)*.30;}
   if(uSo.y>.5){if(door>.5&&me&&uOpen>.35){vec2 q2=clamp(q,vec2(.002),vec2(.998));vec3 b=texture(uRoo,vec3(q2,float(i))).rgb;if(uLive>.01)b=mix(b,textureLod(uW,q2,0.).rgb,uLive);c=b*1.6*(.9+uHaze);}o=vec4(c*mix(.74,1.12,door)*.5,1.);return;}
-  float g=door>.5?0.:isGold(c),lm=dot(c,vec3(.3,.59,.11));c=gleam(c,g,door>.5?uKi.z*(.35+1.5*lm):uKi.w*(.4+.8*lm),door>.5?1.7:.6);
+  float g=door>.5?0.:isGold(c),lm=dot(c,vec3(.3,.59,.11));c=gleam(c,g,door>.5?vL.a*(.35+1.5*lm):uKi.w*(.4+.8*lm),door>.5?1.7:.6);
   if(uQ.w>.5){float tw=th+float(i)*SECT;vec3 sp=spots(tw,vW.y,vW.xz/uGeo.x)*(.45+.45*uAir.x);c+=c*sp*mix(.30,.20,door)+sp*.012*(1.-door);}
   if(uTc.w>.004){vec3 lt=wand(c,vW);c=mix(lt,mix(c,lt,.52),door);}
   o=vec4(fin(c,vW),1.);}`;
   SH.cColF = chead + `
-void main(){vec2 mu=vU;if(vU.y>.285&&vU.x<.632){int q=int(floor(uSo.z/SECT+.25));if((q&1)==1)mu.x=.631-vU.x;if((q&2)==2)mu.y=1.284-vU.y;}   /* no two neighbours are cut from the same side of the block */
-  vec3 t=texture(uCol,mu,-.5).rgb,l=vL.rgb*2.5;bool leaf=vU.y<.285&&vU.x>.655;float g=leaf?0.:isGold(t);vec3 c=t*l;float a=uSo.z/SECT;vec3 N=normalize(vN);
+void main(){vec2 mu=vU;if(vU.y>.285&&vU.x<.632){int q=int(floor(vF.y/SECT+.25));if((q&1)==1)mu.x=.631-vU.x;if((q&2)==2)mu.y=1.284-vU.y;}   /* no two neighbours are cut from the same side of the block */
+  vec3 t=texture(uCol,mu,-.5).rgb,l=vL.rgb*2.5;bool leaf=vU.y<.285&&vU.x>.655;float g=leaf?0.:isGold(t);vec3 c=t*l;float a=vF.y/SECT;vec3 N=normalize(vN);
   if(uSo.y>.5){o=vec4(c*.74*.5,1.);return;}
   /* the door beside it lights its flank */
-  {vec2 In=normalize(vec2(sin(uSo.z),cos(uSo.z))),rt=vec2(In.y,-In.x);float sd=dot(N.xz,rt);int i0=door(floor(a)),i1=door(floor(a)+1.);c+=c*(uCa[i0]*uLit[i0].x*max(-sd,0.)+uCa[i1]*uLit[i1].x*max(sd,0.))*.42*exp(-max(vW.y-3.,0.)*.5);}
+  {vec2 In=normalize(vec2(sin(vF.y),cos(vF.y))),rt=vec2(In.y,-In.x);float sd=dot(N.xz,rt);int i0=door(floor(a)),i1=door(floor(a)+1.);c+=c*(uCa[i0]*uLit[i0].x*max(-sd,0.)+uCa[i1]*uLit[i1].x*max(sd,0.))*.42*exp(-max(vW.y-3.,0.)*.5);}
   if(leaf){vec3 V=normalize(uCam-vW),rr=reflect(-V,N);float oc=smoothstep(.05,.42,vL.a),nv=clamp(dot(N,V),0.,1.);vec3 e=envAt(rr,1.6);e=mix(vec3(dot(e,vec3(.30,.59,.11))),e,.22);c=t*(l*.74*(.40+.60*oc)+e*vec3(1.07,1.,.86)*(1.10+.5*pow(1.-nv,3.))*(.12+.88*oc));}
   else c=gleam(c,g,uKi.w*.8*clamp(vL.a*3.2,.25,1.),2.4);
-  if(uQ.w>.5){vec3 sp=spots(uSo.z+vU.x*.2,vW.y,vW.xz/uGeo.x)*(.5+.45*uAir.x);c+=c*sp*.30;c=wand(c,vW);}
+  if(uQ.w>.5){vec3 sp=spots(vF.y+vU.x*.2,vW.y,vW.xz/uGeo.x)*(.5+.45*uAir.x);c+=c*sp*.30;c=wand(c,vW);}
   o=vec4(fin(c,vW),1.);}`;
   SH.cDomeF = chead + `
 void main(){vec3 e=vec3(uCam.x,uCam.y*uMy,uCam.z),d=vW-e;vec3 c=texture(uBd,vec3(vU,float(vI)),-.4).rgb*1.25;
@@ -1300,12 +1299,14 @@ window.Hall = (() => {
   function hew() {
     const b = CV.bin, n = new DataView(b).getUint32(0, true), J = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n)).trim()), at = 4 + n, A = gl.ARRAY_BUFFER, X = gl.ELEMENT_ARRAY_BUFFER;
     const buf = (t, d) => { const q = gl.createBuffer(); gl.bindVertexArray(null); gl.bindBuffer(t, q); gl.bufferData(t, d, gl.STATIC_DRAW); return q; };
-    const thing = (vb, ib, m, flat) => { const a = gl.createVertexArray(); gl.bindVertexArray(a); gl.bindBuffer(A, vb); [[4, gl.SHORT, 0], [2, gl.UNSIGNED_SHORT, 8], [4, gl.BYTE, 12], [4, gl.UNSIGNED_BYTE, 16]].forEach(([k, t, o], i) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, k, t, true, 20, o); }); if (flat) { gl.bindBuffer(A, flat); gl.enableVertexAttribArray(4); gl.vertexAttribPointer(4, 4, gl.SHORT, true, 8, 0); } gl.bindBuffer(X, ib); gl.bindVertexArray(null); return () => { gl.bindVertexArray(a); gl.drawElements(gl.TRIANGLES, m, gl.UNSIGNED_SHORT, 0); }; };
+    const thing = (vb, ib, m, flat) => { const a = gl.createVertexArray(); gl.bindVertexArray(a); gl.bindBuffer(A, vb); [[4, gl.SHORT, 0], [2, gl.UNSIGNED_SHORT, 8], [4, gl.BYTE, 12], [4, gl.UNSIGNED_BYTE, 16]].forEach(([k, t, o], i) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, k, t, true, 20, o); }); if (flat) { gl.bindBuffer(A, flat); gl.enableVertexAttribArray(4); gl.vertexAttribPointer(4, 4, gl.SHORT, true, 8, 0); } gl.bindBuffer(X, ib); gl.bindVertexArray(null); return n => { gl.bindVertexArray(a); if (n > 1) gl.drawElementsInstanced(gl.TRIANGLES, m, gl.UNSIGNED_SHORT, 0, n); else gl.drawElements(gl.TRIANGLES, m, gl.UNSIGNED_SHORT, 0); }; };
     for (const k of ['arch', 'arch_mid', 'arch_far', 'arch_lo', 'col', 'col_mid', 'col_lo', 'col_ref', 'dome', 'dome_lo']) { const [o, c, i, m] = J[k]; CV.m[k] = thing(buf(A, new Uint8Array(b, at + o, c * 20)), buf(X, new Uint16Array(b, at + i, m)), m); }
     /* the animals: how far every point stands out of the slab, and the light on it */
     const D = J.door, [nx, ny] = D.n, [lx, ly] = D.m, w = nx + 1, V = w * (ny + 1), ZD = DOME[3], e = [0, 2.64, -9.6], cut = (a, b, d) => { const ix = [], x1 = nx / a, y1 = ny / a; for (let z = 0; z < x1; z += 7) for (let y = 0; y < y1; y++) for (let x = z; x < Math.min(z + 7, x1); x++) { const q = (y * w + x) * a; ix.push(q, q + a, q + a * w + a, q, q + a * w + a, q + a * w); }   /* in narrow bands: the card remembers a few points only */ return new Uint16Array(ix); }, i1 = cut(1), i2 = cut(2), b1 = buf(X, i1), b2 = buf(X, i2), F = new Int16Array(V * 4), P = new Float32Array(V * 3), P0 = new Float32Array(V * 3), UV = new Uint16Array(V * 2);
     for (let y = 0, k = 0; y <= ny; y++) for (let x = 0; x <= nx; x++, k++) { const px = (x / nx - .5) * 3.5, py = DH - (y / ny - .055) * 3.5 / PA; P0[k * 3] = px; P0[k * 3 + 1] = py; P0[k * 3 + 2] = ZD; const dx = px, dz = ZD - e[2], a = dx * dx + dz * dz, B = e[2] * dz, t = (-B + Math.sqrt(B * B - a * (e[2] * e[2] - R * R))) / a; UV[k * 2] = Math.round(clamp(Math.atan2(dx * t, e[2] + dz * t) / SECT / 1.04 + .5, 0, 1) * 65535); UV[k * 2 + 1] = Math.round(clamp((e[1] + (py - e[1]) * t) / HT, 0, 1) * 65535); for (let j = 0; j < 3; j++) F[k * 4 + j] = Math.round(P0[k * 3 + j] / 12 * 32767); }
-    const flat = buf(A, F); CV.d.length = 0;
+    CV.d.length = 0; const all = new Uint8Array(12 * V * 20), F12 = new Int16Array(12 * V * 4), vbs = gl.createBuffer(), fbs = gl.createBuffer(); for (let i = 0; i < 12; i++) F12.set(F, i * V * 4);
+    /* where a drawing begins in the store: b points in */
+    const from = (ib, first) => { const a = gl.createVertexArray(); gl.bindVertexArray(a); gl.bindBuffer(A, vbs); [[4, gl.SHORT, 0], [2, gl.UNSIGNED_SHORT, 8], [4, gl.BYTE, 12], [4, gl.UNSIGNED_BYTE, 16]].forEach(([k, t, o], i) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, k, t, true, 20, first * 20 + o); }); gl.bindBuffer(A, fbs); gl.enableVertexAttribArray(4); gl.vertexAttribPointer(4, 4, gl.SHORT, true, 8, first * 8); gl.bindBuffer(X, ib); gl.bindVertexArray(null); return a; };
     for (let i = 0; i < 12; i++) {
       const H8 = new Uint16Array(b, at + D.h + i * V * 2, V), L8 = new Uint8Array(b, at + D.l + i * lx * ly * 3, lx * ly * 3), h = new Float32Array(V), o = new DataView(new ArrayBuffer(V * 20)), g = (x, y) => H8[clamp(y, 0, ny) * w + clamp(x, 0, nx)];
       for (let y = 0, k = 0; y <= ny; y++) for (let x = 0; x <= nx; x++, k++) h[k] = (g(x, y) * 4 + (g(x - 1, y) + g(x + 1, y) + g(x, y - 1) + g(x, y + 1)) * 2 + g(x - 1, y - 1) + g(x + 1, y - 1) + g(x - 1, y + 1) + g(x + 1, y + 1)) / 16 / 65535 * D.top;
@@ -1313,10 +1314,14 @@ window.Hall = (() => {
       for (let y = 0, k = 0; y <= ny; y++) for (let x = 0; x <= nx; x++, k++) {
         const a = (y * w + Math.max(0, x - 1)) * 3, c = (y * w + Math.min(nx, x + 1)) * 3, d = (Math.max(0, y - 1) * w + x) * 3, f = (Math.min(ny, y + 1) * w + x) * 3, u0 = P[c] - P[a], u1 = P[c + 1] - P[a + 1], u2 = P[c + 2] - P[a + 2], v0 = P[f] - P[d], v1 = P[f + 1] - P[d + 1], v2 = P[f + 2] - P[d + 2]; let n0 = u1 * v2 - u2 * v1, n1 = u2 * v0 - u0 * v2, n2 = u0 * v1 - u1 * v0; const l = (n2 > 0 ? -1 : 1) / Math.hypot(n0, n1, n2), q = k * 20;
         for (let j = 0; j < 3; j++) o.setInt16(q + j * 2, Math.round(P[k * 3 + j] / 12 * 32767), true); o.setUint16(q + 8, UV[k * 2], true); o.setUint16(q + 10, UV[k * 2 + 1], true); o.setInt8(q + 12, Math.round(n0 * l * 127)); o.setInt8(q + 13, Math.round(n1 * l * 127)); o.setInt8(q + 14, Math.round(n2 * l * 127));
-        const X_ = x / nx * lx - .5, Y_ = y / ny * ly - .5, x0 = clamp(Math.floor(X_), 0, lx - 2), y0 = clamp(Math.floor(Y_), 0, ly - 2), tx = clamp(X_ - x0, 0, 1), ty = clamp(Y_ - y0, 0, 1); for (let j = 0; j < 3; j++) { const z = (yy, xx) => L8[((y0 + yy) * lx + x0 + xx) * 3 + j]; o.setUint8(q + 16 + j, Math.round((z(0, 0) * (1 - tx) + z(0, 1) * tx) * (1 - ty) + (z(1, 0) * (1 - tx) + z(1, 1) * tx) * ty)); } o.setUint8(q + 19, 255);
+        const X_ = x / nx * lx - .5, Y_ = y / ny * ly - .5, x0 = clamp(Math.floor(X_), 0, lx - 2), y0 = clamp(Math.floor(Y_), 0, ly - 2), tx = clamp(X_ - x0, 0, 1), ty = clamp(Y_ - y0, 0, 1); for (let j = 0; j < 3; j++) { const z = (yy, xx) => L8[((y0 + yy) * lx + x0 + xx) * 3 + j]; o.setUint8(q + 16 + j, Math.round((z(0, 0) * (1 - tx) + z(0, 1) * tx) * (1 - ty) + (z(1, 0) * (1 - tx) + z(1, 1) * tx) * ty)); } o.setUint8(q + 19, Math.round(WET[i] * 255)); o.setInt16(q + 6, i, true);
       }
-      const vb = buf(A, o.buffer); const own = ([o, m]) => thing(vb, buf(X, new Uint16Array(b, at + o, m)), m, flat); CV.d.push([thing(vb, b1, i1.length, flat), thing(vb, b2, i2.length, flat), own(D.far[i]), own(D.low[i])]);
+      all.set(new Uint8Array(o.buffer), i * V * 20);
     }
+    gl.bindVertexArray(null); gl.bindBuffer(A, vbs); gl.bufferData(A, all, gl.STATIC_DRAW); gl.bindBuffer(A, fbs); gl.bufferData(A, F12, gl.STATIC_DRAW);
+    for (let i = 0; i < 12; i++) { const a1 = from(b1, i * V), a2 = from(b2, i * V), one = (a, m) => () => { gl.bindVertexArray(a); gl.drawElements(gl.TRIANGLES, m, gl.UNSIGNED_SHORT, 0); }; CV.d.push([one(a1, i1.length), one(a2, i2.length)]); }
+    /* from far away they are drawn together, neighbours in one stroke */
+    CV.run = [D.far, D.low].map(L => { const n = L.reduce((q, x) => q + x[1], 0), x = new Uint32Array(n), at_ = [0]; let k = 0; L.forEach(([o, m], i) => { const q = new Uint16Array(b, at + o, m); for (let j = 0; j < m; j++) x[k++] = q[j] + i * V; at_.push(k); }); const a = from(buf(X, x), 0); return (i, c) => { gl.bindVertexArray(a); gl.drawElements(gl.TRIANGLES, at_[i + c] - at_[i], gl.UNSIGNED_INT, at_[i] * 4); }; });
     CV.cut = 1; CV.ok = CV.tx > 1 ? 1 : 0;
   }
   /* how far each animal has come out of its stone. in the opening they rise one by one, each on its own note */
@@ -1339,11 +1344,14 @@ window.Hall = (() => {
     const flat = (u, o, x, y) => { gl.uniform3f(u.uO, o[0], o[1], o[2]); gl.uniform3f(u.uX, x[0], x[1], x[2]); gl.uniform3f(u.uY, y[0], y[1], y[2]); Q.unit.draw(); };
     const sk = CV.skip | 0, pass = b => { const my = b ? -1 : 1, far = b ? 9 : HB.gov > 1 || WEAK ? 1 : 0; let u; gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.depthMask(true); gl.clearDepth(1); gl.clear(gl.DEPTH_BUFFER_BIT); gl.disable(gl.BLEND); gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK); gl.frontFace(b ? gl.CCW : gl.CW);
       if (T.env) unit(13, T.env); unit(12, T.skin);
-      if (!(sk & 1)) { u = use(p.col); gl.uniform1f(u.uMy, my); gl.uniform4f(u.uKi, 0, 1, 0, .30); for (const c of cols) { gl.uniform4f(u.uSo, 0, b, c[1], 0); gl.uniform4f(u.uAt, Math.cos(c[1]), Math.sin(c[1]), 0, 0); CV.m[b ? 'col_ref' : c[0] > (far ? 3.5 : 8) ? c[0] > (far ? 11 : 17) ? 'col_lo' : 'col_mid' : 'col'](); } }
-      u = use(p.stone); gl.uniform1f(u.uMy, my); gl.uniform1f(u.uRel, 1); gl.uniform4f(u.uSo, 0, b, 0, 0); gl.uniform4f(u.uKi, 0, 1, 0, .26); if (!(sk & 2)) for (const c of arcs) { gl.uniform4f(u.uAt, Math.cos(c[1]), Math.sin(c[1]), c[2], 0); CV.m[b ? 'arch_lo' : c[0] > (far ? 7 : 17) ? 'arch_far' : c[0] > (far ? 2.5 : 8) ? 'arch_mid' : 'arch'](); }
-      if (!(sk & 4)) for (const c of arcs) { if (!b && CV.k > 0 && c[2] === ad.i) continue; gl.uniform4f(u.uKi, 1, 1, WET[c[2]], .26); gl.uniform1f(u.uRel, rise(c[2])); gl.uniform4f(u.uAt, Math.cos(c[1]), Math.sin(c[1]), c[2], 0); CV.d[c[2]][b ? 3 : c[0] > (far ? 7 : 16) ? 2 : c[0] > (far ? 3 : 9) ? 1 : 0](); }
-      if (!b && CV.k > 0) { u = use(p.door); const a = ad.th, rel = ad.open > .003 ? 0 : rise(ad.i) * (1 - E.soft(clamp((ad.crack || 0) * 1.5, 0, 1))); gl.uniform1f(u.uMy, 1); gl.uniform4f(u.uSo, 0, 0, 0, 0); gl.uniform4f(u.uKi, CV.k, SAT[ad.i], WET[ad.i], SAME[ad.i]); gl.uniform1f(u.uRel, rel); gl.uniform4f(u.uAt, Math.cos(a), Math.sin(a), ad.i, 0); CV.d[ad.i][0](); }
-      u = use(p.dome); gl.uniform1f(u.uMy, my); gl.uniform4f(u.uSo, 1, b, yo, 0); gl.uniform4f(u.uKi, 0, 1, 0, .2); if (!(sk & 8)) for (const c of roofs) { gl.uniform4f(u.uAt, Math.cos(c[1]), Math.sin(c[1]), c[2], 0); CV.m[b ? 'dome_lo' : 'dome'](); }
+      /* what is the same stands twelve times in one breath: the card is told once how it looks, and once where */
+      const row = (u, list, pick) => { const g = {}; for (const c of list) { const k = pick(c[0]); (g[k] = g[k] || []).push(Math.cos(c[1]), Math.sin(c[1]), c[2] || 0, c[1]); } for (const k in g) { gl.uniform4fv(u.uAt, g[k]); CV.m[k](g[k].length / 4); } };
+      if (!(sk & 1) && cols.length) { u = use(p.col); gl.uniform1f(u.uMy, my); gl.uniform4f(u.uKi, 0, 1, 0, .30); gl.uniform4f(u.uSo, 0, b, 0, 0); row(u, cols, d => b ? 'col_ref' : d > (far ? 3.5 : 8) ? d > (far ? 11 : 17) ? 'col_lo' : 'col_mid' : 'col'); }
+      u = use(p.stone); gl.uniform1f(u.uMy, my); gl.uniform1f(u.uRel, 1); gl.uniform4f(u.uSo, 0, b, 0, 0); gl.uniform4f(u.uKi, 0, 1, 0, .26); if (!(sk & 2)) row(u, arcs, d => b ? 'arch_lo' : d > (far ? 7 : 17) ? 'arch_far' : d > (far ? 2.5 : 8) ? 'arch_mid' : 'arch');
+      const places = u => { const q = []; for (let i = 0; i < 12; i++) q.push(Math.cos(i * SECT), Math.sin(i * SECT), i, rise(i)); gl.uniform4fv(u.uAt, q); };
+      if (!(sk & 4) && arcs.length) { places(u); gl.uniform1f(u.uRel, -1); gl.uniform4f(u.uKi, 1, 1, 0, .26); const g = []; for (const c of arcs) { if (!b && CV.k > 0 && c[2] === ad.i) continue; if (b || c[0] > (far ? 7 : 16)) g.push(c[2]); else CV.d[c[2]][c[0] > (far ? 3 : 9) ? 1 : 0](); } g.sort((x, y) => x - y); for (let i = 0; i < g.length;) { let n = 1; while (g[i + n] === g[i] + n) n++; CV.run[b ? 1 : 0](g[i], n); i += n; } }
+      if (!b && CV.k > 0) { u = use(p.door); const rel = ad.open > .003 ? 0 : rise(ad.i) * (1 - E.soft(clamp((ad.crack || 0) * 1.5, 0, 1))); gl.uniform1f(u.uMy, 1); gl.uniform4f(u.uSo, 0, 0, 0, 0); gl.uniform4f(u.uKi, CV.k, SAT[ad.i], WET[ad.i], SAME[ad.i]); gl.uniform1f(u.uRel, rel); places(u); CV.d[ad.i][0](); }
+      u = use(p.dome); gl.uniform1f(u.uMy, my); gl.uniform4f(u.uSo, 1, b, yo, 0); gl.uniform4f(u.uKi, 0, 1, 0, .2); if (!(sk & 8)) row(u, roofs, () => b ? 'dome_lo' : 'dome');
       gl.disable(gl.CULL_FACE); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); u = use(p.eye); gl.uniform1f(u.uMy, my); gl.uniform4f(u.uSo, 0, b, Math.cos(ci), Math.sin(ci)); { const w = DOME[2] * 2.04; flat(u, [0, yo, -w / 2], [w, 0, 0], [0, 0, w]); } };
     /* the hall below: only as high as the glass reaches on the screen */
     let top = 0; for (let i = 0; i < 48; i++) { const a = i / 48 * TAU, q = M.project(mat, Math.sin(a) * (R + .4), 0, -Math.cos(a) * (R + .4)); if (q[2] > .1) top = Math.max(top, q[1]); else top = Math.max(top, -1); } top = clamp(Math.ceil((top * .5 + .5) * H) + 3, 0, H);
