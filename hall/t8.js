@@ -1053,7 +1053,7 @@ window.Hall = (() => {
   const DOME = [HT * .955, 4.35, 3.4, R + .13], LAMP = [7.0, 6.2];       /* where the dome springs, its height, its eye; the lamp: height, width */
   const near = 2.4, close = 7.0, HH = 1.76;      /* the eye and she, when the stone breaks. at rest she stands in the very middle and the eye behind her */
 
-  const POSE = { ceil: { y: .9, back: 3.4, pitch: 1.24, f: .40, hz: .5 }, high: { y: 6.2, back: 8.2, pitch: -.60, f: .79, hz: .5 }, rest: { y: 2.64, back: 9.6, pitch: 0, f: .79, hz: .593 } }, FA = 16 / 9;
+  const POSE = { ceil: { y: .9, back: 3.4, pitch: 1.24, f: .40, hz: .5 }, high: { y: 5.7, back: 8.8, pitch: -.43, f: .79, hz: .5 }, rest: { y: 2.64, back: 9.6, pitch: 0, f: .79, hz: .593 } }, FA = 16 / 9;
 
   let gl, cv, P = {}, Q = {}, T = {}, ok = false, lost = false;
   const S = {
@@ -1331,7 +1331,16 @@ window.Hall = (() => {
   const rise = i => { const d = doors[i % N]; return d.rise === undefined || !bare() ? 1 : d.rise; };
   /* the twelve slabs as they were before. they are here only for the opening, and leave after it */
   const bare = () => !!(T.slab && T.slab.ok && T.slab.ok.filter(Boolean).length === N);
-  function slabs(on) { if (on) { if (HB.solid && !T.slab) { const L = T.slab = layers(288, 512); for (let i = 0; i < N; i++) lay(L, i, `media/hud/s/${String(i).padStart(2, '0')}.webp`); } } else if (T.slab) { const L = T.slab; T.slab = null; stale.delete(L); gl.deleteTexture(L.t); } }
+  function slabs(on) {
+    if (!on) { if (T.slab) { const L = T.slab; T.slab = null; stale.delete(L); gl.deleteTexture(L.t); } return; } if (!HB.solid || T.slab) return;
+    /* after the walls hang, one in a frame, unrolled aside: nobody may feel it */
+    const g = gl, L = T.slab = { ...layers(288, 512), ok: [] }, here = () => gl === g && T.slab === L, frame = () => new Promise(r => requestAnimationFrame(r)); (async () => {
+      while (here() && !BK.ok) await new Promise(r => setTimeout(r, 120)); const get = i => fetch(window.HallFresh.at(`media/hud/s/${String(i).padStart(2, '0')}.webp`)).then(r => { if (!r.ok) throw 0; return r.blob(); }).then(b => window.createImageBitmap ? createImageBitmap(b) : Promise.reject());
+      const all = Array.from({ length: N }, (_, i) => get(i)); for (const p of all) p.catch(() => { });
+      for (let i = 0; i < N; i++) { const m = await all[i]; await frame(); if (!here()) return m.close(); gl.activeTexture(gl.TEXTURE7); gl.bindTexture(gl.TEXTURE_2D_ARRAY, L.t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, i, L.w, L.h, 1, gl.RGB, gl.UNSIGNED_BYTE, m); m.close(); gl.activeTexture(gl.TEXTURE0); }
+      await frame(); if (!here()) return; gl.activeTexture(gl.TEXTURE7); gl.bindTexture(gl.TEXTURE_2D_ARRAY, L.t); gl.generateMipmap(gl.TEXTURE_2D_ARRAY); gl.activeTexture(gl.TEXTURE0); await frame(); if (here()) { for (let i = 0; i < N; i++) L.ok[i] = 1; dirty(); }
+    })().catch(() => { if (here()) slabs(0); });
+  }
   function solid() {
     room4hall(1); project(); const p = SOL.p, mat = S.mat, W = S.w, H = S.h, ref = HB.tex[0], K = S.room >= 0 ? E.soft(S.roomK) : 0, t = S.reduce ? 3 : S.t, e = [S.x, S.y, -S.z], ci = doors[idx(S.yaw)].th, yo = DOME[0] + DOME[1] * Math.sqrt(1 - DOME[2] * DOME[2] / (R * R)), lamp = [LAMP[0], LAMP[1] / .835];
     const unit = (n, x) => { gl.activeTexture(gl.TEXTURE0 + n); gl.bindTexture(gl.TEXTURE_2D, x); }, extra = u => { gl.uniformMatrix4fv(u.uVP, false, mat); gl.uniform4f(u.uScr, 1 / W, 1 / H, (1 + .22 * Math.sin(t * .31) + .10 * Math.sin(t * .83 + 1)) * (1 - K), 1 - K); if (u.uEnv) gl.uniform1i(u.uEnv, 13); if (u.uRel) gl.uniform1f(u.uRel, 1); return 1; };
@@ -2488,7 +2497,7 @@ window.HallHud = (() => {
           if (!puff && t > 220 && H.HB.solid) { puff = 1; window.HallAir.blow(1.15); }                    /* it comes a moment before it is heard, and the lamp swings on its long cables */
           if (!rang && t > 1300) { rang = 1; A.play('fall', { vol: .20, rate: .55 }); [0, 420, 900, 1500, 2300].forEach((d, n) => setTimeout(() => { if (!over) A.play('spark', { vol: .16 - n * .02, th: n * 1.3, r: 5, rate: 1 + n * .05 }); }, d)); }
           const up = live(c) && c.on !== 0 && t < 7000 ? c.v.currentTime > 5.2 && t > 3300 : t > 2600;       /* here the filmed lamp passes its own resting place */
-          if (up) { part = 1; t1 = now(); S.hold = 0; H.stop('lampK'); S.lampK = 1; H.to('pa', S, 'pa', 0, 420, H.E.soft); H.glide('high', 2700, H.E.inout); A.play('fall', { vol: .34, rate: .8 }); }
+          if (up) { part = 1; t1 = now(); if (!H.bare()) H.slabs(0);                /* the bare stones did not arrive in time: then everything simply stands there */ S.hold = 0; H.stop('lampK'); S.lampK = 1; H.to('pa', S, 'pa', 0, 420, H.E.soft); H.glide('high', 2700, H.E.inout); A.play('fall', { vol: .34, rate: .8 }); }
         } else if (part === 1) {                                       /* down past the doors */
           const u = now() - t1; while (k < RING.length && u > 1250 + k * 330) { RING[k].forEach(i => { A.note(i, i * H.SECT, k ? .17 : .26); H.rise(i); }); k++; }       /* the stones are bare. the animals come out of them, the one in the middle first, and then on both sides at once */
           if (u > 1300 && S.plateR !== f && live(f)) { S.plateR = f; S.pa = .003; }
