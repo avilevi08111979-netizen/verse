@@ -2473,7 +2473,7 @@ window.HallHud = (() => {
   const RING = [[0], [1, 11], [2, 10], [3, 9], [4, 8], [5, 7], [6]];
   function ceremony() {
     return new Promise(done => {
-      S.mode = 'intro'; const c = H.reels.ceil, f = H.HB.solid ? null : H.floorReel(), T0 = performance.now(); let over = false, part = 0, t1 = 0, k = 0, rang = 0; S.yaw = 0;
+      S.mode = 'intro'; const c = H.reels.ceil, f = H.HB.solid ? null : H.floorReel(), T0 = performance.now(); let over = false, part = 0, t1 = 0, k = 0, rang = 0, puff = 0; S.yaw = 0;
       if (!S.pose) S.pose = Object.assign({}, H.POSE.ceil);
       const now = () => performance.now(), listen = on => { const g = on ? addEventListener : removeEventListener; g('pointerdown', skip, true); g('keydown', skip, true); };
       const end = () => { if (over) return; over = true; S.tick = null; H.rise(-1); setTimeout(() => H.slabs(0), 2600); listen(false); H.stop('pose', 'pa'); S.glide = null; S.pose = null; S.yaw = S.pitch = 0; S.lk = 1; S.hold = 0; S.lampK = 1; setTimeout(() => H.to('lk', S, 'lk', 0, 1700, H.E.soft), 480); H.to('pa', S, 'pa', 0, 520, H.E.soft, () => { H.drop('ceil'); H.drop('floor'); }); done(); };
@@ -2484,6 +2484,7 @@ window.HallHud = (() => {
       S.tick = () => {
         const t = now() - T0; if (f && f.cut && S.asp > .636 && part < 3 && part !== 9) { S.plateR = S.plateR === f ? null : S.plateR; f.ok = 0; if (part === 2) return end(); }   /* turned on its side in the middle */
         if (part === 0) {                                              /* the wind */
+          if (!puff && t > 220 && H.HB.solid) { puff = 1; window.HallAir.blow(1.15); }                    /* it comes a moment before it is heard, and the lamp swings on its long cables */
           if (!rang && t > 1300) { rang = 1; A.play('fall', { vol: .20, rate: .55 }); [0, 420, 900, 1500, 2300].forEach((d, n) => setTimeout(() => { if (!over) A.play('spark', { vol: .16 - n * .02, th: n * 1.3, r: 5, rate: 1 + n * .05 }); }, d)); }
           const up = live(c) && c.on !== 0 && t < 7000 ? c.v.currentTime > 5.2 && t > 3300 : t > 2600;       /* here the filmed lamp passes its own resting place */
           if (up) { part = 1; t1 = now(); S.hold = 0; H.stop('lampK'); S.lampK = 1; H.to('pa', S, 'pa', 0, 420, H.E.soft); H.glide('high', 2700, H.E.inout); A.play('fall', { vol: .34, rate: .8 }); }
