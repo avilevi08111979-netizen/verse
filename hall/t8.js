@@ -743,9 +743,12 @@ vec3 gleam(vec3 c,float g,float wet,float ro){vec3 V=normalize(uCam-vW),N=normal
   vec3 e=envAt(r,g>.5?1.8:ro);e=mix(vec3(dot(e,vec3(.30,.59,.11))),e,mix(.62,.25,g));vec3 gold=c*(.50+vec3(1.06,1.,.92)*e*1.30);c=mix(c,gold,g*.80);return c+(1.-min(c,.96))*e*(wet*(.055+.62*f))*(1.-g);}
 `;
   SH.cStoneF = chead + `
+uniform float uRel;
 void main(){int i=vI;vec4 L=uLit[i];bool me=i==int(uMe+.5);float door=uKi.x;vec2 uv=vU;float th=(uv.x-.5)*1.04*SECT,x=sin(th)*uGeo.x,ax=abs(x),y=uv.y*uGeo.y;vec2 q=film(x,y);
   if(door>.5&&uSo.y<.5){vec2 g=lids(breath(q,i),i)-q;uv+=vec2(g.x*3.5/(SECT*uGeo.x*1.04),-g.y*3.5/PA/uGeo.y);}
   vec3 c=texture(uBw,vec3(uv,float(i)),-.5).rgb*1.25;if(door<.5)c*=vL.a*2.5;
+  /* the opening: the bare slab, and the animal comes out of it, from its heart outwards. the edge of what is already there follows the grain of the stone */
+  if(uRel<.999&&door>.5){vec3 b=texture(uSto,vec3(q,float(i))).rgb*1.25;float f=length((q-vec2(.5,.46))*vec2(1.,1.7778))/.70,n=dot(b,vec3(.33)),k=smoothstep(0.,.34,uRel*1.42-f*(1.12-.55*n)-.02);c=mix(b,c,k)+mix(uCa[i],vec3(1.,.93,.8),.5)*k*(1.-k)*uRel*(1.-uRel)*2.6;}
   if(L.x>.003){float dd=length(max(vec2(ax-uGeo.z,y-uGeo.w+.9),0.));c*=door>.5?vec3(1.+.12*L.x)+uCa[i]*exp(-(1.-q.y)*3.4)*.34*L.x:1.+uCa[i]*L.x*exp(-dd*1.5)*.30;}
   if(uSo.y>.5){if(door>.5&&me&&uOpen>.35){vec2 q2=clamp(q,vec2(.002),vec2(.998));vec3 b=texture(uRoo,vec3(q2,float(i))).rgb;if(uLive>.01)b=mix(b,textureLod(uW,q2,0.).rgb,uLive);c=b*1.6*(.9+uHaze);}o=vec4(c*mix(.74,1.12,door)*.5,1.);return;}
   float g=door>.5?0.:isGold(c),lm=dot(c,vec3(.3,.59,.11));c=gleam(c,g,door>.5?uKi.z*(.35+1.5*lm):uKi.w*(.4+.8*lm),door>.5?1.7:.6);
@@ -1298,7 +1301,7 @@ window.Hall = (() => {
     const b = CV.bin, n = new DataView(b).getUint32(0, true), J = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n)).trim()), at = 4 + n, A = gl.ARRAY_BUFFER, X = gl.ELEMENT_ARRAY_BUFFER;
     const buf = (t, d) => { const q = gl.createBuffer(); gl.bindVertexArray(null); gl.bindBuffer(t, q); gl.bufferData(t, d, gl.STATIC_DRAW); return q; };
     const thing = (vb, ib, m, flat) => { const a = gl.createVertexArray(); gl.bindVertexArray(a); gl.bindBuffer(A, vb); [[4, gl.SHORT, 0], [2, gl.UNSIGNED_SHORT, 8], [4, gl.BYTE, 12], [4, gl.UNSIGNED_BYTE, 16]].forEach(([k, t, o], i) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, k, t, true, 20, o); }); if (flat) { gl.bindBuffer(A, flat); gl.enableVertexAttribArray(4); gl.vertexAttribPointer(4, 4, gl.SHORT, true, 8, 0); } gl.bindBuffer(X, ib); gl.bindVertexArray(null); return () => { gl.bindVertexArray(a); gl.drawElements(gl.TRIANGLES, m, gl.UNSIGNED_SHORT, 0); }; };
-    for (const k of ['arch', 'arch_mid', 'arch_far', 'arch_lo', 'col', 'col_mid', 'col_lo', 'col_ref', 'dome', 'dome_far', 'dome_lo']) { const [o, c, i, m] = J[k]; CV.m[k] = thing(buf(A, new Uint8Array(b, at + o, c * 20)), buf(X, new Uint16Array(b, at + i, m)), m); }
+    for (const k of ['arch', 'arch_mid', 'arch_far', 'arch_lo', 'col', 'col_mid', 'col_lo', 'col_ref', 'dome', 'dome_lo']) { const [o, c, i, m] = J[k]; CV.m[k] = thing(buf(A, new Uint8Array(b, at + o, c * 20)), buf(X, new Uint16Array(b, at + i, m)), m); }
     /* the animals: how far every point stands out of the slab, and the light on it */
     const D = J.door, [nx, ny] = D.n, [lx, ly] = D.m, w = nx + 1, V = w * (ny + 1), ZD = DOME[3], e = [0, 2.64, -9.6], cut = (a, b, d) => { const ix = [], x1 = nx / a, y1 = ny / a; for (let z = 0; z < x1; z += 7) for (let y = 0; y < y1; y++) for (let x = z; x < Math.min(z + 7, x1); x++) { const q = (y * w + x) * a; ix.push(q, q + a, q + a * w + a, q, q + a * w + a, q + a * w); }   /* in narrow bands: the card remembers a few points only */ return new Uint16Array(ix); }, i1 = cut(1), i2 = cut(2), b1 = buf(X, i1), b2 = buf(X, i2), F = new Int16Array(V * 4), P = new Float32Array(V * 3), P0 = new Float32Array(V * 3), UV = new Uint16Array(V * 2);
     for (let y = 0, k = 0; y <= ny; y++) for (let x = 0; x <= nx; x++, k++) { const px = (x / nx - .5) * 3.5, py = DH - (y / ny - .055) * 3.5 / PA; P0[k * 3] = px; P0[k * 3 + 1] = py; P0[k * 3 + 2] = ZD; const dx = px, dz = ZD - e[2], a = dx * dx + dz * dz, B = e[2] * dz, t = (-B + Math.sqrt(B * B - a * (e[2] * e[2] - R * R))) / a; UV[k * 2] = Math.round(clamp(Math.atan2(dx * t, e[2] + dz * t) / SECT / 1.04 + .5, 0, 1) * 65535); UV[k * 2 + 1] = Math.round(clamp((e[1] + (py - e[1]) * t) / HT, 0, 1) * 65535); for (let j = 0; j < 3; j++) F[k * 4 + j] = Math.round(P0[k * 3 + j] / 12 * 32767); }
@@ -1317,7 +1320,10 @@ window.Hall = (() => {
     CV.cut = 1; CV.ok = CV.tx > 1 ? 1 : 0;
   }
   /* how far each animal has come out of its stone. in the opening they rise one by one, each on its own note */
-  const rise = i => { const d = doors[i % N]; return d.rise === undefined ? 1 : d.rise; };
+  const rise = i => { const d = doors[i % N]; return d.rise === undefined || !bare() ? 1 : d.rise; };
+  /* the twelve slabs as they were before. they are here only for the opening, and leave after it */
+  const bare = () => !!(T.slab && T.slab.ok && T.slab.ok.filter(Boolean).length === N);
+  function slabs(on) { if (on) { if (HB.solid && !T.slab) { const L = T.slab = layers(288, 512); for (let i = 0; i < N; i++) lay(L, i, `media/hud/s/${String(i).padStart(2, '0')}.webp`); } } else if (T.slab) { const L = T.slab; T.slab = null; stale.delete(L); gl.deleteTexture(L.t); } }
   function solid() {
     room4hall(1); project(); const p = SOL.p, mat = S.mat, W = S.w, H = S.h, ref = HB.tex[0], K = S.room >= 0 ? E.soft(S.roomK) : 0, t = S.reduce ? 3 : S.t, e = [S.x, S.y, -S.z], ci = doors[idx(S.yaw)].th, yo = DOME[0] + DOME[1] * Math.sqrt(1 - DOME[2] * DOME[2] / (R * R)), lamp = [LAMP[0], LAMP[1] / .835];
     const unit = (n, x) => { gl.activeTexture(gl.TEXTURE0 + n); gl.bindTexture(gl.TEXTURE_2D, x); }, extra = u => { gl.uniformMatrix4fv(u.uVP, false, mat); gl.uniform4f(u.uScr, 1 / W, 1 / H, (1 + .22 * Math.sin(t * .31) + .10 * Math.sin(t * .83 + 1)) * (1 - K), 1 - K); if (u.uEnv) gl.uniform1i(u.uEnv, 13); if (u.uRel) gl.uniform1f(u.uRel, 1); return 1; };
@@ -1337,7 +1343,7 @@ window.Hall = (() => {
       u = use(p.stone); gl.uniform1f(u.uMy, my); gl.uniform1f(u.uRel, 1); gl.uniform4f(u.uSo, 0, b, 0, 0); gl.uniform4f(u.uKi, 0, 1, 0, .26); if (!(sk & 2)) for (const c of arcs) { gl.uniform4f(u.uAt, Math.cos(c[1]), Math.sin(c[1]), c[2], 0); CV.m[b ? 'arch_lo' : c[0] > (far ? 7 : 17) ? 'arch_far' : c[0] > (far ? 2.5 : 8) ? 'arch_mid' : 'arch'](); }
       if (!(sk & 4)) for (const c of arcs) { if (!b && CV.k > 0 && c[2] === ad.i) continue; gl.uniform4f(u.uKi, 1, 1, WET[c[2]], .26); gl.uniform1f(u.uRel, rise(c[2])); gl.uniform4f(u.uAt, Math.cos(c[1]), Math.sin(c[1]), c[2], 0); CV.d[c[2]][b ? 3 : c[0] > (far ? 7 : 16) ? 2 : c[0] > (far ? 3 : 9) ? 1 : 0](); }
       if (!b && CV.k > 0) { u = use(p.door); const a = ad.th, rel = ad.open > .003 ? 0 : rise(ad.i) * (1 - E.soft(clamp((ad.crack || 0) * 1.5, 0, 1))); gl.uniform1f(u.uMy, 1); gl.uniform4f(u.uSo, 0, 0, 0, 0); gl.uniform4f(u.uKi, CV.k, SAT[ad.i], WET[ad.i], SAME[ad.i]); gl.uniform1f(u.uRel, rel); gl.uniform4f(u.uAt, Math.cos(a), Math.sin(a), ad.i, 0); CV.d[ad.i][0](); }
-      u = use(p.dome); gl.uniform1f(u.uMy, my); gl.uniform4f(u.uSo, 1, b, yo, 0); gl.uniform4f(u.uKi, 0, 1, 0, .2); if (!(sk & 8)) for (const c of roofs) { gl.uniform4f(u.uAt, Math.cos(c[1]), Math.sin(c[1]), c[2], 0); CV.m[b ? 'dome_lo' : far ? 'dome_far' : 'dome'](); }
+      u = use(p.dome); gl.uniform1f(u.uMy, my); gl.uniform4f(u.uSo, 1, b, yo, 0); gl.uniform4f(u.uKi, 0, 1, 0, .2); if (!(sk & 8)) for (const c of roofs) { gl.uniform4f(u.uAt, Math.cos(c[1]), Math.sin(c[1]), c[2], 0); CV.m[b ? 'dome_lo' : 'dome'](); }
       gl.disable(gl.CULL_FACE); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); u = use(p.eye); gl.uniform1f(u.uMy, my); gl.uniform4f(u.uSo, 0, b, Math.cos(ci), Math.sin(ci)); { const w = DOME[2] * 2.04; flat(u, [0, yo, -w / 2], [w, 0, 0], [0, 0, w]); } };
     /* the hall below: only as high as the glass reaches on the screen */
     let top = 0; for (let i = 0; i < 48; i++) { const a = i / 48 * TAU, q = M.project(mat, Math.sin(a) * (R + .4), 0, -Math.cos(a) * (R + .4)); if (q[2] > .1) top = Math.max(top, q[1]); else top = Math.max(top, -1); } top = clamp(Math.ceil((top * .5 + .5) * H) + 3, 0, H);
@@ -1924,7 +1930,7 @@ const dz = Math.max(.4, R + .13 - fz), tp = S.hy - S.f * (DH - S.y) / dz, bt = S
     gl.uniform4f(u.uHer, hf[0], hf[1], ha, C.her ? C.her.asp || 432 / 964 : .45);
     const pa = []; for (let i = 0; i < 12; i++) { const o = doorPos(doors[i % N]), q = i < N ? fr(o[0], o[1]) : [0, 0], dx = q[0] - hf[0], dz = q[1] - hf[1], l = Math.max(.01, Math.hypot(dx, dz)); pa.push(dx / l, dz / l, i < N ? l : 0); } gl.uniform3fv(u.uPa, pa); if (HB.lp) Object.assign(HB.lp, { ls, pk: K }); const co = []; for (let i = 0; i < 12; i++) { const b = (i + .5) * SECT; co.push(Math.sin(b) * (R - .50), Math.cos(b) * (R - .50)); } gl.uniform2fv(u.uCo, co);
     const st = []; for (let i = 0; i < 5; i++) { const q = S.steps[i]; if (q && S.t - q.t < 2.4) { const w = fr(q.x, q.z); st.push(w[0], w[1], S.t - q.t, 1); } else st.push(0, 0, -1, 0); } gl.uniform4fv(u.uStep, st);
-    bindTex(u.uWall, 0, T.wall); bindTex(u.uDome, 1, T.dome); bindTex(u.uOcu, 2, T.oculus); bindTex(u.uVein, 3, T.vein); bindTex(u.uSky, 4, T.sky); bindTex(u.uA, 5, ad.filmTex || T.blank); bindTex(u.uW, 6, wt); bindTex(u.uLamp, 10, lv && lv.seen ? lv.tex : T.lamp); bindTex(u.uLady, 11, T.her); bindTex(u.uCol, 12, T.col); bindTex(u.uAll, 13, av && av.tex); gl.uniform1f(u.uAlive, S.alive || 0); arr(u.uSto, 7, T.sto); arr(u.uAni, 8, T.ani); arr(u.uRoo, 9, T.roo); if (u.uBw || u.uBd) { arr(u.uBw, 1, { t: BK.wall }); arr(u.uBd, 11, { t: BK.dome }); gl.uniform1f(u.uDyn, ad.film > 0 || ad.filmK > .001 || ad.open > 0 || ad.crack > 0 || ad.out < .999 ? 1 : 0); } if (last && last(u)) return; gl.activeTexture(gl.TEXTURE0); Q.full.draw();
+    bindTex(u.uWall, 0, T.wall); bindTex(u.uDome, 1, T.dome); bindTex(u.uOcu, 2, T.oculus); bindTex(u.uVein, 3, T.vein); bindTex(u.uSky, 4, T.sky); bindTex(u.uA, 5, ad.filmTex || T.blank); bindTex(u.uW, 6, wt); bindTex(u.uLamp, 10, lv && lv.seen ? lv.tex : T.lamp); bindTex(u.uLady, 11, T.her); bindTex(u.uCol, 12, T.col); bindTex(u.uAll, 13, av && av.tex); gl.uniform1f(u.uAlive, S.alive || 0); arr(u.uSto, 7, bare() ? T.slab : T.sto); arr(u.uAni, 8, T.ani); arr(u.uRoo, 9, T.roo); if (u.uBw || u.uBd) { arr(u.uBw, 1, { t: BK.wall }); arr(u.uBd, 11, { t: BK.dome }); gl.uniform1f(u.uDyn, ad.film > 0 || ad.filmK > .001 || ad.open > 0 || ad.crack > 0 || ad.out < .999 ? 1 : 0); } if (last && last(u)) return; gl.activeTexture(gl.TEXTURE0); Q.full.draw();
   }
   function draw() {
     if (!ok || lost) return; if (cine.on && cine.who !== S.token) cutOut();   /* someone else has the hall now: the menu, another door */
@@ -1986,7 +1992,7 @@ const dz = Math.max(.4, R + .13 - fz), tp = S.hy - S.f * (DH - S.y) / dz, bt = S
   return {
     S, doors, N, R, SECT, E, init, size, bind, enter, leave, flip, focusOn, turnTo, wake, sleep, unlock, loadAround, put, draw, update, to, stop, screen, fitOf: () => S.room >= 0 ? fitOf(doors[S.room]) : 1, panOf: () => S.room >= 0 ? panOf(doors[S.room]) : 0, wait, cb, wrap, step, takeFilm, her, walk,
     start() { if (!rafId) { last = 0; rafId = requestAnimationFrame(tick); } }, halt() { cancelAnimationFrame(rafId); rafId = 0; },
-    next(k) { const i = ((nearest() + k) % N + N) % N; turnTo(doors[i], 620); return i; }, nearest, gl: () => gl, goTo, push, touch, homes, bless, hush, place, aim, CV, rise(i, ms) { if (i < 0) { doors.forEach(d => { if (d.rise !== undefined && d.rise < 1) to('ri' + d.i, d, 'rise', 1, ms || 520, E.out); }); } else to('ri' + i, doors[i], 'rise', 1, ms || 1700, E.out); }, reel, floorReel, worlds, film, drop, runReel, glide, POSE, get reels() { return reels; }, DW, DH, HW, PL, pool, project, dive, bring, film, ahead, stand, cine, BK, SOL, lite, solidOk, whole, LITE, get last() { return S.last || 0; }, HB
+    next(k) { const i = ((nearest() + k) % N + N) % N; turnTo(doors[i], 620); return i; }, nearest, gl: () => gl, goTo, push, touch, homes, bless, hush, place, aim, CV, slabs, bare, rise(i, ms) { if (i < 0) { doors.forEach(d => { if (d.rise !== undefined && d.rise < 1) to('ri' + d.i, d, 'rise', 1, ms || 520, E.out); }); } else to('ri' + i, doors[i], 'rise', 1, ms || 1900, E.soft); }, reel, floorReel, worlds, film, drop, runReel, glide, POSE, get reels() { return reels; }, DW, DH, HW, PL, pool, project, dive, bring, film, ahead, stand, cine, BK, SOL, lite, solidOk, whole, LITE, get last() { return S.last || 0; }, HB
   };
 })();
 
@@ -2454,12 +2460,13 @@ window.HallHud = (() => {
   }
   /* the opening, in one movement. the filmed ceiling: a gust passes and the lamp sways. the eye comes down past the doors, each with its note.
      then the filmed floor: over the clear glass, down behind her. and from there the hall is yours */
+  const RING = [[0], [1, 11], [2, 10], [3, 9], [4, 8], [5, 7], [6]];
   function ceremony() {
     return new Promise(done => {
       S.mode = 'intro'; const c = H.reels.ceil, f = H.HB.solid ? null : H.floorReel(), T0 = performance.now(); let over = false, part = 0, t1 = 0, k = 0, rang = 0; S.yaw = 0;
       if (!S.pose) S.pose = Object.assign({}, H.POSE.ceil);
       const now = () => performance.now(), listen = on => { const g = on ? addEventListener : removeEventListener; g('pointerdown', skip, true); g('keydown', skip, true); };
-      const end = () => { if (over) return; over = true; S.tick = null; H.rise(-1); listen(false); H.stop('pose', 'pa'); S.glide = null; S.pose = null; S.yaw = S.pitch = 0; S.lk = 1; S.hold = 0; S.lampK = 1; setTimeout(() => H.to('lk', S, 'lk', 0, 1700, H.E.soft), 480); H.to('pa', S, 'pa', 0, 520, H.E.soft, () => { H.drop('ceil'); H.drop('floor'); }); done(); };
+      const end = () => { if (over) return; over = true; S.tick = null; H.rise(-1); setTimeout(() => H.slabs(0), 2600); listen(false); H.stop('pose', 'pa'); S.glide = null; S.pose = null; S.yaw = S.pitch = 0; S.lk = 1; S.hold = 0; S.lampK = 1; setTimeout(() => H.to('lk', S, 'lk', 0, 1700, H.E.soft), 480); H.to('pa', S, 'pa', 0, 520, H.E.soft, () => { H.drop('ceil'); H.drop('floor'); }); done(); };
       S.bail = end; const skip = () => { if (over || part === 9) return; part = 9; S.hold = 0; H.stop('lampK'); S.lampK = 1; H.to('pa', S, 'pa', 0, 300, H.E.out); H.glide('rest', 760, H.E.inout, () => { S.pa = 0; end(); }); };
       setTimeout(() => { if (!over) { listen(true); if (S.hurry) skip(); } S.hurry = 0; }, S.hurry ? 120 : 700);
       const live = r => r && r.ok && r.v.readyState >= 2;
@@ -2471,7 +2478,7 @@ window.HallHud = (() => {
           const up = live(c) && c.on !== 0 && t < 7000 ? c.v.currentTime > 5.2 && t > 3300 : t > 2600;       /* here the filmed lamp passes its own resting place */
           if (up) { part = 1; t1 = now(); S.hold = 0; H.stop('lampK'); S.lampK = 1; H.to('pa', S, 'pa', 0, 420, H.E.soft); H.glide('high', 2700, H.E.inout); A.play('fall', { vol: .34, rate: .8 }); }
         } else if (part === 1) {                                       /* down past the doors */
-          const u = now() - t1; while (k < N && u > 600 + k * 155) { A.note(k, k * H.SECT, .24); H.rise(k); k++; }
+          const u = now() - t1; while (k < RING.length && u > 1250 + k * 330) { RING[k].forEach(i => { A.note(i, i * H.SECT, k ? .17 : .26); H.rise(i); }); k++; }       /* the stones are bare. the animals come out of them, the one in the middle first, and then on both sides at once */
           if (u > 1300 && S.plateR !== f && live(f)) { S.plateR = f; S.pa = .003; }
           if (u >= 2700) { part = 2; t1 = now(); if (f && S.plateR === f && f.seen) { H.runReel(f, undefined, 1); H.to('pa', S, 'pa', 1, 320, H.E.soft); } else { part = 3; H.glide('rest', 3600, H.E.inout, end); } }
         } else if (part === 2) {                                       /* over the glass */
@@ -2591,7 +2598,7 @@ window.HallHud = (() => {
   if (!good) flat();
   else { S.veil = 0; S.light = .52; S.herA = 0; S.mode = 'entry'; H.doors.forEach(d => { d.out = 1; }); H.bind(cv);
     /* before the first touch: the ceiling already breathes behind the name */
-    if (!S.reduce && hash().k === 'hall' && H.HB.solid) { S.pose = Object.assign({}, H.POSE.ceil); H.doors.forEach(d => { d.rise = 0; }); }
+    if (!S.reduce && hash().k === 'hall' && H.HB.solid) { S.pose = Object.assign({}, H.POSE.ceil); H.doors.forEach(d => { d.rise = 0; }); H.slabs(1); }
     else if (!S.reduce && hash().k === 'hall') { S.pose = Object.assign({}, H.POSE.ceil); let c, tries = 0; start = () => { if (state === 'entry') c = H.reel('ceil', C.ceil); return H.film(C.ceil); }; const go = setInterval(() => { if (state !== 'entry' || ++tries > 700) return clearInterval(go); if (c && c.ok) { clearInterval(go); S.plateR = c; S.hold = 1; S.lampK = 1; S.pa = .003; H.runReel(c, 0, 1, true).then(() => { if (state === 'entry') { H.to('pa', S, 'pa', 1, 700, H.E.soft, () => { S.lampK = 0; }); } }); } }, 80); } loaded = Promise.race([Promise.all([H.loadAround(0, true), H.whole()]), wait(H.HB.solid ? 40000 : 22000)]); H.start(); loaded.then(() => HUD.load()).catch(() => { });
     /* then what comes next, in the order in which it is seen: the ceiling in the wind, the worlds under the glass, the way down, the first door */
     loaded.then(() => start && start()).then(() => H.worlds()).then(() => { if (H.HB.solid || !start || state !== 'entry') return; const f = H.floorReel(); return H.film(f.cut ? C.floorS.src : C.floor); }).then(() => { if (state === 'entry') H.ahead(0); }).catch(() => { }); }
