@@ -561,9 +561,9 @@ void main(){vec2 px=uPx.xy,lo2=px*.5,hi2=(uPx.zw-.5)*px,u=vS*uPx.zw*px;
   /* what is around every new point: the middle and the spread of the nine, and how near the nearest thing is. small, before the big step */
   nineF: `layout(location=0) out vec4 o;layout(location=1) out vec4 o1;uniform sampler2D uT;uniform vec2 uTop;
 void main(){ivec2 p=ivec2(gl_FragCoord.xy),t=ivec2(uTop);vec3 a=vec3(0.),b=vec3(0.);float z=0.;for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec4 c=texelFetch(uT,clamp(p+ivec2(x,y),ivec2(0),t),0);a+=c.rgb;b+=c.rgb*c.rgb;if(x==0||y==0)z=max(z,c.a);}a/=9.;o=vec4(a,z);o1=vec4(sqrt(max(b/9.-a*a,0.))*1.35+.006,1.);}`,
-  tsrF: `in vec2 vS;out vec4 o;uniform sampler2D uT,uB,uN,uD;uniform vec4 uLo,uEy1;uniform vec3 uFl,uRi,uE0;uniform vec2 uJi,uAf;uniform mat3 uM;uniform vec3 uO;uniform float uHist,uKe,uCr;
+  tsrF: `in vec2 vS;out vec4 o;uniform sampler2D uT,uB,uN,uD;uniform vec4 uLo,uEy1;uniform vec3 uFl,uRi,uE0;uniform vec2 uJi,uAf;uniform mat3 uM;uniform vec3 uO;uniform float uHist,uKe,uCr;uniform vec4 uOl;
 void main(){
-  vec2 c=vS*uLo.xy-uJi,g=clamp(c,vec2(.5),uLo.xy-.5)/uLo.zw;
+  vec2 c=vS*uLo.xy-uJi,g=clamp(c,vec2(.5),uLo.xy-.5)*uOl.zw;
   if(uHist<.5){o=vec4(textureLod(uT,g,0.).rgb,1.);return;}
   vec4 m=textureLod(uN,g,0.);
   /* most of the hall is the round wall, and where the wall stands is known to a hair: only what is not on it carries its own depth */
@@ -572,7 +572,7 @@ void main(){
   vec3 v=uM*r+uO*max(1./tw+z*abs(z),0.);vec2 u=vec2(v.x/v.z*uEy1.z/uAf.x+.5,1.-uEy1.y+v.y/v.z*uEy1.z);
   if(v.z<.01||u.x<0.||u.x>1.||u.y<0.||u.y>1.){o=vec4(textureLod(uT,g,0.).rgb,1.);return;}
   /* the old picture, read with a sharp kernel, or it would soften a little in every frame */
-  vec2 p=u*uLo.zw,t1=floor(p-.5)+.5,f=p-t1,w0=f*(-uCr+f*(2.*uCr-uCr*f)),w1=1.+f*f*(uCr-3.+(2.-uCr)*f),w3=f*f*(-uCr+uCr*f),w2=1.-w0-w1-w3,wm=w1+w2,tm=(t1+w2/wm)/uLo.zw,ta=(t1-1.)/uLo.zw,tb=(t1+2.)/uLo.zw;
+  vec2 p=u*uOl.xy,t1=floor(p-.5)+.5,f=p-t1,w0=f*(-uCr+f*(2.*uCr-uCr*f)),w1=1.+f*f*(uCr-3.+(2.-uCr)*f),w3=f*f*(-uCr+uCr*f),w2=1.-w0-w1-w3,wm=w1+w2,tm=min(t1+w2/wm,uOl.xy-.5)*uOl.zw,ta=(t1-1.)*uOl.zw,tb=min(t1+2.,uOl.xy-.5)*uOl.zw;
   float a0=wm.x*w0.y,a1=w0.x*wm.y,a2=wm.x*wm.y,a3=w3.x*wm.y,a4=wm.x*w3.y;
   #define H(q) textureLod(uB,q,0.).rgb
   vec3 h=(H(vec2(tm.x,ta.y))*a0+H(vec2(ta.x,tm.y))*a1+H(tm)*a2+H(vec2(tb.x,tm.y))*a3+H(vec2(tm.x,tb.y))*a4)/(a0+a1+a2+a3+a4),sd=textureLod(uD,g,0.).rgb;
@@ -941,13 +941,13 @@ window.Hall = (() => {
      a phone, and a strong card, draw it straight on the screen. a small card draws it aside: while the hall moves, with fewer points and in every frame;
      when it only glides, sharper, in every second frame; and when it stands, with every point of the screen, a band in every frame, and the new picture melts into the old one.
      she, the snow and the light are drawn on top of it, always sharp, and always from the very eye that saw the hall behind them */
-  const HB = { on: 0, cost: 0, comp: 0, ex: 0, T: 16.7, front: -1, k: 0, n: 1, q: 1, w: 1, h: 1, key: '', kind: 'fast', eye: null, sure: 0, cap: 2.6, gaps: [], run: 0, qf: 1, nf: 1, qs: 1, ns: 1, nr: 2, up: 0, lo: .28, fix: '', phone: matchMedia('(pointer: coarse)').matches && Math.min(window.screen.width, window.screen.height) < 500 };
+  const HB = { on: 0, cost: 0, comp: 0, ex: 0, T: 16.7, front: -1, k: 0, n: 1, q: 1, w: 1, h: 1, key: '', kind: 'fast', eye: null, sure: 0, cap: 2.6, gaps: [], run: 0, qf: 1, nf: 1, qs: 1, ns: 1, nr: 2, up: 0, lo: .28, os: 1, px: .8, fix: '', phone: matchMedia('(pointer: coarse)').matches && Math.min(window.screen.width, window.screen.height) < 500 };
   const EYE = ['x', 'y', 'z', 'yaw', 'pitch', 'f', 'hz', 'hy', 'hx', 'hz2'], eye = () => { const e = {}; for (const k of EYE) e[k] = S[k]; return e; };
   /* how far two eyes are from each other, in points of the screen */
   const apart = (a, b) => { const p = S.h * S.f; return (Math.abs(wrap(a.yaw - b.yaw)) + Math.abs(a.pitch - b.pitch)) * p + Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z) * p / 5 + Math.hypot(a.hx - b.hx, a.hz2 - b.hz2) * p / 9 + (Math.abs(a.f - b.f) + Math.abs(a.hz - b.hz)) * S.h; };
   /* how to draw, from what one whole hall costs on this card and from how long a frame of this screen is */
   function level() {
-    if (C.fixedQ) return; const was = HB.on; if (HB.phone || !HB.cost) { HB.on = 0; return; }
+    if (C.fixedQ || HB.hold) return; const was = HB.on; if (HB.phone || !HB.cost) { HB.on = 0; return; }
     const full = HB.full = HB.cost * S.w * S.h / 1e6 * 1.1 * Math.pow(1.13, HB.ex), c = HB.c = HB.comp || Math.min(7, 1 + full * .11), T = HB.T, q = ms => clamp(Math.sqrt(Math.max(ms - c, 1.5) / full), .36, 1);
     /* a part of every frame belongs to the browser and to the films that arrive */
     HB.on = full + c > T * (was ? .56 : .66) ? 1 : 0; HB.nf = 1; HB.qf = clamp(Math.sqrt(Math.max(T * .84 - c - (HB.res || S.w * S.h / 1e6 * 2), 1.5) / full), HB.lo, .72);
@@ -979,16 +979,16 @@ window.Hall = (() => {
   /* the hall in motion: one whole picture in every frame, from a part of the points, laid into the picture that was there a moment ago */
   const halton = (i, b) => { let f = 1, r = 0; while (i > 0) { f /= b; r += f * (i % b); i = Math.floor(i / b); } return r; }, RES = {};
   function flow(kind, now, here, old) {
-    HB.kind = kind; HB.k = 0; HB.n = 1; HB.q = HB.qf; HB.w = Math.round(S.w * HB.q); HB.h = Math.round(S.h * HB.q); HB.nj = (HB.nj || 0) % 32 + 1; HB.ji = [halton(HB.nj, 2) - .5, halton(HB.nj, 3) - .5];
-    timed(HB, HB.w * HB.h / 1e6, () => band(0, 1, HB.w, HB.h, 1)); const B = HB.tex[HB.front === 0 ? 1 : 0], good = old && old.w === S.w && now - old.at < 400 && Math.abs(old.eye.f - here.f) < .05 && apart(old.eye, here) < S.h * .5;
+    HB.kind = kind; HB.k = 0; HB.n = 1; HB.q = HB.qf; HB.w = Math.round(S.w * HB.q); HB.h = Math.round(S.h * HB.q); HB.nj = (HB.nj || 0) % 32 + 1; const ow = Math.round(S.w * HB.os), oh = Math.round(S.h * HB.os); HB.ji = [halton(HB.nj, 2) - .5, halton(HB.nj, 3) - .5];
+    timed(HB, HB.w * HB.h / 1e6, () => band(0, 1, HB.w, HB.h, 1)); const B = HB.tex[HB.front === 0 ? 1 : 0], good = old && now - old.at < 400 && Math.abs(old.eye.f - here.f) < .05 && apart(old.eye, here) < S.h * .5;
     /* from the eye of now to the eye of a moment ago. right, up, forward */
     const ax = e => { const a = Math.cos(e.yaw), b = Math.sin(e.yaw), c = Math.cos(e.pitch), d = Math.sin(e.pitch); return [[a, 0, -b], [-d * b, c, -d * a], [b * c, d, a * c]]; }, dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], o = good ? old.eye : here, P0 = ax(o), P1 = ax(here), mv = [here.x - o.x, here.y - o.y, o.z - here.z];
     timed(RES, 1, () => {
       if (good) { gl.bindFramebuffer(gl.FRAMEBUFFER, HB.nine[0].f); gl.viewport(0, 0, HB.w, HB.h); const u = use(P.nine); gl.uniform2f(u.uTop, HB.w - 1, HB.h - 1); bindTex(u.uT, 0, HB.tex[2].t); Q.full.draw(); }
-      gl.bindFramebuffer(gl.FRAMEBUFFER, B.f); gl.viewport(0, 0, S.w, S.h); const u = use(P.tsr); gl.uniform4f(u.uLo, HB.w, HB.h, S.w, S.h); gl.uniform2f(u.uJi, HB.ji[0], HB.ji[1]); gl.uniform2f(u.uAf, S.asp, here.f); gl.uniform4f(u.uEy1, here.hz, o.hz, o.f, R); gl.uniform3f(u.uRi, P1[0][0], P1[1][0], P1[2][0]); gl.uniform3f(u.uFl, P1[0][2], P1[1][2], P1[2][2]); gl.uniform3f(u.uE0, here.x, here.y, -here.z); gl.uniform1f(u.uHist, good ? 1 : 0); gl.uniform1f(u.uKe, HB.ke || .40); gl.uniform1f(u.uCr, HB.cr || .5); bindTex(u.uN, 2, HB.nine[0].t); bindTex(u.uD, 3, HB.nine[1].t);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, B.f); gl.viewport(0, 0, ow, oh); const u = use(P.tsr); gl.uniform4f(u.uLo, HB.w, HB.h, ow, oh); gl.uniform4f(u.uOl, good ? old.w : 1, good ? old.h : 1, 1 / S.w, 1 / S.h); gl.uniform2f(u.uJi, HB.ji[0], HB.ji[1]); gl.uniform2f(u.uAf, S.asp, here.f); gl.uniform4f(u.uEy1, here.hz, o.hz, o.f, R); gl.uniform3f(u.uRi, P1[0][0], P1[1][0], P1[2][0]); gl.uniform3f(u.uFl, P1[0][2], P1[1][2], P1[2][2]); gl.uniform3f(u.uE0, here.x, here.y, -here.z); gl.uniform1f(u.uHist, good ? 1 : 0); gl.uniform1f(u.uKe, HB.ke || .40); gl.uniform1f(u.uCr, HB.cr || .5); bindTex(u.uN, 2, HB.nine[0].t); bindTex(u.uD, 3, HB.nine[1].t);
       gl.uniformMatrix3fv(u.uM, false, [].concat(...P1.map(c => P0.map(r => dot(r, c))))); gl.uniform3fv(u.uO, P0.map(r => dot(r, mv))); bindTex(u.uT, 0, HB.tex[2].t); bindTex(u.uB, 1, good ? old.t : HB.tex[2].t); Q.full.draw(); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     });
-    HB.ji = null; B.w = S.w; B.h = S.h; B.q = .9; B.eye = here; B.at = now; B.ms = 0; HB.front = HB.front === 0 ? 1 : 0; HB.shown = { A: B, Z: B, m: 1 }; return here;
+    gl.viewport(0, 0, S.w, S.h); HB.ji = null; B.w = ow; B.h = oh; B.q = .9; B.eye = here; B.at = now; B.ms = 0; HB.front = HB.front === 0 ? 1 : 0; HB.shown = { A: B, Z: B, m: 1 }; return here;
   }
   /* one step of the hall that is drawn aside. gives back the eye of the picture that is on the screen now, or nothing when the picture that is there already is the right one */
   function aside() {
@@ -1513,7 +1513,7 @@ window.Hall = (() => {
     let ad = S.room >= 0 ? doors[S.room] : null; if (!ad) { ad = S.focus >= 0 && (doors[S.focus].wake > 0 || doors[S.focus].want) ? doors[S.focus] : null; if (!ad) ad = doors.reduce((a, d) => d.wake > (a ? a.wake : 0) ? d : a, null) || cd; } S.ad = ad;
     const TA = gl.TEXTURE_2D_ARRAY, u = use(P.stage), arr = (loc, unit, L) => { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(TA, L.t); if (HB.rec) HB.rec.push([unit, TA, L.t]); gl.uniform1i(loc, unit); };
     gl.uniform3f(u.uCam, fx, S.y, fz); gl.uniform3f(u.uLens, S.f, S.hy, S.pitch); gl.uniform4f(u.uL, LAMP[0], LAMP[1] / .835, (S.room >= 0 ? 1 - S.roomK : 1) * lerp(.35, 1, S.light) * (S.lampK === undefined ? 1 : S.lampK), 0); gl.uniform1f(u.uTd, S.td === undefined ? 5 : S.td); gl.uniform1f(u.uMir, S.mir === undefined ? 1 : S.mir); gl.uniform4fv(u.uQ, S.Q || (S.Q = [1, 1, 1, 1])); { const W = AIR.W, x = S.reduce ? 0 : W.sx, z = S.reduce ? 0 : W.sz, X = x * c0 + z * s0, Z = x * s0 - z * c0; const air4 = [S.reduce ? 0 : clamp(W.g + Math.abs(W.hand) * .8, 0, 1.2), X, Z, S.hold || S.reduce ? 0 : W.g]; gl.uniform2f(u.uSw, X, Z); gl.uniform4fv(u.uAir, air4); HB.lp = { sw: [X, Z], air: air4, th: cd.th, w: [x, LAMP[0], z], L: [LAMP[0], LAMP[1] / .835, (S.room >= 0 ? 1 - S.roomK : 1) * lerp(.35, 1, S.light) * (S.lampK === undefined ? 1 : S.lampK)] }; { const b = []; for (let i = 0; i < 12; i++) { const t = S.reduce ? 0 : S.t, a = doors[i % N].th - cd.th; b.push(S.reduce ? 0 : .0125 * Math.sin(t * (1.02 + .10 * Math.sin(i * 7)) + i * 2.1), S.reduce ? 0 : (S.lx ? S.lx[i % N][0] : 0) + Math.sin(t * .37 + i * 1.9) * .0078 + Math.sin(t * .19 + i * 4.1) * .0062, S.reduce ? 0 : (S.lx ? S.lx[i % N][1] : 0) + Math.sin(t * .29 + i * 2.7) * .0046, .95 * Math.sin(t * .21 + i * 1.7) + (X * Math.cos(a) - Z * Math.sin(a)) * 2.4); } gl.uniform4fv(u.uBr, b.map(v => v || 0)); } { const q = S.fp, k = q ? S.fk : 0; gl.uniform4f(u.uTc, q ? q[0] * c0 + q[2] * s0 : 0, q ? q[1] : 0, q ? q[0] * s0 - q[2] * c0 : 0, k); const c = S.focus >= 0 ? doors[S.focus].col : [1, .8, .45]; gl.uniform3f(u.uTk, c[0] * .45 + .60, c[1] * .45 + .46, c[2] * .45 + .30); } } gl.uniform4f(u.uGeo, R, HT, DW / 2, DH); gl.uniform4fv(u.uTop, DOME); gl.uniform1f(u.uAsp, S.asp); gl.uniform1f(u.uYaw, ry); gl.uniform1f(u.uYaw0, cd.th); gl.uniform1f(u.uN0, ci); gl.uniform1f(u.uT, S.reduce ? 3 : S.t);
-    gl.uniform1f(u.uLight, S.light * clamp(S.plate / 3, 0, 1)); gl.uniform1f(u.uPx, (HB.ji ? Math.max(h, S.h * .8) : h) * S.f); gl.uniform2f(u.uJi, HB.ji ? HB.ji[0] / HB.w : 0, HB.ji ? -HB.ji[1] / HB.h : 0); gl.uniform1f(u.uZo, HB.rec ? 1 : 0); gl.uniform1f(u.uDim, S.room >= 0 ? 1 : S.dim === undefined ? 1 : S.dim);
+    gl.uniform1f(u.uLight, S.light * clamp(S.plate / 3, 0, 1)); gl.uniform1f(u.uPx, (HB.ji ? Math.max(h, S.h * HB.px) : h) * S.f); gl.uniform2f(u.uJi, HB.ji ? HB.ji[0] / HB.w : 0, HB.ji ? -HB.ji[1] / HB.h : 0); gl.uniform1f(u.uZo, HB.rec ? 1 : 0); gl.uniform1f(u.uDim, S.room >= 0 ? 1 : S.dim === undefined ? 1 : S.dim);
     if (!S.ca) { S.ca = []; for (let i = 0; i < 12; i++) S.ca.push(...doors[i % N].col); } const ls = []; for (let i = 0; i < 12; i++) { const d = doors[i % N]; ls.push(d.glow + (d.hit || 0) * 1.5, d.on, d.front, S.reduce ? 1 : d.out); }
     gl.uniform3fv(u.uCa, S.ca); gl.uniform4fv(u.uLit, ls); gl.uniform3fv(u.uC2, ad.col); gl.uniform1f(u.uLive, live0(ad));
     const live = ad.world && ad.world.ready, wt = live ? ad.world.tex : ad.tx.room, filmOn = ad.film === 1 && ad.filmTex, two = ad.film > 0 && ad.filmTex ? ad.filmTex : ad.tx.awake, K = S.room >= 0 ? E.soft(S.roomK) : 0, br = S.reduce ? 0 : 1;
