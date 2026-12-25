@@ -969,7 +969,7 @@ window.Hall = (() => {
      a phone, and a strong card, draw it straight on the screen. a small card draws it aside: while the hall moves, with fewer points and in every frame;
      when it only glides, sharper, in every second frame; and when it stands, with every point of the screen, a band in every frame, and the new picture melts into the old one.
      she, the snow and the light are drawn on top of it, always sharp, and always from the very eye that saw the hall behind them */
-  const HB = { on: 0, cost: 0, comp: 0, ex: 0, T: 16.7, front: -1, k: 0, n: 1, q: 1, w: 1, h: 1, key: '', kind: 'fast', eye: null, sure: 0, cap: 2.6, gaps: [], run: 0, qf: 1, nf: 1, qs: .3, ns: 1, nr: 2, up: 0, os: 1, px: .8, qh: .3, hn: 0, fix: '', phone: matchMedia('(pointer: coarse)').matches && Math.min(window.screen.width, window.screen.height) < 500 };
+  const HB = { on: 0, cost: 0, comp: 0, ex: 0, T: 16.7, front: -1, k: 0, n: 1, q: 1, w: 1, h: 1, key: '', kind: 'fast', eye: null, sure: 0, cap: 2.6, gaps: [], run: 0, qf: 1, nf: 1, qs: .3, ns: 1, nr: 2, up: 0, os: 1, px: .8, qh: .3, qw: .42, hn: 0, fix: '', phone: matchMedia('(pointer: coarse)').matches && Math.min(window.screen.width, window.screen.height) < 500 };
   const EYE = ['x', 'y', 'z', 'yaw', 'pitch', 'f', 'hz', 'hy', 'hx', 'hz2'], eye = () => { const e = {}; for (const k of EYE) e[k] = S[k]; return e; };
   /* how far two eyes are from each other, in points of the screen */
   const apart = (a, b) => { const p = S.h * S.f; return (Math.abs(wrap(a.yaw - b.yaw)) + Math.abs(a.pitch - b.pitch)) * p + Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z) * p / 5 + Math.hypot(a.hx - b.hx, a.hz2 - b.hz2) * p / 9 + (Math.abs(a.f - b.f) + Math.abs(a.hz - b.hz)) * S.h; };
@@ -1007,16 +1007,16 @@ window.Hall = (() => {
   }
   /* standing, gliding, or in the hand */
   function pace() {
-    if (HB.fix) return HB.fix; if (HB.warm > 0) { HB.warm--; return 'fast'; } const now = performance.now(); if (S.v > 8 * S.h / 1080) HB.run = now + 60; if (now < HB.run) return 'fast'; if (S.v > .02) return 'slow';
+    if (HB.fix) return HB.fix; if (HB.warm > 0) { HB.warm--; return 'fast'; } if (stroll()) return 'walk'; const now = performance.now(); if (S.v > 8 * S.h / 1080) HB.run = now + 60; if (now < HB.run) return 'fast'; if (S.v > .02) return 'slow';
     if (tw.size || S.goal || S.push || S.room >= 0 || S.mode === 'walk' || S.mode === 'turn' || S.fk > .02 || S.dust.some(q => S.t - q.t < 1.9) || S.steps.some(q => S.t - q.t < 2.4)) return 'hold';
     return doors.some(d => d.hit || d.wake > .002 && d.wake < .998 || d.film === 1 && (d.filmK < .985 || d.slot && !d.slot.v.paused) || d.film !== 1 && d.filmK > .01) || HB.hn < 30 ? 'hold' : 'rest';
   }
   const RANK = { rest: 0, slow: 1, fast: 2 };
   /* the hall in motion: one whole picture in every frame, from a part of the points, laid into the picture that was there a moment ago */
   const halton = (i, b) => { let f = 1, r = 0; while (i > 0) { f /= b; r += f * (i % b); i = Math.floor(i / b); } return r; }, RES = {}, HLD = {};
-  const WAY = { fast: { ke: .55, cl: 2.7, cr: .55, sp: 2.8, sn: .7, rj: 4 }, slow: { ke: .8, cl: 3, cr: .5, sp: 3, sn: .4, rj: 2 }, hold: { ke: .6, cl: 4, cr: .5, sp: 6, sn: .6, rj: 1 }, rest: { ke: .25, cl: 6, cr: .5, sp: 8, sn: .6, rj: .5 } };
+  const WAY = { walk: { ke: .7, cl: 2.1, cr: .5, sp: 2.4, sn: .5, rj: 5 }, fast: { ke: .55, cl: 2.7, cr: .55, sp: 2.8, sn: .7, rj: 4 }, slow: { ke: .8, cl: 3, cr: .5, sp: 3, sn: .4, rj: 2 }, hold: { ke: .6, cl: 4, cr: .5, sp: 6, sn: .6, rj: 1 }, rest: { ke: .25, cl: 6, cr: .5, sp: 8, sn: .6, rj: .5 } };
   function flow(kind, now, here, old) {
-    const e1 = clamp(HB.hn / 22, 0, 1), Y = HB.way || (kind === 'fast' || kind === 'slow' ? WAY[kind] : kind === 'rest' && HB.hn >= 30 ? WAY.rest : { ...WAY.hold, ke: lerp(.85, .6, e1), sp: lerp(2.6, 6, e1) }), fast = kind === 'fast', os = Y.os || (fast ? HB.os : 1), qk = Math.min(.72, Y.q || (fast ? HB.qf : kind === 'slow' ? HB.qs : HB.qh)), still = kind !== 'fast' && old && old.w === S.w && old.h === S.h && apart(old.eye, here) < .02; HB.px = Y.px || (fast ? clamp(HB.qf * 1.8, .5, 1) : 1.2); HB.hn = still ? HB.hn + 1 : 0; HB.still = still;
+    const e1 = clamp(HB.hn / 22, 0, 1), Y = HB.way || (kind === 'fast' || kind === 'slow' || kind === 'walk' ? WAY[kind] : kind === 'rest' && HB.hn >= 30 ? WAY.rest : { ...WAY.hold, ke: lerp(.85, .6, e1), sp: lerp(2.6, 6, e1) }), fast = kind === 'fast', os = Y.os || (fast ? HB.os : 1), qk = Math.min(.72, Y.q || (fast ? HB.qf : kind === 'walk' ? HB.qw : kind === 'slow' ? HB.qs : HB.qh)), still = kind !== 'fast' && kind !== 'walk' && old && old.w === S.w && old.h === S.h && apart(old.eye, here) < .02; HB.px = Y.px || (fast ? clamp(HB.qf * 1.8, .5, 1) : kind === 'walk' ? clamp(HB.qw * 1.7, .6, 1) : 1.2); HB.hn = still ? HB.hn + 1 : 0; HB.still = still;
     HB.kind = kind; HB.k = 0; HB.n = 1; HB.q = qk; HB.w = Math.round(S.w * HB.q); HB.h = Math.round(S.h * HB.q); HB.nj = (HB.nj || 0) % 32 + 1; const ow = Math.round(S.w * os), oh = Math.round(S.h * os); HB.ji = [halton(HB.nj, 2) - .5, halton(HB.nj, 3) - .5];
     timed(HB, HB.w * HB.h / 1e6 * (fast ? 1 : 1.5), () => band(0, 1, HB.w, HB.h, 1, HB.low)); const B = HB.tex[HB.front === 0 ? 1 : 0], good = old && now - old.at < 4000 && Math.abs(old.eye.f - here.f) < .05 && apart(old.eye, here) < S.h * .5;
     /* from the eye of now to the eye of a moment ago. right, up, forward */
@@ -1084,7 +1084,7 @@ window.Hall = (() => {
     HB.sure = 1; const G = HB.gaps.slice(3).sort((a, b) => a - b); if (G.length > 8) { const g = G[G.length >> 1]; HB.T = clamp(g < 9.4 ? g * 2 : g, 10, 34); } if (HB.phone || C.fixedQ) return;
     const px = new Uint8Array(4), q = Math.min(1, Math.sqrt(5e5 / (S.w * S.h))), w = Math.round(S.w * q), h = Math.round(S.h * q), t1 = performance.now(); let best = 1e9; HB.on = 1; room4hall(1);
     for (let i = 0; i < 18 && (i < 4 || performance.now() - t1 < 130); i++) { const t0 = performance.now(); band(0, 1, w, h, 1); gl.bindFramebuffer(gl.FRAMEBUFFER, HB.tex[2].f); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); const ms = performance.now() - t0; if (i) best = Math.min(best, ms); }
-    gl.bindFramebuffer(gl.FRAMEBUFFER, null); HB.cost = Math.max(.3, best - .4) / (w * h / 1e6); HB.ex = +(ls0('step8') || 0); HB.on = 0; HB.warm = clock.x ? 48 : 0; level(); if (HB.on && S.w * S.h > 2.15e6) { HB.cap = 2.1; size(); } if (cb.thin) cb.thin(HB.on);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); HB.cost = Math.max(.3, best - .4) / (w * h / 1e6); HB.ex = +(ls0('step8') || 0); HB.qw = clamp(+(ls0('qw') || .42), .3, .72); HB.on = 0; HB.warm = clock.x ? 48 : 0; level(); if (HB.on && S.w * S.h > 2.15e6) { HB.cap = 2.1; size(); } if (cb.thin) cb.thin(HB.on);
   }
   const ls0 = (k, v) => { try { const n = 'hall12.' + k + (S.w * S.h > 1.3e6 ? 'L' : ''); if (v === undefined) return localStorage.getItem(n); localStorage.setItem(n, v); } catch (e) { return null; } };
   function size() {
@@ -1464,15 +1464,23 @@ window.Hall = (() => {
   /* ---------- one frame ---------- */
   let last = 0, rafId = 0, need = true, bad = 0; const beat = [];
   const dirty = () => { need = true; };
+  const stroll = () => HB.on && !HB.fix && (S.mode === 'walk' || S.mode === 'turn') && !(S.room >= 0 && S.roomK >= 1);
+  /* how many points the walk can have is not guessed, it is tried: up while every picture is on time, down when two of them are late */
+  function steer(now) {
+    const p = tick.q; tick.q = now; if (!p) { tick.g = []; return; } const g = tick.g; g.push(now - p); if (g.length < 7) return; const late = g.filter(x => x > HB.T * 2.6).length;
+    if (late > 1) { HB.qw = Math.max(.28, HB.qw * .84); HB.top = HB.qw * 1.06; } else if (!late) HB.qw = Math.min(.72, HB.top || .72, HB.qw * 1.12); g.length = 0; ls0('qw', HB.qw.toFixed(3));
+  }
   function tick(now) {
     rafId = requestAnimationFrame(tick);
     if (lost || D.hidden) { last = now; return; }
     { const g = now - (tick.p || now); tick.p = now; if (g > 0 && g < 40) tick.r = lerp(tick.r || g, g, .05); if (!S.lit && g > 5 && g < 45 && HB.gaps.length < 120) HB.gaps.push(g); if (tick.r < 9.4 && (tick.n = !tick.n)) return; }
+    /* the walk to a door and through it, on a small card: thirty whole pictures a second, like a film, and every one of them has twice the time and so far more points */
+    if (stroll()) { if ((tick.w = !tick.w)) return; steer(now); } else tick.q = 0;
     if (now - (last || now) > 700) { beat.length = 0; bad = 0; tick.h = 60; clock.skip = 5; }     /* a window that is covered by another one is shown once a second. nothing is learned from that */
     const dt = Math.min(.05, (now - (last || now)) / 1000); last = now;
     HB.up = 0; update(now, dt); if (S.perf) S.perf(0); draw(); if (S.perf) S.perf(1); cb.frame(S);
     /* still not smooth, for seconds on end: a little lighter. it never goes up and down while someone is looking */
-    if (!C.fixedQ && S.lit && !C.capture && HB.sure && (S.mode === 'hall' || S.mode === 'walk') && !(S.room >= 0 && S.roomK >= 1) && (tick.h = (tick.h || 0) + 1) > 180) {
+    if (!C.fixedQ && S.lit && !C.capture && HB.sure && (S.mode === 'hall' || S.mode === 'walk') && !(S.room >= 0 && S.roomK >= 1) && !stroll() && (tick.h = (tick.h || 0) + 1) > 180) {
       beat.push(dt * 1000); if (beat.length >= 90) { const late = beat.filter(x => x > HB.T * 1.5).length; beat.length = 0; bad = late > 21 ? bad + 1 : 0; if (bad > (HB.phone ? 3 : 1)) { bad = 0; tick.h = 0; if (HB.phone) { if (HB.cap > .9 && S.cw * S.ch < 9e5) { HB.cap = Math.max(.9, Math.min(HB.cap, S.w * S.h / 1e6) * .8); size(); } } else if (HB.ex < 9) { HB.ex++; ls0('step8', HB.ex); level(); if (cb.thin) cb.thin(HB.on); } } }
     }
   }
@@ -2182,7 +2190,7 @@ window.HallSpell = (() => {
   if (/[?&]m\b/.test(location.search) && good) {
     const p = D.createElement('pre'); p.id = 'meter'; p.dir = 'ltr'; D.body.appendChild(p); const g = H.gl(), x = g.getExtension('WEBGL_debug_renderer_info'), card = g.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : g.RENDERER), all = { n: 0, late: 0 }; let n = 0, late = 0, bad = 0, t0 = 0, last = 0;
     const f = t => { requestAnimationFrame(f); const B = H.HB; if (last) { const d = t - last; n++; all.n++; if (d > B.T * 1.5) { late++; all.late++; } bad = Math.max(bad, d); } last = t; if (t - t0 < 1000) return; t0 = t;
-      p.textContent = `${card}\nscreen ${window.screen.width}x${window.screen.height} x${devicePixelRatio}   window ${innerWidth}x${innerHeight}   picture ${S.w}x${S.h}\n${B.phone ? 'phone, whole' : B.on ? `v9 ${B.kind} ${B.hn}   fast ${Math.round(B.qf * 100)}% of ${Math.round(B.os * 100)}%   slow ${Math.round(B.qs * 100)}%   still ${Math.round(B.qh * 100)}%   ${B.mv ? 'mv' : 'no mv'}` : 'whole'}\nhall ${B.cost.toFixed(1)} ms/MP   rest ${B.comp.toFixed(1)} ms   frame ${B.T.toFixed(1)} ms   step ${B.ex}\n${n} frames, late ${late}, longest ${Math.round(bad)} ms   (all: ${all.late}/${all.n})   ${navigator.hardwareConcurrency || '?'} cores`; n = late = bad = 0; }; requestAnimationFrame(f);
+      p.textContent = `${card}\nscreen ${window.screen.width}x${window.screen.height} x${devicePixelRatio}   window ${innerWidth}x${innerHeight}   picture ${S.w}x${S.h}\n${B.phone ? 'phone, whole' : B.on ? `v10 ${B.kind} ${B.hn}   fast ${Math.round(B.qf * 100)}% of ${Math.round(B.os * 100)}%   slow ${Math.round(B.qs * 100)}%   still ${Math.round(B.qh * 100)}%   walk ${Math.round(B.qw * 100)}%   ${B.mv ? 'mv' : 'no mv'}` : 'whole'}\nhall ${B.cost.toFixed(1)} ms/MP   rest ${B.comp.toFixed(1)} ms   frame ${B.T.toFixed(1)} ms   step ${B.ex}\n${n} frames, late ${late}, longest ${Math.round(bad)} ms   (all: ${all.late}/${all.n})   ${navigator.hardwareConcurrency || '?'} cores`; n = late = bad = 0; }; requestAnimationFrame(f);
   }
   window.HallApp = { begin, go, inStar, outRoom, get state() { return state; }, get busy() { return busy; }, arrive, sync };
 })();
