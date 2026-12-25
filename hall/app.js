@@ -1009,16 +1009,16 @@ window.Hall = (() => {
   function pace() {
     if (HB.fix) return HB.fix; if (HB.warm > 0) { HB.warm--; return 'fast'; } const now = performance.now(); if (S.v > 8 * S.h / 1080) HB.run = now + 60; if (now < HB.run) return 'fast'; if (S.v > .02) return 'slow';
     if (tw.size || S.goal || S.push || S.room >= 0 || S.mode === 'walk' || S.mode === 'turn' || S.fk > .02 || S.dust.some(q => S.t - q.t < 1.9) || S.steps.some(q => S.t - q.t < 2.4)) return 'hold';
-    return doors.some(d => d.hit || d.wake > .002 && d.wake < .998 || d.film === 1 && (d.filmK < .985 || d.slot && !d.slot.v.paused) || d.film !== 1 && d.filmK > .01) || HB.hn < 20 ? 'hold' : 'rest';
+    return doors.some(d => d.hit || d.wake > .002 && d.wake < .998 || d.film === 1 && (d.filmK < .985 || d.slot && !d.slot.v.paused) || d.film !== 1 && d.filmK > .01) || HB.hn < 30 ? 'hold' : 'rest';
   }
   const RANK = { rest: 0, slow: 1, fast: 2 };
   /* the hall in motion: one whole picture in every frame, from a part of the points, laid into the picture that was there a moment ago */
   const halton = (i, b) => { let f = 1, r = 0; while (i > 0) { f /= b; r += f * (i % b); i = Math.floor(i / b); } return r; }, RES = {}, HLD = {};
   const WAY = { fast: { ke: .55, cl: 2.7, cr: .55, sp: 2.8, sn: .7, rj: 4 }, slow: { ke: .8, cl: 3, cr: .5, sp: 3, sn: .4, rj: 2 }, hold: { ke: .6, cl: 4, cr: .5, sp: 6, sn: .6, rj: 1 }, rest: { ke: .25, cl: 6, cr: .5, sp: 8, sn: .6, rj: .5 } };
   function flow(kind, now, here, old) {
-    const Y = HB.way || WAY[kind === 'rest' && HB.hn < 18 ? 'hold' : kind], fast = kind === 'fast', os = Y.os || (fast ? HB.os : 1), qk = Math.min(.72, Y.q || (fast ? HB.qf : kind === 'slow' ? HB.qs : HB.qh)), still = kind !== 'fast' && old && old.w === S.w && old.h === S.h && apart(old.eye, here) < .02; HB.px = Y.px || (fast ? clamp(HB.qf * 1.8, .5, 1) : 1.2); HB.hn = still ? HB.hn + 1 : 0; HB.still = still;
+    const e1 = clamp(HB.hn / 22, 0, 1), Y = HB.way || (kind === 'fast' || kind === 'slow' ? WAY[kind] : kind === 'rest' && HB.hn >= 30 ? WAY.rest : { ...WAY.hold, ke: lerp(.85, .6, e1), sp: lerp(2.6, 6, e1) }), fast = kind === 'fast', os = Y.os || (fast ? HB.os : 1), qk = Math.min(.72, Y.q || (fast ? HB.qf : kind === 'slow' ? HB.qs : HB.qh)), still = kind !== 'fast' && old && old.w === S.w && old.h === S.h && apart(old.eye, here) < .02; HB.px = Y.px || (fast ? clamp(HB.qf * 1.8, .5, 1) : 1.2); HB.hn = still ? HB.hn + 1 : 0; HB.still = still;
     HB.kind = kind; HB.k = 0; HB.n = 1; HB.q = qk; HB.w = Math.round(S.w * HB.q); HB.h = Math.round(S.h * HB.q); HB.nj = (HB.nj || 0) % 32 + 1; const ow = Math.round(S.w * os), oh = Math.round(S.h * os); HB.ji = [halton(HB.nj, 2) - .5, halton(HB.nj, 3) - .5];
-    timed(HB, HB.w * HB.h / 1e6 * (fast ? 1 : 1.5), () => band(0, 1, HB.w, HB.h, 1, HB.low)); const B = HB.tex[HB.front === 0 ? 1 : 0], good = old && now - old.at < 400 && Math.abs(old.eye.f - here.f) < .05 && apart(old.eye, here) < S.h * .5;
+    timed(HB, HB.w * HB.h / 1e6 * (fast ? 1 : 1.5), () => band(0, 1, HB.w, HB.h, 1, HB.low)); const B = HB.tex[HB.front === 0 ? 1 : 0], good = old && now - old.at < 4000 && Math.abs(old.eye.f - here.f) < .05 && apart(old.eye, here) < S.h * .5;
     /* from the eye of now to the eye of a moment ago. right, up, forward */
     const ax = e => { const a = Math.cos(e.yaw), b = Math.sin(e.yaw), c = Math.cos(e.pitch), d = Math.sin(e.pitch); return [[a, 0, -b], [-d * b, c, -d * a], [b * c, d, a * c]]; }, dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], o = good ? old.eye : here, P0 = ax(o), P1 = ax(here), mv = [here.x - o.x, here.y - o.y, o.z - here.z];
     const eyes = u => { gl.uniform4f(u.uLo, HB.w, HB.h, ow, oh); gl.uniform4f(u.uOl, good ? old.w : 1, good ? old.h : 1, 1 / S.w, 1 / S.h); gl.uniform2f(u.uJi, HB.ji[0], HB.ji[1]); gl.uniform2f(u.uLt, 1 / HB.lw, 1 / HB.lh); if (still) return; gl.uniform2f(u.uAf, S.asp, here.f); gl.uniform4f(u.uEy1, here.hz, o.hz, o.f, R); gl.uniform3f(u.uRi, P1[0][0], P1[1][0], P1[2][0]); gl.uniform3f(u.uFl, P1[0][2], P1[1][2], P1[2][2]); gl.uniform3f(u.uE0, here.x, here.y, -here.z); gl.uniformMatrix3fv(u.uM, false, [].concat(...P1.map(c => P0.map(r => dot(r, c))))); gl.uniform3fv(u.uO, P0.map(r => dot(r, mv))); };
@@ -1026,7 +1026,7 @@ window.Hall = (() => {
       if (good) { gl.bindFramebuffer(gl.FRAMEBUFFER, HB.nine[0].f); gl.viewport(0, 0, HB.w, HB.h); const u = use(P.nine); eyes(u); gl.uniform1f(u.uCl, Y.cl); gl.uniform1f(u.uGo, still || !HB.mv ? 0 : 1); bindTex(u.uT, 0, HB.low.t); Q.full.draw(); }
       gl.bindFramebuffer(gl.FRAMEBUFFER, B.f); unload(); gl.viewport(0, 0, ow, oh); const u = use(still && good ? P.hold : P.tsr); eyes(u); gl.uniform1f(u.uHist, good ? 1 : 0); gl.uniform1f(u.uKe, Y.ke); gl.uniform1f(u.uCr, Y.cr); gl.uniform1f(u.uSp, Y.sp); gl.uniform1f(u.uSn, Y.sn); gl.uniform1f(u.uRj, Y.rj); bindTex(u.uT, 0, HB.low.t); bindTex(u.uB, 1, good ? old.t : HB.low.t); bindTex(u.uN, 2, HB.nine[0].t); if (HB.mv && !still) bindTex(u.uD, 3, HB.nine[1].t); Q.full.draw(); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     });
-    gl.viewport(0, 0, S.w, S.h); HB.ji = null; B.w = ow; B.h = oh; B.q = .9; B.eye = here; B.at = now; B.ms = 0; HB.front = HB.front === 0 ? 1 : 0; HB.shown = { A: B, Z: B, m: 1 }; return here;
+    if (!good) HB.hn = 0; gl.viewport(0, 0, S.w, S.h); HB.ji = null; B.w = ow; B.h = oh; B.q = .9; B.eye = here; B.at = now; B.ms = 0; HB.front = HB.front === 0 ? 1 : 0; HB.shown = { A: B, Z: B, m: 1 }; return here;
   }
   /* the door that talks. everything around it stands, so it alone is drawn, with every point of the screen, straight into the picture that is seen */
   function talk(d) {
