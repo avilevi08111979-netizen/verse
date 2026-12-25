@@ -969,7 +969,7 @@ window.Hall = (() => {
      a phone, and a strong card, draw it straight on the screen. a small card draws it aside: while the hall moves, with fewer points and in every frame;
      when it only glides, sharper, in every second frame; and when it stands, with every point of the screen, a band in every frame, and the new picture melts into the old one.
      she, the snow and the light are drawn on top of it, always sharp, and always from the very eye that saw the hall behind them */
-  const HB = { on: 0, cost: 0, comp: 0, ex: 0, T: 16.7, front: -1, k: 0, n: 1, q: 1, w: 1, h: 1, key: '', kind: 'fast', eye: null, sure: 0, cap: 2.6, gaps: [], run: 0, qf: 1, nf: 1, qs: .3, ns: 1, nr: 2, up: 0, os: 1, px: .8, qh: .3, qw: .42, hn: 0, fix: '', phone: matchMedia('(pointer: coarse)').matches && Math.min(window.screen.width, window.screen.height) < 500 };
+  const HB = { on: 0, cost: 0, comp: 0, ex: 0, T: 16.7, front: -1, k: 0, n: 1, q: 1, w: 1, h: 1, key: '', kind: 'fast', eye: null, sure: 0, cap: 2.6, gaps: [], run: 0, qf: 1, nf: 1, qs: .3, ns: 1, nr: 2, up: 0, os: 1, px: .8, qh: .3, qw: .48, hn: 0, fix: '', phone: matchMedia('(pointer: coarse)').matches && Math.min(window.screen.width, window.screen.height) < 500 };
   const EYE = ['x', 'y', 'z', 'yaw', 'pitch', 'f', 'hz', 'hy', 'hx', 'hz2'], eye = () => { const e = {}; for (const k of EYE) e[k] = S[k]; return e; };
   /* how far two eyes are from each other, in points of the screen */
   const apart = (a, b) => { const p = S.h * S.f; return (Math.abs(wrap(a.yaw - b.yaw)) + Math.abs(a.pitch - b.pitch)) * p + Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z) * p / 5 + Math.hypot(a.hx - b.hx, a.hz2 - b.hz2) * p / 9 + (Math.abs(a.f - b.f) + Math.abs(a.hz - b.hz)) * S.h; };
@@ -1007,7 +1007,7 @@ window.Hall = (() => {
   }
   /* standing, gliding, or in the hand */
   function pace() {
-    if (HB.fix) return HB.fix; if (HB.warm > 0) { HB.warm--; return 'fast'; } if (stroll()) return 'walk'; const now = performance.now(); if (S.v > 8 * S.h / 1080) HB.run = now + 60; if (now < HB.run) return 'fast'; if (S.v > .02) return 'slow';
+    if (HB.fix) return HB.fix; if (stroll()) return 'walk'; if (HB.warm > 0) { HB.warm--; return 'fast'; } const now = performance.now(); if (S.v > 8 * S.h / 1080) HB.run = now + 60; if (now < HB.run) return 'fast'; if (S.v > .02) return 'slow';
     if (tw.size || S.goal || S.push || S.room >= 0 || S.mode === 'walk' || S.mode === 'turn' || S.fk > .02 || S.dust.some(q => S.t - q.t < 1.9) || S.steps.some(q => S.t - q.t < 2.4)) return 'hold';
     return doors.some(d => d.hit || d.wake > .002 && d.wake < .998 || d.film === 1 && (d.filmK < .985 || d.slot && !d.slot.v.paused) || d.film !== 1 && d.filmK > .01) || HB.hn < 30 ? 'hold' : 'rest';
   }
@@ -1084,7 +1084,7 @@ window.Hall = (() => {
     HB.sure = 1; const G = HB.gaps.slice(3).sort((a, b) => a - b); if (G.length > 8) { const g = G[G.length >> 1]; HB.T = clamp(g < 9.4 ? g * 2 : g, 10, 34); } if (HB.phone || C.fixedQ) return;
     const px = new Uint8Array(4), q = Math.min(1, Math.sqrt(5e5 / (S.w * S.h))), w = Math.round(S.w * q), h = Math.round(S.h * q), t1 = performance.now(); let best = 1e9; HB.on = 1; room4hall(1);
     for (let i = 0; i < 18 && (i < 4 || performance.now() - t1 < 130); i++) { const t0 = performance.now(); band(0, 1, w, h, 1); gl.bindFramebuffer(gl.FRAMEBUFFER, HB.tex[2].f); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); const ms = performance.now() - t0; if (i) best = Math.min(best, ms); }
-    gl.bindFramebuffer(gl.FRAMEBUFFER, null); HB.cost = Math.max(.3, best - .4) / (w * h / 1e6); HB.ex = +(ls0('step8') || 0); HB.qw = clamp(+(ls0('qw') || .42), .3, .72); HB.on = 0; HB.warm = clock.x ? 48 : 0; level(); if (HB.on && S.w * S.h > 2.15e6) { HB.cap = 2.1; size(); } if (cb.thin) cb.thin(HB.on);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); HB.cost = Math.max(.3, best - .4) / (w * h / 1e6); HB.ex = +(ls0('step8') || 0); HB.on = 0; HB.warm = clock.x ? 48 : 0; level(); if (HB.on && S.w * S.h > 2.15e6) { HB.cap = 2.1; size(); } if (cb.thin) cb.thin(HB.on);
   }
   const ls0 = (k, v) => { try { const n = 'hall12.' + k + (S.w * S.h > 1.3e6 ? 'L' : ''); if (v === undefined) return localStorage.getItem(n); localStorage.setItem(n, v); } catch (e) { return null; } };
   function size() {
@@ -1468,7 +1468,7 @@ window.Hall = (() => {
   /* how many points the walk can have is not guessed, it is tried: up while every picture is on time, down when two of them are late */
   function steer(now) {
     const p = tick.q; tick.q = now; if (!p) { tick.g = []; return; } const g = tick.g; g.push(now - p); if (g.length < 7) return; const late = g.filter(x => x > HB.T * 2.6).length;
-    if (late > 1) { HB.qw = Math.max(.28, HB.qw * .84); HB.top = HB.qw * 1.06; } else if (!late) HB.qw = Math.min(.72, HB.top || .72, HB.qw * 1.12); g.length = 0; ls0('qw', HB.qw.toFixed(3));
+    if (late > 1) { HB.qw = Math.max(.40, HB.qw * .90); } else if (!late) HB.qw = Math.min(.72, HB.qw * 1.08); g.length = 0;
   }
   function tick(now) {
     rafId = requestAnimationFrame(tick);
