@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl" data-state="entry" data-v="">
-<head><script>(()=>{let H;Object.defineProperty(window,'HALL',{configurable:true,get(){return H},set(v){H=v;v.noSolid=1}});window.D=[];const say=x=>{D.push(x);document.title=x};
+<head><script>(()=>{if(/raf/.test(location.search)){let id=0;const M=new Map();window.requestAnimationFrame=f=>{const i=++id;M.set(i,setTimeout(()=>{M.delete(i);f(performance.now())},16));return i};window.cancelAnimationFrame=i=>{clearTimeout(M.get(i));M.delete(i)}}let H;Object.defineProperty(window,'HALL',{configurable:true,get(){return H},set(v){H=v;v.noSolid=1}});window.D=[];const say=x=>{D.push(x);document.title=x};
 const tw=setInterval(()=>{if(window.Hall&&Hall.BK.left<=0){clearInterval(tw);window.TW=performance.now()}},30);const go=setInterval(()=>{if(!window.Hall||!Hall.CV.ok||!Hall.BK.ok||!Hall.SOL.all.length||!Hall.SOL.all.every(p=>p.ready())&&Hall.SOL.p.door.ready())return;clearInterval(go);Hall.halt();say('ready '+Math.round(performance.now())+' walls '+Math.round(window.TW||0));
 const g=Hall.gl(),px=new Uint8Array(4),sync=()=>g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,px),steps=[['nothing',127+0],['dome',119],['floor',95],['arch',125],['door',123],['col',126],['below',63],['all',0],['all',0]];let i=0;
 const one=()=>{if(i>=steps.length)return say('END '+D.join(' | '));const [n,m]=steps[i++];document.title='now '+n;setTimeout(()=>{HALL.noSolid=0;Hall.CV.skip=m;const t=performance.now();Hall.draw();const a=performance.now()-t;sync();D.push(n+':'+Math.round(a)+'/'+Math.round(performance.now()-t)+' e'+g.getError());setTimeout(one,300)},300)};one()},200)})()</script>
@@ -65,6 +65,6 @@ const one=()=>{if(i>=steps.length)return say('END '+D.join(' | '));const [n,m]=s
   <button type="button" id="shClose">סגירה</button>
 </div></dialog>
 <noscript><p style="padding:2rem">האתר צריך JavaScript כדי להיפתח.</p></noscript>
-<script src="t8.js?v=67384905"></script>
+<script src="t8.js?v=eeb9d3a6"></script>
 </body>
 </html>
