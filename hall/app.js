@@ -54,8 +54,9 @@ Object.assign(window.HALL, {
 
 window.HALL_BIZ={"demo": true, "name": "עולם המראות", "short": "", "line": "שתים־עשרה דלתות. מאחורי כל אחת, עולם.", "logo": "", "site": "https://avilevi08111979-netizen.github.io/verse/hall/", "icon": "", "legalName": "", "phone": "", "whatsapp": "", "hello": "שלום, הגעתי מהאתר ואשמח לפרטים.", "address": "", "email": "", "accessPerson": "", "accessPhone": "", "accessEmail": "", "updated": "24.12.2026", "leads": {"url": "https://l.cinemacome.workers.dev", "id": "zibotest", "keepDays": 1}};
 HALL.films={"0": {"hold": 0.88, "from": 0.93, "to": 5.46}, "2": {"hold": 0.88, "from": 0.93, "to": 4.56}, "3": {"hold": 0.92, "from": 0.97, "to": 5.71}, "4": {"hold": 0.84, "from": 0.89, "to": 3.92}, "5": {"hold": 0.84, "from": 0.89, "to": 5.42}, "6": {"hold": 0.84, "from": 0.89, "to": 5.37}, "7": {"hold": 0.88, "from": 0.93, "to": 5.06}, "8": {"hold": 0.92, "from": 0.97, "to": 3.34}, "9": {"hold": 0.84, "from": 0.89, "to": 5.59}, "10": {"hold": 1.01, "from": 1.06, "to": 4.61}, "11": {"hold": 0.97, "from": 1.02, "to": 4.4}, "1": {"hold": 0.88, "from": 0.93, "to": 5.73}};Object.entries(HALL.films).forEach(([i,f])=>{HALL.doors[i].film=Object.assign({src:`media/film/${String(i).padStart(2,"0")}.mp4`},f)});HALL.worlds={"9": {}, "11": {}, "5": {}, "6": {}, "7": {}, "8": {}, "10": {}, "1": {}, "2": {}, "3": {}, "4": {}, "0": {}};Object.entries(HALL.worlds).forEach(([i,f])=>{Object.assign(HALL.doors[i].room,{film:`media/live/${String(i).padStart(2,"0")}.mp4`},f)});
+HALL.bake=1;
 HALL.crystals=[[0.3375, 0.2311], [0.6306, 0.2233], [0.7594, 0.27], [0.175, 0.3167], [0.2431, 0.3056], [0.1575, 0.3667], [0.3075, 0.2389], [0.4994, 0.44], [0.5394, 0.21], [0.4056, 0.2556], [0.2194, 0.3167], [0.5938, 0.2156], [0.1369, 0.3889], [0.3038, 0.72], [0.4494, 0.21], [0.3638, 0.2222], [0.7887, 0.2867], [0.1025, 0.4411], [0.24, 0.27], [0.3519, 0.4767], [0.43, 0.78], [0.3419, 0.7633], [0.1969, 0.6633], [0.8944, 0.5756], [0.6125, 0.4611], [0.1056, 0.5822], [0.4025, 0.2167], [0.6475, 0.7678], [0.6206, 0.74], [0.2831, 0.2489], [0.6631, 0.4889], [0.6762, 0.2344], [0.7106, 0.7478], [0.4112, 0.7789], [0.4406, 0.4444], [0.5681, 0.4478], [0.3306, 0.2711], [0.3088, 0.5178], [0.2606, 0.7011], [0.7919, 0.67], [0.6769, 0.76], [0.54, 0.66], [0.7356, 0.7033], [0.4956, 0.2478], [0.1781, 0.6822], [0.6056, 0.7767], [0.8469, 0.3733], [0.2006, 0.2933], [0.8138, 0.3033], [0.4131, 0.6511], [0.5012, 0.7867], [0.8825, 0.4567], [0.6931, 0.2433], [0.765, 0.6878], [0.5381, 0.7511], [0.4656, 0.7856], [0.3581, 0.6267], [0.8769, 0.6156], [0.5656, 0.6333], [0.27, 0.2933], [0.8275, 0.6767], [0.7288, 0.2533], [0.2206, 0.6789], [0.4456, 0.6589], [0.4931, 0.6633], [0.5925, 0.65], [0.1725, 0.64], [0.4069, 0.46], [0.6812, 0.5589], [0.8269, 0.6411], [0.3094, 0.5778], [0.5619, 0.2511], [0.3862, 0.7411], [0.3787, 0.47], [0.8069, 0.6944], [0.5712, 0.7822], [0.2806, 0.7433], [0.7881, 0.7078], [0.0988, 0.4944], [0.6625, 0.2711], [0.1231, 0.6178], [0.4781, 0.7522], [0.3356, 0.5844], [0.5188, 0.45], [0.1369, 0.6389], [0.6031, 0.2578], [0.4475, 0.75], [0.4638, 0.45], [0.6456, 0.6244], [0.9056, 0.4656], [0.88, 0.4156], [0.4275, 0.2533], [0.6119, 0.6433], [0.0938, 0.5389], [0.3831, 0.64], [0.5819, 0.7456], [0.8588, 0.6433], [0.4831, 0.42], [0.7612, 0.7256], [0.3369, 0.6622], [0.9062, 0.5222], [0.7744, 0.3167], [0.4181, 0.4322], [0.6312, 0.2633], [0.91, 0.6033], [0.6862, 0.3756], [0.5019, 0.5289], [0.3137, 0.4133], [0.2281, 0.7789], [0.7925, 0.43]];
-window.HALL_V={"media/ani/00.webp":"bbde77a4","media/ani/01.webp":"37e513ea","media/ani/02.webp":"aa46bd81","media/ani/03.webp":"158d705c","media/ani/04.webp":"8441d42c","media/ani/05.webp":"fde0c302","media/ani/06.webp":"62a00bf4","media/ani/07.webp":"e8ee182f","media/ani/08.webp":"5b82ba87","media/ani/09.webp":"d161adbb","media/ani/10.webp":"8368abdf","media/ani/11.webp":"0fc4214f","media/awake/00.webp":"7136ef25","media/awake/01.webp":"58e7da2e","media/awake/02.webp":"ec2081e3","media/awake/03.webp":"4eb6b9e4","media/awake/04.webp":"5e0c6f05","media/awake/05.webp":"3cc08ff4","media/awake/06.webp":"b0303955","media/awake/07.webp":"6d6d31e5","media/awake/08.webp":"ec2277c6","media/awake/09.webp":"ac4d27ad","media/awake/10.webp":"e307eb6d","media/awake/11.webp":"4efadc81","media/calm/00.webp":"9077cca2","media/calm/01.webp":"242d712c","media/calm/02.webp":"01d7917d","media/calm/03.webp":"c3b9e4e4","media/calm/04.webp":"794451b8","media/calm/05.webp":"78934a0f","media/calm/06.webp":"7cd9a349","media/calm/07.webp":"b886226e","media/calm/08.webp":"d5733788","media/calm/09.webp":"0f6a11a6","media/calm/10.webp":"38806809","media/calm/11.webp":"c782087f","media/film/00.mp4":"a0ce0a32","media/film/01.mp4":"352330e1","media/film/02.mp4":"7ddda503","media/film/03.mp4":"dd2c0184","media/film/04.mp4":"ef36f106","media/film/05.mp4":"180304d6","media/film/06.mp4":"7c9f05a6","media/film/07.mp4":"c258f3e9","media/film/08.mp4":"65a440aa","media/film/09.mp4":"a9efccff","media/film/10.mp4":"3df5f0c4","media/film/11.mp4":"d938d141","media/film/ceil.mp4":"7db6ae1e","media/film/floor.mp4":"187ec202","media/film/floor_s.mp4":"f5b5dcc9","media/film/lamp.mp4":"99330660","media/film/she.mp4":"7cb3c9d1","media/film/show.mp4":"fd75624d","media/gal/00.webp":"20011cca","media/gal/01.webp":"90c202cf","media/gal/02.webp":"d18d6893","media/gal/03.webp":"9e1be863","media/gal/04.webp":"ac98f66b","media/gal/05.webp":"052b3045","media/gal/06.webp":"6fc82742","media/gal/07.webp":"dd0bfd22","media/gal/08.webp":"dbff77cd","media/gal/09.webp":"37469412","media/gal/10.webp":"819f3d0d","media/gal/11.webp":"68290504","media/live/00.mp4":"cc810d26","media/live/01.mp4":"c0517c70","media/live/02.mp4":"a7163f46","media/live/03.mp4":"60004394","media/live/04.mp4":"127978d0","media/live/05.mp4":"650d108f","media/live/06.mp4":"2b3accb2","media/live/07.mp4":"7cea91ac","media/live/08.mp4":"0adbdf71","media/live/09.mp4":"79173734","media/live/10.mp4":"364f6a1e","media/live/11.mp4":"bf87bf51","media/live/all.mp4":"a84e16d5","media/roo/00.webp":"7019c807","media/roo/01.webp":"c07ff5fe","media/roo/02.webp":"8ff9df8e","media/roo/03.webp":"bce0b65a","media/roo/04.webp":"f0e07255","media/roo/05.webp":"7ace3cd2","media/roo/06.webp":"622acf07","media/roo/07.webp":"8e886795","media/roo/08.webp":"6104dbc5","media/roo/09.webp":"05fd75e2","media/roo/10.webp":"a1a60eae","media/roo/11.webp":"7f59bbf4","media/sound/boom.mp3":"2559c1ae","media/sound/crumble.mp3":"ba45c5fe","media/sound/fall.mp3":"05a84e24","media/sound/music.mp3":"8165352f","media/sound/note.mp3":"65c78d6c","media/sound/spark.mp3":"645a07ce","media/sound/steps.mp3":"38c888ee","media/sto/00.webp":"ad34f8ff","media/sto/01.webp":"1e43f473","media/sto/02.webp":"bd8786ab","media/sto/03.webp":"f500f0b6","media/sto/04.webp":"773c55c9","media/sto/05.webp":"1d4bd56d","media/sto/06.webp":"23ab43bd","media/sto/07.webp":"4b8bd355","media/sto/08.webp":"1acb7332","media/sto/09.webp":"f268b5ef","media/sto/10.webp":"b357e74a","media/sto/11.webp":"7ed9bdff","media/ui/ceil.webp":"a32c23b5","media/ui/col.webp":"668e2371","media/ui/dome.webp":"77adbdc8","media/ui/icon-180.png":"81764a78","media/ui/icon-192.png":"049fdfb0","media/ui/icon-32.png":"2f391a78","media/ui/icon-48.png":"aa29a31b","media/ui/icon-512.png":"dfab12bb","media/ui/lamp.webp":"0035e3a8","media/ui/light.webp":"604dc1f2","media/ui/oculus.webp":"7fbdd841","media/ui/she.webp":"e92bc8f7","media/ui/silent.mp4":"49ee5678","media/ui/sky.webp":"7d37f1f5","media/ui/vein.webp":"c35017e3","media/ui/wall.webp":"1dbb63bf","media/wide/00.webp":"9cd40597","media/wide/01.webp":"620a8557","media/wide/02.webp":"bb4a1dc7","media/wide/03.webp":"c8701eb3","media/wide/04.webp":"9ca5ffd1","media/wide/05.webp":"be31f2a5","media/wide/06.webp":"25e018dc","media/wide/07.webp":"ab1bda58","media/wide/08.webp":"c5fe3248","media/wide/09.webp":"0faaf8a4","media/wide/10.webp":"84d7aef7","media/wide/11.webp":"db7d85dc","media/world/00.webp":"a4097b1a","media/world/01.webp":"ae15ab2c","media/world/02.webp":"ac12d22a","media/world/03.webp":"fa537323","media/world/04.webp":"63f483a1","media/world/05.webp":"bd8ea84d","media/world/06.webp":"9a2c627a","media/world/07.webp":"280ac6bf","media/world/08.webp":"af3b29a9","media/world/09.webp":"711f09aa","media/world/10.webp":"ceb2739a","media/world/11.webp":"e9b5529b"};
+window.HALL_V={"media/ani/00.webp":"bbde77a4","media/ani/01.webp":"37e513ea","media/ani/02.webp":"aa46bd81","media/ani/03.webp":"158d705c","media/ani/04.webp":"8441d42c","media/ani/05.webp":"fde0c302","media/ani/06.webp":"62a00bf4","media/ani/07.webp":"e8ee182f","media/ani/08.webp":"5b82ba87","media/ani/09.webp":"d161adbb","media/ani/10.webp":"8368abdf","media/ani/11.webp":"0fc4214f","media/awake/00.webp":"7136ef25","media/awake/01.webp":"58e7da2e","media/awake/02.webp":"ec2081e3","media/awake/03.webp":"4eb6b9e4","media/awake/04.webp":"5e0c6f05","media/awake/05.webp":"3cc08ff4","media/awake/06.webp":"b0303955","media/awake/07.webp":"6d6d31e5","media/awake/08.webp":"ec2277c6","media/awake/09.webp":"ac4d27ad","media/awake/10.webp":"e307eb6d","media/awake/11.webp":"4efadc81","media/bake/d00.webp":"170ca1b5","media/bake/d01.webp":"cff02f21","media/bake/d02.webp":"d9fa6d1f","media/bake/d03.webp":"5f67aa20","media/bake/d04.webp":"6bd277db","media/bake/d05.webp":"3c9f61c8","media/bake/d06.webp":"86a8e86b","media/bake/d07.webp":"eae23432","media/bake/d08.webp":"1f1629aa","media/bake/d09.webp":"1a53e044","media/bake/d10.webp":"2af6d2bd","media/bake/d11.webp":"d792c625","media/bake/m00.webp":"ef10844f","media/bake/m01.webp":"9dce2dc5","media/bake/m02.webp":"ef10844f","media/bake/m03.webp":"9dce2dc5","media/bake/m04.webp":"ef10844f","media/bake/m05.webp":"9dce2dc5","media/bake/m06.webp":"ef10844f","media/bake/m07.webp":"9dce2dc5","media/bake/m08.webp":"ef10844f","media/bake/m09.webp":"9dce2dc5","media/bake/m10.webp":"ef10844f","media/bake/m11.webp":"9dce2dc5","media/bake/w00.webp":"362627e5","media/bake/w01.webp":"3a1eef0f","media/bake/w02.webp":"3109c605","media/bake/w03.webp":"ff8b05ff","media/bake/w04.webp":"7b2ea340","media/bake/w05.webp":"4ce0c109","media/bake/w06.webp":"147e6b30","media/bake/w07.webp":"222eb88a","media/bake/w08.webp":"cf20a5f4","media/bake/w09.webp":"ce1a2ce8","media/bake/w10.webp":"8d298979","media/bake/w11.webp":"7463671d","media/calm/00.webp":"9077cca2","media/calm/01.webp":"242d712c","media/calm/02.webp":"01d7917d","media/calm/03.webp":"c3b9e4e4","media/calm/04.webp":"794451b8","media/calm/05.webp":"78934a0f","media/calm/06.webp":"7cd9a349","media/calm/07.webp":"b886226e","media/calm/08.webp":"d5733788","media/calm/09.webp":"0f6a11a6","media/calm/10.webp":"38806809","media/calm/11.webp":"c782087f","media/film/00.mp4":"a0ce0a32","media/film/01.mp4":"352330e1","media/film/02.mp4":"7ddda503","media/film/03.mp4":"dd2c0184","media/film/04.mp4":"ef36f106","media/film/05.mp4":"180304d6","media/film/06.mp4":"7c9f05a6","media/film/07.mp4":"c258f3e9","media/film/08.mp4":"65a440aa","media/film/09.mp4":"a9efccff","media/film/10.mp4":"3df5f0c4","media/film/11.mp4":"d938d141","media/film/ceil.mp4":"7db6ae1e","media/film/floor.mp4":"187ec202","media/film/floor_s.mp4":"f5b5dcc9","media/film/lamp.mp4":"99330660","media/film/she.mp4":"7cb3c9d1","media/film/show.mp4":"fd75624d","media/gal/00.webp":"20011cca","media/gal/01.webp":"90c202cf","media/gal/02.webp":"d18d6893","media/gal/03.webp":"9e1be863","media/gal/04.webp":"ac98f66b","media/gal/05.webp":"052b3045","media/gal/06.webp":"6fc82742","media/gal/07.webp":"dd0bfd22","media/gal/08.webp":"dbff77cd","media/gal/09.webp":"37469412","media/gal/10.webp":"819f3d0d","media/gal/11.webp":"68290504","media/live/00.mp4":"cc810d26","media/live/01.mp4":"c0517c70","media/live/02.mp4":"a7163f46","media/live/03.mp4":"60004394","media/live/04.mp4":"127978d0","media/live/05.mp4":"650d108f","media/live/06.mp4":"2b3accb2","media/live/07.mp4":"7cea91ac","media/live/08.mp4":"0adbdf71","media/live/09.mp4":"79173734","media/live/10.mp4":"364f6a1e","media/live/11.mp4":"bf87bf51","media/live/all.mp4":"a84e16d5","media/roo/00.webp":"7019c807","media/roo/01.webp":"c07ff5fe","media/roo/02.webp":"8ff9df8e","media/roo/03.webp":"bce0b65a","media/roo/04.webp":"f0e07255","media/roo/05.webp":"7ace3cd2","media/roo/06.webp":"622acf07","media/roo/07.webp":"8e886795","media/roo/08.webp":"6104dbc5","media/roo/09.webp":"05fd75e2","media/roo/10.webp":"a1a60eae","media/roo/11.webp":"7f59bbf4","media/sound/boom.mp3":"2559c1ae","media/sound/crumble.mp3":"ba45c5fe","media/sound/fall.mp3":"05a84e24","media/sound/music.mp3":"8165352f","media/sound/note.mp3":"65c78d6c","media/sound/spark.mp3":"645a07ce","media/sound/steps.mp3":"38c888ee","media/sto/00.webp":"ad34f8ff","media/sto/01.webp":"1e43f473","media/sto/02.webp":"bd8786ab","media/sto/03.webp":"f500f0b6","media/sto/04.webp":"773c55c9","media/sto/05.webp":"1d4bd56d","media/sto/06.webp":"23ab43bd","media/sto/07.webp":"4b8bd355","media/sto/08.webp":"1acb7332","media/sto/09.webp":"f268b5ef","media/sto/10.webp":"b357e74a","media/sto/11.webp":"7ed9bdff","media/ui/ceil.webp":"a32c23b5","media/ui/col.webp":"668e2371","media/ui/dome.webp":"77adbdc8","media/ui/icon-180.png":"81764a78","media/ui/icon-192.png":"049fdfb0","media/ui/icon-32.png":"2f391a78","media/ui/icon-48.png":"aa29a31b","media/ui/icon-512.png":"dfab12bb","media/ui/lamp.webp":"0035e3a8","media/ui/light.webp":"604dc1f2","media/ui/oculus.webp":"7fbdd841","media/ui/she.webp":"e92bc8f7","media/ui/silent.mp4":"49ee5678","media/ui/sky.webp":"7d37f1f5","media/ui/vein.webp":"c35017e3","media/ui/wall.webp":"1dbb63bf","media/wide/00.webp":"9cd40597","media/wide/01.webp":"620a8557","media/wide/02.webp":"bb4a1dc7","media/wide/03.webp":"c8701eb3","media/wide/04.webp":"9ca5ffd1","media/wide/05.webp":"be31f2a5","media/wide/06.webp":"25e018dc","media/wide/07.webp":"ab1bda58","media/wide/08.webp":"c5fe3248","media/wide/09.webp":"0faaf8a4","media/wide/10.webp":"84d7aef7","media/wide/11.webp":"db7d85dc","media/world/00.webp":"a4097b1a","media/world/01.webp":"ae15ab2c","media/world/02.webp":"ac12d22a","media/world/03.webp":"fa537323","media/world/04.webp":"63f483a1","media/world/05.webp":"bd8ea84d","media/world/06.webp":"9a2c627a","media/world/07.webp":"280ac6bf","media/world/08.webp":"af3b29a9","media/world/09.webp":"711f09aa","media/world/10.webp":"ceb2739a","media/world/11.webp":"e9b5529b"};
 /* עולם המראות · hall12 · fresh.js · v1
    A phone remembers pages and films. Two promises: every picture, film and sound is asked for by the mark of its own content, so an old film can never be
    dressed on a new hall; and a page that is not the newest one replaces itself before anybody goes in. */
@@ -340,8 +341,7 @@ vec3 world(vec2 at){
   if(a<.999)c=mix(sides(uWide,uRoo,uHasWide,int(uMe+.5),q,uWat,uT),c,a);
   vec2 o2=(q+vec2(0.,.05))*vec2(1.,1.78);float r=length(o2),an=atan(o2.y,o2.x),ry=.5+.5*sin(an*17.+sin(an*5.)*2.3);ry=mix(.5,1.,ry*ry);
   vec3 l=mix(uC2,vec3(1.,.95,.86),.62);
-  c+=l*uHaze*(.80*exp(-r*r*5.5)+.42*ry*exp(-r*1.7));
-  return mix(c,l,uHaze*uHaze*.22*exp(-r*1.2));
+  return c;
 }
 /* what stands in an arch: closed, breaking, or open */
 vec3 inArch(vec3 e,vec3 d,float n,float fp){
@@ -616,6 +616,117 @@ void main(){float z=vZ.x,ax=abs(vZ.y),pg=length(vP-uEye)*uTn.x;if(z>uB.x)discard
   /* light on light rolls off as it does in the hall itself */
   {const float b=.27;c+=b;vec3 g=max(c-.74,0.);c=min(c,.74)+.26*(1.-exp(-g/.34))-b;}
   o=vec4(c*uHer.w,1.-(1.-.5*cov)*(1.-.20*clamp(max(c.r,max(c.g,c.b)),0.,1.)));}`;
+/* ---------- a hall that is remembered ----------
+   the stone, the animals and the dome do not change from one moment to the next, only the eye does. so a small card draws each of the twelve arches and each piece of the dome once,
+   with every point and from the very place she stands, and keeps them. from then on a whole hall is only looked up: every point of the screen, in every frame, also in the hand.
+   what lives is still drawn anew: the door that speaks, the breath, the light on the stone, the glass and the worlds under it, the lamp, the snow and she herself */
+{
+  const s = SH.stageF, cut = s.indexOf('void main(){'), fn = (t, name) => { const a = t.indexOf(name); let i = t.indexOf('{', a), n = 0; for (; i < t.length; i++) { if (t[i] === '{') n++; else if (t[i] === '}' && !--n) break; } return [a, i + 1]; };
+  const must = (t, a, b) => { if (t.split(a).length !== 2) throw new Error('remembered hall: ' + a.slice(0, 40)); return t.replace(a, () => b); };
+  /* once: one arch, or one piece of the dome. in the alpha of an arch stands what is sky above it, and what is door in it */
+  SH.bakeF = must(must(s.slice(0, cut), 'if(d.y>0.){float t2=', 'if(d.y>1e9){float t2='), 'if(p.y>uGeo.w+1.)return vec4(c,w.a);', 'gM=p.y>uGeo.w+1.?w.a:1.-.5*(1.-w.a);if(p.y>uGeo.w+1.)return vec4(c,w.a);')
+    .replace('float gFP;', 'uniform vec4 uBk;float gM=1.;float gFP;') + `
+void main(){const vec3 e=vec3(0.,2.64,-9.6);float R=uGeo.x,th=(vS.x-.5)*SECT*1.04;vec3 c;
+  if(uBk.x<.5){vec3 P=vec3(sin(th)*R,(1.-vS.y)*uGeo.y,cos(th)*R),d=P-e;gFP=SECT*R*1.04/uBk.y/length(d);c=onWall(e,d,1.,0,0.).rgb;o=vec4(c*.8,gM);}
+  else{float k=R/uTop.y,pm=acos(uTop.z*1.02/R),ph=(1.-vS.y)*pm;vec3 P=vec3(cos(ph)*sin(th)*R,uTop.x+sin(ph)*R/k,cos(ph)*cos(th)*R),d=P-e;gFP=SECT*R*1.04/uBk.y/length(d);c=dome(e,d,0.,true);o=vec4(c*.8,1.);}}`;
+  let t = s.slice(0, cut);
+  /* a ray on the wall, looked up */
+  { const [a, b] = fn(t, 'vec4 onWall('); t = t.slice(0, a) + `vec4 onWall(vec3 e,vec3 d,float t,int mode,float t0){
+  vec3 p=e+d*t;float A=dot(d.xz,d.xz),fp=gFP*(t+t0)*length(d),graze=max(abs(dot(p.xz,d.xz))/(uGeo.x*sqrt(A)),.06),th=atan(p.x,p.z),n=floor(th/SECT+.5),u=th/SECT-n;
+  int i=door(n);vec4 L=uLit[i];bool me=i==int(uMe+.5);float x=sin(u*SECT)*uGeo.x,ax=abs(x);vec2 uv=vec2(u/1.04+.5,p.y/uGeo.y),q=film(x,p.y);
+  if(mode==0&&ax<1.72&&p.y<uGeo.w){vec2 g=lids(breath(q,i),i)-q;uv+=vec2(g.x*3.5/(SECT*uGeo.x*1.04),-g.y*3.5/PA/uGeo.y);}
+  vec4 w=textureGrad(uBw,vec3(uv,float(i)),vec2(fp*.72/graze/(uGeo.x*SECT*1.04),0.),vec2(0.,fp*.72/uGeo.y));vec3 c=w.rgb*1.25;bool low=p.y<uGeo.w+1.;float dm=low?clamp((1.-w.a)*2.,0.,1.):0.,al=low?1.:w.a;
+  float dd=length(max(vec2(ax-uGeo.z,p.y-uGeo.w+.9),0.));
+  c*=mix(1.+uCa[i]*L.x*exp(-dd*1.5)*.55,vec3(1.+.148*L.x)+uCa[i]*exp(-(1.-q.y)*3.4)*.51*L.x,dm);
+  if(me)c+=c*(uC2*.7+.4)*uOpen*uHaze*exp(-dd*.9)*1.1*(1.-dm);
+  if(mode==1){if(dm>.01&&me&&uOpen>.35){vec2 q2=clamp(q,vec2(.002),vec2(.998));vec3 b=textureLod(uRoo,vec3(q2,float(i)),max(0.,log2(max(1.,123.*fp))-.4)).rgb;if(uLive>.01)b=mix(b,textureLod(uW,q2,0.).rgb,uLive);c=mix(c,b*1.6*(.9+uHaze),dm);}return vec4(c*mix(.66,1.5,dm),al);}
+  float sh=0.;vec3 sp=vec3(0.);if(uQ.w>.5){sh=shim(th,p.y);sp=spots(th,p.y,p.xz/uGeo.x)*(.35+.9*sh+.45*uAir.x);}
+  if(dm>.004&&me&&uDyn>.5){float f=smoothstep(.0,.5,dm);c=mix(c,inArch(e,d,n,fp),f);}
+  if(uQ.w>.5&&!(me&&uOpen>.003&&dm>.5)){c*=mix(.985+sh*(.085+.20*exp(-p.y*.38))*(1.+.8*uAir.x),.985+sh*.13*(1.+.7*uAir.x),dm);c+=c*sp*mix(.46,.30,dm)+sp*.030*(1.-dm);}
+  vec3 lt=wand(c,p);return vec4(mix(lt,mix(c,lt,.52),dm),al);
+}` + t.slice(b); }
+  { const [a, b] = fn(t, 'vec3 dome('); t = t.slice(0, a) + `vec3 dome(vec3 e,vec3 d,float t0,bool eye){
+  float R=uGeo.x,k=R/uTop.y;vec3 a=vec3(e.x,(e.y-uTop.x)*k,e.z),b=vec3(d.x,d.y*k,d.z);float A=dot(b,b),B=dot(a,b),C=dot(a,a)-R*R,t=(-B+sqrt(max(B*B-A*C,0.)))/A;vec3 p=a+b*t;if(eye)gD=t;
+  float r=length(p.xz),yo=uTop.x+uTop.y*sqrt(1.-uTop.z*uTop.z/(R*R)),ld=length(d),fp=gFP*(t+t0)*ld,pm=acos(uTop.z*1.02/R),v=asin(clamp(p.y/R,0.,1.))/pm,th=atan(p.x,p.z),n=floor(th/SECT+.5),u=th/SECT-n;
+  vec3 c=v>1.03?vec3(0.):textureGrad(uBd,vec3(u/1.04+.5,v,float(door(n))),vec2(fp*.7/max(r*SECT*1.04,.3),0.),vec2(0.,fp*.9/(R*pm))).rgb*1.25;
+  if(d.y>0.){float t2=(yo-e.y)/d.y;vec2 q=(e+d*t2).xz;float rr=length(q)/uTop.z;if(rr<1.16){vec2 w=q/uTop.z*.448;float f2=gFP*(t2+t0)*ld/uTop.z*.448;
+    vec3 k3=textureGrad(uOcu,w+.5,vec2(f2*.7,0.),vec2(0.,f2*1.2)).rgb;k3=k3*.90+vec3(1.,.93,.80)*.10*smoothstep(.62,.3,rr);c=mix(c,k3,smoothstep(1.005,.992,rr));}
+    c+=vec3(1.,.90,.70)*.16*exp(-max(rr-.9,0.)*2.2);}
+  return c;
+}` + t.slice(b); }
+  /* the clouds far below are looked for only where no world covers them */
+  t = must(must(t, 'vec3 sky=textureLod(uSky,cu,min(cl,5.)).rgb;', 'float w=t<tp+4.?smoothstep(deep+.2,deep-4.6,y):0.;vec3 sky=vec3(0.);if(w<.996){sky=textureLod(uSky,cu,min(cl,5.)).rgb;'), 'float w=t<tp+4.?smoothstep(deep+.2,deep-4.6,y):0.;if(w<.004)return sky;', '}if(w<.004)return sky;');
+  SH.liteF = t.replace('float gFP;', 'uniform float uDyn;uniform sampler2DArray uBw,uBd;float gFP;') + s.slice(cut);
+}
+/* ---------- the remembered hall, built ----------
+   and because every arch and every piece of the dome is a finished picture, the hall can simply stand there: a round wall, a dome, twelve columns, a floor. the card does what it was made for,
+   it lays pictures on things. the glass gives back a second hall that hangs below it. so a small card shows every point of the screen, sixty times a second, wherever one turns */
+{
+  const s = SH.stageF, get = name => { const a = s.indexOf(name); if (a < 0) throw new Error('built hall: ' + name); let i = s.indexOf('{', a), n = 0; for (; i < s.length; i++) { if (s[i] === '{') n++; else if (s[i] === '}' && !--n) break; } return s.slice(a, i + 1) + '\n'; };
+  const must = (t, a, b) => { if (t.split(a).length !== 2) throw new Error('built hall: ' + a.slice(0, 40)); return t.replace(a, () => b); };
+  const head = must(s.slice(0, s.indexOf('float gFP;')), 'in vec2 vS;out vec4 o;', 'in vec3 vW;in vec2 vU;flat in int vI;out vec4 o;uniform vec4 uScr,uSo;\n#define vS vec2(gl_FragCoord.x*uScr.x,1.-gl_FragCoord.y*uScr.y)\nuniform float uMy;uniform sampler2DArray uBw,uBd;uniform sampler2D uRef;') + 'float gFP;\n' + get('int door(float n)') + 'vec2 film(float x,float y){return vec2(x/3.5+.5,.055+(uGeo.w-y)/3.5*PA);}\n' + get('vec3 wand(') + get('float shim(') + get('vec3 spots(') + get('vec2 breath(') + get('vec2 lids(') + `
+vec3 fin(vec3 c,vec3 P){vec3 d=P-uCam;float A=max(dot(d.xz,d.xz),1e-6),tm=clamp(-dot(uCam.xz,d.xz)/A,0.,1.);vec3 m=uCam+d*tm;float q=dot(m.xz,m.xz);
+  if(q<18.)c+=vec3(1.,.95,.86)*(.085*exp(-q*.22)+(q<3.?.05*exp(-q*1.6):0.))*uScr.z*smoothstep(0.,7.,m.y+1.5)*smoothstep(20.,11.,m.y);
+  c*=mix(.34,1.,uLight);vec2 s=gl_FragCoord.xy*uScr.xy,v=(s-.5)*vec2(min(uAsp,1.),1.);c*=(1.-.40*dot(v,v)*uScr.w)*(1.-.40*smoothstep(.12,0.,s.y)*uScr.w);
+  c+=(fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5)*.007*uScr.w;if(max(c.r,max(c.g,c.b))>.74){vec3 h=max(c-.74,0.);c=min(c,.74)+.26*(1.-exp(-h/.34));}return c*uDim;}
+`;
+  /* the wall, the dome and the floor are one net of twelve pieces. u across a piece, v along it */
+  SH.netV = `in vec3 aP;in vec2 aT;uniform mat4 uVP;uniform vec4 uGeo,uTop,uSo;uniform float uMy;out vec3 vW;out vec2 vU;flat out int vI;flat out vec2 vCs;flat out vec4 vCc;
+void main(){float R=uGeo.x,a=(aP.x+aP.z)*.52359878,m=aP.z*.52359878;vCs=vec2(cos(m),sin(m));vCc=vec4(sin(m-.26179939),cos(m-.26179939),sin(m+.26179939),cos(m+.26179939))*(R-.50);vec3 p;vI=int(aP.z+.5);vU=aP.xy;
+  if(uSo.x<.5)p=vec3(sin(a)*R,aP.y*uGeo.y,cos(a)*R);else if(uSo.x<1.5){float ph=aP.y*1.014*acos(uTop.z*1.02/R);p=vec3(cos(ph)*sin(a)*R,uTop.x+sin(ph)*uTop.y,cos(ph)*cos(a)*R);}else{float r=aP.y*R*1.012;p=vec3(sin(a)*r,0.,cos(a)*r);}
+  vW=p;gl_Position=uVP*vec4(p.x,p.y*uMy,-p.z,1.);}`;
+  /* one flat thing in the hall: from its corner along x and y */
+  SH.flatV = `in vec3 aP;in vec2 aT;uniform mat4 uVP;uniform vec3 uO,uX,uY;uniform float uMy;out vec3 vW;out vec2 vU;flat out int vI;void main(){vec3 p=uO+uX*aP.x+uY*aP.y;vI=0;vW=p;vU=aP.xy;gl_Position=uVP*vec4(p.x,p.y*uMy,-p.z,1.);}`;
+  SH.sWallF = head + `
+void main(){int i=vI;vec4 L=uLit[i];bool me=i==int(uMe+.5);float u=vU.x,y=vW.y,x=sin(u*SECT)*uGeo.x,ax=abs(x);vec2 uv=vec2(u/1.04+.5,y/uGeo.y),q=film(x,y);
+  if(uSo.y<.5&&ax<1.72&&y<uGeo.w){vec2 g=lids(breath(q,i),i)-q;uv+=vec2(g.x*3.5/(SECT*uGeo.x*1.04),-g.y*3.5/PA/uGeo.y);}
+  vec4 w=texture(uBw,vec3(uv,float(i)),-.45);vec3 c=w.rgb*1.25;bool low=y<uGeo.w+1.;float dm=low?clamp((1.-w.a)*2.,0.,1.):0.,al=low?1.:w.a;if(al<.004)discard;c/=al;
+  if(L.x>.003){float dd=length(max(vec2(ax-uGeo.z,y-uGeo.w+.9),0.));c*=mix(1.+uCa[i]*L.x*exp(-dd*1.5)*.55,vec3(1.+.148*L.x)+uCa[i]*exp(-(1.-q.y)*3.4)*.51*L.x,dm);}
+  if(uSo.y>.5){if(dm>.01&&me&&uOpen>.35){vec2 q2=clamp(q,vec2(.002),vec2(.998));vec3 b=texture(uRoo,vec3(q2,float(i))).rgb;if(uLive>.01)b=mix(b,textureLod(uW,q2,0.).rgb,uLive);c=mix(c,b*1.6*(.9+uHaze),dm);}o=vec4(c*mix(.66,1.5,dm)*.5*al,al);return;}
+  if(uQ.w>.5){float th=(u+float(i))*SECT,sh=shim(th,y);vec3 sp=spots(th,y,vW.xz/uGeo.x)*(.35+.9*sh+.45*uAir.x);c*=mix(.985+sh*(.085+.20*exp(-y*.38))*(1.+.8*uAir.x),.985+sh*.13*(1.+.7*uAir.x),dm);c+=c*sp*mix(.46,.30,dm)+sp*.030*(1.-dm);}
+  if(uTc.w>.004){vec3 lt=wand(c,vW);c=mix(lt,mix(c,lt,.52),dm);}
+  al*=clamp((uGeo.y-y)/max(fwidth(y),1e-4),0.,1.);o=vec4(fin(c,vW)*al,al);}`;
+  SH.sDomeF = head + `
+void main(){vec3 e=vec3(uCam.x,uCam.y*uMy,uCam.z),d=vW-e;vec3 c=texture(uBd,vec3(vU.x/1.04+.5,min(vU.y*1.014,.999),float(vI)),-.35).rgb*1.25;
+  if(d.y>0.){vec2 q=(e+d*((uSo.z-e.y)/d.y)).xz;c+=vec3(1.,.90,.70)*.16*exp(-max(length(q)/uTop.z-.9,0.)*2.2);}
+  o=uSo.y>.5?vec4(c*.5,1.):vec4(fin(c,vW),1.);}`;
+  /* the eye of the dome. it turns with the nearest door, as it always did */
+  SH.sEyeF = head + `
+void main(){vec2 q=vW.xz/uTop.z;float rr=length(q);if(rr>1.01)discard;vec3 c=texture(uOcu,vec2(q.x*uSo.z-q.y*uSo.w,q.x*uSo.w+q.y*uSo.z)*.448+.5,-.3).rgb;c=c*.90+vec3(1.,.93,.80)*.10*smoothstep(.62,.3,rr)+vec3(1.,.90,.70)*.16*exp(-max(rr-.9,0.)*2.2);
+  float a=smoothstep(1.005,.992,rr);o=uSo.y>.5?vec4(c*.5*a,a):vec4(fin(c,vW)*a,a);}`;
+  /* a column. uSo: is it the one in the glass, the angle it stands at. uFace: where it stands */
+  SH.sColF = head + `
+uniform vec2 uCb;
+void main(){float X=-vU.x*1.842,y=vW.y,ay=1.-y/uGeo.y,ww=ay>.945?.68:ay>.905?.62:ay>.292?.46:ay>.183?.92:.80;if(abs(X)>ww)discard;vec4 c=texture(uCol,vec2(.5-X/(.92*112./97.)*.5,ay),-.45);if(c.a<.004)discard;
+  float wy=dot(c.rgb,vec3(.3,.5,.2)),ws=smoothstep(.22,.48,(c.r-c.b)/max(c.r,.05));c.rgb=max(mix(vec3(wy),c.rgb,mix(.80,1.30,ws)),0.);c.rgb=mix(c.rgb,c.rgb*c.rgb*(3.-2.*c.rgb),.46)*mix(vec3(1.10),vec3(1.14,1.08,1.),ws);
+  vec2 f=normalize(uCb-uCam.xz);float nx=clamp(X/.46,-1.,1.),nz=sqrt(1.-nx*nx);vec2 N=-f*nz-vec2(f.y,-f.x)*nx,In=-normalize(uCb);{float rd=smoothstep(.185,.200,ay)*smoothstep(.945,.935,ay);c.rgb*=mix(1.,.50+.66*clamp(dot(N,In)*.6+.5,0.,1.)-.18*nx*nx,.9*rd);}
+  float a=uSo.z/SECT;vec2 rt=vec2(-In.y,In.x);float sd=dot(N,rt);int i0=door(floor(a)),i1=door(floor(a)+1.);c.rgb+=c.rgb*(uCa[i0]*uLit[i0].x*max(-sd,0.)+uCa[i1]*uLit[i1].x*max(sd,0.))*.8*exp(-max(y-3.,0.)*.5);
+  if(uSo.y>.5){o=vec4(c.rgb*.5*c.a,c.a);return;}
+  if(uQ.w>.5){float at=uSo.z+X*.085;c.rgb*=.985+shim(at,y)*(.085+.20*exp(-y*.38))*(1.+.8*uAir.x);vec3 sp=spots(at,y,uCb/uGeo.x)*(.70+.45*uAir.x);c.rgb+=c.rgb*sp*.46;c.rgb=wand(c.rgb,vW);}
+  o=vec4(fin(c.rgb,vW)*c.a,c.a);}`;
+  let G = get('vec3 glass(');
+  G = must(G, 'if(uQ.x>.5)rf=look(vec3(G.x,0.,G.y),vec3(d.x,-d.y,d.z),true,tg);', 'rf=textureLod(uRef,gl_FragCoord.xy*uScr.xy*uSo.w,0.).rgb*2.;'); G = must(G, 'if(uQ.y>.5&&uZo<.5)pl=paths(G,pg,.72+1.9*max(ve-.06,0.),true,cov);', '');
+  let U = get('vec3 under('); U = must(U, 'vec3 sky=textureLod(uSky,cu,min(cl,5.)).rgb;', 'float w=t<tp+4.?smoothstep(deep+.2,deep-4.6,y):0.;vec3 sky=vec3(0.);if(w<.996){sky=textureLod(uSky,cu,min(cl,5.)).rgb;'); U = must(U, 'float w=t<tp+4.?smoothstep(deep+.2,deep-4.6,y):0.;if(w<.004)return sky;', '}if(w<.004)return sky;');
+  /* what lies only near something is looked for only there */
+  G = must(G, 'float a0=floor(atan(G.x,G.y)/SECT+.5);', ''); G = must(G, 'float na=a0,cov=0.;', 'float na=float(vI),cov=0.;');
+  G = must(G, 'c=c*(1.-cov*.50)+pl*(1.-.62*exp(-r*r*1.0));', ''); G = must(G, 'c+=vec3(1.,.96,.90)*(exp(-r*r*2.6)*.55+exp(-r*r*.45)*.10);', 'if(r<3.6)c+=vec3(1.,.96,.90)*((r<1.6?exp(-r*r*2.6)*.55:0.)+exp(-r*r*.45)*.10);');
+  G = must(G, '{float b=na*SECT,xx=dot(G,vec2(cos(b),-sin(b))),z=dot(G,vec2(sin(b),cos(b))),', '{float xx=dot(G,vec2(vCs.x,-vCs.y)),z=dot(G,vCs.yx);if(z>R-4.6||uOpen>.001){float ');
+  G = must(G, '*(.34+.62*uHaze)*.42;}', '*(.34+.62*uHaze)*.42;}cx=xx;}'); G = must(G, 'if(door(na)==int(uMe+.5))c+=', 'if(uOpen>.001&&door(na)==int(uMe+.5))c+='); G = must(G, 'vec3 pl=vec3(0.);', 'float cx=0.;');
+  G = must(G, '{float b=(floor(atan(G.x,G.y)/SECT)+.5)*SECT;vec2 q=G-vec2(sin(b),cos(b))*(R-.50);c*=1.-.32*exp(-dot(q,q)*2.2);}', '{vec2 q=G-(cx<0.?vCc.xy:vCc.zw);float qq=dot(q,q);if(qq<2.6)c*=1.-.32*exp(-qq*2.2);}');
+  G = must(G, 'c*=1.-.28*uHer.z*exp(-dot(hd,hd)*8.);', '{float qq=dot(hd,hd);if(qq<.8)c*=1.-.28*uHer.z*exp(-qq*8.);}');
+  SH.sFloorF = must(head, 'flat in int vI;', 'flat in int vI;flat in vec2 vCs;flat in vec4 vCc;') + get('vec3 worldAt(') + U + G + `
+void main(){vec3 P=vec3(vW.x,0.,vW.z),e=uCam;gFP=1./uPx;float r=length(P.xz),a=clamp((uGeo.x-r)/max(fwidth(r),1e-4)+.5,0.,1.);if(a<.004)discard;vec3 c=glass(e,P-e,1.);o=vec4(fin(c,P)*a,a);}`;
+  /* the door that lives: it speaks, it breaks, it opens and the world stands behind it. it is laid into its arch, and only there it is drawn anew */
+  SH.sDoorF = head + get('float jag(') + 'vec4 wallT(float th,float y,float fp,float graze,out float n){n=floor(th/SECT+.5);float u=th/SECT-n+.5;if(mod(n+uN0+24.,2.)>.5)u=1.-u;return textureGrad(uWall,vec2(clamp(u,.0012,.9988),1.-y/uGeo.y),vec2(fp*.72/graze/(uGeo.x*SECT),0.),vec2(0.,fp*.72/uGeo.y));}\n' + get('vec3 stone(') + get('vec3 light(') + get('vec3 world(vec2') + get('vec3 inArch(') + `
+void main(){int i=int(uMe+.5);vec3 e=uCam,d=vW-e;gFP=1./uPx;float A=dot(d.xz,d.xz),B=dot(e.xz,d.xz),C=dot(e.xz,e.xz)-uGeo.x*uGeo.x,t=(-B+sqrt(max(B*B-A*C,0.)))/A;vec3 p=e+d*t;float a0=float(i)*SECT,ca=cos(a0),sa=sin(a0),th=atan(p.x*ca-p.z*sa,p.z*ca+p.x*sa);
+  vec4 w=texture(uBw,vec3(th/SECT/1.04+.5,p.y/uGeo.y,float(i)),-.45);float dm=smoothstep(0.,.5,clamp((1.-w.a)*2.,0.,1.))*step(p.y,uGeo.w+.9)*step(-.02,p.y);if(dm<.004)discard;
+  vec3 c=inArch(e,d,float(i),gFP*length(d));
+  if(uOpen<=.003){if(uQ.w>.5){float sh=shim(th+a0,p.y);vec3 sp=spots(th+a0,p.y,p.xz/uGeo.x)*(.35+.9*sh+.45*uAir.x);c=c*(.985+sh*.13*(1.+.7*uAir.x)+sp*.30);}c=mix(c,wand(c,p),.52);}
+  o=vec4(fin(c,p)*dm,dm);}`;
+  /* the lamp, as the glass gives it back */
+  SH.sLampF = head + `
+void main(){vec2 q=vec2(vU.x+.5,1.-vU.y);if(q.x<.02||q.x>.98||q.y<.02||q.y>.98)discard;vec3 c=texture(uLamp,q,-.3).rgb;float l=max(c.r,max(c.g,c.b)),a=smoothstep(.02,.34,l)*smoothstep(.02,.16,q.y);c*=1.12;o=vec4(c*a*.5,a*.86)*uSo.z;}`;
+}
 
 /* עולם המראות · hall12 · sound.js · v1
    Every sound comes from the place where it happens. The doors are tuned: looking round the hall plays it. */
@@ -920,10 +1031,10 @@ window.Hall = (() => {
     return true;
   }
   function build() {
-    HB.tex = HB.nine = null; HB.key = ''; HB.k = 0; HB.front = -1; HB.sure = 0; clock.on = null; clock.x = gl.getExtension('EXT_disjoint_timer_query_webgl2');
+    BK.todo = null; BK.ok = 0; SOL.p = null; HB.tex = HB.nine = null; HB.key = ''; HB.k = 0; HB.front = -1; HB.sure = 0; clock.on = null; clock.x = gl.getExtension('EXT_disjoint_timer_query_webgl2');
     HB.mv = gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float') ? 1 : 0;
     P = {
-      stage: GLX.later(gl, SH.stageV, SH.stageF, 'stage'), her: GLX.prog(gl, SH.herV, SH.herF, 'her'), mote: GLX.prog(gl, SH.moteV, SH.moteF, 'mote'),
+      stage: HB.solid ? { p: null, u: {}, ready: solidOk } : GLX.later(gl, SH.stageV, SH.stageF, 'stage'), her: GLX.prog(gl, SH.herV, SH.herF, 'her'), mote: GLX.prog(gl, SH.moteV, SH.moteF, 'mote'),
       veil: GLX.prog(gl, SH.domeV, SH.veilF, 'veil'), dust: GLX.prog(gl, DUSTV, DUSTF, 'dust'), cover: GLX.prog(gl, SH.domeV, SH.coverF, 'cover'), plate: GLX.prog(gl, SH.domeV, SH.plateF, 'plate'), fine: GLX.prog(gl, SH.upV, SH.fineF, 'fine'), tsr: GLX.prog(gl, SH.upV, (HB.mv ? '#define MV\n' : '') + SH.tsrF, 'tsr'), nine: GLX.prog(gl, SH.upV, SH.nineF, 'nine'), hold: GLX.prog(gl, SH.upV, SH.holdF, 'hold'), lamp: GLX.prog(gl, SH.upV, SH.lampF, 'lamp'), path: GLX.prog(gl, SH.pathV, SH.pathF, 'path'), up: GLX.prog(gl, SH.upV, SH.upF, 'up')
     };
     const q = (x0, y0, x1, y1, u0, v0, u1, v1) => [x0, y0, 0, u0, v0, x1, y0, 0, u1, v0, x1, y1, 0, u1, v1, x0, y1, 0, u0, v1], I = [0, 1, 2, 0, 2, 3];
@@ -959,7 +1070,7 @@ window.Hall = (() => {
     if (L.on[i]) return L.on[i];
     return L.on[i] = img(src).then(im => {
       let p = im; if (im.width !== L.w || im.height !== L.h) { p = pen || (pen = D.createElement('canvas')); p.width = L.w; p.height = L.h; const x = p.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(im, 0, 0, L.w, L.h); }
-      for (let k = i; k < 12; k += N) { gl.bindTexture(gl.TEXTURE_2D_ARRAY, L.t); gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, k, L.w, L.h, 1, gl.RGB, gl.UNSIGNED_BYTE, p); } stale.add(L); dirty();
+      for (let k = i; k < 12; k += N) { gl.bindTexture(gl.TEXTURE_2D_ARRAY, L.t); gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, k, L.w, L.h, 1, gl.RGB, gl.UNSIGNED_BYTE, p); } (L.ok || (L.ok = []))[i] = 1; stale.add(L); dirty();
     }).catch(() => { L.on[i] = null; });
   }
   const fresh = () => { stale.forEach(L => { gl.bindTexture(gl.TEXTURE_2D_ARRAY, L.t); gl.generateMipmap(gl.TEXTURE_2D_ARRAY); }); stale.clear(); };
@@ -969,13 +1080,14 @@ window.Hall = (() => {
      a phone, and a strong card, draw it straight on the screen. a small card draws it aside: while the hall moves, with fewer points and in every frame;
      when it only glides, sharper, in every second frame; and when it stands, with every point of the screen, a band in every frame, and the new picture melts into the old one.
      she, the snow and the light are drawn on top of it, always sharp, and always from the very eye that saw the hall behind them */
-  const HB = { on: 0, cost: 0, comp: 0, ex: 0, T: 16.7, front: -1, k: 0, n: 1, q: 1, w: 1, h: 1, key: '', kind: 'fast', eye: null, sure: 0, cap: 2.6, gaps: [], run: 0, qf: 1, nf: 1, qs: .3, ns: 1, nr: 2, up: 0, os: 1, px: .8, qh: .3, qw: .48, hn: 0, fix: '', phone: matchMedia('(pointer: coarse)').matches && Math.min(window.screen.width, window.screen.height) < 500 };
+  const HB = { gov: 0, on: 0, cost: 0, comp: 0, ex: 0, T: 16.7, front: -1, k: 0, n: 1, q: 1, w: 1, h: 1, key: '', kind: 'fast', eye: null, sure: 0, cap: 2.6, gaps: [], run: 0, qf: 1, nf: 1, qs: .3, ns: 1, nr: 2, up: 0, os: 1, px: .8, qh: .3, qw: .48, hn: 0, fix: '', phone: matchMedia('(pointer: coarse)').matches && Math.min(window.screen.width, window.screen.height) < 500 };
+  HB.solid = C.bake && !C.capture && !HB.phone && !/[?&]heavy\b/.test(location.search) && (!/Mac|iPad|iPhone/.test(navigator.platform || '') && (navigator.maxTouchPoints > 0 || matchMedia('(any-pointer: coarse)').matches) || /[?&]solid\b/.test(location.search)) ? 1 : 0;
   const EYE = ['x', 'y', 'z', 'yaw', 'pitch', 'f', 'hz', 'hy', 'hx', 'hz2'], eye = () => { const e = {}; for (const k of EYE) e[k] = S[k]; return e; };
   /* how far two eyes are from each other, in points of the screen */
   const apart = (a, b) => { const p = S.h * S.f; return (Math.abs(wrap(a.yaw - b.yaw)) + Math.abs(a.pitch - b.pitch)) * p + Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z) * p / 5 + Math.hypot(a.hx - b.hx, a.hz2 - b.hz2) * p / 9 + (Math.abs(a.f - b.f) + Math.abs(a.hz - b.hz)) * S.h; };
   /* how to draw, from what one whole hall costs on this card and from how long a frame of this screen is */
   function level() {
-    if (C.fixedQ || HB.hold) return; const was = HB.on; if (HB.phone || !HB.cost) { HB.on = 0; return; }
+    if (HB.solid) { HB.on = 1; HB.T = HB.T || 16.7; return; } if (C.fixedQ || HB.hold) return; const was = HB.on; if (HB.phone || !HB.cost) { HB.on = 0; return; }
     const full = HB.full = HB.cost * S.w * S.h / 1e6 * 1.1 * Math.pow(1.13, HB.ex), c = HB.c = HB.comp || Math.min(7, 1 + full * .11), T = HB.T;
     /* a part of every frame belongs to the browser and to the films that arrive */
     HB.on = full + c > T * (was ? .56 : .66) ? 1 : 0; HB.nf = 1; {
@@ -1076,12 +1188,77 @@ window.Hall = (() => {
   }
   function heard() {
     const c = clock.on; if (!c || !gl.getQueryParameter(c.q, gl.QUERY_RESULT_AVAILABLE)) return; const ms = gl.getQueryParameter(c.q, gl.QUERY_RESULT) / 1e6, bad = gl.getParameter(clock.x.GPU_DISJOINT_EXT); gl.deleteQuery(c.q); clock.on = null; if (clock.skip > 0) { clock.skip--; return; } if (bad || !(ms > .04 && ms < 900)) return;
-    const L = c.o.got || (c.o.got = []); L.push(ms / c.mp); if (L.length > 11) L.shift(); if (L.length < 5) return; const v = L.slice().sort((a, b) => a - b)[2], was = c.o.val; if (was && Math.abs(v / was - 1) < .10) return; c.o.val = v; if (c.o === HB) HB.cost = v; else if (c.o === RES) HB.res = v; else if (c.o === HLD) HB.held = v; else HB.comp = v + 1.2; level();
+    const L = c.o.got || (c.o.got = []); L.push(ms / c.mp); if (L.length > 11) L.shift(); if (L.length < 5) return; const v = L.slice().sort((a, b) => a - b)[2], was = c.o.val; if (was && Math.abs(v / was - 1) < .10) return; c.o.val = v; if (c.o === HB) HB.cost = v; else if (c.o === RES) HB.res = v; else if (c.o === HLD) HB.held = v; else if (c.o === LITE) return; else HB.comp = v + 1.2; level();
   }
-  const COMP = {};
+  const COMP = {}, LITE = {};
+  /* ---------- the hall that is remembered (see stage.js) ----------
+     a small card draws every arch and every piece of the dome once, a strip in every frame, while the opening runs. after that every picture of the hall is whole, in every frame */
+  const BK = { todo: null, ok: 0, w: 896, h: 1232, dw: 512, dh: 1280 }, solidOk = () => !!(BK.ok && !C.noSolid && SOL.p && SOL.all.every(p => p.ready())), lite = () => HB.on && BK.ok && !HB.fix && !C.noLite && (solidOk() || BK.lite && BK.lite.ready());
+  /* the walls and the dome were drawn beforehand (films/bake.py), every point four times. they only have to be hung: one in every frame */
+  const array = (w, h) => { const A = gl.TEXTURE_2D_ARRAY, x = gl.getExtension('EXT_texture_filter_anisotropic'), t = gl.createTexture(); gl.bindTexture(A, t); gl.texStorage3D(A, 6, gl.RGBA8, w, h, 12); gl.texParameteri(A, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(A, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(A, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(A, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); if (x) gl.texParameterf(A, x.TEXTURE_MAX_ANISOTROPY_EXT, 4); return t; };
+  function learn() {
+    const g = gl, L = BK.todo = []; BK.left = 24; BK.w = 896; BK.h = 1232; BK.dw = 512; BK.dh = 1280; BK.wall = array(BK.w, BK.h); BK.dome = array(BK.dw, BK.dh); BK.fbo = gl.createFramebuffer(); solids();
+    BK.mix = GLX.prog(gl, SH.upV, 'in vec2 vS;out vec4 o;uniform sampler2D uA,uB;uniform float uK;void main(){vec2 q=vec2(vS.x,1.-vS.y);o=vec4(texture(uA,q).rgb,uK>.5?1.:texture(uB,q).r);}', 'hang');
+    const one = (k, i, n) => { const s = `media/bake/${k ? 'd' : 'w'}${String(i).padStart(2, '0')}.webp`, m = k ? null : `media/bake/m${String(i).padStart(2, '0')}.webp`; Promise.all([img(s), m && img(m)]).then(([a, b]) => { if (gl === g && BK.todo === L) L.push([k, i, a, b, s, m]); dirty(); }).catch(() => { if (n < 40) { imgs.delete(window.HallFresh.at(s)); if (m) imgs.delete(window.HallFresh.at(m)); setTimeout(() => one(k, i, n + 1), Math.min(700 * (n + 1), 4000)); } }); };
+    for (const i of [0, 1, 11, 2, 10, 3, 9, 4, 8, 5, 7, 6]) one(0, i, 0); for (const i of [0, 1, 11, 2, 10, 3, 9, 4, 8, 5, 7, 6]) one(1, i, 0);
+  }
+  function hang() {
+    const A = gl.TEXTURE_2D_ARRAY; if (BK.left <= 0) { gl.activeTexture(gl.TEXTURE0); if (BK.left === 0) { gl.bindTexture(A, BK.wall); gl.generateMipmap(A); BK.left = -1; } else if (BK.left === -1) { gl.bindTexture(A, BK.dome); gl.generateMipmap(A); BK.left = -2; } else if (SOL.all.every(p => p.ready())) { gl.deleteTexture(BK.ta); gl.deleteTexture(BK.tb); BK.ok = 1; if (cb.thin) cb.thin(1); } return dirty(); }
+    const J = BK.todo.shift(); if (!J) return; const [k, i, a, b, s, m] = J, w = k ? BK.dw : BK.w, h = k ? BK.dh : BK.h, up = (t, x) => { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB8, gl.RGB, gl.UNSIGNED_BYTE, x); };
+    up(BK.ta || (BK.ta = GLX.tex(gl)), a); if (b) up(BK.tb || (BK.tb = GLX.tex(gl)), b); gl.bindFramebuffer(gl.FRAMEBUFFER, BK.fbo); gl.framebufferTextureLayer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, k ? BK.dome : BK.wall, 0, i); gl.viewport(0, 0, w, h); gl.disable(gl.BLEND); const u = use(BK.mix); gl.uniform1f(u.uK, k); bindTex(u.uA, 0, BK.ta); bindTex(u.uB, 1, BK.tb || T.blank); Q.full.draw(); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, S.w, S.h);
+    for (const [x, y] of [[s, a], [m, b]]) if (x) { imgs.delete(window.HallFresh.at(x)); if (y && y.close) y.close(); } BK.left--; dirty();
+  }
+  /* the same hall as things that stand there: a net for the wall, one for the dome, one for the floor, and a few flat pictures */
+  const SOL = { p: null, all: [] };
+  function solids() {
+    const net = (a, b) => { const v = [], x = []; for (let i = 0; i < 12; i++) { const o = v.length / 5; for (let k = 0; k <= b; k++) for (let j = 0; j <= a; j++) v.push(j / a - .5, k / b, i, 0, 0); for (let k = 0; k < b; k++) for (let j = 0; j < a; j++) { const q = o + k * (a + 1) + j; x.push(q, q + 1, q + a + 2, q, q + a + 2, q + a + 1); } } return GLX.mesh(gl, v, x); }, P1 = (v, f, n) => GLX.later(gl, SH[v], SH[f], n);
+    SOL.p = { wall: P1('netV', 'sWallF', 'wall'), dome: P1('netV', 'sDomeF', 'dome'), floor: P1('netV', 'sFloorF', 'floor'), eye: P1('flatV', 'sEyeF', 'eye'), col: P1('flatV', 'sColF', 'column'), door: P1('flatV', 'sDoorF', 'door'), lamp: P1('flatV', 'sLampF', 'lamp below') }; SOL.all = Object.values(SOL.p); SOL.wall = net(12, 1); SOL.dome = net(8, 20); SOL.floor = net(8, 1);
+  }
+  function solid() {
+    room4hall(1); project(); const p = SOL.p, mat = S.mat, W = S.w, H = S.h, ref = HB.tex[0], K = S.room >= 0 ? E.soft(S.roomK) : 0, t = S.reduce ? 3 : S.t, e = [S.x, S.y, -S.z], ci = doors[idx(S.yaw)].th, yo = DOME[0] + DOME[1] * Math.sqrt(1 - DOME[2] * DOME[2] / (R * R)), lamp = [LAMP[0], LAMP[1] / .835];
+    const extra = u => { gl.uniformMatrix4fv(u.uVP, false, mat); gl.uniform4f(u.uScr, 1 / W, 1 / H, (1 + .22 * Math.sin(t * .31) + .10 * Math.sin(t * .83 + 1)) * (1 - K), 1 - K); return 1; };
+    for (const q of [p.wall, p.col, p.floor]) stage(H, q, extra, 1); const ad = S.ad, dyn = ad.film > 0 || ad.filmK > .001 || ad.out < .999 || ad.open > 0 || ad.crack > 0; if (dyn) stage(H, p.door, extra, 1);
+    const light = S.light * clamp(S.plate / 3, 0, 1), dim = S.room >= 0 ? 1 : S.dim === undefined ? 1 : S.dim;
+    for (const q of [p.dome, p.eye, p.lamp]) { const u = use(q); gl.uniform3f(u.uCam, e[0], e[1], e[2]); gl.uniform4f(u.uGeo, R, HT, DW / 2, DH); gl.uniform4fv(u.uTop, DOME); gl.uniform1f(u.uLight, light); gl.uniform1f(u.uAsp, S.asp); gl.uniform1f(u.uDim, dim); if (u.uBd) gl.uniform1i(u.uBd, 11); if (u.uOcu) gl.uniform1i(u.uOcu, 2); if (u.uLamp) gl.uniform1i(u.uLamp, 10); extra(u); }
+    /* the columns, the far ones first */
+    const cols = []; for (let i = 0; i < 12; i++) { const a = (i + .5) * SECT, x = Math.sin(a) * (R - .5), z = Math.cos(a) * (R - .5), dx = x - e[0], dz = z - e[2], l = Math.hypot(dx, dz); if (l > .35) cols.push([l, x, z, dx / l, dz / l, wrap(a)]); } cols.sort((a, b) => b[0] - a[0]);
+    const flat = (u, o, x, y) => { gl.uniform3f(u.uO, o[0], o[1], o[2]); gl.uniform3f(u.uX, x[0], x[1], x[2]); gl.uniform3f(u.uY, y[0], y[1], y[2]); Q.unit.draw(); };
+    const pass = b => { const my = b ? -1 : 1; let u;
+      gl.disable(gl.BLEND); u = use(p.dome); gl.uniform1f(u.uMy, my); gl.uniform4f(u.uSo, 1, b, yo, 0); SOL.dome.draw(); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      u = use(p.eye); gl.uniform1f(u.uMy, my); gl.uniform4f(u.uSo, 0, b, Math.cos(ci), Math.sin(ci)); { const w = DOME[2] * 2.04; flat(u, [0, yo, -w / 2], [w, 0, 0], [0, 0, w]); }
+      u = use(p.wall); gl.uniform1f(u.uMy, my); gl.uniform4f(u.uSo, 0, b, 0, 0); SOL.wall.draw();
+      if (!b && dyn) { u = use(p.door); const a = ad.th, ca = Math.cos(a), sa = Math.sin(a), Z = DOME[3]; gl.uniform1f(u.uMy, 1); gl.uniform4f(u.uSo, 0, 0, 0, 0); flat(u, [sa * Z, -.2, ca * Z], [ca * 4.4, 0, -sa * 4.4], [0, DH + .55, 0]); }
+      if (!S.Q || S.Q[2] > .5) { u = use(p.col); gl.uniform1f(u.uMy, my); for (const c of cols) { gl.uniform4f(u.uSo, 0, b, c[5], 0); gl.uniform2f(u.uCb, c[1], c[2]); flat(u, [c[1], 0, c[2]], [c[4] * 1.842, 0, -c[3] * 1.842], [0, HT * .978, 0]); } } };
+    /* the hall below: only as high as the glass reaches on the screen */
+    let top = 0; for (let i = 0; i < 48; i++) { const a = i / 48 * TAU, q = M.project(mat, Math.sin(a) * R, 0, -Math.cos(a) * R); if (q[2] > .1) top = Math.max(top, q[1]); else top = Math.max(top, -1); } top = clamp(Math.ceil((top * .5 + .5) * H) + 3, 0, H);
+    const rs = HB.gov > 0 ? .5 : 1; if (top > 0) { gl.bindFramebuffer(gl.FRAMEBUFFER, ref.f); unload(); gl.viewport(0, 0, Math.round(W * rs), Math.round(H * rs)); gl.enable(gl.SCISSOR_TEST); gl.scissor(0, 0, Math.round(W * rs), Math.ceil(top * rs) + 1); pass(1);
+      { const u = use(p.lamp), l = HB.lp, L = [l.sw[0], lamp[0], l.sw[1]], v = [L[0] - e[0], L[1] + e[1], L[2] - e[2]], n = Math.hypot(...v), a = v.map(q => q / n), h = Math.hypot(a[0], a[2]) || 1, r = [a[2] / h, 0, -a[0] / h], up = [a[1] * r[2], a[2] * r[0] - a[0] * r[2], -a[1] * r[0]], k = lamp[1] * .5625 * clamp(Math.abs(a[1]) / .37, .28, 2.7); if (l.L[2] > .004) { gl.uniform1f(u.uMy, -1); gl.uniform4f(u.uSo, 0, 1, l.L[2], 0); flat(u, L.map((q, i) => q - up[i] * .52 * k), r.map(q => q * lamp[1]), up.map(q => q * k)); } }
+      gl.disable(gl.SCISSOR_TEST); gl.bindFramebuffer(gl.FRAMEBUFFER, null); }
+    gl.viewport(0, 0, W, H); pass(0);
+    if (top > 0) { const u = use(p.floor); gl.activeTexture(gl.TEXTURE10); gl.bindTexture(gl.TEXTURE_2D, ref.t); gl.uniform1i(u.uRef, 10); gl.uniform1f(u.uMy, 1); gl.uniform4f(u.uSo, 2, 0, 0, rs); SOL.floor.draw(); } gl.activeTexture(gl.TEXTURE0); HB.front = -1; HB.k = 0;
+  }
+  function remember(mp) {
+    if (BK.ok || C.capture || C.noLite) return;
+    if (!BK.todo) {
+      if (C.bake) return learn();
+      if (C.bakeBig) { BK.w = 1792; BK.h = 2464; BK.dw = 1024; BK.dh = 2560; } else if (navigator.deviceMemory && navigator.deviceMemory < 3) { BK.w = 768; BK.h = 1056; BK.dw = 448; BK.dh = 1120; }
+      const A = gl.TEXTURE_2D_ARRAY, x = gl.getExtension('EXT_texture_filter_anisotropic'), mk = (w, h) => { const t = gl.createTexture(); gl.bindTexture(A, t); gl.texStorage3D(A, 6, gl.RGBA8, w, h, 12); gl.texParameteri(A, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(A, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(A, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(A, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); if (x) gl.texParameterf(A, x.TEXTURE_MAX_ANISOTROPY_EXT, 4); return t; };
+      BK.prog = GLX.later(gl, SH.stageV, SH.bakeF, 'bake'); solids(); BK.lite = GLX.later(gl, SH.stageV, SH.liteF, 'lite'); BK.wall = mk(BK.w, BK.h); BK.dome = mk(BK.dw, BK.dh); BK.fbo = gl.createFramebuffer(); BK.todo = []; BK.y = 0;
+      for (const k of [0, 1]) for (const i of [0, 1, 11, 2, 10, 3, 9, 4, 8, 5, 7, 6]) BK.todo.push([k, i]); BK.todo.push([2, 0], [3, 0]);
+    }
+    if (C.bake) return hang(); if (!BK.prog.ready()) return; const J = BK.todo[0], A = gl.TEXTURE_2D_ARRAY;
+    if (J[0] > 1) { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(A, J[0] === 2 ? BK.wall : BK.dome); gl.generateMipmap(A); BK.todo.shift(); if (!BK.todo.length) { BK.ok = 1; dirty(); if (cb.thin) cb.thin(HB.on); } return; }
+    if (!(J[0] ? [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] : [J[1]]).every(i => T.sto.ok && T.sto.ok[i % N] && T.ani.ok && T.ani.ok[i % N])) return;
+    const [k, i] = J, w = k ? BK.dw : BK.w, h = k ? BK.dh : BK.h, rows = Math.max(16, Math.round(mp * 1e6 / w)), y0 = BK.y, y1 = Math.min(h, y0 + rows), was = {}, f = fwd(doors[i % N].th), lp = HB.lp, ji = HB.ji, rec = HB.rec;
+    for (const q of ['yaw', 'pitch', 'x', 'y', 'z', 'hx', 'hz2', 'f', 'hz', 'hy', 'Q', 'fk', 'px', 'py', 'ad']) was[q] = S[q];
+    S.yaw = i * SECT; S.pitch = 0; S.x = -f[0] * 9.6; S.z = -f[1] * 9.6; S.y = 2.64; S.hx = S.hz2 = 0; S.Q = [1, 1, 1, 0]; S.fk = 0; HB.ji = HB.rec = null;
+    gl.bindFramebuffer(gl.FRAMEBUFFER, BK.fbo); gl.framebufferTextureLayer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, k ? BK.dome : BK.wall, 0, i); gl.viewport(0, 0, w, h); gl.disable(gl.BLEND); gl.enable(gl.SCISSOR_TEST); gl.scissor(0, y0, w, y1 - y0);
+    stage(h, BK.prog, u => { const z = new Float32Array(48), l = new Float32Array(48); for (let n = 0; n < 12; n++) l[n * 4 + 3] = 1; gl.uniform4f(u.uBk, k, w, 0, 0); gl.uniform1f(u.uMe, -9); gl.uniform4fv(u.uLit, l); gl.uniform4fv(u.uBr, z); gl.uniform1fv(u.uBl, z.subarray(0, 12)); gl.uniform4f(u.uAir, 0, 0, 0, 0); gl.uniform4f(u.uTc, 0, 0, 0, 0); gl.uniform1f(u.uMir, 1); gl.uniform2f(u.uSw, 0, 0); gl.uniform4f(u.uHer, 0, 0, 1, .45); gl.uniform1f(u.uOpen, 0); });
+    gl.disable(gl.SCISSOR_TEST); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, S.w, S.h); Object.assign(S, was); HB.lp = lp; HB.ji = ji; HB.rec = rec; BK.y = y1; if (y1 >= h) { BK.y = 0; BK.todo.shift(); }
+  }
   /* once, before anyone comes in: how long does a whole hall take here? a card that slept is given a moment to wake up */
   function weigh() {
-    HB.sure = 1; const G = HB.gaps.slice(3).sort((a, b) => a - b); if (G.length > 8) { const g = G[G.length >> 1]; HB.T = clamp(g < 9.4 ? g * 2 : g, 10, 34); } if (HB.phone || C.fixedQ) return;
+    HB.sure = 1; const G = HB.gaps.slice(3).sort((a, b) => a - b); if (G.length > 8) { const g = G[G.length >> 1]; HB.T = clamp(g < 9.4 ? g * 2 : g, 10, 34); } if (HB.solid) { HB.on = 1; HB.warm = 0; if (cb.thin) cb.thin(1); return; } if (HB.phone || C.fixedQ) return;
     const px = new Uint8Array(4), q = Math.min(1, Math.sqrt(5e5 / (S.w * S.h))), w = Math.round(S.w * q), h = Math.round(S.h * q), t1 = performance.now(); let best = 1e9; HB.on = 1; room4hall(1);
     for (let i = 0; i < 18 && (i < 4 || performance.now() - t1 < 130); i++) { const t0 = performance.now(); band(0, 1, w, h, 1); gl.bindFramebuffer(gl.FRAMEBUFFER, HB.tex[2].f); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); const ms = performance.now() - t0; if (i) best = Math.min(best, ms); }
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); HB.cost = Math.max(.3, best - .4) / (w * h / 1e6); HB.ex = +(ls0('step8') || 0); HB.on = 0; HB.warm = clock.x ? 48 : 0; level(); if (HB.on && S.w * S.h > 2.15e6) { HB.cap = 2.1; size(); } if (cb.thin) cb.thin(HB.on);
@@ -1198,10 +1375,10 @@ window.Hall = (() => {
   function drop(name) { const r = reels[name]; if (!r) return; r.gone = 1; delete reels[name]; if (S.plateR === r) { S.plateR = null; S.pa = 0; } r.v.pause(); r.v.removeAttribute('src'); r.v.load(); r.v.remove(); if (r.tex) { HB.k = 0; gl.deleteTexture(r.tex); } }
   function runReel(r, at, rate, loop) { if (!r || !r.ok) return Promise.resolve(false); r.v.loop = !!loop; r.v.playbackRate = rate || 1; if (at !== undefined) r.v.currentTime = at; const p = r.v.play(); return p ? p.then(() => true).catch(() => false) : Promise.resolve(true); }
   function glide(to1, ms, ease, done) { const a = Object.assign({}, S.pose), b = POSE[to1], q = { k: 0 }; S.pose = Object.assign({}, a); const step1 = () => { for (const n in b) S.pose[n] = lerp(a[n], b[n], q.k); }; S.glide = step1; to('pose', q, 'k', 1, ms, ease || E.inout, () => { step1(); S.glide = null; if (done) done(); }); }
-  const blobs = new Map();
+  const blobs = new Map(), here = new Map();
   function film(src) {
     if (C.capture || self.__cap) return Promise.resolve(src);
-    src = window.HallFresh.at(src); if (!blobs.has(src)) blobs.set(src, fetch(src, { priority: /\/film\/\d\d\./.test(src) ? 'high' : /lamp|her|show/.test(src) ? 'low' : 'auto' }).then(r => { if (!r.ok) throw 0; return r.blob(); }).then(b => URL.createObjectURL(b.type ? b : new Blob([b], { type: 'video/mp4' }))).catch(() => src));
+    src = window.HallFresh.at(src); if (!blobs.has(src)) blobs.set(src, fetch(src, { priority: /\/film\/\d\d\./.test(src) ? 'high' : /lamp|her|show/.test(src) ? 'low' : 'auto' }).then(r => { if (!r.ok) throw 0; return r.blob(); }).then(b => { const u = URL.createObjectURL(b.type ? b : new Blob([b], { type: 'video/mp4' })); here.set(src, u); return u; }).catch(() => src));
     return blobs.get(src);
   }
   /* while she looks at one door, its world and the doors beside it are already on their way */
@@ -1306,9 +1483,35 @@ window.Hall = (() => {
   const BORN = 260, PACE = BORN + Math.max(1900, ...C.doors.map(d => d.film ? Math.min(d.film.to * 1000, 6500) : 0)), ARRIVE = 400;
   /* whoever does not want to hear goes straight on */
   const hush = i => { const d = doors[i]; if (!d) return; d.hush = true; if (d.skip) d.skip(); };
+  /* ---------- the walk that was filmed ----------
+     a card that cannot draw the walk to a door whole, sixty times a second, does not draw it. it was filmed in this very hall, frame by frame, with every point (films/cine.py),
+     and it is shown over the hall while the hall itself goes on underneath: the clock, the voices, the thunder, the hand. the film follows that clock, never the other way round */
+  const cine = { v: null, i: -1, key: '', on: 0, z: 0, ok: 0, can: self.matchMedia && matchMedia('(pointer:coarse)').matches ? 1 : 0 };
+  /* a touch screen always plays it. an old desktop card plays it only if it says that it can keep up; if not, the hall draws the walk itself, as before */
+  if (!cine.can) try { navigator.mediaCapabilities.decodingInfo({ type: 'file', video: { contentType: 'video/mp4; codecs="avc1.64002a"', width: 1920, height: 1080, bitrate: 9e6, framerate: 60 } }).then(m => { cine.can = m.supported && m.smooth ? 1 : 0; }).catch(() => { }); } catch (e) { }
+  const filmed = (i, way) => { const c = C.cine && C.cine[i]; return c && cine.can && HB.on && !HB.solid && !S.reduce && !C.capture && S.asp > 1.55 && S.asp < 2.02 ? c[way] : null; };
+  function reelOf(i, way, now) {
+    const c = filmed(i, way); if (!c) return Promise.resolve(null); const key = i + way; if (cine.key === key && !(now && !cine.got && !cine.live && !here.has(window.HallFresh.at(c.src)))) return cine.ok || Promise.resolve(null); if (cine.on) return Promise.resolve(null);
+    if (!cine.v) { const v = cine.v = D.createElement('video'); v.className = 'cine'; v.muted = true; v.playsInline = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.preload = 'auto'; v.setAttribute('aria-hidden', 'true'); cv.after(v); }
+    /* she was sent to this door before its film was here whole: it is not waited for, it plays while it comes */
+    const at = window.HallFresh.at(c.src), me = cine.n = (cine.n || 0) + 1; cine.got = 0; cine.live = now && !here.has(at) ? 1 : 0;
+    cine.key = key; const v = cine.v; return cine.ok = (now && !here.has(at) ? Promise.resolve(at) : film(c.src)).then(src => new Promise(ok => { if (cine.key !== key || cine.n !== me) return ok(null); v.oncanplay = () => { v.oncanplay = null; cine.got = 1; ok(cine.key === key ? c : null); }; v.onerror = () => ok(null); v.src = src; v.load(); }));
+  }
+  function roll(c) { const v = cine.v; cine.c = c; cine.z = performance.now(); cine.on = 1; cine.gone = cine.seen = cine.back = 0; cine.who = S.token; v.currentTime = 0; v.playbackRate = 1; const p = v.play(); return (p || Promise.resolve()).then(() => new Promise(r => { const f = () => { cine.seen = 1; if (!cine.gone) cine.z = performance.now() - v.currentTime * 1000; v.classList.add('on'); r(true); }; v.requestVideoFrameCallback ? v.requestVideoFrameCallback(f) : setTimeout(f, 60); })).catch(() => { cine.on = 0; return false; }); }
+  /* the walk to the door she looks at stands ready. then the way back from it, and then the other doors, the near ones first, one after the other */
+  let line0 = 0;
+  function stand(i, way) {
+    if (!filmed(i, way)) return; const me = ++line0; (S.mode === 'intro' ? film(filmed(i, way).src) : reelOf(i, way)).then(async () => { const L = [[i, way === 'in' ? 'out' : 'in']]; for (let k = 1; k <= N / 2; k++) for (const j of [i + k, i - k]) { const q = (j % N + N) % N; L.push([q, 'in'], [q, 'out']); } if (navigator.connection && navigator.connection.saveData) return; for (const [q, w] of L) { if (me !== line0 || cine.on) return; const c = filmed(q, w); if (c) await film(c.src); } });
+  }
+  /* the card is known to be weak only once it has drawn for a while: from that moment on the films come, also under the opening */
+  if (C.cine) { const w = setInterval(() => { if (line0) return clearInterval(w); if ((S.mode === 'hall' || S.mode === 'intro') && !cine.on) stand(S.focus < 0 ? 0 : S.focus, 'in'); }, 600); }
+  /* this moment of the hall is that moment of the film */
+  const meet = t => { if (cine.on && t !== undefined) cine.z = performance.now() - t * 1000; };
+  function follow() { const v = cine.v, d = (performance.now() - cine.z) / 1000 - v.currentTime; if (v.paused || v.seeking) return; if (d > 1.6 && d < 30) { v.currentTime += d; return; } const r = Math.abs(d) < .035 ? 1 : clamp(1 + d * 1.6, .7, cine.fast ? 4 : 1.5); if (Math.abs(r - v.playbackRate) > .02) v.playbackRate = r; }
+  function cutOut(ms) { const v = cine.v; if (!cine.on) return; cine.on = 0; cine.fast = 0; if (v.getVideoPlaybackQuality) { const q = v.getVideoPlaybackQuality(); cine.last = `${cine.key} lost ${q.droppedVideoFrames} of ${q.totalVideoFrames}`; } if (!cine.back) HB.front = -1; cine.back = 0; v.classList.remove('on'); setTimeout(() => { if (!cine.on) v.pause(); }, ms || 420); }
   async function enter(i) {
     const d = doors[i], me = S.token = {}, FD = d.d.film; d.hush = false;
-    S.mode = 'turn'; S.target = i; stop('walk', 'yaw', 'pitch', 'her', 'lat', 'hl', 'wk'); S.vy = S.vp = 0; S.mag = null; S.auto = 0; S.goal = null; S.push = 0; her.vx = her.vz = her.v = 0; S.drag = null;
+    S.mode = 'turn'; S.target = i; if (cine.on) cutOut(); stop('walk', 'yaw', 'pitch', 'her', 'lat', 'hl', 'wk'); S.vy = S.vp = 0; S.mag = null; S.auto = 0; S.goal = null; S.push = 0; her.vx = her.vz = her.v = 0; S.drag = null;
     const alive = () => S.token === me;
     if (S.reduce) {
       turnTo(d, 0); S.mode = 'walk'; walk.d = d; walk.k = 1; walk.lat = her.lat = 0; walk.s = near; her.s = close; d.want = 1; d.wake = 1; d.on = 1; d.front = R; focusOn(i); bring(d);
@@ -1317,10 +1520,12 @@ window.Hall = (() => {
     }
     /* first the hall goes round her until she faces the door, then she walks */
     const hd = Math.atan2(fwd(d.th)[0] * R - her.x, -(fwd(d.th)[1] * R - her.z)), a = Math.abs(wrap(hd - S.yaw)), tm = clamp(240 + a * 460, 240, 1200);
-    cb.touch && cb.touch(d); to('yaw', S, 'yaw', S.yaw + wrap(hd - S.yaw), tm, E.inout, () => { S.yaw = wrap(S.yaw); }); to('pitch', S, 'pitch', 0, tm, E.inout); focusOn(i, true); d.rush = true; bring(d); her.go = 1; her.back = 0; her.a = 1;
+    cb.touch && cb.touch(d); to('yaw', S, 'yaw', S.yaw + wrap(hd - S.yaw), tm, E.inout, () => { S.yaw = wrap(S.yaw); }); to('pitch', S, 'pitch', 0, tm, E.inout); focusOn(i, true); d.rush = true; line0++; if (Math.hypot(her.x, her.z) < .4) reelOf(i, 'in', 1); bring(d); her.go = 1; her.back = 0; her.a = 1;
     /* the film of the figure is not here yet: do not wait for all of it, let it play while it comes */
     if (d.slot && !d.filmReady) { const p = d.slot; setTimeout(() => { if (alive() && p.d === d && !d.filmReady) { p.direct = d; p.v.src = d.d.film.src; p.v.onseeked = p.v.onloadeddata = () => { if (p.d === d) { d.filmReady = true; dirty(); } }; p.v.load(); } }, 700); }
     if (a > .10 || Math.abs(S.pitch) > .06) { await wait(tm * .86); if (!alive()) return false; }
+    /* the walk of this door was filmed: it takes over here, from the same place, in the same step */
+    const here0 = filmed(i, 'in') && Math.hypot(her.x, her.z) < .4 ? await Promise.race([reelOf(i, 'in', 1), wait(2200)]) : null; if (!alive()) return false; const cut = here0 && await Promise.race([roll(here0), wait(700).then(() => 1)]) ? here0 : null; cine.gone = 1; if (!alive()) { cutOut(); return false; }
     /* she sets out. from here on every door has the same clock */
     const t0 = performance.now(), ms = PACE + ARRIVE, late = FD ? clamp(PACE - BORN - FD.to * 1000, 0, 3600) : 0; let born = 0;
     align(d, ms, E.soft); stride(d, walk.s, near, ms, E.soft); herTo(Math.max(close, her.s), ms, t => t * t * (1.6 - .6 * t));
@@ -1333,9 +1538,9 @@ window.Hall = (() => {
     if (!d.hush) { cb.say && cb.say(d); await speak(d); if (!alive()) return false; }
     if (d.first) { d.first = 0; stop('ou' + i); to('ou' + i, d, 'out', 1, 200, E.soft); }
     /* "skip": she hurries to the door, but she never flies through it */
-    const left = (close - her.s) / close; if (d.hush && left > .06) { const q = 700 + 1100 * left, e = E.soft; to('lat', walk, 'lat', 0, q, e); to('hl', her, 'lat', 0, q, e); to('wk', walk, 'k', 1, q, e); to('yaw', S, 'yaw', S.yaw + wrap(d.th - S.yaw), q, e); stride(d, walk.s, near, q, e); herTo(Math.max(close, her.s), q, e); await wait(Math.max(0, q - ARRIVE)); if (!alive()) return false; }
+    const left = (close - her.s) / close; if (d.hush && left > .06) { const q = 700 + 1100 * left, e = E.soft; if (cut) { cine.fast = 1; meet(Math.max(0, cut.crack - q / 1000 + ARRIVE / 1000)); } to('lat', walk, 'lat', 0, q, e); to('hl', her, 'lat', 0, q, e); to('wk', walk, 'k', 1, q, e); to('yaw', S, 'yaw', S.yaw + wrap(d.th - S.yaw), q, e); stride(d, walk.s, near, q, e); herTo(Math.max(close, her.s), q, e); await wait(Math.max(0, q - ARRIVE)); if (!alive()) return false; }
     /* the stone splits, from the floor up */
-    cb.crack && cb.crack(d); d.crack = .02; S.shake = .3; to('ck' + i, d, 'crack', 1, 420, t => t * t); to('sh', S, 'shake', .5, 420, E.lin);
+    if (cut) meet(cut.crack); cb.crack && cb.crack(d); d.crack = .02; S.shake = .3; to('ck' + i, d, 'crack', 1, 420, t => t * t); to('sh', S, 'shake', .5, 420, E.lin);
     await wait(ARRIVE); if (!alive()) { d.crack = 0; return false; }
     /* boom. she goes on into the light at the pace she came with, and becomes a shape in it */
     d.haze = 1; S.dust = [{ d, t: S.t }]; S.shake = 1;
@@ -1344,16 +1549,17 @@ window.Hall = (() => {
     to('ck' + i, d, 'crack', 0, 700, E.out);
     to('hz' + i, d, 'haze', .0, 2100, E.soft);
     to('hb', her, 'back', 1, 460, E.out); herTo(Math.max(close, her.s) + 3.4, 1420, E.lin);
-    cb.boom && cb.boom(d);
+    if (cut) { cine.fast = 0; meet(cut.boom); } cb.boom && cb.boom(d);
     await wait(300); if (!alive()) return false;
-    to('ha', her, 'a', 0, 820, E.soft);
+    /* the world stands whole behind her, nothing is laid over it. she is gone in one step, on the threshold itself */
+    setTimeout(() => { if (alive()) to('ha', her, 'a', 0, 260, E.inout); }, 640);
     await wait(220); if (!alive()) return false;
     S.room = i; S.roomK = 0;
     stride(d, walk.s, R - .9, 1750, E.inout);
     await wait(430); if (!alive()) return false;
     to('rk', S, 'roomK', 1, 1350, E.inout);
     await wait(1360); if (!alive()) return false;
-    her.go = 0;
+    her.go = 0; if (cut) setTimeout(() => cutOut(), 120); setTimeout(() => { if (S.room === i) stand(i, 'out'); }, 900);
     return true;
   }
   /* one step back: out of the world, through the doorway, to the middle of the hall */
@@ -1361,6 +1567,13 @@ window.Hall = (() => {
     const i = S.room; if (i < 0) return; const d = doors[i], me = S.token = {};
     S.mode = 'walk'; if (d.slot) d.slot.v.pause(); S.yaw = d.th; S.pitch = 0; d.open = 1; d.haze = 0; d.crack = 0; focusOn(i, true); d.front = R + .6; d.wake = 1; d.want = 1; walk.d = d; walk.s = R - .9; walk.lat = 0; walk.k = 1; walk.y = S.up0; walk.f0 = S.f0; walk.h0 = S.hz0; stop('lat', 'hl', 'wk', 'her', 'ha'); her.lat = 0; her.x = her.z = 0; walk.back = S.back; S.goal = null; S.push = 0; her.s = 0; her.back = 0; her.a = 1; her.go = 0;
     if (quick || S.reduce) { S.roomK = 0; d.open = 0; S.room = -1; S.mode = 'hall'; walk.s = rest(); if (quick) sleep(d, true); S.tx = S.ty = 0; if (wv) { wv.v.pause(); wv.d = null; d.world = null; } return; }
+    /* the way back was filmed too: underneath the hall already stands, whole and sharp, when the film ends */
+    { const c = filmed(i, 'out') && await Promise.race([reelOf(i, 'out', 1), wait(1200)]); if (S.token !== me) return; if (c && await roll(c)) { await wait(260); if (S.token !== me) return; d.film = 0; d.open = 0; S.roomK = 0; S.room = -1; walk.s = rest(); walk.k = 0; if (wv) { wv.v.pause(); wv.d = null; d.world = null; } sleep(d);
+      await wait(Math.max(0, c.end * 1000 - (performance.now() - cine.z) - 40)); if (S.token !== me) return;
+      /* its last picture is the hall at rest. it stays until the hall underneath has drawn itself whole, so nobody ever sees it getting sharp */
+      S.mode = 'hall'; HB.front = -1; HB.hn = 0; cine.back = 1; const t1 = performance.now(), look = setInterval(() => {
+        if (cine.on && cine.back && (lite() ? performance.now() - t1 < 160 : HB.hn < 26) && performance.now() - t1 < 1600 && !S.drag && S.mode === 'hall' && S.token === me && HB.on) return;
+        clearInterval(look); if (cine.on && cine.back) cutOut(); setTimeout(() => { if (S.room < 0 && S.mode === 'hall') stand(S.focus < 0 ? i : S.focus, 'in'); }, 500); }, 40); return; } }
     d.film = 0;
     to('rk', S, 'roomK', 0, 1050, E.inout);
     stride(d, R - .9, rest(), 2300, E.inout); setTimeout(() => { if (S.token === me) to('wk', walk, 'k', 0, 1500, E.soft); }, 800);
@@ -1385,7 +1598,7 @@ window.Hall = (() => {
     if (S.focus === i) return;
     if (S.focus >= 0) { const o = doors[S.focus]; sleep(o); to('on' + o.i, o, 'on', 0, 420, E.out); }
     S.focus = i;
-    if (i >= 0) { S.last = i; const d = doors[i]; d.front = .9; d.on = 1; to('fr' + i, d, 'front', R + .6, S.reduce ? 0 : 780, E.soft); loadAround(i); if (pool.length && d.d.film) takeFilm(d); ahead(i); }
+    clearTimeout(cine.t); if (i >= 0) cine.t = setTimeout(() => { if (S.focus === i && S.mode === 'hall') stand(i, 'in'); }, 500); if (i >= 0) { S.last = i; const d = doors[i]; d.front = .9; d.on = 1; to('fr' + i, d, 'front', R + .6, S.reduce ? 0 : 780, E.soft); loadAround(i); if (pool.length && d.d.film) takeFilm(d); ahead(i); }
     cb.focus(i, quiet);
   }
   const nearest = () => aim().i;
@@ -1464,14 +1677,23 @@ window.Hall = (() => {
   /* ---------- one frame ---------- */
   let last = 0, rafId = 0, need = true, bad = 0; const beat = [];
   const dirty = () => { need = true; };
-  const stroll = () => HB.on && !HB.fix && (S.mode === 'walk' || S.mode === 'turn') && !(S.room >= 0 && S.roomK >= 1);
+  const stroll = () => HB.on && !lite() && !HB.fix && !cine.on && (S.mode === 'walk' || S.mode === 'turn') && !(S.room >= 0 && S.roomK >= 1);
   /* how many points the walk can have is not guessed, it is tried: up while every picture is on time, down when two of them are late */
   function steer(now) {
     const p = tick.q; tick.q = now; if (!p) { tick.g = []; return; } const g = tick.g; g.push(now - p); if (g.length < 7) return; const late = g.filter(x => x > HB.T * 2.6).length;
     if (late > 1) { HB.qw = Math.max(.40, HB.qw * .90); } else if (!late) HB.qw = Math.min(.72, HB.qw * 1.08); g.length = 0;
   }
+  /* a remembered hall is always whole. if a screen still cannot keep the pace, it gives up what is seen least, one step at a time, and it remembers that for the next visit:
+     first the reflections in the glass, then a few points of the picture */
+  const gov = { L: [], bad: 0, wait: 0 };
+  function govern(g) {
+    if (!lite() || g > 250 || !(S.mode === 'hall' || S.mode === 'walk' || S.mode === 'turn') || S.room >= 0 && S.roomK >= 1 || C.fixedQ) { gov.L.length = 0; gov.bad = 0; return; } if (gov.wait > 0) { gov.wait--; return; }
+    gov.L.push(g); if (gov.L.length < 50) return; const T = Math.min(...gov.L.slice().sort((a, b) => a - b).slice(4, 5).concat(HB.T), 17.5), late = gov.L.filter(x => x > T * 1.45).length; gov.L.length = 0; gov.bad = late > 16 ? gov.bad + 1 : 0;
+    if (gov.bad > 1 && (HB.gov || 0) < 4) { gov.bad = 0; gov.wait = 40; HB.gov = (HB.gov || 0) + 1; ls0('gov', HB.gov); if (HB.gov > 1) lessen(); }
+  }
+  const lessen = () => { HB.cap = 2.6 * [1, 1, .62, .50, .40][HB.gov || 0]; size(); };
   function tick(now) {
-    rafId = requestAnimationFrame(tick);
+    rafId = requestAnimationFrame(tick); if (tick.gp) govern(now - tick.gp); tick.gp = now;
     if (lost || D.hidden) { last = now; return; }
     { const g = now - (tick.p || now); tick.p = now; if (g > 0 && g < 40) tick.r = lerp(tick.r || g, g, .05); if (!S.lit && g > 5 && g < 45 && HB.gaps.length < 120) HB.gaps.push(g); if (tick.r < 9.4 && (tick.n = !tick.n)) return; }
     /* the walk to a door and through it, on a small card: thirty whole pictures a second, like a film, and every one of them has twice the time and so far more points */
@@ -1481,7 +1703,7 @@ window.Hall = (() => {
     HB.up = 0; update(now, dt); if (S.perf) S.perf(0); draw(); if (S.perf) S.perf(1); cb.frame(S);
     /* still not smooth, for seconds on end: a little lighter. it never goes up and down while someone is looking */
     if (!C.fixedQ && S.lit && !C.capture && HB.sure && (S.mode === 'hall' || S.mode === 'walk') && !(S.room >= 0 && S.roomK >= 1) && !stroll() && (tick.h = (tick.h || 0) + 1) > 180) {
-      beat.push(dt * 1000); if (beat.length >= 90) { const late = beat.filter(x => x > HB.T * 1.5).length; beat.length = 0; bad = late > 21 ? bad + 1 : 0; if (bad > (HB.phone ? 3 : 1)) { bad = 0; tick.h = 0; if (HB.phone) { if (HB.cap > .9 && S.cw * S.ch < 9e5) { HB.cap = Math.max(.9, Math.min(HB.cap, S.w * S.h / 1e6) * .8); size(); } } else if (HB.ex < 9) { HB.ex++; ls0('step8', HB.ex); level(); if (cb.thin) cb.thin(HB.on); } } }
+      beat.push(dt * 1000); if (beat.length >= 90) { const late = beat.filter(x => x > HB.T * 1.5).length; beat.length = 0; bad = late > 21 ? bad + 1 : 0; if (!lite() && bad > (HB.phone ? 3 : 1)) { bad = 0; tick.h = 0; if (HB.phone) { if (HB.cap > .9 && S.cw * S.ch < 9e5) { HB.cap = Math.max(.9, Math.min(HB.cap, S.w * S.h / 1e6) * .8); size(); } } else if (HB.ex < 9) { HB.ex++; ls0('step8', HB.ex); level(); if (cb.thin) cb.thin(HB.on); } } }
     }
   }
   function update(now, dt) {
@@ -1538,7 +1760,7 @@ window.Hall = (() => {
     if (av && av.ok) {
       const see = !(S.room >= 0 && S.roomK > .98) && S.mode !== 'star' && !S.reduce && !(HB.on && S.mode === 'walk');
       if (see && !av.on && S.t > (av.no || 0)) { av.on = 1; const r = av.v.play(); if (r) r.catch(() => { av.on = 0; av.no = S.t + 1.5; }); } else if (!see && av.on) { av.on = 0; av.v.pause(); }
-      if (see && !(HB.on && HB.kind === 'fast' && av.seen) && isNew(av)) { GLX.upload(gl, av.tex, av.v, { live: true, mip: true }); av.seen = 1; }
+      if (see && !(HB.on && (lite() ? S.v > .6 || S.mode !== 'hall' || (av.k = (av.k || 0) + 1) % 2 : HB.kind === 'fast') && av.seen) && isNew(av)) { GLX.upload(gl, av.tex, av.v, { live: true, mip: true }); av.seen = 1; }
       S.alive = lerp(S.alive || 0, av.seen && !S.reduce ? 1 : 0, .03);
     }
     S.herA = lerp(S.herA || 0, S.herOn ? 1 : 0, .08);
@@ -1567,13 +1789,13 @@ window.Hall = (() => {
   const doorPos = d => [Math.sin(d.th) * R, -Math.cos(d.th) * R];
   const live0 = d => d.world && d.world.ready ? d.live || 0 : 0;
   /* the hall itself, whole. h: how many rows of points it has */
-  function stage(h) {
-    const ci = idx(S.yaw), cd = doors[ci];
+  function stage(h, prog, last, abs) {
+    const ci = abs ? 0 : idx(S.yaw), cd = doors[ci];
     S.hy = S.hz; if (stale.size) fresh();
     const yaw = S.yaw, ry = wrap(yaw - cd.th), c0 = Math.cos(cd.th), s0 = Math.sin(cd.th), fx = S.x * c0 + S.z * s0, fz = S.x * s0 - S.z * c0;
     /* the door that is awake, or was a moment ago */
-    let ad = S.room >= 0 ? doors[S.room] : null; if (!ad) { ad = S.focus >= 0 && (doors[S.focus].wake > 0 || doors[S.focus].want) ? doors[S.focus] : null; if (!ad) ad = doors.reduce((a, d) => d.wake > (a ? a.wake : 0) ? d : a, null) || cd; } S.ad = ad;
-    const TA = gl.TEXTURE_2D_ARRAY, u = use(P.stage), arr = (loc, unit, L) => { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(TA, L.t); if (HB.rec) HB.rec.push([unit, TA, L.t]); gl.uniform1i(loc, unit); };
+    let ad = S.room >= 0 ? doors[S.room] : null; if (!ad) { ad = S.focus >= 0 && (doors[S.focus].wake > 0 || doors[S.focus].want) ? doors[S.focus] : null; if (!ad) ad = doors.reduce((a, d) => d.wake > (a ? a.wake : 0) ? d : a, null) || doors[idx(S.yaw)]; } S.ad = ad;
+    const TA = gl.TEXTURE_2D_ARRAY, u = use(prog || P.stage), arr = (loc, unit, L) => { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(TA, L.t); if (HB.rec) HB.rec.push([unit, TA, L.t]); gl.uniform1i(loc, unit); };
     gl.uniform3f(u.uCam, fx, S.y, fz); gl.uniform3f(u.uLens, S.f, S.hy, S.pitch); gl.uniform4f(u.uL, LAMP[0], LAMP[1] / .835, (S.room >= 0 ? 1 - S.roomK : 1) * lerp(.35, 1, S.light) * (S.lampK === undefined ? 1 : S.lampK), 0); gl.uniform1f(u.uTd, S.td === undefined ? 5 : S.td); gl.uniform1f(u.uMir, S.mir === undefined ? 1 : S.mir); gl.uniform4fv(u.uQ, S.Q || (S.Q = [1, 1, 1, 1])); { const W = AIR.W, x = S.reduce ? 0 : W.sx, z = S.reduce ? 0 : W.sz, X = x * c0 + z * s0, Z = x * s0 - z * c0; const air4 = [S.reduce ? 0 : clamp(W.g + Math.abs(W.hand) * .8, 0, 1.2), X, Z, S.hold || S.reduce ? 0 : W.g]; gl.uniform2f(u.uSw, HB.rec ? 0 : X, HB.rec ? 0 : Z); gl.uniform4fv(u.uAir, air4); HB.lp = { sw: [X, Z], air: air4, th: cd.th, w: [x, LAMP[0], z], L: [LAMP[0], LAMP[1] / .835, (S.room >= 0 ? 1 - S.roomK : 1) * lerp(.35, 1, S.light) * (S.lampK === undefined ? 1 : S.lampK)] }; { const b = []; for (let i = 0; i < 12; i++) { const t = S.reduce ? 0 : S.t, a = doors[i % N].th - cd.th; b.push(S.reduce ? 0 : .0125 * Math.sin(t * (1.02 + .10 * Math.sin(i * 7)) + i * 2.1), S.reduce ? 0 : (S.lx ? S.lx[i % N][0] : 0) + Math.sin(t * .37 + i * 1.9) * .0078 + Math.sin(t * .19 + i * 4.1) * .0062, S.reduce ? 0 : (S.lx ? S.lx[i % N][1] : 0) + Math.sin(t * .29 + i * 2.7) * .0046, .95 * Math.sin(t * .21 + i * 1.7) + (X * Math.cos(a) - Z * Math.sin(a)) * 2.4); } gl.uniform4fv(u.uBr, b.map(v => v || 0)); } { const q = S.fp, k = q ? S.fk : 0; gl.uniform4f(u.uTc, q ? q[0] * c0 + q[2] * s0 : 0, q ? q[1] : 0, q ? q[0] * s0 - q[2] * c0 : 0, k); const c = S.focus >= 0 ? doors[S.focus].col : [1, .8, .45]; gl.uniform3f(u.uTk, c[0] * .45 + .60, c[1] * .45 + .46, c[2] * .45 + .30); } } gl.uniform4f(u.uGeo, R, HT, DW / 2, DH); gl.uniform4fv(u.uTop, DOME); gl.uniform1f(u.uAsp, S.asp); gl.uniform1f(u.uYaw, ry); gl.uniform1f(u.uYaw0, cd.th); gl.uniform1f(u.uN0, ci); gl.uniform1f(u.uT, S.reduce ? 3 : S.t);
     gl.uniform1f(u.uLight, S.light * clamp(S.plate / 3, 0, 1)); gl.uniform1f(u.uPx, (HB.ji ? Math.max(h, S.h * HB.px) : h) * S.f); gl.uniform2f(u.uJi, HB.ji ? HB.ji[0] / HB.w : 0, HB.ji ? -HB.ji[1] / HB.h : 0); gl.uniform1f(u.uZo, HB.rec ? HB.still ? 2 : 1 : 0); gl.uniform1f(u.uDim, S.room >= 0 ? 1 : S.dim === undefined ? 1 : S.dim);
     if (!S.ca) { S.ca = []; for (let i = 0; i < 12; i++) S.ca.push(...doors[i % N].col); } const ls = []; for (let i = 0; i < 12; i++) { const d = doors[i % N]; ls.push(d.glow + (d.hit || 0) * 1.5, d.on, d.front, S.reduce ? 1 : d.out); }
@@ -1591,16 +1813,20 @@ const dz = Math.max(.4, R + .13 - fz), tp = S.hy - S.f * (DH - S.y) / dz, bt = S
     gl.uniform4f(u.uHer, hf[0], hf[1], ha, C.her ? C.her.asp || 432 / 964 : .45);
     const pa = []; for (let i = 0; i < 12; i++) { const o = doorPos(doors[i % N]), q = i < N ? fr(o[0], o[1]) : [0, 0], dx = q[0] - hf[0], dz = q[1] - hf[1], l = Math.max(.01, Math.hypot(dx, dz)); pa.push(dx / l, dz / l, i < N ? l : 0); } gl.uniform3fv(u.uPa, pa); if (HB.lp) Object.assign(HB.lp, { ls, pk: K }); const co = []; for (let i = 0; i < 12; i++) { const b = (i + .5) * SECT; co.push(Math.sin(b) * (R - .50), Math.cos(b) * (R - .50)); } gl.uniform2fv(u.uCo, co);
     const st = []; for (let i = 0; i < 5; i++) { const q = S.steps[i]; if (q && S.t - q.t < 2.4) { const w = fr(q.x, q.z); st.push(w[0], w[1], S.t - q.t, 1); } else st.push(0, 0, -1, 0); } gl.uniform4fv(u.uStep, st);
-    bindTex(u.uWall, 0, T.wall); bindTex(u.uDome, 1, T.dome); bindTex(u.uOcu, 2, T.oculus); bindTex(u.uVein, 3, T.vein); bindTex(u.uSky, 4, T.sky); bindTex(u.uA, 5, ad.filmTex || T.blank); bindTex(u.uW, 6, wt); bindTex(u.uLamp, 10, lv && lv.seen ? lv.tex : T.lamp); bindTex(u.uLady, 11, T.her); bindTex(u.uCol, 12, T.col); bindTex(u.uAll, 13, av && av.tex); gl.uniform1f(u.uAlive, S.alive || 0); arr(u.uSto, 7, T.sto); arr(u.uAni, 8, T.ani); arr(u.uRoo, 9, T.roo); gl.activeTexture(gl.TEXTURE0); Q.full.draw();
+    bindTex(u.uWall, 0, T.wall); bindTex(u.uDome, 1, T.dome); bindTex(u.uOcu, 2, T.oculus); bindTex(u.uVein, 3, T.vein); bindTex(u.uSky, 4, T.sky); bindTex(u.uA, 5, ad.filmTex || T.blank); bindTex(u.uW, 6, wt); bindTex(u.uLamp, 10, lv && lv.seen ? lv.tex : T.lamp); bindTex(u.uLady, 11, T.her); bindTex(u.uCol, 12, T.col); bindTex(u.uAll, 13, av && av.tex); gl.uniform1f(u.uAlive, S.alive || 0); arr(u.uSto, 7, T.sto); arr(u.uAni, 8, T.ani); arr(u.uRoo, 9, T.roo); if (u.uBw || u.uBd) { arr(u.uBw, 1, { t: BK.wall }); arr(u.uBd, 11, { t: BK.dome }); gl.uniform1f(u.uDyn, ad.film > 0 || ad.filmK > .001 || ad.open > 0 || ad.crack > 0 || ad.out < .999 ? 1 : 0); } if (last && last(u)) return; gl.activeTexture(gl.TEXTURE0); Q.full.draw();
   }
   function draw() {
-    if (!ok || lost) return; const ready = P.stage.ready() && S.plate >= 3;
+    if (!ok || lost) return; if (cine.on && cine.who !== S.token) cutOut();   /* someone else has the hall now: the menu, another door */
+    if (cine.on) { follow(); if (cine.seen && !cine.back && !(S.roomK >= 1 && S.room >= 0)) return; } const ready = P.stage.ready() && S.plate >= 3;
+    if (HB.solid && !BK.ok) { HB.on = 1; if (S.plate >= 3) remember(.3); }
     if (!S.lit) { if (!(ready && T.sto.on.length && S.first3)) return; S.lit = 1; D.documentElement.classList.add('lit'); }
     if (ready && !HB.sure) weigh(); gl.viewport(0, 0, S.w, S.h); gl.disable(gl.DEPTH_TEST); gl.depthMask(false); gl.disable(gl.BLEND);
+    if (HB.on && ready && HB.sure && !BK.ok) { const idle = S.roomK >= 1 && S.room >= 0 || S.plateR && S.plateR.seen && S.pa > .998; remember(idle ? .30 : .16); }
     if (S.roomK >= 1 && S.room >= 0) { HB.k = 0; HB.front = -1; cover(1); return veil(); }
     if (!ready) return; const pr = S.plateR && S.plateR.seen ? S.pa : 0; if (pr > .998 && !S.plateR.zone) { HB.k = 0; HB.front = -1; gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ZERO); plate(1); air(pr); return veil(); }
     S.hy = S.hz; if (stale.size && !HB.k) fresh(); if (clock.on) heard();
     if (!HB.on) { timed(HB, S.w * S.h / 1e6, () => stage(S.h)); return over(pr); }
+    if (lite()) { HB.rec = []; HB.still = 0; HB.k = 0; HB.front = -1; timed(LITE, S.w * S.h / 1e6, () => solidOk() ? solid() : stage(S.h, BK.lite)); HB.rec = null; if (solidOk()) gl.enable(gl.BLEND); project(); pathsOn(); lampOn(); return over(pr); }
     const here = eye(), seen = aside(); if (!seen) return;             /* the next picture is on its way. the screen keeps the one it has */
     Object.assign(S, seen); timed(COMP, 1, () => { show(); project(); pathsOn(); lampOn(); over(pr); }); Object.assign(S, here);
   }
@@ -1649,7 +1875,7 @@ const dz = Math.max(.4, R + .13 - fz), tp = S.hy - S.f * (DH - S.y) / dz, bt = S
   return {
     S, doors, N, R, SECT, E, init, size, bind, enter, leave, flip, focusOn, turnTo, wake, sleep, unlock, loadAround, put, draw, update, to, stop, screen, fitOf: () => S.room >= 0 ? fitOf(doors[S.room]) : 1, panOf: () => S.room >= 0 ? panOf(doors[S.room]) : 0, wait, cb, wrap, step, takeFilm, her, walk,
     start() { if (!rafId) { last = 0; rafId = requestAnimationFrame(tick); } }, halt() { cancelAnimationFrame(rafId); rafId = 0; },
-    next(k) { const i = ((nearest() + k) % N + N) % N; turnTo(doors[i], 620); return i; }, nearest, gl: () => gl, goTo, push, touch, homes, bless, hush, place, aim, reel, floorReel, worlds, film, drop, runReel, glide, POSE, get reels() { return reels; }, DW, DH, HW, PL, pool, project, dive, bring, film, ahead, get last() { return S.last || 0; }, HB
+    next(k) { const i = ((nearest() + k) % N + N) % N; turnTo(doors[i], 620); return i; }, nearest, gl: () => gl, goTo, push, touch, homes, bless, hush, place, aim, reel, floorReel, worlds, film, drop, runReel, glide, POSE, get reels() { return reels; }, DW, DH, HW, PL, pool, project, dive, bring, film, ahead, stand, cine, BK, SOL, lite, solidOk, LITE, get last() { return S.last || 0; }, HB
   };
 })();
 
@@ -2190,7 +2416,7 @@ window.HallSpell = (() => {
   if (/[?&]m\b/.test(location.search) && good) {
     const p = D.createElement('pre'); p.id = 'meter'; p.dir = 'ltr'; D.body.appendChild(p); const g = H.gl(), x = g.getExtension('WEBGL_debug_renderer_info'), card = g.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : g.RENDERER), all = { n: 0, late: 0 }; let n = 0, late = 0, bad = 0, t0 = 0, last = 0;
     const f = t => { requestAnimationFrame(f); const B = H.HB; if (last) { const d = t - last; n++; all.n++; if (d > B.T * 1.5) { late++; all.late++; } bad = Math.max(bad, d); } last = t; if (t - t0 < 1000) return; t0 = t;
-      p.textContent = `${card}\nscreen ${window.screen.width}x${window.screen.height} x${devicePixelRatio}   window ${innerWidth}x${innerHeight}   picture ${S.w}x${S.h}\n${B.phone ? 'phone, whole' : B.on ? `v10 ${B.kind} ${B.hn}   fast ${Math.round(B.qf * 100)}% of ${Math.round(B.os * 100)}%   slow ${Math.round(B.qs * 100)}%   still ${Math.round(B.qh * 100)}%   walk ${Math.round(B.qw * 100)}%   ${B.mv ? 'mv' : 'no mv'}` : 'whole'}\nhall ${B.cost.toFixed(1)} ms/MP   rest ${B.comp.toFixed(1)} ms   frame ${B.T.toFixed(1)} ms   step ${B.ex}\n${n} frames, late ${late}, longest ${Math.round(bad)} ms   (all: ${all.late}/${all.n})   ${navigator.hardwareConcurrency || '?'} cores`; n = late = bad = 0; }; requestAnimationFrame(f);
+      p.textContent = `${card}\nscreen ${window.screen.width}x${window.screen.height} x${devicePixelRatio}   window ${innerWidth}x${innerHeight}   picture ${S.w}x${S.h}\n${B.phone ? 'phone, whole' : B.on ? `v13 ${H.lite() ? "remembered " + (H.LITE.val || 0).toFixed(1) + " gov " + (B.gov || 0) : H.BK.todo ? "learning " + H.BK.todo.length : ""} ${B.kind} ${B.hn}   fast ${Math.round(B.qf * 100)}% of ${Math.round(B.os * 100)}%   slow ${Math.round(B.qs * 100)}%   still ${Math.round(B.qh * 100)}%   walk ${Math.round(B.qw * 100)}%   ${B.mv ? 'mv' : 'no mv'}` : 'whole'}\nhall ${B.cost.toFixed(1)} ms/MP   rest ${B.comp.toFixed(1)} ms   frame ${B.T.toFixed(1)} ms   step ${B.ex}${B.on ? `\nfilm ${H.cine.can ? 'yes' : 'no'}   ${H.cine.key || '-'}   last ${H.cine.last || '-'}` : ''}\n${n} frames, late ${late}, longest ${Math.round(bad)} ms   (all: ${all.late}/${all.n})   ${navigator.hardwareConcurrency || '?'} cores`; n = late = bad = 0; }; requestAnimationFrame(f);
   }
   window.HallApp = { begin, go, inStar, outRoom, get state() { return state; }, get busy() { return busy; }, arrive, sync };
 })();
