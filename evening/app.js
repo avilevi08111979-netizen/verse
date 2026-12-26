@@ -903,7 +903,7 @@ window.HallSound = (() => {
   const load = k => fetch(C.files[k]).then(r => r.arrayBuffer()).then(b => new Promise((ok, no) => ac.decodeAudioData(b, ok, no))).then(b => { buf[k] = b; }).catch(() => { });
   function begin() {                                      /* the music rises out of the dark */
     if (!ac || started) return; started = true; song(0, .05);
-    level(.62, 5);
+    level(.62, 1.6);
   }
   function level(v, s) { if (!ac) return; duckT = v; const g = musicG.gain, t = ac.currentTime; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(v, t + (s || .5)); }
   /* a point in the hall: angle from the north door, distance in metres */
@@ -2765,13 +2765,13 @@ window.HallHud = (() => {
   bFull.addEventListener('pointerdown', () => { wasFull = isFull(); }); bFull.onclick = e => { const was = e.detail ? wasFull : isFull(); if (was) { wantFull = false; if (isFull()) { const p = (D.exitFullscreen || D.webkitExitFullscreen).call(D); if (p && p.catch) p.catch(() => { }); } } else goFull(); };
   async function begin() {
     if (state !== 'entry') return; state = 'intro'; goFull(); H.unlock(); A.init(); A.mute(S.mute);
-    entry.classList.add('go'); show(); A.play('fall', { vol: .32, rate: .8 }); setTimeout(() => { entry.hidden = true; }, 900);
+    entry.classList.add('go'); show();   /* the opening belongs to the song alone: no crystal, no wind and no notes on top of it */ setTimeout(() => { entry.hidden = true; }, 900);
     const w = hash(), quick = S.reduce || w.k !== 'hall';
     H.to('light', S, 'light', 1, quick ? 500 : 1100, H.E.soft); if (quick) { S.pose = null; H.drop('ceil'); H.drop('floor'); S.pa = 0; }
     /* a touch while the last pictures arrive also means: go on */
     const T1 = performance.now(), hurry = () => { if (performance.now() - T1 > 900) S.hurry = 1; }; addEventListener('pointerdown', hurry, true);
     await (loaded.catch ? loaded.catch(() => { }) : loaded); removeEventListener('pointerdown', hurry, true);
-    setTimeout(() => A.begin(), quick ? 100 : 500);
+    setTimeout(() => A.begin(), 60);
     if (!quick) await ceremony();
     S.light = 1; H.stop('light'); H.rise(-1, 10); H.doors.forEach(d => { d.on = 0; d.front = 0; d.out = 1; H.stop('fr' + d.i, 'gl' + d.i, 'on' + d.i, 'ou' + d.i); }); S.pitch = 0; S.still = 0; S.focus = -1; S.pose = null; S.mode = 'hall'; state = 'hall'; hud.hidden = false; HUD.size(); requestAnimationFrame(() => hud.classList.add('on')); show(); setTimeout(HUD.rest, 1500);
     if (w.k !== 'hall') { mark('', true); state = 'hall'; if (w.k === 'room') { depth++; mark(C.slugs[w.i]); inRoom(w.i); } else { depth++; mark('menu'); inStar(true); } }
@@ -2794,11 +2794,11 @@ window.HallHud = (() => {
         const t = now() - T0; if (f && f.cut && S.asp > .636 && part < 3 && part !== 9) { S.plateR = S.plateR === f ? null : S.plateR; f.ok = 0; if (part === 2) return end(); }   /* turned on its side in the middle */
         if (part === 0) {                                              /* the wind */
           if (!puff && t > 220 && H.HB.solid) { puff = 1; window.HallAir.blow(1.15); }                    /* it comes a moment before it is heard, and the lamp swings on its long cables */
-          if (!rang && t > 1300) { rang = 1; A.play('fall', { vol: .20, rate: .55 }); [0, 420, 900, 1500, 2300].forEach((d, n) => setTimeout(() => { if (!over) A.play('spark', { vol: .16 - n * .02, th: n * 1.3, r: 5, rate: 1 + n * .05 }); }, d)); }
+          if (!rang && t > 1300) { rang = 1;  }
           const up = live(c) && c.on !== 0 && t < 7000 ? c.v.currentTime > 5.2 && t > 3300 : t > 2600;       /* here the filmed lamp passes its own resting place */
-          if (up) { part = 1; t1 = now(); if (!H.bare()) H.slabs(0);                /* the bare stones did not arrive in time: then everything simply stands there */ S.hold = 0; H.stop('lampK'); S.lampK = 1; H.to('pa', S, 'pa', 0, 420, H.E.soft); H.glide('high', 2700, H.E.inout); A.play('fall', { vol: .34, rate: .8 }); }
+          if (up) { part = 1; t1 = now(); if (!H.bare()) H.slabs(0);                /* the bare stones did not arrive in time: then everything simply stands there */ S.hold = 0; H.stop('lampK'); S.lampK = 1; H.to('pa', S, 'pa', 0, 420, H.E.soft); H.glide('high', 2700, H.E.inout); }
         } else if (part === 1) {                                       /* down past the doors */
-          const u = now() - t1; while (k < RING.length && u > 1250 + k * 330) { RING[k].forEach(i => { if (!H.glassy(i)) A.note(i, i * H.SECT, k ? .17 : .26); H.rise(i); }); k++; }       /* the stones are bare. the animals come out of them, the one in the middle first, and then on both sides at once */
+          const u = now() - t1; while (k < RING.length && u > 1250 + k * 330) { RING[k].forEach(i => { H.rise(i); }); k++; }       /* the stones are bare. the animals come out of them, the one in the middle first, and then on both sides at once */
           if (u > 1300 && S.plateR !== f && live(f)) { S.plateR = f; S.pa = .003; }
           if (u >= 2700) { part = 2; t1 = now(); if (f && S.plateR === f && f.seen) { H.runReel(f, undefined, 1); H.to('pa', S, 'pa', 1, 320, H.E.soft); } else { part = 3; H.glide('rest', 3600, H.E.inout, end); } }
         } else if (part === 2) {                                       /* over the glass */
@@ -2814,7 +2814,8 @@ window.HallHud = (() => {
   function name(i) { if (+door.dataset.i === i && nm.firstChild) return door.classList.add('on'); door.classList.remove('on'); clearTimeout(nmT); nmT = setTimeout(() => { nm.innerHTML = HUD.door(i); door.setAttribute('aria-label', C.doors[i].name); door.dataset.i = i; if (state === 'hall') door.classList.add('on'); }, nm.firstChild ? 150 : 0); }
   /* the name goes with the door that passes by, without a sound. the note is heard only when the hall has come to rest before a door */
   H.cb.near = i => { if (state !== 'hall') return; if (i < 0) { clearTimeout(nmT); door.classList.remove('on'); } else name(i); };
-  H.cb.focus = (i, quiet) => { if (state !== 'hall' || i < 0 || quiet) return; if (H.glassy(i)) { live.textContent = U.mirror || ''; return; } live.textContent = C.doors[i].name; A.note(i, i * H.SECT, .20); A.play('spark', { vol: .10, th: i * H.SECT, r: 5, gap: .9 }); };
+  let calm1 = 1;   /* the first door after the opening greets without a sound of its own */
+  H.cb.focus = (i, quiet) => { if (state !== 'hall' || i < 0 || quiet) return; if (H.glassy(i)) { live.textContent = U.mirror || ''; return; } live.textContent = C.doors[i].name; if (calm1) { calm1 = 0; return; } A.note(i, i * H.SECT, .20); A.play('spark', { vol: .10, th: i * H.SECT, r: 5, gap: .9 }); };
   H.cb.thin = () => window.HallSpell.size();
   H.cb.tap = i => { if (state !== 'hall' || busy) return; go(i); };
   S.dragged = () => { hint.classList.remove('on'); store.set('hint', '1'); };
