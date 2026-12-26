@@ -269,7 +269,7 @@ html:not(.keys) #hall{outline:none!important}
 #bSnd{bottom:calc(var(--b) + var(--edge));inset-inline-end:calc(var(--l) + var(--edge))}
 #bWa{bottom:calc(var(--b) + var(--edge) + var(--j) + clamp(8px,1.4vmin,16px));inset-inline-end:calc(var(--l) + var(--edge));transition:translate 320ms var(--out),opacity 200ms ease,transform 140ms var(--out)}
 /* the name of the house */
-#sign{position:absolute;top:calc(var(--top) + (var(--m) - var(--j)*1.06)/2);left:50%;translate:-50% 0;pointer-events:none;transition:opacity 240ms ease}#sign[hidden]{display:none}
+#sign{position:absolute;top:calc(var(--top) + var(--m)/2);left:50%;translate:-50% -50%;pointer-events:none;transition:opacity 240ms ease}#sign[hidden]{display:none}
 #sign .pl{--h:calc(var(--j)*1.06)}
 #sign.two .set b{white-space:normal;font-size:calc(var(--h)*.36);text-align:center;text-wrap:balance}
 /* the engraved sign under the piece in front */
@@ -347,19 +347,20 @@ html:not(.keys) #hall{outline:none!important}
   #bBack .tag .pl{--h:calc(var(--j)*.62)}
   #sign .pl{--h:min(calc(var(--j)*1.02),calc((100vw - var(--m)*2 - var(--edge)*4)/3.7))}
   #hint{top:calc(var(--top) + var(--m)*1.36 + 14px)}
-  #star{--ph:clamp(28px,4.3vh,48px);--gy:clamp(5px,.9vh,10px);--sky:calc(var(--top) + var(--m)*1.32 + 8px);--cols:2;--rows:4;--bw:calc((100vw - 14px)/var(--cols));--bh:min(calc(var(--bw)*1.24),calc((var(--full) - var(--sky) - var(--sea) - var(--ph)*var(--rows) - var(--gy)*(var(--rows) - 1))/var(--rows)));--up:max(0px,calc((var(--bw)*1.12 - var(--bh))*.55));grid-template-columns:repeat(var(--cols),var(--bw))}
+  #star{--ph:clamp(28px,4.3vh,48px);--gy:clamp(5px,.9vh,10px);--sky:calc(var(--top) + var(--m)*1.32 + 8px);--cols:2;--rows:4;--bw:calc((100vw - 14px)/var(--cols));--bh:min(calc(var(--bw)*1.24),calc((var(--full) - var(--sky) - var(--sea) - var(--ph)*var(--rows) - var(--gy)*(var(--rows) - 1))/var(--rows)));--iw:clamp(var(--bw),calc(var(--bh)*1.77),calc(var(--bw)*1.27));--up:max(0px,calc((var(--iw)*.882 - var(--bh))*.55));grid-template-columns:repeat(var(--cols),var(--bw))}
   #star button::before,#star button::after{display:none}#star button:nth-child(n) .base{left:-.5px;right:-.5px}
-  .pic img{width:127%;height:auto;left:-13.5%;top:calc(var(--bw)*-.262 - var(--up));object-fit:fill}.pic .old{width:100%;height:100%;left:0;top:0;object-fit:cover}
+  /* a low storey takes the whole arch narrower, so the face is there from the hair to the chin, and the stone stays above it */
+  .pic img{width:var(--iw);height:auto;left:calc((var(--bw) - var(--iw))/2 - 1px);top:calc(var(--iw)*-.206 - var(--up));object-fit:fill}.pic .old{width:100%;height:100%;left:0;top:0;object-fit:cover}
   #star .pl{--h:min(calc(var(--ph)*.88),calc(var(--bw)*.965/4.4));bottom:calc((var(--ph) - var(--h))/2)}
-  .gem{top:max(calc(var(--bw)*.112 - var(--up)),calc(var(--bw)*.095));width:calc(var(--bw)*.17)}
+  .gem{--g:min(calc(var(--bw)*.17),calc(var(--bh)*.2));top:max(calc(var(--bw)*.112 - var(--up)),calc(var(--g)*.5 + 3px));width:var(--g)}
   .pic{inset-inline:1px}.lamp{inset-inline:1px}#star button:focus-visible .pl{outline-offset:1px;box-shadow:none}
 }
-/* a standing tablet: three storeys of four */
-@media (min-aspect-ratio:31/50) and (max-aspect-ratio:4/5){#star{--cols:2;--rows:4;--ph:clamp(34px,4.6vh,60px)}}
+/* a standing tablet: two storeys of four, and every figure whole */
+@media (min-aspect-ratio:31/50) and (max-aspect-ratio:4/5){#star{--cols:4;--rows:2;--ph:clamp(34px,4.6vh,60px);--gy:clamp(14px,2.4vh,32px);--bh:min(calc(var(--bw)*1.39),calc((var(--full) - var(--sky) - var(--sea) - var(--ph)*2 - var(--gy))/2))}}
 /* a phone on its side: the façade stands between the corners */
 @media (max-height:560px) and (min-aspect-ratio:4/5){
   :root{--m:calc(var(--j)*1.3)}
-  #door .pl,#bSkip .pl{--h:46px}#enter .pl{--h:56px}#hint{top:calc(var(--top) + var(--m) + 6px)}#toast{bottom:20px}
+  #door .pl,#bSkip .pl{--h:46px}#enter .pl{--h:56px}#hint{top:calc(var(--top) + var(--m) + 6px)}#toast{bottom:20px}#cap{bottom:calc(var(--b) + var(--edge) + 56px);padding:9px 22px 10px}
   #bMenu .tag .pl,#bBack .tag .pl{--h:calc(var(--m)*.44)}#sign .pl{--h:var(--j)}[data-state=star] #sign{opacity:0}
   #star{--ph:clamp(26px,7.6vh,38px);--gy:4px;--sky:8px;--sea:calc(var(--b) + 8px);--bh:min(calc((var(--full) - var(--sky) - var(--sea) - var(--ph)*2 - var(--gy))/2),calc((100vw - var(--l) - var(--r) - (var(--m) + var(--edge) + 8px)*2)/3.38))}
   #star .pl{--h:min(calc(var(--ph)*.88),calc(var(--bw)*.97/4.4));bottom:calc((var(--ph) - var(--h))/2)}
@@ -512,11 +513,11 @@ html:not(.keys) #hall{outline:none!important}
 #sheet :focus-visible{outline:1.5px solid #221f1c;outline-offset:4px;border-radius:0}
 #sheet mark{background:#EAD29A;border-radius:0}
 @media (min-width:700px) and (min-height:561px){#sheet{margin:auto;width:min(100%,36rem);max-height:none;overflow:hidden;padding:6px;border:1px solid #8A6731;background:linear-gradient(#FBF5E8,#F0E6D0);box-shadow:0 30px 90px rgba(4,3,3,.7)}#sheet>div{max-height:min(88dvh,820px);overflow:auto;overscroll-behavior:contain;padding:30px 36px 30px;border:1px solid #B08D50}#sheet[open]{animation-name:lift}}
-@media (min-width:700px) and (max-height:760px){#sheet{width:min(100%,48rem)}#sheet>div{grid-template-columns:1fr 1fr;column-gap:44px}#sheet>div>*{grid-column:1/-1}#sheet>div>[role=switch],#sheet>div>details:not([open]):not(:has(+details[open])):not(details[open]+details){grid-column:auto}}
+@media (min-width:700px) and (max-height:820px){#sheet{width:min(100%,48rem)}#sheet>div{grid-template-columns:1fr 1fr;column-gap:44px}#sheet>div>*{grid-column:1/-1}#sheet>div>[role=switch],#sheet>div>details:not([open]):not(:has(+details[open])):not(details[open]+details){grid-column:auto}}
 @keyframes lift{from{transform:translateY(18px);opacity:0}}
 
 /* a short phone: names stand beside their choices, and the two lines of the letter share one row, so that everything is there without scrolling */
-@media (max-aspect-ratio:4/5) and (max-height:720px){.room .seg{grid-template-columns:3.6em minmax(0,1fr);align-items:center;gap:6px}.room .seg>span{justify-self:start;font-size:1.0625rem}.room .vault{gap:14px;margin-top:4px}.room.k-vault h2{margin-top:-4px}.room .sum{font-size:clamp(58px,17vw,84px)}
+@media (max-aspect-ratio:4/5) and (max-height:720px){.room:not(.k-tower) .seg{grid-template-columns:3.6em minmax(0,1fr);align-items:center;gap:6px}.room .seg>span{justify-self:start;font-size:1.0625rem}.room .vault{gap:14px;margin-top:4px}.room.k-vault h2{margin-top:-4px}.room .sum{font-size:clamp(58px,17vw,84px)}
   .room .now3{flex-wrap:nowrap;gap:12px}.room .now3 .main,.room .now3 .gw{flex:1 1 0;min-width:0;min-height:52px;padding:0 6px;font-size:1.0625rem}.room .court{gap:16px;margin-block:auto 0}.room .letter{grid-template-columns:1fr 1fr;gap:8px 20px;padding:22px 24px 18px}.room .letter .lead,.room .letter .err,.room .letter .main,.room .letter .fine{grid-column:1/-1}.room.k-letter h2{margin-bottom:12px;font-size:56px}.room.k-stars .qa{min-height:7.6em}}
 /* a phone on its side */
 @media (max-height:560px){.room .court{gap:22px;margin-block:6px auto}.room.k-letter h2{margin-bottom:4px}.room .letter{padding:15px 24px 13px;gap:5px 22px}.room .letter .lead{font-size:1.4375rem}.room .letter label{font-size:.9375rem;gap:0}.room .letter input{padding:3px 1px 4px;font-size:1.125rem}.room .letter .err{font-size:1rem;line-height:1.25}.room .letter .main{min-height:44px;font-size:1.5rem}.room .letter .fine{font-size:.875rem;line-height:1.3}
@@ -546,7 +547,7 @@ html:not(.keys) #hall{outline:none!important}
 .days button::before{content:"";position:absolute;z-index:-1;inset:1px;margin:auto;max-width:44px;max-height:44px;border:1px solid transparent;border-image:var(--pl-chip) 16 fill/15px stretch;opacity:0;transform:scale(.9);transition:opacity 160ms ease,transform 260ms var(--out)}
 .days [aria-pressed=true]::before{opacity:1;transform:none}.days [aria-pressed=true]{text-shadow:0 1px 0 rgba(255,250,232,.6)}.days button:active{transform:scale(.94)}.days button:disabled{color:rgba(35,24,10,.30)}
 .room .invite :focus-visible{outline:2px solid #221f1c;outline-offset:-3px}
-.own .say{display:grid;gap:3px;justify-items:center}.own p{text-wrap:balance}.own .ask{font:400 1.625rem/1.12 Bellefair,serif;max-width:16ch}.own .wd{font-size:1.125rem;line-height:1.2}.own .big{font:400 clamp(44px,13vw,60px)/.94 Bellefair,serif;font-variant-numeric:lining-nums}.own .yr{font:400 1.5rem/1 Bellefair,serif;font-variant-numeric:lining-nums;color:#5b431c}.own .heb{font-size:1.0625rem;line-height:1.3;color:#463620}
+.own .say{display:grid;gap:3px;justify-items:center}.own p{text-wrap:balance}.own .ask{font:400 1.625rem/1.12 Bellefair,serif;max-width:16ch}.own .wd{font-size:1.125rem;line-height:1.2}.own .big{font:400 clamp(44px,13vw,60px)/.94 Bellefair,serif;font-variant-numeric:lining-nums}.own .yr{display:block;margin-top:.2em;font:400 1.5rem/1 Bellefair,serif;font-variant-numeric:lining-nums;color:#5b431c}.own .heb{font-size:1.0625rem;line-height:1.3;color:#463620}
 .room .kindle{border-image-source:var(--pl-lapis);color:#F7EACB;text-shadow:0 1px 2px rgba(5,4,4,.7);min-width:min(100%,16rem)}
 .own .fine{font-size:.9375rem;line-height:1.35;color:#463620;max-width:30ch}
 /* wide: the two leaves lie side by side, */
@@ -558,8 +559,15 @@ html:not(.keys) #hall{outline:none!important}
 @media (min-aspect-ratio:4/5) and (min-height:900px){.invite{width:min(100%,72rem)}.days button{font-size:1.875rem}.days button::before{max-width:56px;max-height:56px}.mon p{font-size:2.375rem}.mon{grid-template-columns:64px 1fr 64px}.mon button{width:64px;height:64px}.mon svg{width:34px;height:34px}.wk{font-size:1.1875rem}.own .ask{font-size:2.25rem}.own .wd{font-size:1.5rem}.own .yr{font-size:2.125rem}.own .heb{font-size:1.375rem}.own .fine{font-size:1.125rem}.fold.own{gap:24px}}
 /* a phone on its side: the same two leaves, lower */
 @media (max-height:560px){.room.k-date{padding-inline:20px;justify-content:center}.k-date h2{font-size:clamp(30px,10vh,48px)}.invite{width:min(100%,43rem,100vw - 150px);margin-block:8px auto}.invite .fold{margin:7px;padding:5px 12px 4px}.invite .fold.own{padding:6px 14px;gap:7px}.mon{grid-template-columns:44px 1fr 44px}.mon button{width:44px;height:36px}.mon p{font-size:1.375rem}.wk{line-height:1.3;font-size:.875rem}.days{grid-auto-rows:clamp(27px,8.4vh,38px);min-height:calc(6*clamp(27px,8.4vh,38px))}.days button{font-size:1.1875rem}.own .ask{font-size:1.375rem}.own .big{font-size:clamp(38px,13vh,56px)}.own .wd,.own .heb{font-size:1rem}.own .yr{font-size:1.1875rem}.room .kindle{min-height:46px;font-size:1.4375rem}.own .fine{font-size:.875rem}}
-/* a standing phone that is not tall */
-@media (max-aspect-ratio:4/5) and (max-height:790px){.k-date h2{font-size:clamp(40px,12.5vw,56px)}.invite{margin-top:8px}.fold{margin:7px;padding:6px 8px 4px}.fold.own{margin-top:0;padding:10px 12px 12px;gap:8px}.mon button{height:42px}.mon p{font-size:1.5rem}.wk{line-height:1.5}.days{grid-auto-rows:36px;min-height:216px}.days button{font-size:1.3125rem}.own .ask{font-size:1.375rem}.own .big{font-size:44px}.own .say{gap:1px}.room .kindle{min-height:50px}.own .fine{font-size:.875rem}.room.k-date{padding-bottom:calc(var(--b) + 84px)}}
+/* a standing phone: the month and the day that was chosen are both whole, above the signs in the corners. the rows of the month give way first */
+@media (max-aspect-ratio:4/5){
+  .room.k-date{padding:calc(var(--t) + 88px) 20px calc(var(--b) + 76px)}.k-date h2{font-size:clamp(40px,13.4vw,64px);max-width:none;white-space:nowrap;line-height:.9}.invite{margin-top:10px;width:min(100%,27rem)}
+  .fold{margin:7px;padding:3px 10px 5px}.fold.own{margin-top:0;padding:10px 12px 9px;gap:7px}.own:not(.has){min-height:0}
+  .mon{grid-template-columns:46px 1fr 46px}.mon button{height:44px}.mon p{font-size:1.5rem}.wk{line-height:1.4}
+  .days{--row:clamp(30px,calc((100vh - 484px)/6),46px);grid-auto-rows:var(--row);min-height:calc(6*var(--row))}@supports (height:1dvh){.days{--row:clamp(30px,calc((100dvh - 484px)/6),46px)}}.days button{font-size:1.3125rem}
+  .own .say{gap:2px}.own .ask{font-size:1.4375rem;max-width:18ch}.own .wd,.own .heb{font-size:1rem;line-height:1.25}.own .big{font-size:2.125rem;line-height:1.05}.own .yr{display:inline;font:inherit;color:inherit}.room .kindle{min-height:48px;padding-block:4px 6px}.own .fine{font-size:.9375rem;line-height:1.3;max-width:none}
+}
+@media (max-aspect-ratio:4/5) and (min-height:760px){.invite{margin-top:18px}.fold{margin:9px;padding:8px 10px 8px}.fold.own{padding:14px 12px 13px;gap:10px}.own .big{font-size:2.5rem}.own .say{gap:4px}.room .kindle{min-height:54px}}
 @media (hover:hover) and (pointer:fine){.days button:not(:disabled,[aria-pressed=true]):hover::before{opacity:.42;transform:none}.mon button:not(:disabled):hover{color:var(--ink)}}
 
 /* ---------- the invitation that waits in the lit hall ---------- */
@@ -580,7 +588,7 @@ html:not(.keys) #hall{outline:none!important}
 .k-tower h2{position:absolute;top:calc(var(--t) + 82px);left:0;right:0;margin:0;max-width:none;white-space:nowrap;font-size:clamp(38px,min(10.6vw,7vh),84px);pointer-events:none;z-index:2}
 .hold{position:absolute;top:0;left:0;z-index:3;width:0;height:0;touch-action:none;cursor:grab;will-change:transform;outline:none}.hold.on{cursor:grabbing}.hold .knob{position:absolute;left:-29px;top:-68px;width:58px;height:58px}.hold .knob::before{content:"";position:absolute;inset:-14px -40px -40px}
 .hold .knob svg{width:58px;height:58px;border:3px solid transparent;border-radius:50%;fill:none;stroke:#F3E2BC;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;background:radial-gradient(circle at 36% 22%,rgba(255,255,255,.30),transparent 46%) padding-box,radial-gradient(circle at 50% 60%,#35302b,#181614 72%) padding-box,linear-gradient(160deg,#FFF6DC,#DDBF86 42%,#8A6731 88%) border-box;box-shadow:0 0 0 1px rgba(35,24,10,.85),0 6px 18px rgba(5,5,4,.6);transition:transform 160ms var(--out)}.hold.on .knob svg{transform:scale(1.08)}.hold:focus-visible .knob svg{outline:2px solid #FFF6DC;outline-offset:5px}
-.hold .n{position:absolute;left:44px;top:-66px;display:grid;justify-items:start;direction:rtl;text-align:left;white-space:nowrap;font-size:1.125rem;line-height:1.05;color:var(--ivory);text-shadow:0 0 14px rgba(5,5,4,.95),0 1px 2px rgba(5,5,4,.9);pointer-events:none}.hold .n b{font:400 clamp(40px,10.6vw,60px)/.92 Bellefair,serif;font-variant-numeric:lining-nums;color:#FFF9E8}
+.hold .n{position:absolute;left:44px;top:-66px;display:grid;justify-items:end;direction:rtl;text-align:left;white-space:nowrap;font-size:1.125rem;line-height:1.05;color:var(--ivory);text-shadow:0 0 14px rgba(5,5,4,.95),0 1px 2px rgba(5,5,4,.9);pointer-events:none}.hold .n b{font:400 clamp(40px,10.6vw,60px)/.92 Bellefair,serif;font-variant-numeric:lining-nums;color:#FFF9E8}
 .k-tower .vault{position:absolute;z-index:2;left:20px;right:20px;bottom:calc(var(--b) + 78px);width:auto;margin:0;padding:0;display:flex;flex-direction:column;align-items:stretch;gap:9px}.k-tower .price{display:contents}.k-tower .sum{order:1;margin:0;font-size:clamp(46px,13vw,64px);line-height:1}.k-tower .sets{order:2;display:grid;gap:8px}.k-tower .seg>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.k-tower .gw{order:3;width:100%;justify-content:center}
 .k-tower .foot{position:absolute!important;order:4;left:112px;right:60px;bottom:-58px;margin:0;font-size:.9375rem;line-height:1.3}
 @media (min-aspect-ratio:4/5){.k-tower h2{top:calc(var(--t) + 26px);font-size:clamp(44px,8.6vh,96px)}.k-tower .vault{display:contents}.k-tower .price,.k-tower .sets{position:absolute;z-index:2;display:flex;flex-direction:column;gap:20px;top:0;bottom:0;justify-content:center;width:min(29vw,430px)}.k-tower .price{left:6.5vw;align-items:stretch}.k-tower .sets{right:6.5vw;order:0}.k-tower .sum{font-size:clamp(56px,6.6vw,118px)}.k-tower .foot{position:relative!important;inset:auto;order:4;text-align:center}.hold .n b{font-size:clamp(44px,8vh,84px)}.k-tower .seg>span{position:relative;width:auto;height:auto;clip-path:none;overflow:visible}}
@@ -599,4 +607,50 @@ html:not(.keys) #hall{outline:none!important}
 .k-dishes.near .dish{left:auto;right:4.5vw;top:0;bottom:0;width:25vw;padding:0;align-content:center;justify-items:start;text-align:right;gap:22px}.k-dishes.near .say{justify-items:start;gap:10px;max-width:none}.k-dishes .say b{font-size:clamp(40px,min(4.9vw,10vh),100px);line-height:.95}.k-dishes .say span{font-size:clamp(18px,1.5vw,30px)}.k-dishes.near .go{padding-inline:0;background-size:100% 1px;font-size:clamp(20px,1.5vw,28px)}}
 .k-film.big.up .screen video{object-fit:cover;width:100%;height:100%}
 .k-film:not(.big) .screen video{clip-path:none;object-fit:fill}.k-film .pool.stone{filter:brightness(.96)}
+
+/* ---------- the last hand ----------
+   every sentence stands on the same quiet dusk at the top of its picture, whatever hangs there: a sunset, a chandelier or a golden ceiling. it is painted once and never moves */
+.room.k-film,.room.k-tower,.room.k-date,.room.k-dishes{background:linear-gradient(rgba(8,8,7,.66),rgba(8,8,7,.50) 13%,rgba(8,8,7,.20) 25%,transparent 36%) no-repeat}
+.room.k-tower{background:linear-gradient(rgba(8,8,7,.72),rgba(8,8,7,.52) 16%,rgba(8,8,7,.18) 30%,transparent 42%,transparent 56%,rgba(8,8,7,.46) 70%) no-repeat}
+.strip{isolation:isolate}.turn .say>span{display:block;text-wrap:balance}
+.strip::after{content:"";position:absolute;inset:0;z-index:99999;pointer-events:none;background:linear-gradient(rgba(8,8,7,.74),rgba(8,8,7,.56) 14%,rgba(8,8,7,.20) 26%,transparent 38%,transparent 82%,rgba(8,8,7,.55));transition:opacity 420ms ease}.k-gallery.moved .strip::after{opacity:.42}
+.room h2{color:#FFF9EC;text-shadow:0 1px 2px rgba(5,5,4,.55),0 0 26px rgba(5,5,4,.55)}
+/* the words over the two halves, and the breath of darkness between two places */
+.room .t0,.room .t1{isolation:isolate;pointer-events:none}.room .t0::before,.room .t1::before{content:"";position:absolute;z-index:-1;inset:-34px -58px;background:radial-gradient(ellipse closest-side,rgba(8,8,7,.52),rgba(8,8,7,.34) 42%,rgba(8,8,7,.10) 76%,transparent)}
+.ba .veil{position:absolute;inset:0;z-index:1;background:#080807;opacity:0;pointer-events:none;transition:opacity 460ms ease}.ba .veil.on{opacity:1;transition-duration:180ms}.ba .cut{transition:opacity 460ms ease}.ba .veil.on~.cut{opacity:0;transition-duration:160ms}
+.room .pick button{min-width:76px}
+/* what was said stands on one line, however long it is: the name under it never jumps */
+.k-lanterns blockquote p{min-height:3.24em;display:grid;align-content:end}.room .lamps button:active i{transform:scale(.92)}
+/* the tower */
+.room .hold:focus-visible{outline:none}
+.k-tower h2{top:calc(var(--t) + 88px)}.k-tower .vault::before{content:"";position:absolute;z-index:-1;left:4%;right:4%;top:-26px;height:112px;pointer-events:none;background:radial-gradient(ellipse closest-side,rgba(8,8,7,.74),rgba(8,8,7,.56) 46%,rgba(8,8,7,.18) 78%,transparent)}
+.k-dishes h2{top:calc(var(--t) + 92px);font-size:clamp(60px,min(17.5vw,15vh),168px)}
+@media (max-aspect-ratio:4/5){:root:has(.k-tower.on) #toast{bottom:calc(var(--b) + 278px)}}
+@media (max-aspect-ratio:4/5) and (max-height:760px){.hold .knob{left:-26px;top:-60px;width:52px;height:52px}.hold .knob svg{width:52px;height:52px}.hold .n{left:38px;top:-58px}.hold .n b{font-size:38px}.k-tower h2{font-size:clamp(34px,10vw,40px)}.k-tower .vault{bottom:calc(var(--b) + 72px);gap:6px}.k-tower .sets{gap:5px}.k-tower .sum{font-size:46px}.k-tower .gw{min-height:52px;margin:0}
+  .k-dishes .dish{bottom:calc(var(--b) + 68px);gap:7px}.k-dishes .say{min-height:0}.k-dishes .say b{font-size:36px}.k-dishes .say span{font-size:1.0625rem;line-height:1.3}.k-dishes .go{min-height:46px}}
+@media (min-aspect-ratio:4/5){.k-tower .vault::before{display:none}.k-tower .price::before,.k-tower .sets::before{content:"";position:absolute;z-index:-1;left:-16%;right:-16%;top:50%;height:min(118%,620px);translate:0 -50%;pointer-events:none;background:radial-gradient(ellipse closest-side,rgba(8,8,7,.66),rgba(8,8,7,.50) 50%,rgba(8,8,7,.16) 80%,transparent)}
+  .k-tower h2{top:calc(var(--t) + 40px)}.k-tower .foot::before,.k-tower .seg>span::before{display:none}.k-tower .foot{align-self:center}
+  .k-dishes h2{top:calc(var(--t) + 48px);font-size:clamp(56px,min(17.5vw,13vh),150px)}}
+@media (min-aspect-ratio:4/5) and (max-aspect-ratio:3/2) and (min-height:561px){.k-tower h2,.k-dishes h2{top:90px}}
+@media (max-height:560px){.k-tower h2,.k-dishes h2{top:calc(var(--t) + 18px)}.k-tower h2{font-size:clamp(30px,10vh,44px)}.k-dishes h2{font-size:clamp(40px,13vh,70px)}.k-film .foot{bottom:25.5vh}
+  .hold .knob{left:-22px;top:-52px;width:44px;height:44px}.hold .knob svg{width:44px;height:44px}.hold .n{left:32px;top:-50px;font-size:1rem}.hold .n b{font-size:34px}.k-tower .price,.k-tower .sets{gap:10px;top:34px}:root:has(.k-tower.on) #toast{max-width:21rem;font-size:1rem;padding:12px 24px}}
+/* the invitation: days that cannot be chosen are pale, but they can still be read */
+.days button:disabled{color:rgba(35,24,10,.42);cursor:default}
+/* a standing phone: the word under the pictures stands above the signs in the corners, not between them */
+@media (max-aspect-ratio:4/5){.k-gallery .foot{bottom:calc(var(--b) + 88px)}}
+@media (max-aspect-ratio:4/5) and (max-height:656px){.room.k-date{padding-top:calc(var(--t) + 80px)}.invite{margin-top:5px}.mon button{height:36px}.room .kindle{min-height:46px}.fold.own{padding-block:8px 7px;gap:6px}}
+/* a wide wall carries a wide sentence */
+@media (min-aspect-ratio:4/5) and (min-height:561px){.turn{width:min(100%,46rem)}}
+@media (min-aspect-ratio:4/5) and (min-height:900px){.turn{width:min(100%,66rem)}.k-lanterns blockquote{max-width:46rem}.k-dishes:not(.near) .go{font-size:1.5rem}.k-dishes .tick i{width:36px}.room cite{font-size:1.375rem}}
+/* large text, by request: what is read grows, and the two long titles keep the size that fits their line */
+.big .room.k-tower h2{font-size:clamp(34px,min(10.6vw,8.6vh),84px)}.big .room.k-date h2{font-size:clamp(40px,min(13.4vw,12.5vh),110px)}
+.big .room .foot,.big .room cite{font-size:1.25rem}.big .room .turn .go,.big .k-dishes .go{font-size:1.4375rem}.big .k-dishes .say span{font-size:1.375rem}.big .room .opts button,.big .room .gw{font-size:1.375rem}.big .hold .n{font-size:1.3125rem}.big .own .wd,.big .own .heb{font-size:1.1875rem}.big .own .fine{font-size:1.0625rem}.big .wk{font-size:1.125rem}.big .days button{font-size:1.5625rem}
+.big .k-tower .foot{font-size:1.0625rem}
+/* a standing phone: the invitation rests above the two signs in the corners, so both stay whole and in reach. its own green word stands in for the round one */
+@media (max-aspect-ratio:4/5){#feast{bottom:calc(var(--b) + var(--edge) + var(--j) + 10px)}.dated #bWa{opacity:0;visibility:hidden;pointer-events:none}}
+/* tablets: the small line of the price stands free of the corner, and the six strokes of the menu keep off the plate */
+@media (max-aspect-ratio:4/5){.k-tower .foot{margin-inline:auto}}@media (max-aspect-ratio:4/5) and (min-width:600px){.k-tower .foot{left:170px;right:96px}}
+@media (min-aspect-ratio:4/5) and (max-aspect-ratio:3/2){.k-dishes.near .tick i{width:17px}.k-dishes.near .tick{gap:7px}}
+/* the number of the guests walks over bright balconies: a small dusk walks with it */
+.hold .n::before{content:"";position:absolute;z-index:-1;inset:-16px -30px;background:radial-gradient(ellipse closest-side,rgba(8,8,7,.62),rgba(8,8,7,.44) 50%,rgba(8,8,7,.14) 80%,transparent)}.hold .n{isolation:isolate}
 
