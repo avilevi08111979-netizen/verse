@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-state="entry" data-v="c10663c6">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>הערב הגדול</title>
+<meta name="claude:search" content="אתר תלת־ממדי בעברית לאולמות אירועים, מסעדות, גני אירועים והפקות: אולם עגול של שיש לבן וזהב, שמונה דלתות אבן מפוסלות וארבע מראות זהב שבהן הערב כבר קורה. מכל דלת יוצאת דמות מפוסלת שמדברת, האבן נבקעת ונכנסים לעולם מצולם: המקום, תמונות, סרט, לפני ואחרי, תפריט, מחירים, מה מספרים עלינו ובחירת תאריך. A cinematic Hebrew 3D website for event venues.">
+<meta name="description" content="שמונה דלתות. ובמראות, הערב כבר התחיל.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="הערב הגדול">
+<meta property="og:title" content="הערב הגדול">
+<meta property="og:description" content="שמונה דלתות. ובמראות, הערב כבר התחיל.">
+<meta property="og:url" content="https://avilevi08111979-netizen.github.io/verse/evening/">
+<meta property="og:image" content="https://avilevi08111979-netizen.github.io/verse/evening/media/share/ef858a8a.jpg">
+<meta property="og:image:secure_url" content="https://avilevi08111979-netizen.github.io/verse/evening/media/share/ef858a8a.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="הערב הגדול. שמונה דלתות. ובמראות, הערב כבר התחיל.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="media/ui/icon-32.png?v=9a27bed7" type="image/png" sizes="32x32">
+<link rel="icon" href="icon.svg?v=148b2739" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="media/ui/icon-180.png?v=60f1091c">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0a0908"><meta name="color-scheme" content="dark">
+<link rel="preload" href="fonts/bellefair-hebrew-400-normal.woff2?v=a08bb021" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="media/hud/ceil.webp?v=0d664421" as="image" fetchpriority="high">
+<link rel="stylesheet" href="style.css?v=2980a1a2">
+</head>
+<body>
+<canvas id="hall" tabindex="0" role="application" aria-label="אולם עגול עם שמונה דלתות וארבע מראות זהב. חצים כדי להסתובב וללכת, Enter כדי להיכנס."></canvas>
+<main id="rooms"></main>
+<nav id="star" aria-label="כל הדלתות" hidden></nav>
+<p id="toast" role="status"></p><p id="cap" aria-live="off"></p><p id="hint"></p><p id="live" class="vh" aria-live="polite"></p>
+<section id="feast" tabindex="-1" aria-live="polite" hidden></section>
+<div id="hud" hidden>
+  <button id="bMenu" class="jw" type="button" aria-expanded="false" aria-label="תפריט"><span class="tag" data-p="menu"></span><canvas width="8" height="8" aria-hidden="true"></canvas></button>
+  <button id="bBack" class="jw" type="button" aria-label="אחורה" hidden><span class="tag" data-p="back"></span><img class="md" data-m="back" alt=""></button>
+  <button id="bFull" class="jw" type="button" aria-label="מסך מלא" hidden><img class="md o" data-m="full" alt=""><img class="md i" data-m="small" alt=""></button>
+  <button id="bAcc" class="jw" type="button" aria-label="נגישות"><img class="md" data-m="acc" alt=""></button>
+  <a id="bWa" class="jw" href="#" aria-label="דברו איתנו בוואטסאפ" hidden><img class="md" data-m="wa" alt=""></a>
+  <button id="bSnd" class="jw" type="button" aria-label="צליל"><img class="md o" data-m="snd" alt=""><img class="md i" data-m="mute" alt=""></button>
+  <p id="sign" aria-hidden="true"></p>
+  <button id="bSkip" type="button" aria-label="דילוג"><span data-p="skip"></span></button>
+  <button id="door" type="button" data-i="-1"><span></span></button>
+</div>
+<div id="entry">
+  <div class="mast"><h1 class="words" style="--em:2.694;--one:1.394"><img src="media/hud/w_0.webp?v=6d758979" width="442" height="340" alt="הערב" fetchpriority="high"> <img src="media/hud/w_1.webp?v=c029ca1c" width="474" height="340" alt="הגדול" fetchpriority="high"></h1><p class="line">שמונה דלתות. ובמראות, הערב כבר התחיל.</p></div>
+  <div class="low"><button id="enter" type="button" aria-label="היכנסו"><span class="pl" style="--w:3"><img src="media/hud/p_enter.webp?v=bdb03a64" alt=""></span></button><small>עם אוזניות זה עולם אחר.</small></div>
+  <button id="eAcc" class="jw" type="button" aria-label="נגישות"><img class="md" src="media/hud/acc.webp?v=653640c2" alt=""></button>
+</div>
+<dialog id="sheet" aria-labelledby="shH"><div class="leaf">
+  <h2 id="shH">נגישות</h2>
+  <button type="button" role="switch" id="aCap" aria-checked="false">כתוביות לדיבור<i></i></button>
+  <button type="button" role="switch" id="aText" aria-checked="false">טקסט גדול<i></i></button>
+  <button type="button" role="switch" id="aDeep" aria-checked="false">רקע כהה יותר<i></i></button>
+  <button type="button" role="switch" id="aMotion" aria-checked="false">פחות תנועה<i></i></button>
+  <details id="dAcc"><summary>הצהרת נגישות</summary><div></div></details>
+  <details id="dPri"><summary>מדיניות פרטיות</summary><div></div></details>
+  <p>אפשר לטייל גם במקלדת: חצים כדי להסתובב וללכת, Enter כדי להיכנס, Esc כדי לחזור.</p>
+  <p>הדמויות, הקולות והעולמות באתר נוצרו בבינה מלאכותית. הטקסטים בחדרים הם דוגמה.</p>
+  <button type="button" id="shClose">סגירה</button>
+</div></dialog>
+<noscript><p style="padding:2rem">האתר צריך JavaScript כדי להיפתח.</p></noscript>
+<script src="app.js?v=8476a023"></script>
+</body>
+</html>
