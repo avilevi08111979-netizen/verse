@@ -327,7 +327,10 @@ vec3 spots(float th,float y,vec2 n){vec2 q=textureLod(uCau,vec2((th+uYaw0)/TAU*1
 /* nothing that lives stands quite still: a breath, a small turn of the head. uBr: the breath, the turn, where the light lies on the polished stone */
 vec2 breath(vec2 t,int i){vec2 q=(t-vec2(.5,.47))*vec2(1.,1.7778);float b=max(0.,1.-dot(q,q)*2.6);b*=b;vec4 B=uBr[i];return t-(q*vec2(1.,.5625)*B.x+B.yz)*b;}
 /* the lids: the brow slides over the eye, and back */
-vec2 lids(vec2 t,int i){float k=uBl[i];if(k<.004)return t;vec4 e=uEy[i];if(e.x+e.z<.01)return t;for(int n=0;n<2;n++){vec2 c=vec2(n==0?e.x:e.z,e.y),q=(t-c)/(vec2(.066,.036)*e.w);float m=exp(-dot(q,q)*1.1);t.y-=m*k*.027*e.w;}return t;}
+vec2 lids(vec2 t,int i){float k=uBl[i];if(k<.004)return t;vec4 e=uEy[i];if(e.x+e.z<.01)return t;
+  /* a lid as a face has it: the brow stays where it is, the skin between the brow and the lashes grows down over the eye, in the shape of an almond */
+  for(int n=0;n<2;n++){float w=e.w,dx=(t.x-(n==0?e.x:e.z))/(.054*w),a=1.-dx*dx;if(a<=0.)continue;float yu=e.y-.0172*w*a,yl=e.y+.0158*w*a,yb=e.y-.0305*w,y1=mix(yu,yl,k);if(t.y>yb&&t.y<y1){t.y=yb+(t.y-yb)*(yu-yb)/(y1-yb);break;}}
+  return t;}
 vec3 stone(vec2 t,int i,bool me,float lod){
   vec4 L=uLit[i];vec3 a=textureLod(uSto,vec3(t,float(i)),max(lod-1.,0.)).rgb;float k=0.;
   if(L.w>.002){vec2 q=(t-vec2(.5,.46))*vec2(1.,1.7778);float fld=length(q)/.68+(.5-fbm(t*vec2(1.,1.7778)*8.))*.6;k=smoothstep(0.,.20,L.w*2.35-fld-.02);
