@@ -2497,9 +2497,19 @@ window.HallRooms = (() => {
   };
 
   /* where a point of the picture lands on the glass. the same arithmetic as the cover shader */
+  /* without 3D the picture is laid by the page itself (plain). it stands exactly where the shader would have put it, so everything that lies on it lies right */
+  const FLAT = () => document.documentElement.classList.contains('flat'); let here = -1;
+  function geo() {
+    const g = document.getElementById('hall'), w = g && g.clientWidth || innerWidth, h = g && g.clientHeight || innerHeight; if (!FLAT()) return { w, h, k: H.fitOf(), up: H.panOf() };
+    const r = here >= 0 && C.doors[here].room || {}, a = w / h * 16 / 9, k = Math.max(1, r.wide ? a / 3.1605 : a), up = k > 1 ? Math.max(-.5 + .5 / k, Math.min(.5 - .5 / k, .5 - (r.eye || .5))) : 0; return { w, h, k, up, r, wide: a > 1 && !!r.wide };
+  }
+  function plain(i, dim) {
+    if (i !== undefined) here = i; if (!FLAT() || here < 0) return; const g = geo(), ph = g.h * g.k * 1.035, pw = ph * (g.wide ? 16 / 9 : 9 / 16), b = document.body.style;
+    b.setProperty('--w', `url("${new URL(window.HallFresh.at(g.wide ? g.r.wide : g.r.v), document.baseURI).href}")`); b.setProperty('--ws', `${pw}px ${ph}px`); b.setProperty('--wp', `${(g.w - pw) / 2}px ${(g.h - ph) / 2 + g.up * ph}px`); if (dim !== undefined) b.setProperty('--wd', 1 - dim);
+  }
   function map(q) {
-    const g = document.getElementById('hall'), w = g && g.clientWidth || innerWidth, h = g && g.clientHeight || innerHeight, ph = h * H.fitOf() * 1.035, pw = ph * 9 / 16, up = H.panOf();
-    return { x: w / 2 + (q[0] - .5) * pw, y: h / 2 + (q[1] - .5 + up) * ph, w: (q[2] - q[0]) * pw, h: (q[3] - q[1]) * ph };
+    const g = geo(), ph = g.h * g.k * 1.035, pw = ph * 9 / 16;
+    return { x: g.w / 2 + (q[0] - .5) * pw, y: g.h / 2 + (q[1] - .5 + g.up) * ph, w: (q[2] - q[0]) * pw, h: (q[3] - q[1]) * ph };
   }
   /* lights that sit on things in the picture */
   function pin(B, at) { B.forEach((b, i) => { const m = map([at[i][0], at[i][1], at[i][0], at[i][1]]), pad = 30; b.style.left = Math.max(pad, Math.min(innerWidth - pad, m.x)) + 'px'; b.style.top = m.y + 'px'; }); }
@@ -2510,15 +2520,15 @@ window.HallRooms = (() => {
     return made[i];
   }
   function open(i, box) {
-    make(i, box);
+    make(i, box); plain(i);
     made.forEach((e, k) => { if (e && k !== i) { e.classList.remove('on'); e.hidden = true; } });
     const el = made[i]; el.hidden = false; void el.offsetWidth; el.classList.add('on'); if (el._in) el._in(); return el;
   }
   function close(i) { const el = made[i]; if (!el) return; el.classList.remove('on'); if (el._out) el._out(); setTimeout(() => { if (!el.classList.contains('on')) el.hidden = true; }, 320); }
-  addEventListener('resize', () => { H.size(); made.forEach(e => e && e.classList.contains('on') && e._fit && e._fit()); });
+  addEventListener('resize', () => { H.size(); plain(); made.forEach(e => e && e.classList.contains('on') && e._fit && e._fit()); });
   /* and whenever the picture itself changes its size, for any reason: what lies on it goes with it */
   { const g = document.getElementById('hall'); if (g && window.ResizeObserver) new ResizeObserver(() => { H.size(); made.forEach(e => e && e.classList.contains('on') && e._fit && e._fit()); }).observe(g); }
-  return { open, make, close, map, guests, get: i => made[i] };
+  return { open, make, close, map, plain, guests, get: i => made[i] };
 })();
 
 /* עולם המראות · hall12 · spell.js · v4
@@ -2762,8 +2772,8 @@ window.HallHud = (() => {
 
   /* ---------- no 3D: the same twelve rooms, straight from a list ---------- */
   function flat() {
-    root.classList.add('flat'); D.body.style.setProperty('--w', `url(${C.doors[0].room.v})`); entry.hidden = true; hud.hidden = false; state = 'star'; star.hidden = false; star.classList.add('on'); hud.classList.add('on'); show(); HUD.open(tiles);
-    H.dive = async i => { D.body.style.setProperty('--w', `url(${C.doors[i].room.v})`); return true; };
+    root.classList.add('flat'); entry.hidden = true; hud.hidden = false; state = 'star'; star.hidden = false; star.classList.add('on'); hud.classList.add('on'); show(); HUD.open(tiles);
+    H.dive = async i => { R.plain(i, dimOf(i)); return true; };
   }
 
   /* ---------- the menu: the twelve stones, awake, each with its name ---------- */
@@ -2883,7 +2893,7 @@ window.HallHud = (() => {
   }
   function arrive(i) {
     room = i; state = 'room'; roomN++; show(); if (S.reduce) S.dim = dimOf(i); else H.to('dim', S, 'dim', dimOf(i), 700, H.E.soft);
-    const el = R.open(i, rooms); A.level(.40, 1); setTimeout(() => { if (state === 'room') el.focus({ preventScroll: true }); }, 60);
+    if (root.classList.contains('flat')) { S.yaw = H.doors[i] ? H.doors[i].th : 0; HUD.rest && HUD.rest(); [0, 300, 1500].forEach(t => setTimeout(() => HUD.size(), t)); } const el = R.open(i, rooms); A.level(.40, 1); setTimeout(() => { if (state === 'room') el.focus({ preventScroll: true }); }, 60);
   }
   async function outRoom(quick) {
     const i = room; if (i < 0) return; busy = true; R.close(i); state = 'walk'; room = -1; show(); H.to('dim', S, 'dim', 1, 300, H.E.out); A.play('fall', { vol: .16, rate: 1.3 });
