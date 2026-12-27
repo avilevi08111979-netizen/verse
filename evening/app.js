@@ -2772,7 +2772,7 @@ window.HallHud = (() => {
 
   /* ---------- no 3D: the same twelve rooms, straight from a list ---------- */
   function flat() {
-    root.classList.add('flat'); entry.hidden = true; hud.hidden = false; state = 'star'; star.hidden = false; star.classList.add('on'); hud.classList.add('on'); show(); HUD.open(tiles);
+    root.classList.add('flat'); entry.hidden = true; hud.hidden = false; state = 'star'; star.hidden = false; star.classList.add('on'); hud.classList.add('on'); show(); HUD.open(tiles); R.plain(0, .6);
     H.dive = async i => { R.plain(i, dimOf(i)); return true; };
   }
 
