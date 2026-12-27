@@ -78,7 +78,7 @@ window.HallFresh = (() => {
     try {
       const r = await fetch((root.dataset.vf || 'v.txt') + '?' + asked.toString(36), { cache: 'no-store', credentials: 'omit' }), v = r.ok ? (await r.text()).trim() : '';
       if (!/^[0-9a-f]{8}$/.test(v) || v === mine) return;
-      if (!back && root.dataset.state !== 'entry' && !(root.classList.contains('flat') && root.dataset.state === 'star')) return;                                          /* whoever is inside already is left in peace */
+      if (!back && root.dataset.state !== 'entry' && !root.classList.contains('flat')) return;                                          /* whoever is inside already is left in peace */
       if ([...document.querySelectorAll('.letter input,.letter textarea')].some(x => x.value)) return;   /* and so is a letter that is being written */
       const k = (sessionStorage.getItem('hall12.v') || '').split(' '); if (k[0] === v && Date.now() - k[1] < 6e4) return;       /* never round in a circle */
       sessionStorage.setItem('hall12.v', v + ' ' + Date.now()); const u = new URL(location.href); u.searchParams.set('v', v); location.replace(u.href);
@@ -1235,7 +1235,9 @@ window.Hall = (() => {
     gl = cv.getContext('webgl2', { antialias: !!HB.solid && !LIGHT && (!WEAK || /[?&]aa\b/.test(location.search)), depth: true, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: !!C.debug });
     if (!gl) return false;
     cv.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; if (HB.solid && !LIGHT) { let n = 1; try { n = +(sessionStorage.getItem('hall12.lost') || 0) + 1; sessionStorage.setItem('hall12.lost', n); } catch (_) { } if (n > 1 && !(S.room >= 0)) { const u = new URL(location.href); u.searchParams.set('light', '1'); location.replace(u.href); } } });
-    cv.addEventListener('webglcontextrestored', () => { lost = false; build(); doors.forEach(d => { d.tx = {}; d.loaded = 0; }); loadAround(0, true).then(worlds); });
+    cv.addEventListener('webglcontextrestored', () => { lost = false; const at = S.room; build(); [wv, hv, av, lv, ...pool, ...Object.values(reels)].forEach(p => { if (p && p.tex) p.tex = GLX.tex(gl); }); doors.forEach(d => { d.tx = {}; d.loaded = 0; if (d.filmTex) d.filmTex = null; d.film = 0; });
+      /* whoever stands in a world when the card lets go gets that world back, picture and film, and not a black wall */
+      if (wv && wv.d) { wv.d.world = null; wv.d = null; } if (at >= 0) { bring(doors[at]); S.room = at; S.roomK = 1; } dirty(); loadAround(0, true).then(worlds); });
     build(); size(); ok = true;
     return true;
   }
