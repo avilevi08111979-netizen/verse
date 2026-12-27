@@ -682,4 +682,6 @@ html:not(.keys) #hall{outline:none!important}
 @media (max-height:560px){.play .xx{width:54px;height:54px}.play .bar{padding-top:26px;padding-bottom:calc(var(--b) + 2px)}}
 @media (max-aspect-ratio:4/5){.room.k-film .foot{bottom:calc(var(--b) + 62px)}}@media (min-aspect-ratio:4/5){.room.k-film .foot{bottom:6.4vh}}@media (max-height:560px){.room.k-film .foot{bottom:4vh}}
 .room.k-gallery .foot::before{inset:-34px -120px;background:radial-gradient(ellipse closest-side,rgba(8,8,7,.46),rgba(8,8,7,.34) 30%,rgba(8,8,7,.16) 60%,rgba(8,8,7,.05) 82%,transparent)}.room.k-gallery .foot{text-shadow:0 1px 2px rgba(0,0,0,.7),0 0 14px rgba(0,0,0,.55)}
+.room .t0::before,.room .t1::before{inset:-30px -54px;background:radial-gradient(ellipse closest-side,rgba(8,8,7,.80),rgba(8,8,7,.62) 40%,rgba(8,8,7,.24) 72%,transparent)}.k-film .screen:focus-visible{outline-offset:-4px}
+.k-film:not(.big) .screen{background:none}
 
