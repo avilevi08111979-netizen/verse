@@ -571,7 +571,7 @@ const open = async (host, opt) => {
     const dt = Math.max(.001, (t - last) / 1000 || .016), busy = S.trip || S.iz < 1 || S.want || S.lift < 7.2 || S.held || S.next != null || S.to != null || F.m || Math.abs(S.lookV) > .01; idle = busy ? 0 : idle + dt;
     if (R.kind === 'cpu') { if (!busy && dt < .024) return; const q = busy && cost > 20 ? clamp(Math.sqrt((S.trip ? 22 : 16) / cost) * (S.q8 || 1), S.trip && !S.trip.in ? .66 : .45, 1) : idle > .35 ? 1 : S.q8 || 1; if (Math.abs(q - (S.q8 || 1)) > .08) { S.q8 = q; size(); R.ms = cost = 16; } }
     else if (dt < .4) { gap += (dt * 1000 - gap) * .08; if (gap > 25) { if (++low > 24) { low = 0; gap = 16; const q = Math.max(.42, (S.q8 || 1) * .78); if (q < (S.q8 || 1)) { S.q8 = q; size(); } } } else low = 0; }
-    last = t; const a = performance.now(); run(dt); paint(); const ms = R.kind === 'cpu' ? R.ms : performance.now() - a; cost += (ms - cost) * (ms > 40 ? .5 : .2);
+    last = Math.max(last, t); const a = performance.now(); run(dt); paint(); const ms = R.kind === 'cpu' ? R.ms : performance.now() - a; cost += (ms - cost) * (ms > 40 ? .5 : .2);
   };
   let going = 0; const loop = t => { if (S.hold || S.dead) { going = 0; return; } requestAnimationFrame(loop); if (D.hidden) { last = t; return; } if (R.busy && R.busy()) return; turn(t); };
   /* the helpers have finished a picture: the next one begins at once, without waiting for the screen */

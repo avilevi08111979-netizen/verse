@@ -828,16 +828,17 @@ const Cpu = (cv, W) => {
   }
   /* back in the sea, before the same bubble */
   function home(then) { X.on = 0; X.asleep = false; vb.hidden = drop.hidden = true; vb.className = ''; vb.style.clipPath = vb.style.webkitClipPath = ''; things[1][0].b.classList.remove('wait'); state = S.mode = 'hall'; S.still = performance.now() + 500; S.fresh = cpu ? 0 : 1; if (then) then(); else if (S.poi) { one.inert = false; one.classList.remove('on'); void one.offsetWidth; one.classList.add('on'); } show(); sync(); }
-  function leaveHouse(then) { if (X.on !== 3) return; X.on = 4; X.asleep = cpu; place(.0001); vb.className = ''; buzz(10); show(); keepHouse(); const go = () => X.api.leave(() => { buzz(8); home(then); vb.style.transition = vb.style.opacity = ''; }); if (S.reduce) { vb.style.transition = 'opacity .35s'; vb.style.opacity = 0; setTimeout(go, 360); } else go(); }
+  function leaveHouse(then) { if (X.on !== 3) return; X.on = 4; wide(); X.asleep = cpu; place(.0001); vb.className = ''; buzz(10); show(); keepHouse(); const go = () => X.api.leave(() => { buzz(8); home(then); vb.style.transition = vb.style.opacity = ''; }); if (S.reduce) { vb.style.transition = 'opacity .35s'; vb.style.opacity = 0; setTimeout(go, 360); } else go(); }
   /* and from now on the bubble holds the house exactly as we left it, with the floor we chose */
   function keepHouse() { try { const K = X.api.K, c = K.R.kind === 'gpu' ? (K.frame(), K.paint(), vb.firstElementChild) : vb.firstElementChild, w = c.width, h = c.height, a = Math.min(w, h) * (S.port ? 1 : .96), y = S.port ? h * .315 : h * .03, b = things[1][0].b; let o = b.querySelector('canvas'); if (!o) { o = D.createElement('canvas'); o.width = o.height = 360; o.className = 'now'; b.firstElementChild.after(o); } const q = o.getContext('2d'); q.imageSmoothingQuality = 'high'; q.drawImage(c, (w - a) / 2, y, a, a, 0, 0, 360, 360); } catch (e) { } }
+  function wide() { vb.firstElementChild.style.transform = ''; vb.style.clipPath = vb.style.webkitClipPath = ''; vb.style.opacity = ''; drop.hidden = true; }
   function house(now) {
     const z = things[1][0], cw = S.cw, ch = S.ch, c = vb.firstElementChild;
     if (X.on === 1) { if (!X.ready || (!S.reduce && S.lean < (cpu ? .88 : .62)) || !z.r) return; X.on = 2; X.t0 = now; X.api.size(); buzz(14); z.b.classList.remove('wait'); show(); vb.hidden = false; drop.hidden = S.reduce; X.api.enter(() => { if (X.on === 2) X.on = 3; vb.classList.add('live'); X.at = performance.now() + 900; show(); sync(); }); if (S.reduce) { vb.style.opacity = 0; void vb.offsetWidth; vb.style.transition = 'opacity .4s'; vb.style.opacity = 1; setTimeout(() => { vb.style.transition = vb.style.opacity = ''; X.asleep = true; }, 450); return; } }
-    if (X.on !== 2 || S.reduce || X.asleep) return;
+    if ((X.on !== 2 && X.on !== 3) || S.reduce || X.asleep) return;   /* the glass opens to the end by its own clock, also when the house was ready before it */
     /* the glass grows much faster than what is inside it: that is how we know that there is depth in there */
     const u = clamp((now - X.t0) / 1150, 0, 1), e = u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2, fx = cw / 2, fy = ch * (S.port ? .47 : .55), r0 = z.r[2], R = Math.hypot(Math.max(fx, cw - fx), Math.max(fy, ch - fy)) * 1.03, r = r0 * Math.pow(R / r0, e), k = sm(.05, .85, u), x = z.r[0] + (fx - z.r[0]) * k, y = z.r[1] + (fy - z.r[1]) * k, s0 = S.port ? .66 : .58, s = Math.max(s0 * Math.pow(1 / s0, sm(0, 1, e)), Math.min(y, r + 1) / fy, Math.min(ch - y, r + 1) / (ch - fy), Math.min(x, r + 1) / fx, Math.min(cw - x, r + 1) / (cw - fx));
-    if (u >= 1) { c.style.transform = ''; vb.style.clipPath = vb.style.webkitClipPath = ''; drop.hidden = true; X.asleep = true; return; }
+    if (u >= 1) { wide(); X.asleep = true; return; }
     c.style.transform = `translate(${(x - fx * s).toFixed(2)}px,${(y - fy * s).toFixed(2)}px) scale(${s.toFixed(4)})`; vb.style.clipPath = vb.style.webkitClipPath = `circle(${r.toFixed(1)}px at ${x.toFixed(1)}px ${y.toFixed(1)}px)`; vb.style.opacity = clamp(u / .10, 0, 1).toFixed(2); drop.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${(r / 98).toFixed(4)})`; drop.style.opacity = (1 - sm(.55, .98, u)).toFixed(2);
   }
 
@@ -914,7 +915,7 @@ const Cpu = (cv, W) => {
     if (want && Math.abs(want - S.q) > .005 && (state === 'entry' || Link.falling || Math.abs(S.vy) > .004)) { S.q = want; want = 0; store.set('q', S.q.toFixed(2)); fineness(); }
   }
   function tick(now) {
-    if (!S.hold) requestAnimationFrame(tick); if (D.hidden) { last = now; return; } if (X.asleep && !(cpu && X.on === 3 && now > X.at && !G.still)) { last = now; A.tick(now, 0); return; } if (X.on === 4 && phone && (half ^= 1)) return; if (X.on === 2 && (cpu || S.lean > .985)) { last = now; A.tick(now, 0); house(now); return; }   /* while it grows the whole computer is for it */ const raw = Math.max(0, (now - (last || now)) / 1000);
+    if (!S.hold) requestAnimationFrame(tick); if (D.hidden) { last = now; return; } if (X.asleep && !(cpu && X.on === 3 && now > X.at && !G.still)) { last = now; A.tick(now, 0); return; } if (X.on === 4 && phone && (half ^= 1)) return; if ((X.on === 2 || X.on === 3 && !X.asleep) && !S.reduce && (cpu || S.lean > .985)) { last = now; A.tick(now, 0); house(now); return; }   /* while it grows the whole computer is for it */ const raw = Math.max(0, (now - (last || now)) / 1000);
     /* a fast glass (120 a second) gets every picture while something moves, and every second one at rest: the phone stays cool and the music has room */
     if (!cpu && raw < .0118 && !Link.moving && state === 'hall' && !(odd ^= 1)) return; last = now; frame(Math.min(raw, .25), now); tune(raw, now);
   }
